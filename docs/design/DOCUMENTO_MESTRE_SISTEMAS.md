@@ -4,18 +4,30 @@
 
 | | |
 |---|---|
-| **Versão do documento** | 0.2.0 (expansão integrada, 0.5-alpha) |
+| **Versão do documento** | 0.3.0 (identidade das classes, 0.6-alpha) |
 | **Data de início** | 26/11/2026 |
 | **Data desta revisão** | 03/12/2026 |
 | **Status geral** | `EM_ELABORAÇÃO` |
-| **Versão do jogo inventariada** | 0.4-alpha (`main` em `7a7daf2`, com o PR #10 integrado em `f51db23`), mais a manutenção pós-0.4 |
+| **Versão do jogo inventariada** | 0.5-alpha publicada (`main` em `52ecb6e`), mais a 0.6-alpha em revisão (branch `claude/bold-clarke-aixtws`) |
 | **Catálogos** | [`catalogos/README.md`](catalogos/README.md) · modelo de entrada em [`catalogos/MODELO_ENTRADA.md`](catalogos/MODELO_ENTRADA.md) |
 
 > **Etapa 3, "O Despertar de Eudora" (0.4-alpha, PR #10, integrada à `main` em `f51db23`).** Os elementos dessa etapa estão `IMPLEMENTADO (PR #10)`. As mecânicas novas continuam **propostas experimentais** (`PROPOSTO_NAO_APROVADO (experimental)`): o merge integrou o código, mas cada mecânica concreta só vira `APROVADO` quando o proprietário disser que fica. A personalização mobile já era `APROVADO` (seção 7.2). Nada está `VALIDADO`: não houve teste com pessoas nem em celular físico.
 
-> **Expansão integrada (0.5-alpha, em revisão, decisões 0015–0017).** Pedida pelo proprietário. Implementa, em dados (`data/*.json`), boa parte do que este documento descrevia como proposta: classes e subclasses (seção 4), atributos e defesa (5–6), arsenal com comportamentos e evoluções (8, 12), passivas, relíquias e equipamento persistente com afixos, conjuntos e únicos (10–11), elementos, estados e reações (6), inimigos com resistências e chefes por bioma (13–14), biomas, obstáculos e altares (15, 24), missões, dificuldades e maldições (16, 25), conquistas, maestria, bestiário, coleção e cosméticos (18, 20, 26), save v2 (30). Situação de cada item: `IMPLEMENTADO (expansão 0.5-alpha)` e testado automaticamente; design **`PROPOSTO_NAO_APROVADO`** até o proprietário aprovar; nada `VALIDADO` (sem teste com pessoas). Os números atuais estão no catálogo gerado [`catalogos/40-expansao-dados.md`](catalogos/40-expansao-dados.md); quando houver diferença com as seções abaixo, **vale o catálogo gerado** (ele vem dos dados que o jogo usa).
+> **Expansão integrada (0.5-alpha, publicada, decisões 0015–0017).** Pedida pelo proprietário. Implementa, em dados (`data/*.json`), boa parte do que este documento descrevia como proposta: classes e subclasses (seção 4), atributos e defesa (5–6), arsenal com comportamentos e evoluções (8, 12), passivas, relíquias e equipamento persistente com afixos, conjuntos e únicos (10–11), elementos, estados e reações (6), inimigos com resistências e chefes por bioma (13–14), biomas, obstáculos e altares (15, 24), missões, dificuldades e maldições (16, 25), conquistas, maestria, bestiário, coleção e cosméticos (18, 20, 26), save v2 (30). Situação de cada item: `IMPLEMENTADO (expansão 0.5-alpha)` e testado automaticamente; design **`PROPOSTO_NAO_APROVADO`** até o proprietário aprovar; nada `VALIDADO` (sem teste com pessoas). Os números atuais estão no catálogo gerado [`catalogos/40-expansao-dados.md`](catalogos/40-expansao-dados.md); quando houver diferença com as seções abaixo, **vale o catálogo gerado** (ele vem dos dados que o jogo usa).
 
 > **Correção pós-merge da 0.5-alpha (smoke test do `main` `b660865`).** Regra confirmada no código: **sem classe, a partida é a original**. Não há baús (nem pelo tempo, nem pela Fenda do Eco, nem pelo chefe) e, na Planície, a arena é a original (sem obstáculos, chão original, sem sortear semente). Com classe, baús, relíquias, obstáculos e biomas funcionam como descrito. Ordem das escolhas: o level-up vem antes do baú; o baú espera; a partida só volta depois dos dois. As três simulações de equilíbrio sem classe voltaram a ser idênticas às do `main` `7954a67`. Detalhes no relatório `docs/versoes/0.5-alpha-expansao/RELATORIO.md`.
+
+> **Identidade das classes (0.6-alpha, em revisão, decisão 0018).** Pedida pelo proprietário. Cada classe ganha um **recurso** e uma **habilidade de classe**:
+> - a habilidade é automática, ou sai na esquiva, sem botão novo;
+> - recarga mínima de 10 s;
+> - posto 1 a 5 pelo nível.
+>
+> Cada subclasse ganha uma **especialização**, que troca a habilidade ou o ganho do recurso, além de efeitos com gatilho e posturas. Também entram:
+> - **sinergias de build** em dados (`data/builds.json`): classe, subclasse, elementos, comportamentos, evoluções, relíquias e essências;
+> - **baú de elite** com três escolhas de natureza diferente e **essências de elite**;
+> - baús do tempo a cada 120 s, com classe.
+>
+> Situação: `IMPLEMENTADO (0.6-alpha)` e testado automaticamente. Suítes: `identidade_das_classes`, `builds_e_recompensas` e o modo `classes` de `balance_simulation.gd`. Design **`PROPOSTO_NAO_APROVADO`**; nada `VALIDADO`. Sem classe, a partida continua a original.
 
 > **Leia antes de usar.** Este documento organiza o design e o planejamento. Ele **não autoriza** implementar nada (seção 37). A lista de entregas aprovadas é o [`docs/ROADMAP.md`](../ROADMAP.md). O funcionamento real do jogo está no código e em [`docs/TECNICO.md`](../TECNICO.md). Quando este documento e o código discordarem, **o código vale** e este documento deve ser corrigido.
 
@@ -194,7 +206,8 @@ Etapas do ciclo completo pedido pelo proprietário, com o que existe hoje:
 |---|---|---|---|---|
 | Personagem jogável único, sem nome nem classe | `APROVADO` (protótipo) | `IMPLEMENTADO` | `TESTADO` | vida 100, velocidade 5 m/s, cápsula azul (`player.gd`) |
 | Uma classe completa | `APROVADO` (fase 2 do roadmap) | `NÃO_IMPLEMENTADO` | `NÃO_TESTADO` | — |
-| Classes adicionais, especializações | `PROPOSTO_NAO_APROVADO` | `NÃO_IMPLEMENTADO` | `NÃO_TESTADO` | — |
+| Classes adicionais, especializações | `PROPOSTO_NAO_APROVADO` | `IMPLEMENTADO` (0.5-alpha: 12 classes, 36 subclasses) | `TESTADO` | `data/classes.json` |
+| Recurso e habilidade de classe; especialização da subclasse | `PROPOSTO_NAO_APROVADO` | `IMPLEMENTADO` (0.6-alpha, `ClassMechanics`) | `TESTADO` (`identidade_das_classes`) | `mecanica` e `especializacao` em `data/classes.json`; tabela no catálogo 40 |
 
 ### 4.2. Ficha planejada de personagem (`PROPOSTO_NAO_APROVADO`)
 
@@ -370,7 +383,18 @@ Regras para uma arma nova: precisa de uma forma de ataque diferente das existent
 
 ## 9. Habilidades, poderes e magias
 
-**Estado:** nenhuma habilidade ativa, suprema ou recurso de mana existe. A esquiva é a única ação do jogador e não consome recurso. Todo o conteúdo abaixo é `PROPOSTO_NAO_APROVADO` · `NÃO_IMPLEMENTADO` · `NÃO_TESTADO`.
+**Estado (0.6-alpha, em revisão):** cada classe tem **um recurso de classe** e **uma habilidade de classe**. Estado: `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` · `TESTADO`.
+
+O recurso enche com o estilo da classe: abates, reações, esquivas, dano recebido, acertos, movimento, ficar parado ou tempo. Cheio, ele dispara a habilidade sozinho, sem botão. As classes de investida guardam a carga para a próxima esquiva, respeitando a restrição mobile abaixo. A esquiva continua a única ação do jogador.
+
+Regras:
+- recarga mínima de 10 s;
+- posto 1 a 5 pelos níveis 1, 6, 12, 18 e 24;
+- um elite abatido enche metade do recurso.
+
+A especialização da subclasse troca a habilidade ou o ganho, ou acrescenta efeitos com gatilho e posturas. Decisão técnica: 0018.
+
+Não existem habilidades ativas por botão, supremas nem mana. O restante abaixo continua `PROPOSTO_NAO_APROVADO` · `NÃO_IMPLEMENTADO`.
 
 **Tipos a estudar:** ativas · automáticas · passivas · supremas · auras · invocações · maldições · marcas · armadilhas · mobilidade · defesa · controle de grupo · poderes elementais.
 
@@ -428,6 +452,8 @@ Risco a evitar: três sistemas (relíquia, runa, catalisador) com funções sobr
 | Evolução por nível | `APROVADO` | `IMPLEMENTADO` | `TESTADO` | Aura e Lâmina, níveis 1–5 |
 | Evolução que transforma a arma | `PROPOSTO_NAO_APROVADO` (experimental) | `IMPLEMENTADO` (PR #10) | `TESTADO` | carta dourada "EVOLUÇÃO" no level-up quando a arma e as passivas cumprem os requisitos; uma vez por arma (detalhes abaixo) |
 | Melhoria de risco (Pacto do eco) | `PROPOSTO_NAO_APROVADO` (experimental) | `IMPLEMENTADO` (PR #10) | `TESTADO` | +25% de dano e +15% de XP por nível, mas +20% de dano recebido; até 3 |
+| Sinergias de build (22) | `PROPOSTO_NAO_APROVADO` | `IMPLEMENTADO` (0.6-alpha, `BuildSynergies`, `RunBuild`) | `TESTADO` (`builds_e_recompensas`) | requisitos em dados: classe, subclasse, elementos, comportamentos, elementos distintos, evoluções, relíquias e essências. Ao ativar: atributos e efeitos, aviso na tela; o cartão da arma diz qual sinergia ativaria |
+| Essências de elite (6) e baú de elite | `PROPOSTO_NAO_APROVADO` | `IMPLEMENTADO` (0.6-alpha) | `TESTADO` | até 3 essências por partida. Baú: essência (ou Eco da elite), +1 numa arma possuída e equipamento. Raro, ou épico com recompensa ≥ 1,3 |
 
 **Evoluções da 0.4 (PR #10):**
 
@@ -448,7 +474,10 @@ Uma build deve poder ser descrita por: armas (e níveis), passivos, habilidades,
 
 ### 12.4. Detectar combinações problemáticas
 
-Ferramenta existente: `tests/balance_simulation.gd` (`--modo=dps` compara cargas de armas; `--modo=partida` com escolhas por prioridade ou aleatórias). Proposta (`PROPOSTO_NAO_APROVADO`): ampliar para varrer combinações e marcar as **dominantes** (muito acima da média), **inviáveis** (abaixo de um piso), **redundantes** (mesmo efeito de outra) e **dependentes de um só componente**.
+Ferramenta existente: `tests/balance_simulation.gd`.
+- `--modo=dps` compara cargas de armas.
+- `--modo=partida` usa escolhas por prioridade ou aleatórias.
+- `--modo=classes` (0.6-alpha) roda classe × subclasse × bioma × semente. Registra sobrevivência, nível, XP, abates, dano por arma, habilidade, efeitos e invocações, reações, baús e sinergias. `tools/balanco/resumo_classes.py` gera as tabelas e alertas. Proposta (`PROPOSTO_NAO_APROVADO`): ampliar para varrer combinações e marcar as **dominantes** (muito acima da média), **inviáveis** (abaixo de um piso), **redundantes** (mesmo efeito de outra) e **dependentes de um só componente**.
 
 ---
 

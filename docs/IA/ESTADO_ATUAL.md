@@ -1,38 +1,50 @@
 # Estado atual do projeto
 
-*Atualizado pelo Claude Code a cada entrega. Última atualização: 03/12/2026, correção pós-merge da 0.5-alpha (branch `claude/bold-clarke-aixtws`, PR #16 em revisão).*
+*Atualizado pelo Claude Code a cada entrega. Última atualização: 03/12/2026, 0.6-alpha "Identidade das classes" (branch `claude/bold-clarke-aixtws`, PR em revisão).*
 
 | | |
 |---|---|
-| **Versão oficial** | a do `main`: 0.4-alpha "O Despertar de Eudora" com a manutenção pós-0.4 e o menu inicial (0.5-alpha Parte 1, PR #14) |
-| **Commit do `main`** | `b660865`: 0.5-alpha integrada (PR #15). **O CI desse commit falhou no smoke test e não publicou**; a versão publicada continua a do `7954a67` (menu inicial, PR #14) |
-| **Publicado** | jogo e Wiki oficiais do `7954a67` (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). Nada da 0.5-alpha está publicado. A build oficial é a de produção, **sem** a ponte de testes (decisão 0011) |
+| **Versão oficial** | **0.5-alpha** "Expansão integrada" (PRs #15 e #16; Wiki e changelog no PR #17; README no PR #18) |
+| **Commit do `main`** | `52ecb6e` |
+| **Publicado** | jogo e Wiki oficiais da 0.5-alpha (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). Build de produção **sem** a ponte de testes (decisão 0011) |
 | **Proteção da `main`** | checks obrigatórios: `Testar e exportar` e `Publicar` |
-| **Etapa em revisão** | correção pós-merge da 0.5-alpha (seção "Correção pós-merge" de `docs/versoes/0.5-alpha-expansao/RELATORIO.md`): smoke test, partida sem classe original, laços com mortes em cadeia. PR e prévia: ver a seção "PR desta etapa" |
+| **Etapa em revisão** | 0.6-alpha: identidade das classes, combate avançado e builds (`docs/versoes/0.6-alpha/RELATORIO.md`, decisão 0018) |
 | **Fase** | 1, protótipo |
 
 ## PR desta etapa
 
-- PR da correção: https://github.com/ederkm40/Cronicas-de-Eudora/pull/16
-- Prévia: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-16/ (verificada no ar pelo workflow no commit `398e307`; CI verde: Playwright QA 33 aprovados e 3 pulados, produção 11 aprovados e 1 pulado, WebGL 2 em Mesa/llvmpipe)
-- PR da expansão (integrado em `b660865`): https://github.com/ederkm40/Cronicas-de-Eudora/pull/15. Prévia verificada no ar no commit `27c48c4`; CI verde: Playwright QA 33 aprovados e 3 pulados, produção 11 aprovados e 1 pulado. O CI do `main` falhou depois do merge (smoke test).
+- PR da 0.6-alpha: ver a lista de PRs abertos da branch `claude/bold-clarke-aixtws` (o link entra no relatório e no pacote para o ChatGPT quando o workflow confirmar a prévia).
+- Prévia: `https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-<número>/`.
 
-## No `main`, não publicado: expansão integrada (0.5-alpha)
+## Em revisão, não publicado: 0.6-alpha
 
-Tudo `implementado e testado` (testes automáticos). Sem classe, a partida é a original (sem baús, arena original na Planície), conferido pelas simulações de equilíbrio depois da correção. Nada testado em celular físico ou por pessoas. O design é `PROPOSTO_NAO_APROVADO` até o proprietário aprovar.
+Tudo `implementado e testado` (testes automáticos). Design `PROPOSTO_NAO_APROVADO`. Sem classe, a partida continua idêntica ao `main` (três simulações de referência iguais).
 
 | Sistema | Arquivos | Situação |
 |---|---|---|
-| Conteúdo em dados (14 JSON), validador | `data/`, `scripts/content/` | testado (`catalogo`) |
-| 12 elementos, 13 estados, 12 reações | `scripts/combat/enemy_status.gd`, `elemental_combat.gd` | testado: cada estado e cada reação (`elementos`) |
-| 60 armas em 14 comportamentos, evoluções | `skill_runtime.gd`, `skill_entities.gd`, `weapon_stats.gd`, `weapon_catalog.gd` | testado: todas causam dano (`armas_de_dados`) |
+| Recurso e habilidade de classe (12), posto, recarga, disparo na esquiva | `scripts/run/class_mechanics.gd`, `skill_runtime.gd` (`set_ability`, `cast`), `data/classes.json` (`mecanica`) | testado: cada classe (`identidade_das_classes`) |
+| Especialização das 36 subclasses; efeitos `habilidade` (com gatilho), `postura`, `ganho_de_carga` | `data/classes.json` (`especializacao`), `run_loadout.gd` | testado: cada subclasse |
+| Invocações temporárias, barreira e transformação sob demanda | `skill_entities.gd`, `skill_runtime.gd` | testado |
+| 22 sinergias de build, 6 essências de elite | `data/builds.json`, `build_synergies.gd`, `run_build.gd` | testado (`builds_e_recompensas`) |
+| Baú de elite (3 escolhas, raridade pelo risco), baús do tempo a 120 s com classe | `chest_offers.gd`, `run_expansion.gd` | testado |
+| HUD (medidor), pausa (build), cartões (dicas), resultados | `hud.gd`, `pause_menu.gd`, `level_up_offers.gd` | testado (Godot); Playwright no CI |
+| Modo `classes` da simulação de equilíbrio e resumo | `tests/balance_simulation.gd`, `tests/class_balance.gd`, `tools/balanco/resumo_classes.py` | usado: 200+ partidas nesta etapa |
+| Correções: cascata de explosões, habilidade no meio do golpe | `run_loadout.gd` (`_in_burst`), `class_mechanics.gd` (fila) | testado |
+
+## Publicado: expansão integrada (0.5-alpha)
+
+| Sistema | Arquivos | Situação |
+|---|---|---|
+| Conteúdo em dados (15 JSON com `builds.json` da 0.6), validador | `data/`, `scripts/content/` | testado (`catalogo`) |
+| 12 elementos, 13 estados, 12 reações | `enemy_status.gd`, `elemental_combat.gd` | testado (`elementos`) |
+| 60 armas em 14 comportamentos, evoluções | `skill_runtime.gd`, `skill_entities.gd`, `weapon_stats.gd`, `weapon_catalog.gd` | testado (`armas_de_dados`) |
 | Ficha por fontes, 33 passivas, defesa | `stat_sheet.gd`, `upgrades.gd`, `player.gd` | testado |
-| 12 classes, 36 subclasses, 13 personagens | `scripts/run/run_loadout.gd`, `data/classes.json` | testado: todas, uma a uma (`classes`) |
-| Baús, relíquias, equipamento persistente | `chest_offers.gd`, `world_chests.gd`, `scripts/profile/equipment.gd` | testado (`saque_e_equipamento`) |
-| 30 inimigos, 5 chefes por bioma, 5 biomas, obstáculos | `enemy_types.gd`, `enemy_manager.gd`, `boss_controller.gd`, `world_obstacles.gd`, `run_expansion.gd` | testado: todos os biomas (`perfil_e_mundo`) |
+| 12 classes, 36 subclasses, 13 personagens | `run_loadout.gd`, `data/classes.json` | testado (`classes`) |
+| Baús, relíquias, equipamento persistente | `chest_offers.gd`, `world_chests.gd`, `equipment.gd` | testado (`saque_e_equipamento`) |
+| 30 inimigos, 5 chefes por bioma, 5 biomas | `enemy_types.gd`, `enemy_manager.gd`, `boss_controller.gd`, `world_obstacles.gd` | testado (`perfil_e_mundo`) |
 | Dificuldades, maldições, missões, conquistas, maestria, bestiário, cosméticos | `run_setup.gd`, `run_rewards.gd`, `player_profile.gd` | testado |
-| Save v2 (perfil) | `meta_progress.gd`, `player_profile.gd` | testado: migração, versão futura, perfil inválido |
-| Menu: Personagens, Missões, Equipamento, Coleção | `scripts/ui/`, `main_menu.gd` | testado (`interface_expansao`); Playwright no CI |
+| Save v2 (perfil) | `meta_progress.gd`, `player_profile.gd` | testado |
+| Menu: Personagens, Missões, Equipamento, Coleção | `scripts/ui/`, `main_menu.gd` | testado; Playwright no CI |
 
 ## Sistemas do jogo (no `main`)
 
@@ -77,17 +89,18 @@ Mecânicas novas: **propostas experimentais** até o proprietário dizer que fic
 
 ## Incompleto, ausente e limitações
 
-- Expansão: equilíbrio provisório (classes com invocação sobem de nível muito mais rápido); `balance_simulation.gd` sem modo com classe; elites não deixam baú; formas provisórias.
-- `EnemyManager`: 848 linhas e 19 de 20 métodos públicos depois da expansão.
-- Não testado em celular físico nem por pessoas; FPS no celular não medido. O custo de CPU por quadro subiu de 10 a 20% em média e cerca de 33% no p99 em relação à 0.3.
-- Equilíbrio medido só com piloto automático.
+- Equilíbrio das classes medido só com piloto automático (2 sementes, variação grande).
+  - Diferença de poder vem das armas da 0.5 de área contra a horda densa.
+  - Mago, Assassino e Engenheiro morrem cedo nos biomas difíceis.
+- Com classe, o orbe fundido (limite de 400 orbes) pode dar dezenas de níveis de uma vez: até 41 numa simulação. Decisão do proprietário pendente (orbes distantes).
+- Partida com classe muito mais forte que a original (abates e níveis); os baús do tempo passaram a 120 s para conter a inflação.
+- `EnemyManager`: 848 linhas e 19 de 20 métodos públicos (não mudou na 0.6).
+- Não testado em celular físico nem por pessoas; FPS no celular não medido.
 - Ações contextuais (mobile) continuam não implementadas.
-- Orbes distantes ficam no chão.
-- Sem arte final; som provisório.
+- Sem arte final (as habilidades usam os efeitos das armas); som provisório.
 
 ## Estado dos testes
 
-- Correção pós-merge: 171 testes, 5.435 verificações, 0 falhas; smoke sem classe 10/10; smoke com as 12 classes × 5 biomas 60/60 (3 mortes depois dos 40 s, avisadas); simulações longas sem erro; equilíbrio idêntico ao `7954a67`. CI do PR #16 verde (mesmos números, Playwright QA 33/3 pulados, produção 11/1 pulado).
-- Expansão: `docs/versoes/0.5-alpha-expansao/RELATORIO.md`. Local: 168 testes do Godot, 5.391 verificações, 0 falhas; smoke (sem classe e com `--classe=mago --bioma=brejo`), simulação longa (sem e com classe) e balanceamento (dps, partida, chefe) OK; Wiki, site e catálogos OK.
-- Parte 1 do menu: `docs/versoes/0.5-alpha-parte-1/RELATORIO.md`. Local: 86 testes do Godot, 4.704 verificações, 0 falhas; smoke (pelo menu) e simulação longa OK. Playwright no CI: QA 33 aprovados e 3 pulados; produção 11 aprovados e 1 pulado.
-- Históricos: `docs/versoes/manutencao-pos-0.4/`, `0.4-alpha/`, `0.3-alpha/` e `manutencao-pos-0.3/` (não repetidos nem alterados).
+- 0.6-alpha (local): **199 testes, 5.700 verificações, 0 falhas**; smoke sem classe e com `--classe=mago --bioma=brejo` OK; simulação longa sem classe e com `--classe=druida` OK; equilíbrio sem classe idêntico ao `main` `52ecb6e` (dps, partida, chefe); `gdlint`/`gdformat` OK; Wiki, site e catálogos OK. Playwright: no CI do PR.
+- 0.5-alpha: `docs/versoes/0.5-alpha-expansao/RELATORIO.md` (171 testes no fechamento do PR #16).
+- Históricos: `docs/versoes/` (não repetidos nem alterados).
