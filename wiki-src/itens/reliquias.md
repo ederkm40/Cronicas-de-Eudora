@@ -1,0 +1,31 @@
+---
+titulo: Relíquias
+resumo: 16 relíquias de partida.
+estado: TESTADO
+versao: 0.5-alpha
+ordem: 20
+---
+<!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
+
+Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está na versão oficial**: aparece nas prévias de Pull Request até o proprietário aprovar o merge. Valores de equilíbrio são provisórios.
+
+Encontradas em baús. Cabem **3** por partida. Teste: `test_reliquia_soma_atributos_e_tem_limite`.
+
+| Relíquia | Raridade | Atributos | Efeitos | Descrição |
+|---|---|---|---|---|
+| Coração de brasa | comum | +10% de dano de Fogo | Ao abater: 20% de chance, explosão de Fogo de 10 em 1,8 m. | +10% de dano de Fogo; abates queimam vizinhos. |
+| Lágrima glacial | comum | +8% de redução de dano | — | +8% de redução de dano. |
+| Pena do vento | comum | +10% de velocidade | — | +10% de velocidade. |
+| Amuleto do viajante | comum | +20% de sorte | — | +20% de sorte. |
+| Cálice rubro | raro | +3% de roubo de vida | — | +3% de roubo de vida. |
+| Prisma partido | raro | +25% de dano das reações | — | +25% de potência das reações. |
+| Olho da tempestade | raro | — | Ao esquivar: efeito por 0 s; escudo +0. | Esquivar solta um raio ao redor. |
+| Selo do guardião | raro | +25 de escudo; +3 de armadura | — | +25 de escudo e +3 de armadura. |
+| Dente do lobo | raro | +8% de chance de crítico | — | +8% de crítico. |
+| Ampulheta rachada | epico | +15% de cadência; +15% de duração | — | +15% de cadência e +15% de duração. |
+| Coroa do Eco | epico | +15% de dano | Com vida abaixo de 35%: +30% de dano. | +15% de dano; vida baixa dá +30%. |
+| Espelho sombrio | epico | — | Ao receber dano: , onda de Sombra de 40 em 3 m. | Receber dano solta uma onda de sombra. |
+| Talismã vital | epico | +20% de vida máxima; +1 de regeneração (vida/s) | — | +20% de vida e regeneração. |
+| Estandarte eterno | lendario | +1 de projéteis; +1 de invocações | — | +1 projétil e +1 invocação. |
+| Fragmento primordial | lendario | +20% de dano; +20% de potência dos estados | — | +20% de dano de todos os elementos e +20% de estado. |
+| Relógio da Vigília | lendario | +10% de cadência | {"tipo": "a_cada_abates", "n": 25, "cura": 8} | A cada 25 abates, cura 8 de vida. |

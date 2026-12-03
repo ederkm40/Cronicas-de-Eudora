@@ -25,3 +25,5 @@ O **Raio arcano** também passou a aplicar um pequeno empurrão. As evoluções 
 O [[progressao/level-up|level-up]] pode oferecer uma arma nova, evolução ou melhoria. Cada arma tem seu próprio espaço no [[combate/arsenal|arsenal]], com limite total de quatro espaços.
 
 {{artigos}}
+
+**Expansão 0.5-alpha (em prévia, {TESTADO}):** o [[armas/arsenal-da-expansao|arsenal da expansão]] traz 60 armas em 14 comportamentos, cada uma com evolução. Ainda não está na versão oficial.

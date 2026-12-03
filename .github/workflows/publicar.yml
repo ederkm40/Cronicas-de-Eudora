@@ -111,6 +111,7 @@ jobs:
         run: |
           node --version
           python3 tools/wiki/test_wiki.py -v
+          python3 tools/catalogo/gerar_catalogos.py --verificar
           python3 tools/site/test_montar_site.py -v
 
       # 7. Exportação Web
