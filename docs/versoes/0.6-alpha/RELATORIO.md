@@ -4,8 +4,8 @@
 |---|---|
 | **Data** | 03/12/2026 |
 | **Branch** | `claude/bold-clarke-aixtws` (a partir do `main` `52ecb6e`, 0.5-alpha publicada) |
-| **Pull Request** | ver `docs/IA/ESTADO_ATUAL.md` (aberto ao fim da etapa) |
-| **Prévia** | `https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-<número>/` (o comentário do workflow confirma) |
+| **Pull Request** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/21 |
+| **Prévia** | https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-21/ (Wiki: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-21/wiki/), verificada no ar pelo workflow no commit `0923179` |
 | **Situação** | Em revisão. Nada desta etapa está na versão oficial: só o proprietário faz o merge |
 | **Decisão técnica** | 0018 (habilidade de classe como arma virtual, sinergias em dados, baú de elite) |
 
@@ -232,7 +232,8 @@ Sem classe não existem: recurso, medidor, habilidade, sinergia, essência, baú
 | `tools/wiki/test_wiki.py`, `tools/site/test_montar_site.py` | OK |
 | `gerar_catalogos.py --verificar` | 49 arquivos, 0 desatualizados |
 | Wiki gerada | 136 páginas |
-| Playwright (computador + 2 perfis móveis emulados) | roda no CI do PR (ver o comentário do workflow) |
+| Playwright no CI (computador + 2 perfis móveis emulados) | QA: 33 aprovados, 3 pulados; produção: 11 aprovados, 1 pulado; WebGL 2 em Mesa/llvmpipe |
+| CI do PR (commit `0923179`) | verde: mesmos 199 testes, smoke e simulação longa; prévia publicada e verificada |
 
 **Cobertura das suítes novas:**
 - **`identidade_das_classes`:**

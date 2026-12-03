@@ -9,7 +9,7 @@
 | **Etapa** | 0.6-alpha: identidade das classes, combate avançado e progressão de builds |
 | **Versão oficial** | 0.5-alpha (publicada, `main` `52ecb6e`). Nada da 0.6 é PUBLICADO até o merge e o deploy |
 | **Branch** | `claude/bold-clarke-aixtws` (a partir do `main` `52ecb6e`) |
-| **Pull Request / prévia** | ver o PR aberto da branch; prévia em `previews/pr-<número>/` (confirmada pelo comentário do workflow) |
+| **Pull Request / prévia** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/21 · https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-21/ (verificada no ar, commit `0923179`) |
 | **Relatório** | `docs/versoes/0.6-alpha/RELATORIO.md` (com tabelas de equilíbrio na mesma pasta) |
 | **Decisão** | 0018 |
 | **Prompt** | registrado literalmente em `wiki-src/desenvolvimento/prompts.md` |
@@ -72,7 +72,7 @@
 | Modo `classes` | cerca de 260 partidas de até 10 min (antes, depois, confirmação e biomas) |
 | `gdlint` / `gdformat` | OK |
 | Wiki / site / catálogos | OK (136 páginas; 49 arquivos gerados, 0 desatualizados) |
-| Playwright | no CI do PR |
+| Playwright (CI) | QA 33 aprovados e 3 pulados; produção 11 aprovados e 1 pulado; três perfis |
 
 ## Limitações (para a Wiki não prometer demais)
 

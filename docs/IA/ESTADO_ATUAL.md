@@ -13,8 +13,9 @@
 
 ## PR desta etapa
 
-- PR da 0.6-alpha: ver a lista de PRs abertos da branch `claude/bold-clarke-aixtws` (o link entra no relatório e no pacote para o ChatGPT quando o workflow confirmar a prévia).
-- Prévia: `https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-<número>/`.
+- PR da 0.6-alpha: https://github.com/ederkm40/Cronicas-de-Eudora/pull/21
+- Prévia: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-21/ (Wiki: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-21/wiki/)
+- CI do PR verde no commit `0923179`: 199 testes, 5.700 verificações, 0 falhas; dois smoke tests e simulação longa OK; Playwright QA 33 aprovados e 3 pulados, produção 11 aprovados e 1 pulado, nos três perfis (computador, celular em pé, celular deitado), WebGL 2 em Mesa/llvmpipe; prévia verificada no ar pelo workflow.
 
 ## Em revisão, não publicado: 0.6-alpha
 
@@ -101,6 +102,6 @@ Mecânicas novas: **propostas experimentais** até o proprietário dizer que fic
 
 ## Estado dos testes
 
-- 0.6-alpha (local): **199 testes, 5.700 verificações, 0 falhas**; smoke sem classe e com `--classe=mago --bioma=brejo` OK; simulação longa sem classe e com `--classe=druida` OK; equilíbrio sem classe idêntico ao `main` `52ecb6e` (dps, partida, chefe); `gdlint`/`gdformat` OK; Wiki, site e catálogos OK. Playwright: no CI do PR.
+- 0.6-alpha (local): **199 testes, 5.700 verificações, 0 falhas**; smoke sem classe e com `--classe=mago --bioma=brejo` OK; simulação longa sem classe e com `--classe=druida` OK; equilíbrio sem classe idêntico ao `main` `52ecb6e` (dps, partida, chefe); `gdlint`/`gdformat` OK; Wiki, site e catálogos OK. Playwright no CI: QA 33/3 pulados, produção 11/1 pulado.
 - 0.5-alpha: `docs/versoes/0.5-alpha-expansao/RELATORIO.md` (171 testes no fechamento do PR #16).
 - Históricos: `docs/versoes/` (não repetidos nem alterados).

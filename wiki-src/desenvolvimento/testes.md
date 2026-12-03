@@ -16,7 +16,7 @@ Estado: **TESTADO**, ainda não publicado no site oficial. Resultados locais reg
 | Simulação longa (300 s) | sem classe e com Druida: OK |
 | Partida sem classe | três simulações de equilíbrio idênticas às do `main` |
 | Simulação com classe (piloto automático) | cerca de 260 partidas de até 10 min, em todas as classes e subclasses e nos 5 biomas |
-| Navegador (Playwright) | no CI do Pull Request |
+| Navegador (Playwright, CI do PR #21) | QA 33 aprovados e 3 pulados; produção 11 aprovados e 1 pulado; computador, celular em pé e deitado (emulados) |
 
 O piloto automático não prova diversão nem equilíbrio humano.
 
