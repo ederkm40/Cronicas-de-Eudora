@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comportamento: Cadeia · Crônicas de Eudora Wiki</title>
+<meta name="description" content="2 armas que usam o comportamento Cadeia.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #18, branch <code>docs/readme-0.5-alpha</code>, commit <code>5cb09bf</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../" aria-current=page>Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../" aria-current=page>Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Armas</a></nav>
+<article>
+<h1>Comportamento: Cadeia</h1>
+<p class="selos"><span class="selo selo-testado">Testado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-testado">Testado</span></strong>: implementado e coberto por testes automáticos (<code>tests/suites/</code>). Ainda <strong>não está publicado no site oficial</strong>: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.</p>
+<p>Valores base do comportamento: dano 14, saltos 3, alcance (m) 8, intervalo (s) 1,4.</p>
+<h2 id="cetro-do-trovao">Cetro do trovão</h2>
+<p>Raio que salta entre inimigos.</p>
+<ul><li>Elemento: Raio</li><li>Nível 1: dano 14, saltos 3, alcance (m) 8, intervalo (s) 1,4</li><li>Crescimento por nível: dano +22%, intervalo (s) -5%</li><li>Marco do nível 3: saltos +2</li><li>Marco do nível 5: saltos +2</li><li><strong>Evolução: Fúria dos céus</strong> (nível 5 + Afinidade: Raio nível 1): Cadeias longas e mais frequentes. (dano ×1,4, intervalo (s) ×0,7; saltos +4)</li></ul>
+<p>Etiquetas: cadeia, magia, raio.</p>
+<h2 id="corrente-de-almas">Corrente de almas</h2>
+<p>Corrente sombria que salta e drena.</p>
+<ul><li>Elemento: Sombra</li><li>Nível 1: dano 11, saltos 4, alcance (m) 8, intervalo (s) 1,6</li><li>Crescimento por nível: dano +22%</li><li>Marco do nível 3: saltos +2</li><li><strong>Evolução: Colheita de almas</strong> (nível 5 + Sede de sangue nível 1): Corrente que nunca acaba. (dano ×1,5; saltos +5)</li></ul>
+<p>Etiquetas: cadeia, sombra, drenagem.</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.3-alpha “Grande expansão do combate” · Wiki Prévia · commit 5cb09bf</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/readme-0.5-alpha/wiki-src/armas/comportamento-cadeia.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>

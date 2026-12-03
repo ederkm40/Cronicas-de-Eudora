@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipamento persistente · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Itens que ficam no perfil: raridades, afixos, conjuntos e únicos.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #18, branch <code>docs/readme-0.5-alpha</code>, commit <code>5cb09bf</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../" aria-current=page>Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../" aria-current=page>Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Itens e equipamentos</a></nav>
+<article>
+<h1>Equipamento persistente</h1>
+<p class="selos"><span class="selo selo-testado">Testado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#raridades">Raridades</a></li><li><a href="#espacos">Espaços</a></li><li><a href="#afixos">Afixos</a></li><li><a href="#conjuntos">Conjuntos</a></li><li><a href="#unicos">Únicos</a></li></ol></details>
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-testado">Testado</span></strong>: implementado e coberto por testes automáticos (<code>tests/suites/</code>). Ainda <strong>não está publicado no site oficial</strong>: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.</p>
+<p>O equipamento fica no <strong>perfil</strong>, separado do inventário da partida. Itens achados em baús e no chefe entram no inventário ao fim da partida (até 60 itens). Na tela <strong>Equipamento</strong> do menu, toque para equipar; itens não equipados podem ser <strong>reciclados</strong> em Ecos. O que está equipado soma na ficha da próxima partida com classe. Testes: <code>test_equipamento_gerado_tem_afixos</code>, <code>test_conjunto_da_bonus_por_pecas</code>, <code>test_inventario_equipar_e_reciclar</code>, <code>test_equipamento_entra_na_ficha_da_partida</code>.</p>
+<h2 id="raridades">Raridades</h2>
+<div class="tabela"><table><thead><tr><th>Raridade</th><th>Afixos</th><th>Peso</th><th>Poder</th></tr></thead><tbody><tr><td>Comum</td><td>0</td><td>60</td><td>1×</td></tr><tr><td>Incomum</td><td>1</td><td>25</td><td>1,15×</td></tr><tr><td>Raro</td><td>2</td><td>10</td><td>1,3×</td></tr><tr><td>Épico</td><td>3</td><td>4</td><td>1,5×</td></tr><tr><td>Lendário</td><td>4</td><td>1</td><td>1,75×</td></tr></tbody></table></div>
+<h2 id="espacos">Espaços</h2>
+<div class="tabela"><table><thead><tr><th>Espaço</th><th>Atributo base</th></tr></thead><tbody><tr><td>Arma</td><td>+6% de dano</td></tr><tr><td>Armadura</td><td>+2 de armadura</td></tr><tr><td>Elmo</td><td>+5% de vida máxima</td></tr><tr><td>Amuleto</td><td>+5% de potência dos estados</td></tr><tr><td>Anel</td><td>+3% de chance de crítico</td></tr></tbody></table></div>
+<h2 id="afixos">Afixos</h2>
+<div class="tabela"><table><thead><tr><th>Afixo</th><th>Atributo</th><th>Valor por item comum</th></tr></thead><tbody><tr><td>feroz</td><td>dano</td><td>0,04</td></tr><tr><td>veloz</td><td>cadência</td><td>0,03</td></tr><tr><td>robusto</td><td>vida máxima</td><td>0,05</td></tr><tr><td>blindado</td><td>armadura</td><td>2</td></tr><tr><td>afortunado</td><td>sorte</td><td>0,06</td></tr><tr><td>vampirico</td><td>roubo de vida</td><td>0,01</td></tr><tr><td>vasto</td><td>área</td><td>0,04</td></tr><tr><td>agil</td><td>velocidade</td><td>0,03</td></tr><tr><td>preciso</td><td>chance de crítico</td><td>0,03</td></tr><tr><td>letal</td><td>dano crítico</td><td>0,08</td></tr><tr><td>sabio</td><td>experiência</td><td>0,04</td></tr><tr><td>regenerador</td><td>regeneração (vida/s)</td><td>0,25</td></tr><tr><td>estavel</td><td>redução de dano</td><td>0,02</td></tr><tr><td>evasivo</td><td>chance de esquiva</td><td>0,01</td></tr><tr><td>de_fisico</td><td>dano de Físico</td><td>0,06</td></tr><tr><td>de_fogo</td><td>dano de Fogo</td><td>0,06</td></tr><tr><td>de_agua</td><td>dano de Água</td><td>0,06</td></tr><tr><td>de_gelo</td><td>dano de Gelo</td><td>0,06</td></tr><tr><td>de_terra</td><td>dano de Terra</td><td>0,06</td></tr><tr><td>de_vento</td><td>dano de Vento</td><td>0,06</td></tr><tr><td>de_raio</td><td>dano de Raio</td><td>0,06</td></tr><tr><td>de_luz</td><td>dano de Luz</td><td>0,06</td></tr><tr><td>de_sombra</td><td>dano de Sombra</td><td>0,06</td></tr><tr><td>de_veneno</td><td>dano de Veneno</td><td>0,06</td></tr><tr><td>de_sangue</td><td>dano de Sangue</td><td>0,06</td></tr><tr><td>de_arcano</td><td>dano de Arcano</td><td>0,06</td></tr></tbody></table></div>
+<h2 id="conjuntos">Conjuntos</h2>
+<div class="tabela"><table><thead><tr><th>Conjunto</th><th>Bônus</th></tr></thead><tbody><tr><td>Conjunto da Vigília</td><td>2 peças: +4 de armadura; 3 peças: +30 de escudo; +5% de redução de dano</td></tr><tr><td>Conjunto das Cinzas</td><td>2 peças: +15% de dano de Fogo; 3 peças: +25% de potência dos estados</td></tr><tr><td>Conjunto do Vendaval</td><td>2 peças: +8% de velocidade; 3 peças: +15% de cadência; +5% de chance de esquiva</td></tr><tr><td>Conjunto da Lua Rubra</td><td>2 peças: +2% de roubo de vida; 3 peças: +20% de dano de Sangue; +6% de chance de crítico</td></tr></tbody></table></div>
+<h2 id="unicos">Únicos</h2>
+<div class="tabela"><table><thead><tr><th>Item</th><th>Espaço</th><th>Atributos</th><th>Conjunto</th><th>Descrição</th></tr></thead><tbody><tr><td>Lâmina do Primeiro Eco</td><td>arma</td><td>+15% de dano; +8% de cadência</td><td>—</td><td>Uma arma que ressoa com cada abate.</td></tr><tr><td>Cetro das Cinzas</td><td>arma</td><td>+20% de dano de Fogo</td><td>cinzas</td><td>Fogo que não se apaga.</td></tr><tr><td>Couraça da Vigília</td><td>armadura</td><td>+6 de armadura; +10% de vida máxima</td><td>vigilia</td><td>Feita para quem nunca recua.</td></tr><tr><td>Manto do Vendaval</td><td>armadura</td><td>+10% de velocidade; +4% de chance de esquiva</td><td>vendaval</td><td>Leve como o vento.</td></tr><tr><td>Elmo da Vigília</td><td>elmo</td><td>+12% de vida máxima; +2 de armadura</td><td>vigilia</td><td>Vigia o horizonte.</td></tr><tr><td>Coroa de Brasas</td><td>elmo</td><td>+12% de dano de Fogo; +6% de área</td><td>cinzas</td><td>Pensamentos em chamas.</td></tr><tr><td>Amuleto da Lua Rubra</td><td>amuleto</td><td>+2% de roubo de vida; +12% de dano de Sangue</td><td>lua_rubra</td><td>Pulsa com sangue.</td></tr><tr><td>Anel do Vendaval</td><td>anel</td><td>+8% de cadência</td><td>vendaval</td><td>Gira sem parar.</td></tr><tr><td>Anel da Lua Rubra</td><td>anel</td><td>+6% de chance de crítico; +20% de dano crítico</td><td>lua_rubra</td><td>Corta fundo.</td></tr><tr><td>Brasão da Vigília</td><td>amuleto</td><td>+20 de escudo</td><td>vigilia</td><td>Proteção antiga.</td></tr><tr><td>Amuleto das Cinzas</td><td>amuleto</td><td>+12% de potência dos estados</td><td>cinzas</td><td>Calor guardado.</td></tr></tbody></table></div>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.3-alpha “Grande expansão do combate” · Wiki Prévia · commit 5cb09bf</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/readme-0.5-alpha/wiki-src/itens/equipamento-persistente.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>
