@@ -1,73 +1,88 @@
 # Crônicas de Eudora
 
-Jogo de hordas isométrico para celular: partidas curtas no estilo *survivors*, com a progressão de personagem e loot de um ARPG. Feito em **Godot 4.7**, quase todo construído por IA.
+RPG de ação isométrico para navegador e celular, com partidas de hordas, combate em tempo real, ataques automáticos, construção de builds durante a run e progressão permanente. Desenvolvido em **Godot 4.7.2**, com foco mobile e suporte a computador.
 
 | | |
 |---|---|
-| **Jogar (versão oficial)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
-| **Wiki** | https://ederkm40.github.io/Cronicas-de-Eudora/wiki/ |
+| **Jogar (versão oficial 0.5-alpha)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
+| **Wiki oficial** | https://ederkm40.github.io/Cronicas-de-Eudora/wiki/ |
 | **Prévias em teste** | https://ederkm40.github.io/Cronicas-de-Eudora/previews/ |
 
-A versão oficial é a do branch `main` e se atualiza sozinha alguns minutos depois de cada merge. Cada Pull Request ganha uma **prévia jogável** em `/previews/pr-<número>/`, com a própria Wiki, para ser testada antes da aprovação. O endereço aparece num comentário automático no PR.
+A versão oficial acompanha o branch `main` e é publicada pelo GitHub Actions após os merges. Cada Pull Request recebe uma prévia jogável em `/previews/pr-<número>/`, com sua própria Wiki, para validação antes da integração.
 
 ## Estado atual
 
-A versão oficial é a **0.3-alpha "Grande expansão do combate"**, integrada pelo PR #5. O que ela traz:
+A versão oficial é a **0.5-alpha — Expansão integrada**, publicada em 03/12/2026. Esta atualização amplia o jogo em várias frentes:
 
-- **Controles:** joystick flutuante (toque em qualquer ponto e arraste); no PC, WASD ou setas. **Esquiva:** duplo toque no joystick (ou Espaço no PC).
-- **Armas:** Raio arcano (inicial), **Aura de brasas** e **Lâmina orbital**, cada uma com espaço próprio e 5 níveis.
-- **Level-up:** pausa e mostra até 3 ofertas (arma nova, evolução de arma ou melhoria), com **Trocar opções** e **Bloquear** (2 de cada por partida). No PC: 1, 2, 3 e R.
-- **Inimigos:** Errante, Espreitador (rápido), Couraçado (resistente), Lançador (atira com aviso) e Volátil (explode com aviso), entrando aos poucos. Até 300 na tela.
-- **Encontro final:** aos 10 minutos surge o **Sentinela do Eco**. Derrotá-lo vence a partida.
-- **Resultados:** vitória ou derrota com estatísticas reais da partida e "Jogar de novo".
-- **Progressão permanente:** Ecos ganhos em cada partida compram 4 melhorias permanentes, salvas no navegador.
-- **Desempenho:** contador de FPS e de inimigos no rodapé.
+### Personagens e combate
 
-Detalhes, números e testes: `docs/TECNICO.md` e `docs/versoes/0.3-alpha/RELATORIO.md`.
+- **12 classes e 36 subclasses**, com **13 personagens** disponíveis no catálogo. A escolha de classe é opcional.
+- **60 armas** orientadas a dados, organizadas em **14 comportamentos reutilizáveis**, com evoluções.
+- **33 passivas** para compor diferentes builds.
+- **12 elementos**, **13 estados** e **12 reações elementais**, além de resistências, vulnerabilidades e imunidades.
+- Sistemas defensivos com esquiva, redução de dano, armadura, resistência elemental, escudos, regeneração, roubo de vida, espinhos e barreiras.
+- **30 inimigos** e cinco biomas, com chefes, obstáculos, perigos e altares.
+
+### Saque, mundo e progressão
+
+- Baús com **quatro raridades**, **16 relíquias** e equipamento persistente com raridades, afixos, conjuntos e itens únicos.
+- **12 missões**, três dificuldades e oito maldições.
+- Progressão permanente com maestria, **30 conquistas**, bestiário, coleção, **12 cosméticos** e recompensas em Ecos.
+- Menu com Personagens, Missões, Loja, Equipamento, Coleção e Configurações.
+- Quando nenhuma classe é escolhida, a partida preserva a arena original; os baús aparecem nas partidas com classe.
+
+O equilíbrio das classes ainda é provisório. A implementação e os testes automatizados não significam aprovação final de design: as novas mecânicas continuam identificadas como `PROPOSTO_NAO_APROVADO` até avaliação do proprietário.
+
+## Testes e limitações conhecidas
+
+Na validação da expansão 0.5-alpha foram registrados:
+
+- **171 testes**, **5.435 verificações** e **0 falhas**.
+- Smoke test sem classe: **10/10**.
+- Testes com **12 classes × 5 biomas: 60/60**.
+- Simulação de partida por cinco minutos.
+- Testes da Wiki e da montagem do site.
+- Playwright no computador e em perfis mobile emulados (retrato e paisagem).
+
+Os testes mobile usam emulação de navegador. **Ainda não houve validação em celulares físicos nem testes com pessoas.** O relatório da versão registra limitações de equilíbrio observadas em algumas combinações de classe e bioma.
+
+Detalhes, evidências e números: [relatório técnico da 0.5-alpha](docs/versoes/0.5-alpha-expansao/RELATORIO.md).
 
 ## Documento Mestre de Sistemas
 
-A referência central de design (sistemas, conteúdos, dependências, estados de design, implementação e validação) fica em [`docs/design/DOCUMENTO_MESTRE_SISTEMAS.md`](docs/design/DOCUMENTO_MESTRE_SISTEMAS.md), com os catálogos em [`docs/design/catalogos/`](docs/design/catalogos/README.md). Ele **não autoriza** implementar nada: as entregas aprovadas estão em `docs/ROADMAP.md`.
-
-A arte ainda é provisória (cápsulas e cristais): o objetivo agora é testar se o ciclo de jogo é divertido no celular.
+A referência central de design (sistemas, conteúdos, dependências, estados de design, implementação e validação) fica em [Documento Mestre de Sistemas](docs/design/DOCUMENTO_MESTRE_SISTEMAS.md), com os catálogos em [docs/design/catalogos](docs/design/catalogos/README.md). O Documento Mestre não autoriza implementação por si só; as entregas aprovadas e prioridades ficam em [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Documentação
 
 | Para | Leia |
 |---|---|
-| Jogadores | a [Wiki](https://ederkm40.github.io/Cronicas-de-Eudora/wiki/) (fontes em `wiki-src/`) |
+| Jogadores | [Wiki oficial](https://ederkm40.github.io/Cronicas-de-Eudora/wiki/) |
 | Qualquer IA que for trabalhar no projeto | [AGENTS.md](AGENTS.md), depois [docs/IA/](docs/IA/) |
 | Claude Code | [CLAUDE.md](CLAUDE.md) |
 | Como o jogo funciona | [docs/TECNICO.md](docs/TECNICO.md) |
 | O que vem a seguir | [docs/ROADMAP.md](docs/ROADMAP.md) |
-| Histórico | [docs/CHANGELOG.md](docs/CHANGELOG.md), [docs/versoes/](docs/versoes/) (relatórios), [docs/decisoes/](docs/decisoes/) |
+| Histórico de versões | [docs/CHANGELOG.md](docs/CHANGELOG.md), [docs/versoes/](docs/versoes/) e [docs/decisoes/](docs/decisoes/) |
 
 ## Como o projeto é feito
 
 - **Claude Code** desenvolve o jogo, os testes e a infraestrutura.
-- **ChatGPT** acompanha as entregas e mantém a Wiki e o changelog.
-- O **proprietário** testa as prévias e aprova os Pull Requests.
-- Tudo usa só ferramentas gratuitas: GitHub Free, GitHub Pages, GitHub Actions e Godot.
+- **ChatGPT** acompanha as entregas e mantém a Wiki e o changelog editorial.
+- O **proprietário** acompanha as prévias e aprova os Pull Requests.
+- A infraestrutura utiliza GitHub Free, GitHub Pages, GitHub Actions e Godot, sem dependências pagas obrigatórias.
 
-## Testes
+## Testes no desenvolvimento
 
-Rodam no GitHub Actions, no job "Testar e exportar", antes de cada publicação. Os checks **Testar e exportar** e **Publicar** são obrigatórios para integrar no `main`.
+Os testes rodam no GitHub Actions antes da publicação. Entre as verificações estão:
 
-- **GDScript:** `gdlint` em todo o código e `gdformat --check` nos arquivos alterados (GDScript Toolkit 4.5.0).
-- **Jogo:** testes específicos, partida de ponta a ponta e simulação prolongada (Godot sem tela).
-- **Wiki e site:** geração, links, busca (com Node.js) e montagem das prévias.
-- **Navegador:** o jogo exportado é aberto no Chromium (Playwright 1.65.1) no computador, no Pixel 7 em pé e no Pixel 7 deitado. A emulação não substitui o teste num celular físico.
+- **GDScript:** `gdlint` e `gdformat --check`.
+- **Jogo:** testes específicos, smoke tests e simulações prolongadas em Godot headless.
+- **Wiki e site:** geração, links, busca e montagem das prévias.
+- **Navegador:** Playwright/Chromium no computador e em perfis mobile emulados. A emulação não substitui testes em aparelhos físicos.
 
-As ferramentas de teste só existem no CI. O jogo publicado não carrega nenhuma dependência externa.
+As ferramentas de teste existem no CI; o jogo publicado não depende delas.
 
-```bash
-godot --headless --path . --import
-godot --headless --path . --fixed-fps 60 --script res://tests/run_tests.gd        # testes específicos
-godot --headless --path . --fixed-fps 60 --script res://tests/smoke_test.gd       # partida de ponta a ponta
-godot --headless --path . --fixed-fps 60 --script res://tests/long_simulation.gd -- --segundos=600
-python3 tools/wiki/test_wiki.py && python3 tools/site/test_montar_site.py        # Wiki e site
-gdlint scripts tests                                                              # GDScript
-cd tools/e2e && npm ci && E2E_DIR=<exportação> xvfb-run -a npx playwright test     # navegador
-```
+## Histórico
 
-Para relatar um erro ou dar uma opinião sobre o jogo, use os formulários em **Issues → New issue**.
+Consulte o [changelog completo na Wiki](https://ederkm40.github.io/Cronicas-de-Eudora/wiki/desenvolvimento/changelog) e os [relatórios por versão](docs/versoes/).
+
+Para relatar um erro ou sugerir melhorias, use **Issues → New issue** neste repositório.
