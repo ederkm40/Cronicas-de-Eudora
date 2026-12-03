@@ -15,6 +15,7 @@ const TESTS := [
 	"test_obstaculos_empurram_e_altar_cura",
 	"test_dificuldade_e_maldicoes",
 	"test_investida_e_invocador",
+	"test_todos_os_biomas_montam_a_partida",
 ]
 
 
@@ -227,3 +228,27 @@ func test_investida_e_invocador() -> void:
 	var before: int = game.enemies.count
 	await _frames(int(60 * 6.5))
 	_check(game.enemies.count >= before + 2, "o invocador chamou reforços")
+
+
+## Os 5 biomas: chão, inimigos do bioma no sorteio e a variante do chefe.
+func test_todos_os_biomas_montam_a_partida() -> void:
+	for b: Dictionary in ContentDB.list("biomas"):
+		await _new_class_game("guerreiro", String(b.id))
+		var id := String(b.id)
+		_check(game.expansion.biome.get("id", "") == id, "%s: bioma na partida" % id)
+		var material: ShaderMaterial = game._ground.material_override
+		_check(
+			material.get_shader_parameter("base_color") == Color.html(String(b.chao[0])),
+			"%s: chão" % id
+		)
+		for enemy_id: String in b.inimigos:
+			_check(
+				EnemyTypes.biome_kinds.has(EnemyTypes.kind_by_id(enemy_id)),
+				"%s: %s no sorteio" % [id, enemy_id]
+			)
+		var boss := ContentDB.entry("chefes", String(b.chefe))
+		_check(
+			EnemyTypes.display_name(EnemyTypes.CHEFE) == String(boss.nome),
+			"%s: chefe %s" % [id, boss.nome]
+		)
+		_check(game.boss.attack_order.size() == boss.ataques.size(), "%s: ataques" % id)

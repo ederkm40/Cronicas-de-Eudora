@@ -14,6 +14,7 @@ const TESTS := [
 	"test_defesa_armadura_reducao_e_esquiva",
 	"test_espinhos_ferem_quem_encosta",
 	"test_personagem_soma_atributos",
+	"test_todas_as_subclasses_funcionam",
 ]
 
 
@@ -161,3 +162,26 @@ func test_personagem_soma_atributos() -> void:
 	RunSetup.current = null
 	var sheet: StatSheet = game.expansion.loadout.sheet
 	_check(_near(sheet.source("personagem").get("armadura", 0.0), 2.0), "Hald: +2 de armadura")
+
+
+## As 36 subclasses: cada uma é oferecida no nível 8 (com maestria suficiente), entra na
+## ficha e dá a arma de assinatura.
+func test_todas_as_subclasses_funcionam() -> void:
+	var total := 0
+	for c: Dictionary in ContentDB.list("classes"):
+		for sub: Dictionary in c.subclasses:
+			await _new_class_game(String(c.id))
+			var loadout: RunLoadout = game.expansion.loadout
+			loadout.profile.add_mastery(String(c.id), 10 * PlayerProfile.MASTERY_PER_LEVEL)
+			game.progression.level = RunLoadout.SUBCLASS_LEVEL
+			var offer := StringName(LevelUpOffers.SUBCLASS_PREFIX + String(sub.id))
+			_check(loadout.subclass_choices().has(offer), "%s oferecida" % sub.id)
+			_check(game.apply_offer(offer), "%s escolhida" % sub.id)
+			_check(loadout.subclass_id == String(sub.id), "%s registrada" % sub.id)
+			_check(
+				game.arsenal.owns(StringName(sub.arma_assinatura)),
+				"%s dá %s" % [sub.id, sub.arma_assinatura]
+			)
+			_check(loadout.sheet.has_source("subclasse"), "%s entra na ficha" % sub.id)
+			total += 1
+	_check(total == 36, "36 subclasses (%d)" % total)
