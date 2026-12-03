@@ -4,7 +4,8 @@
 |---|---|
 | **Data** | 03/12/2026 |
 | **Branch** | `claude/bold-clarke-aixtws` (a partir do `main` `7954a67`, com o PR #14 integrado) |
-| **Pull Request** | aberto ao fim desta etapa (link no comentário do workflow e em `docs/IA/ESTADO_ATUAL.md`) |
+| **Pull Request** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/15 |
+| **Prévia** | https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-15/ |
 | **Situação** | Em revisão. Nada desta etapa está na versão oficial: só o proprietário faz o merge |
 | **Decisões técnicas** | 0015 (conteúdo em dados), 0016 (motor elemental, ficha e `RunExpansion`), 0017 (save v2) |
 

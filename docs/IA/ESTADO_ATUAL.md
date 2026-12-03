@@ -13,8 +13,8 @@
 
 ## PR desta etapa
 
-- PR: *(preenchido depois da abertura)*
-- Prévia: *(preenchida depois do workflow)*
+- PR: https://github.com/ederkm40/Cronicas-de-Eudora/pull/15
+- Prévia: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-15/ (confirmar no comentário do workflow)
 
 ## Em revisão: expansão integrada (0.5-alpha)
 

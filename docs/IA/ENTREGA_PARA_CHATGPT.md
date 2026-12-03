@@ -9,7 +9,8 @@
 | **Etapa** | 0.5-alpha: expansão integrada (classes, arsenal de dados, elementos, saque, equipamento, mundo e progressão permanente) |
 | **Versão oficial** | continua a do `main` até o merge. Nada desta etapa é PUBLICADO |
 | **Branch** | `claude/bold-clarke-aixtws` (a partir do `main` `7954a67`) |
-| **Pull Request / prévia** | ver `docs/IA/ESTADO_ATUAL.md` (preenchido depois que o workflow terminar) |
+| **Pull Request** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/15 |
+| **Prévia** | https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-15/ |
 | **Relatório** | `docs/versoes/0.5-alpha-expansao/RELATORIO.md` |
 | **Decisões** | 0015, 0016, 0017 |
 
