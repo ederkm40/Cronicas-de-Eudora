@@ -38,7 +38,7 @@
 <p class="selos"><span class="selo selo-testado">Testado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
 
 <p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
-<p>Estado <strong><span class="selo selo-testado">Testado</span></strong>: implementado e coberto por testes automáticos (<code>tests/suites/</code>). Ainda <strong>não está na versão oficial</strong>: aparece nas prévias de Pull Request até o proprietário aprovar o merge. Valores de equilíbrio são provisórios.</p>
+<p>Estado <strong><span class="selo selo-testado">Testado</span></strong>: implementado e coberto por testes automáticos (<code>tests/suites/</code>). Ainda <strong>não está publicado no site oficial</strong>: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.</p>
 <p>Antes de tirar vida, o dano passa por esta ordem (<code>Player._mitigate</code>):</p>
 <ol><li><strong>Chance de esquiva</strong>: evita o golpe inteiro (limite de 60%).</li><li><strong>Redução de dano</strong>: porcentagem (limite de 75%).</li><li><strong>Armadura</strong>: o dano é multiplicado por <code>30 / (30 + armadura)</code>; 30 de armadura = metade.</li><li><strong>Resistência elemental</strong>: vale para tudo que não é contato (limite de 60%).</li><li><strong>Escudo</strong>: absorve o que sobrou; recarrega depois de alguns segundos sem levar golpe.</li></ol>
 <p>Também existem <strong>regeneração</strong> (vida por segundo), <strong>roubo de vida</strong> (fração do dano causado que volta como vida), <strong>espinhos</strong> (dano em quem encosta) e <strong>barreiras</strong> (armas do comportamento Barreira, que dão escudo e redução de dano). Testes: <code>test_defesa_armadura_reducao_e_esquiva</code>, <code>test_espinhos_ferem_quem_encosta</code>, <code>test_barreira_da_escudo_ao_jogador</code>, <code>test_critico_e_roubo_de_vida</code>.</p>
@@ -46,7 +46,7 @@
 </main>
 </div>
 <footer class="rodape">
-  <p>Crônicas de Eudora · versão oficial 0.3-alpha “Grande expansão do combate” · Wiki Oficial · commit b660865</p>
+  <p>Crônicas de Eudora · versão oficial 0.3-alpha “Grande expansão do combate” · Wiki Oficial · commit efe8893</p>
   <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/main/wiki-src/combate/defesa.md" rel="noopener">Editar esta página no GitHub</a></p>
 </footer>
 <script src="../../assets/busca.js" defer></script>
