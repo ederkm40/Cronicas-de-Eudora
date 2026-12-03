@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classe: Druida · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Natureza e formas. Controla o terreno e invoca a natureza.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #22, branch <code>docs/sincronizacao-0-6-readme-wiki-20261203</code>, commit <code>9e38c9f</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Personagens</a></nav>
+<article>
+<h1>Classe: Druida</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#mecanica-da-classe-ciclo-natural">Mecânica da classe: Ciclo natural</a></li><li><a href="#subclasses">Subclasses</a></li><li><a href="#nota-de-equilibrio">Nota de equilíbrio</a></li></ol></details>
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (<code>tests/suites/</code>). Valores de equilíbrio são provisórios.</p>
+<p>Guardião dos bosques que ainda ecoam vida.</p>
+<div class="tabela"><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>Papel</td><td>Natureza e formas</td></tr><tr><td>Estilo</td><td>Controla o terreno e invoca a natureza.</td></tr><tr><td>Elementos</td><td>Terra, Água, Vento, Veneno</td></tr><tr><td>Atributos</td><td>+0,4 de regeneração (vida/s); +8% de área; +10% de dano de Terra</td></tr><tr><td>Arma inicial</td><td>Enxame de vespas</td></tr><tr><td>Armas afins</td><td>Enxame de vespas, Redemoinho, Pilar de terra, Poça venenosa, Forma bestial, Maré crescente</td></tr><tr><td>Passiva</td><td><strong>Raízes</strong>: Regenera 0,4 de vida por segundo.</td></tr><tr><td>Desbloqueio</td><td>70 Ecos no menu</td></tr></tbody></table></div>
+<h2 id="mecanica-da-classe-ciclo-natural">Mecânica da classe: Ciclo natural</h2>
+<p>Novidade da 0.6-alpha, <span class="selo selo-testado">Testado</span> e só na prévia do Pull Request.</p>
+<p>O tempo e os abates fazem o Ciclo girar. Completo, a terra se abre sob o inimigo mais próximo e fere por alguns segundos.</p>
+<ul><li>Recurso: <strong>Ciclo</strong> (máximo 18)</li><li>Ganho: abate +0,17; por segundo +0,35</li><li>Cheio, dispara sozinha; recarga mínima de 10 s entre usos</li><li>Habilidade: <strong>Fúria da terra</strong> — Zona persistente de Terra — dano 11, raio (m) 3,4, duração (s) 6, alcance (m) 9.</li><li>Posto da habilidade: sobe nos níveis 1, 6, 12, 18 e 24 da partida</li><li>Abater um elite enche metade do recurso</li></ul>
+<p><strong>Efeitos da classe:</strong></p>
+<ul><li>{"tipo": "a_cada_abates", "n": 40, "cura": 6}</li></ul>
+<p><strong>Sinergias:</strong></p>
+<ul><li>Lama (Terra + Água).</li><li>Tempestade de areia.</li></ul>
+<h2 id="subclasses">Subclasses</h2>
+<h3 id="guardiao-da-natureza">Guardião da Natureza</h3>
+<p>A natureza protege: regeneração e espinhos.</p>
+<ul><li>Estilo: Raízes e defesa</li><li>Elementos: Terra</li><li>Atributos: +0,8 de regeneração (vida/s); +0,3 de espinhos (dano)</li><li>Arma de assinatura: Pilar de terra</li><li>Desbloqueio: livre</li><li>Especialização (<span class="selo selo-testado">Testado</span>, 0.6-alpha): <strong>Casca de árvore</strong>. O Ciclo vira uma casca que absorve dano e cura.<ul><li>Habilidade: <strong>Casca de árvore</strong> — Barreira de Terra — escudo 50, raio (m) 3, dano 20, empurrão 6, cura 20.</li></ul></li><li>Sinergia: Égide.</li></ul>
+<h3 id="metamorfo">Metamorfo</h3>
+<p>Transformações mais longas e fortes.</p>
+<ul><li>Estilo: Formas</li><li>Elementos: Físico, Sangue</li><li>Atributos: +25% de duração; +10% de dano</li><li>Arma de assinatura: Forma bestial</li><li>Desbloqueio: maestria 2 em Druida</li><li>Especialização (<span class="selo selo-testado">Testado</span>, 0.6-alpha): <strong>Forma do urso</strong>. O Ciclo transforma o Metamorfo num urso: dano, velocidade e proteção por 8 s.<ul><li>Habilidade: <strong>Forma do urso</strong> — Transformação de Físico — duração (s) 8, bônus de dano 0,4, bônus de velocidade 0,15, redução de dano 0,2, dano 20, raio (m) 2,6.</li></ul></li><li>Sinergia: Vigor.</li></ul>
+<h3 id="xama-primal">Xamã Primal</h3>
+<p>Vento e água em tempestade.</p>
+<ul><li>Estilo: Tempestade</li><li>Elementos: Vento, Água, Raio</li><li>Atributos: +20% de dano de Vento; +20% de dano de Água</li><li>Arma de assinatura: Redemoinho</li><li>Desbloqueio: maestria 4 em Druida</li><li>Efeito: Ao acertar: 10% de chance de aplicar Encharcado.</li><li>Efeito: Ao causar uma reação (25% de chance), no máximo a cada 0,8 s: <strong>Rajada</strong> — Nova (explosão ao redor) de Vento — dano 20, raio (m) 2,4.</li><li>Especialização (<span class="selo selo-testado">Testado</span>, 0.6-alpha): <strong>Olho do furacão</strong>. O Ciclo vira um furacão que puxa a horda; reações soltam rajadas de vento.<ul><li>Habilidade: <strong>Olho do furacão</strong> — Zona persistente de Vento — dano 12, raio (m) 4,2, duração (s) 6, alcance (m) 9.</li></ul></li><li>Sinergia: Eletrocução.</li></ul>
+<h2 id="nota-de-equilibrio">Nota de equilíbrio</h2>
+<p>Controle de grupo forte. (vida relativa planejada: 1×).</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.5-alpha “Expansão integrada” · Wiki Prévia · commit 9e38c9f</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/sincronizacao-0-6-readme-wiki-20261203/wiki-src/personagens/classe-druida.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>

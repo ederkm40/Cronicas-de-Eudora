@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comportamento: Projétil · Crônicas de Eudora Wiki</title>
+<meta name="description" content="10 armas que usam o comportamento Projétil.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #22, branch <code>docs/sincronizacao-0-6-readme-wiki-20261203</code>, commit <code>9e38c9f</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../" aria-current=page>Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../" aria-current=page>Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Armas</a></nav>
+<article>
+<h1>Comportamento: Projétil</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#arco-longo">Arco longo</a></li><li><a href="#besta-pesada">Besta pesada</a></li><li><a href="#arco-venenoso">Arco venenoso</a></li><li><a href="#cajado-de-brasas">Cajado de brasas</a></li><li><a href="#orbe-glacial">Orbe glacial</a></li><li><a href="#foco-arcano">Foco arcano</a></li><li><a href="#adagas-de-arremesso">Adagas de arremesso</a></li><li><a href="#leque-de-laminas">Leque de lâminas</a></li><li><a href="#lanca-runica">Lança rúnica</a></li><li><a href="#dardos-de-sombra">Dardos de sombra</a></li></ol></details>
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (<code>tests/suites/</code>). Valores de equilíbrio são provisórios.</p>
+<p>Valores base do comportamento: dano 10, intervalo (s) 0,9, quantidade 1, velocidade 12, alcance (m) 10, perfuração 0, espalhamento (graus) 12, raio da explosão (m) 0, teleguiado 0.</p>
+<h2 id="arco-longo">Arco longo</h2>
+<p>Flechas que atravessam inimigos.</p>
+<ul><li>Elemento: Físico</li><li>Nível 1: dano 12, intervalo (s) 0,85, quantidade 1, velocidade 16, alcance (m) 12, perfuração 1, espalhamento (graus) 6</li><li>Crescimento por nível: dano +20%, intervalo (s) -5%</li><li>Marco do nível 2: quantidade +1</li><li>Marco do nível 4: perfuração +1</li><li><strong>Evolução: Arco dos ventos cortantes</strong> (nível 5 + Penetração nível 1): Rajadas de flechas que atravessam tudo. (dano ×1,4; quantidade +2, perfuração +3)</li></ul>
+<p>Etiquetas: projetil, perfuracao.</p>
+<h2 id="besta-pesada">Besta pesada</h2>
+<p>Virotes pesados que explodem no impacto.</p>
+<ul><li>Elemento: Físico</li><li>Nível 1: dano 26, intervalo (s) 1,6, quantidade 1, velocidade 18, alcance (m) 13, raio da explosão (m) 1,2</li><li>Crescimento por nível: dano +25%</li><li>Marco do nível 3: raio da explosão (m) +0,4</li><li>Marco do nível 5: quantidade +1</li><li><strong>Evolução: Balista do cerco</strong> (nível 5 + Golpe letal nível 1): Virotes enormes com explosões amplas. (dano ×1,6, raio da explosão (m) ×1,5; perfuração +2)</li></ul>
+<p>Etiquetas: projetil, pesado.</p>
+<h2 id="arco-venenoso">Arco venenoso</h2>
+<p>Leque de flechas envenenadas.</p>
+<ul><li>Elemento: Veneno</li><li>Nível 1: dano 6, intervalo (s) 1,1, quantidade 3, velocidade 12, alcance (m) 10, espalhamento (graus) 28</li><li>Crescimento por nível: dano +22%</li><li>Marco do nível 3: quantidade +1</li><li>Marco do nível 5: quantidade +1</li><li><strong>Evolução: Arco da praga</strong> (nível 5 + Afinidade: Veneno nível 1): Leque largo que perfura. (dano ×1,4; quantidade +2, perfuração +2)</li></ul>
+<p>Etiquetas: projetil, veneno.</p>
+<h2 id="cajado-de-brasas">Cajado de brasas</h2>
+<p>Bolas de fogo que explodem.</p>
+<ul><li>Elemento: Fogo</li><li>Nível 1: dano 11, intervalo (s) 1, quantidade 1, velocidade 10, alcance (m) 10, espalhamento (graus) 12, raio da explosão (m) 1,3</li><li>Crescimento por nível: dano +22%, intervalo (s) -4%</li><li>Marco do nível 3: quantidade +1</li><li>Marco do nível 5: raio da explosão (m) +0,5</li><li><strong>Evolução: Cajado do sol negro</strong> (nível 5 + Afinidade: Fogo nível 1): Explosões enormes de fogo. (dano ×1,5, raio da explosão (m) ×1,5; quantidade +1)</li></ul>
+<p>Etiquetas: projetil, magia, area, fogo.</p>
+<h2 id="orbe-glacial">Orbe glacial</h2>
+<p>Orbes lentos que atravessam e resfriam.</p>
+<ul><li>Elemento: Gelo</li><li>Nível 1: dano 9, intervalo (s) 1,2, quantidade 1, velocidade 7, alcance (m) 9, perfuração 3, espalhamento (graus) 12</li><li>Crescimento por nível: dano +22%</li><li>Marco do nível 3: quantidade +1</li><li>Marco do nível 5: perfuração +2</li><li><strong>Evolução: Cometa de gelo</strong> (nível 5 + Afinidade: Gelo nível 1): Orbes que explodem em gelo. (dano ×1,5; raio da explosão (m) +1,6, quantidade +1)</li></ul>
+<p>Etiquetas: projetil, magia, gelo, controle.</p>
+<h2 id="foco-arcano">Foco arcano</h2>
+<p>Mísseis teleguiados que marcam os alvos.</p>
+<ul><li>Elemento: Arcano</li><li>Nível 1: dano 7, intervalo (s) 0,7, quantidade 2, velocidade 9, alcance (m) 10, espalhamento (graus) 40, teleguiado 1</li><li>Crescimento por nível: dano +20%</li><li>Marco do nível 3: quantidade +1</li><li>Marco do nível 5: quantidade +1</li><li><strong>Evolução: Enxame de estrelas</strong> (nível 5 + Multiplicidade nível 1): Muitos mísseis arcanos. (dano ×1,3; quantidade +3)</li></ul>
+<p>Etiquetas: projetil, magia, arcano.</p>
+<h2 id="adagas-de-arremesso">Adagas de arremesso</h2>
+<p>Adagas rápidas que fazem sangrar.</p>
+<ul><li>Elemento: Sangue</li><li>Nível 1: dano 7, intervalo (s) 0,5, quantidade 1, velocidade 18, alcance (m) 8, espalhamento (graus) 10</li><li>Crescimento por nível: dano +20%, intervalo (s) -5%</li><li>Marco do nível 2: quantidade +1</li><li>Marco do nível 4: quantidade +1</li><li><strong>Evolução: Chuva carmesim</strong> (nível 5 + Afiação nível 1): Adagas em todas as direções. (dano ×1,4; quantidade +4, espalhamento (graus) +60)</li></ul>
+<p>Etiquetas: projetil, critico, sangue.</p>
+<h2 id="leque-de-laminas">Leque de lâminas</h2>
+<p>Lâminas de vento em leque.</p>
+<ul><li>Elemento: Vento</li><li>Nível 1: dano 8, intervalo (s) 1, quantidade 3, velocidade 12, alcance (m) 7, espalhamento (graus) 45</li><li>Crescimento por nível: dano +22%</li><li>Marco do nível 3: quantidade +2</li><li>Marco do nível 5: perfuração +1</li><li><strong>Evolução: Ciclone de lâminas</strong> (nível 5 + Multiplicidade nível 1): Um círculo inteiro de lâminas. (dano ×1,4; quantidade +5, espalhamento (graus) +280)</li></ul>
+<p>Etiquetas: projetil, vento.</p>
+<h2 id="lanca-runica">Lança rúnica</h2>
+<p>Lança que atravessa a fila inteira.</p>
+<ul><li>Elemento: Arcano</li><li>Nível 1: dano 16, intervalo (s) 1,3, quantidade 1, velocidade 15, alcance (m) 13, perfuração 4</li><li>Crescimento por nível: dano +24%</li><li>Marco do nível 4: perfuração +3</li><li><strong>Evolução: Lança do horizonte</strong> (nível 5 + Penetração nível 1): Três lanças que nunca param. (dano ×1,5; quantidade +2, perfuração +10, espalhamento (graus) +20)</li></ul>
+<p>Etiquetas: projetil, perfuracao, arcano.</p>
+<h2 id="dardos-de-sombra">Dardos de sombra</h2>
+<p>Dardos teleguiados que amaldiçoam.</p>
+<ul><li>Elemento: Sombra</li><li>Nível 1: dano 8, intervalo (s) 0,8, quantidade 1, velocidade 10, alcance (m) 10, espalhamento (graus) 12, teleguiado 1</li><li>Crescimento por nível: dano +22%</li><li>Marco do nível 2: quantidade +1</li><li>Marco do nível 4: quantidade +1</li><li><strong>Evolução: Agulhas do vazio</strong> (nível 5 + Afinidade: Sombra nível 1): Muitos dardos que perfuram. (dano ×1,4; quantidade +2, perfuração +2)</li></ul>
+<p>Etiquetas: projetil, sombra.</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.5-alpha “Expansão integrada” · Wiki Prévia · commit 9e38c9f</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/sincronizacao-0-6-readme-wiki-20261203/wiki-src/armas/comportamento-projetil.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>

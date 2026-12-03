@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0018: Habilidade de classe como &quot;arma virtual&quot;, sinergias em dados e baú de elite · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, armas automáticas e progressão roguelite.">
+<link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/wiki.css">
+</head>
+<body data-raiz="../../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #22, branch <code>docs/sincronizacao-0-6-readme-wiki-20261203</code>, commit <code>9e38c9f</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../../"><img src="../../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../../personagens/">Personagens</a></li><li><a href="../../../armas/">Armas</a></li><li><a href="../../../melhorias/">Melhorias</a></li><li><a href="../../../inimigos/">Inimigos</a></li><li><a href="../../../chefes/">Chefes</a></li><li><a href="../../../itens/">Itens e equipamentos</a></li><li><a href="../../../mapas/">Mapas e ambientes</a></li><li><a href="../../../combate/">Sistemas de combate</a></li><li><a href="../../../progressao/">Progressão</a></li><li><a href="../../../controles/">Controles</a></li><li><a href="../../../estrategias/">Estratégias</a></li><li><a href="../../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../" aria-current=page>Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../../personagens/">Personagens</a></li><li><a href="../../../armas/">Armas</a></li><li><a href="../../../melhorias/">Melhorias</a></li><li><a href="../../../inimigos/">Inimigos</a></li><li><a href="../../../chefes/">Chefes</a></li><li><a href="../../../itens/">Itens e equipamentos</a></li><li><a href="../../../mapas/">Mapas e ambientes</a></li><li><a href="../../../combate/">Sistemas de combate</a></li><li><a href="../../../progressao/">Progressão</a></li><li><a href="../../../controles/">Controles</a></li><li><a href="../../../estrategias/">Estratégias</a></li><li><a href="../../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../" aria-current=page>Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../../">Wiki</a> › <a href="../../">Painel de desenvolvimento</a> › <a href="../">Decisões técnicas</a></nav>
+<article>
+<h1>0018: Habilidade de classe como &quot;arma virtual&quot;, sinergias em dados e baú de elite</h1>
+
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#contexto">Contexto</a></li><li><a href="#decisao">Decisão</a></li><li><a href="#consequencias">Consequências</a></li></ol></details>
+<div class="tabela"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Situação</strong></td><td>Aceita (técnica). O design das mecânicas, sinergias, essências e números é <code>PROPOSTO_NAO_APROVADO</code></td></tr><tr><td><strong>Data</strong></td><td>03/12/2026</td></tr></tbody></table></div>
+<h2 id="contexto">Contexto</h2>
+<p>A 0.6-alpha precisava dar identidade às 12 classes e 36 subclasses. Até então, elas se distinguiam por atributos, uma passiva, a arma inicial e a arma de assinatura. Também era preciso criar sinergias de build e uma recompensa de elite com escolha real.</p>
+<p>O caminho óbvio seria um script por habilidade, o que daria 48 scripts e 48 conjuntos de testes. A decisão 0016 já tinha deixado 14 comportamentos de arma (<code>SkillRuntime</code> + <code>SkillEntities</code>) e uma ficha por fontes (<code>StatSheet</code>). A interface mobile pede um dedo só, sem botões fixos a mais.</p>
+<h2 id="decisao">Decisão</h2>
+<ol><li><strong>A habilidade da classe é uma arma virtual.</strong> Ela usa o mesmo formato de uma arma de <code>data/armas.json</code>: comportamento, elemento, base, crescimento e estado extra.<ul><li><code>WeaponStats.compute_from</code> calcula os números.</li><li><code>SkillRuntime.set_ability</code> registra a habilidade fora da lista de armas. Ela não ocupa espaço, não dispara sozinha e não aparece nas ofertas.</li><li><code>SkillRuntime.cast</code> a dispara sob demanda.</li><li>Os 14 comportamentos foram reaproveitados. Ganharam só o disparo sob demanda: invocação temporária, barreira instantânea e transformação iniciada.</li></ul></li><li><strong><code>ClassMechanics</code> (um nó por partida).</strong><ul><li>Guarda o recurso da classe (<code>mecanica</code> em <code>data/classes.json</code>): máximo, ganho por fonte, disparo e recarga.</li><li>Fontes de ganho: abate, reação, esquiva, dano recebido, acerto, movendo, parado e tempo.</li><li>Cheio, o recurso dispara a habilidade sozinho, ou na próxima esquiva (<code>disparo: esquiva</code>). Assim a interface não ganha botão novo.</li><li>Recarga mínima de 10 s entre usos.</li><li>Posto da habilidade sobe nos níveis 1, 6, 12, 18 e 24.</li></ul></li><li><strong>A especialização da subclasse é uma camada de dados</strong> (<code>especializacao.mecanica</code>) sobre a da classe. As chaves de <code>ganho</code> e <code>habilidade</code> substituem as da classe; as demais chaves substituem as de mesmo nome.</li><li><strong>Efeitos com gatilho, sem código por efeito.</strong><ul><li>Tipo <code>habilidade</code> com <code>gatilho</code>: <code>ao_abater</code>, <code>ao_reagir</code>, <code>ao_esquivar</code>, <code>ao_receber_dano</code> ou <code>habilidade_de_classe</code>. Aceita <code>chance</code> e <code>recarga</code> próprias.</li><li>Tipo <code>postura</code>: atributos parado ou em movimento.</li><li>Tipo <code>ganho_de_carga</code>.</li><li>Valem em subclasses, relíquias, essências e sinergias, porque todos passam pela lista de efeitos do <code>RunLoadout</code>.</li></ul></li><li><strong>Sinergias em dados</strong> (<code>data/builds.json</code>, <code>BuildSynergies</code>, <code>RunBuild</code>).<ul><li>Requisitos possíveis: classe, subclasse, elementos, comportamentos, elementos distintos, evoluções, relíquias e essências.</li><li>Os atributos entram na ficha como a fonte <code>sinergias</code>.</li><li>A sinergia é reavaliada quando muda a arma, a subclasse, a relíquia ou a essência.</li></ul></li><li><strong>Baú de elite.</strong><ul><li>Só existe com classe. Todo elite abatido deixa um baú com três escolhas de natureza diferente:<ul><li>uma essência do tipo do elite, ou o "Eco da elite" quando não há essência;</li><li>+1 nível numa arma que o jogador já tem;</li><li>um equipamento.</li></ul></li><li>Raridade pelo risco: raro, ou épico com multiplicador de recompensa ≥ 1,3.</li><li>Para conter a inflação de poder, os baús do tempo passaram de 75 s para 120 s com classe.</li></ul></li><li><strong>Partida sem classe intocada.</strong> Sem classe, <code>ClassMechanics</code> fica inativo: não há recurso, medidor, sinergia, baú de elite nem resumo de build na pausa. Os ganchos devolvem cedo.</li><li><strong>Correção de cascata.</strong> O <code>RunLoadout</code> agora tem a trava <code>_in_burst</code>: uma explosão "ao abater" não dispara outras explosões pelos abates que ela mesma causa. Antes, uma cadeia podia matar a horda inteira num quadro; isso foi visto na simulação da 0.6, com 48 mil abates em 10 min.</li></ol>
+<h2 id="consequencias">Consequências</h2>
+<ul><li>12 habilidades de classe e 36 especializações sem nenhum script novo por habilidade. Uma classe nova é só dados mais testes.</li><li>O <code>ContentValidator</code> confere fontes de ganho, gatilhos e requisitos de sinergia. Um erro de digitação nos dados aparece no teste de catálogo.</li><li><code>EnemyManager</code> não foi alterado (limites do <code>gdlint</code> preservados).</li><li>A habilidade usa o mesmo caminho de dano das armas. Por isso, aparece no <code>RunStats</code> com o id <code>hab:&lt;classe&gt;</code>, e os efeitos aparecem como <code>efeito:N</code>. O modo <code>classes</code> da simulação de equilíbrio separa o dano por fonte.</li><li>Custo: a ficha é recalculada quando a postura muda (parado ↔ movendo). Isso só acontece em subclasses com postura, e só quando o estado de fato troca.</li></ul>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.5-alpha “Expansão integrada” · Wiki Prévia · commit 9e38c9f</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/sincronizacao-0-6-readme-wiki-20261203/docs/decisoes/0018-mecanicas-de-classe-sinergias-e-bau-de-elite.md" rel="noopener">Ver o documento de origem</a></p>
+</footer>
+<script src="../../../assets/busca.js" defer></script>
+</body>
+</html>

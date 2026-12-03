@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biomas · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Os 5 biomas: chão, inimigos, perigos, obstáculos e chefe.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #22, branch <code>docs/sincronizacao-0-6-readme-wiki-20261203</code>, commit <code>9e38c9f</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../" aria-current=page>Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../" aria-current=page>Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Mapas e ambientes</a></nav>
+<article>
+<h1>Biomas</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (<code>tests/suites/</code>). Valores de equilíbrio são provisórios.</p>
+<p>Escolhidos no menu (<strong>Missões</strong>). Cada bioma muda a cor do chão, soma inimigos próprios ao sorteio, espalha obstáculos, perigos e altares, e troca o chefe. Os biomas são liberados por vitórias. Testes: <code>test_todos_os_biomas_montam_a_partida</code>, <code>test_obstaculos_empurram_e_altar_cura</code>.</p>
+<div class="tabela"><table><thead><tr><th>Bioma</th><th>Inimigos próprios</th><th>Perigo</th><th>Obstáculo</th><th>Chefe</th><th>Desbloqueio</th></tr></thead><tbody><tr><td>Planície do Eco</td><td>só os originais</td><td>—</td><td>pedra</td><td>Sentinela do Eco</td><td>livre</td></tr><tr><td>Brejo Sombrio</td><td>Lodoso, Sanguessuga, Bruxa do pântano, Sapo inchado, Raiz errante, Xamã lodoso, Besouro couraçado, Vespa gigante</td><td>lama</td><td>arvore</td><td>Matriarca do lodo</td><td>? vitória(s) no planicie</td></tr><tr><td>Picos Gélidos</td><td>Lobo de gelo, Golem de neve, Arqueiro glacial, Aparição da nevasca, Carneiro das rochas, Cristal vivo, Espírito tempestuoso</td><td>gelo</td><td>cristal</td><td>Rei da geada</td><td>? vitória(s) no brejo</td></tr><tr><td>Caldeira de Cinzas</td><td>Diabrete de cinza, Magmático, Salamandra, Piromante caído, Brasa viva, Forjador, Espírito tempestuoso</td><td>fogo</td><td>rocha</td><td>Colosso de magma</td><td>? vitória(s) no picos</td></tr><tr><td>Santuário Partido</td><td>Eco corrompido, Sentinela quebrada, Vigia sem rosto, Sombra veloz, Arauto do vazio, Cavaleiro oco, Tecelão rúnico</td><td>sombra</td><td>pilar</td><td>Guardião partido</td><td>? vitória(s) no caldeira</td></tr></tbody></table></div>
+<h2 id="obstaculos-perigos-e-altares">Obstáculos, perigos e altares</h2>
+<p>Na <strong>Planície sem classe</strong>, a arena é a original: sem obstáculos, perigos nem altares, e com o chão de sempre. Nos outros casos, o mundo é dividido em blocos de 16 m gerados com semente ao redor do jogador. Nada nasce a menos de 4 m do ponto de partida.</p>
+<ul><li><strong>Obstáculo</strong>: bloqueia e empurra o jogador.</li><li><strong>Perigo</strong>: lama e gelo deixam o jogador 30% mais lento; fogo e sombra causam 5 de dano por segundo.</li><li><strong>Altar</strong>: ao encostar, cura 30% da vida (uma vez).</li></ul>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.5-alpha “Expansão integrada” · Wiki Prévia · commit 9e38c9f</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/sincronizacao-0-6-readme-wiki-20261203/wiki-src/mapas/biomas.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>
