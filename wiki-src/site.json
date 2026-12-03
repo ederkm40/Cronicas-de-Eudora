@@ -8,61 +8,61 @@
       "id": "personagens",
       "titulo": "Personagens",
       "icone": "P",
-      "descricao": "Quem você controla."
+      "descricao": "13 personagens e 12 classes, cada uma com três subclasses."
     },
     {
       "id": "armas",
       "titulo": "Armas",
       "icone": "A",
-      "descricao": "Armas automáticas e suas evoluções."
+      "descricao": "60 armas de dados, 14 comportamentos reutilizáveis e 33 passivas."
     },
     {
       "id": "melhorias",
       "titulo": "Melhorias",
       "icone": "M",
-      "descricao": "Melhorias durante a partida."
+      "descricao": "Armas, passivas, evoluções e escolhas durante a partida."
     },
     {
       "id": "inimigos",
       "titulo": "Inimigos",
       "icone": "I",
-      "descricao": "Os cinco tipos que formam as hordas."
+      "descricao": "30 inimigos, comportamentos, resistências e variantes por bioma."
     },
     {
       "id": "chefes",
       "titulo": "Chefes",
       "icone": "C",
-      "descricao": "Chefes com padrões e fases próprias."
+      "descricao": "Cinco variantes de chefe e o encontro da Sentinela do Eco."
     },
     {
       "id": "itens",
       "titulo": "Itens e equipamentos",
       "icone": "E",
-      "descricao": "Equipamentos e sistemas de loot."
+      "descricao": "Baús de recompensa, relíquias e equipamento persistente."
     },
     {
       "id": "mapas",
       "titulo": "Mapas e ambientes",
       "icone": "Q",
-      "descricao": "Onde as partidas acontecem."
+      "descricao": "Cinco biomas com perigos, obstáculos e altares."
     },
     {
       "id": "combate",
       "titulo": "Sistemas de combate",
       "icone": "S",
-      "descricao": "Armas, hordas, dano, esquiva e chefes."
+      "descricao": "12 elementos, 13 estados, 12 reações e sistemas defensivos."
     },
     {
       "id": "progressao",
       "titulo": "Progressão",
       "icone": "N",
-      "descricao": "Experiência, level-up e progressão entre partidas."
+      "descricao": "Maestria, missões, dificuldades e progressão permanente."
     },
     {
       "id": "controles",
       "titulo": "Controles",
       "icone": "J",
-      "descricao": "Joystick, esquiva, teclado e toques."
+      "descricao": "Joystick, esquiva, teclado e configurações mobile."
     },
     {
       "id": "estrategias",

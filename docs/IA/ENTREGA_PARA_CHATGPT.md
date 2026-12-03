@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Situação** | PR #15 e PR #16 integrados à `main`; commit `efe8893` publicado. Jogo e Wiki oficiais responderam HTTP 200 e exibiram o commit correto. |
+| **Situação** | PRs #15 e #16 integrados; jogo publicado no commit `efe8893`. O site da Wiki respondeu HTTP 200, mas parte do conteúdo ainda estava desatualizada; a sincronização integral está proposta no [PR #20](https://github.com/ederkm40/Cronicas-de-Eudora/pull/20). |
 | **Execução** | https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47162265724 |
 | **PRs** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/15 · https://github.com/ederkm40/Cronicas-de-Eudora/pull/16 |
 

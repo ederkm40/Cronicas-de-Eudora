@@ -10,7 +10,7 @@
 | **Commit atual da Wiki pública** | `183699f` em `gh-pages` |
 | **Jogo oficial** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
 | **Wiki oficial** | https://ederkm40.github.io/Cronicas-de-Eudora/wiki/ |
-| **Situação da Wiki pública** | A capa mostra 0.5-alpha, mas várias categorias e rodapés ainda exibem 0.3/0.4 e dizem que a expansão está em prévia. A sincronização integral das fontes está na branch `docs/wiki-0-5-publicada-completa-20261203`. |
+| **Situação da Wiki pública** | A capa mostra 0.5-alpha, mas várias categorias e rodapés ainda exibem 0.3/0.4 e dizem que a expansão está em prévia. A sincronização integral das fontes está no [PR #20](https://github.com/ederkm40/Cronicas-de-Eudora/pull/20), aberto para revisão. |
 | **README** | Atualizado para 0.5-alpha pelo PR #18, merge commit `52ecb6e`; CI do PR aprovado. |
 | **Fase** | 1, protótipo |
 
