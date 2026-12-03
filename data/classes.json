@@ -839,14 +839,14 @@
 				"escudo": 20,
 				"dano_luz": 0.1
 			},
-			"arma_inicial": "egide_sagrada",
+			"arma_inicial": "raio_de_luz",
 			"armas_afins": [
+				"raio_de_luz",
 				"egide_sagrada",
 				"aura_sagrada",
 				"julgamento",
 				"espada_runica",
-				"martelo_sismico",
-				"raio_de_luz"
+				"martelo_sismico"
 			],
 			"passiva": {
 				"nome": "Juramento",

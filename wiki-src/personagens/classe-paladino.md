@@ -17,8 +17,8 @@ Juramentado da Vigília. Combina armadura pesada com fé.
 | Estilo | Protege e pune com luz e escudo. |
 | Elementos | Luz, Físico |
 | Atributos | +2 de armadura; +20 de escudo; +10% de dano de Luz |
-| Arma inicial | Égide sagrada |
-| Armas afins | Égide sagrada, Aura sagrada, Julgamento, Espada rúnica, Martelo sísmico, Raio de luz |
+| Arma inicial | Raio de luz |
+| Armas afins | Raio de luz, Égide sagrada, Aura sagrada, Julgamento, Espada rúnica, Martelo sísmico |
 | Passiva | **Juramento**: Ao receber dano, solta luz ao redor (recarga de 3 s). |
 | Desbloqueio | 90 Ecos no menu |
 

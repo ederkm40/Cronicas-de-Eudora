@@ -201,6 +201,8 @@ func _on_chest_opened(rarity: String, source: String) -> void:
 func _process(_delta: float) -> void:
 	if _pending_chests.is_empty() or game.is_over() or game.get_tree().paused:
 		return
+	if game.level_up_panel.is_open() or game.progression.pending_level_ups > 0:
+		return  # o level-up vem antes; o baú espera a vez
 	var chest: Dictionary = _pending_chests.pop_front()
 	chest_offers.luck = loadout.sheet.value("sorte")
 	var ids := chest_offers.prepare(String(chest.rarity), String(chest.source))

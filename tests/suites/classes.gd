@@ -15,6 +15,7 @@ const TESTS := [
 	"test_espinhos_ferem_quem_encosta",
 	"test_personagem_soma_atributos",
 	"test_todas_as_subclasses_funcionam",
+	"test_arma_inicial_de_toda_classe_mata",
 ]
 
 
@@ -185,3 +186,17 @@ func test_todas_as_subclasses_funcionam() -> void:
 			_check(loadout.sheet.has_source("subclasse"), "%s entra na ficha" % sub.id)
 			total += 1
 	_check(total == 36, "36 subclasses (%d)" % total)
+
+
+## A arma inicial de cada classe, sozinha, mata Errantes que chegam perto em 6 s.
+func test_arma_inicial_de_toda_classe_mata() -> void:
+	for c: Dictionary in ContentDB.list("classes"):
+		await _new_class_game(String(c.id))
+		_disable_bolt()
+		game.player.invulnerable = true
+		var before: int = game._kills
+		for n in 6:
+			var angle := TAU * n / 6.0
+			game.enemies.spawn_at(_ahead(0.0) + Vector3(cos(angle), 0, sin(angle)) * 3.0, 20.0)
+		await _frames(360)
+		_check(game._kills > before, "%s: %s matou (%d)" % [c.id, c.arma_inicial, game._kills])

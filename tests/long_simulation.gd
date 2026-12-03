@@ -8,6 +8,8 @@ extends SceneTree
 ##   --segundos=N     tempo de partida simulado (padrão 600 = 10 minutos)
 ##   --invulneravel   o personagem não morre (bom para medir a horda cheia)
 ##   --armas-maximas  começa com a Aura e a Lâmina no nível 5 (pior caso de processamento)
+##   --classe=ID      joga com a classe (expansão: armas de dados, baús, ofertas novas)
+##   --bioma=ID       bioma da partida com classe (padrão planicie)
 ##
 ## O piloto anda em círculos por 2 minutos (fugindo da horda e coletando orbes) e depois
 ## fica parado até morrer. Quando morre, a simulação aperta "Jogar de novo" e continua:
@@ -23,6 +25,8 @@ var game: Node
 var _target_seconds := 600.0
 var _invulnerable := false
 var _max_weapons := false
+var _class_id := ""
+var _biome_id := "planicie"
 var _rng := RandomNumberGenerator.new()
 
 var _sim_time := 0.0  ## Tempo de partida (sem pausas), somado entre reinícios.
@@ -62,6 +66,10 @@ func _initialize() -> void:
 			_invulnerable = true
 		elif arg == "--armas-maximas":
 			_max_weapons = true
+		elif arg.begins_with("--classe="):
+			_class_id = arg.get_slice("=", 1)
+		elif arg.begins_with("--bioma="):
+			_biome_id = arg.get_slice("=", 1)
 	_rng.seed = 2026
 	seed(2026)
 	_start_game()
@@ -76,6 +84,12 @@ func _initialize() -> void:
 
 
 func _start_game() -> void:
+	if _class_id != "":
+		var run := RunSetup.new()
+		run.class_id = StringName(_class_id)
+		run.character_id = StringName(_class_id)
+		run.biome_id = StringName(_biome_id)
+		RunSetup.current = run
 	game = (load("res://scenes/main.tscn") as PackedScene).instantiate()
 	root.add_child(game)
 	current_scene = game
@@ -116,6 +130,9 @@ func _process(delta: float) -> bool:
 		if panel.is_open() and not panel.is_locked():
 			panel.choose(_rng.randi_range(0, panel.choice_ids().size() - 1))
 			_level_ups += 1
+		var chest: LevelUpPanel = game.expansion.chest_panel if game.expansion else null
+		if chest and chest.is_open() and not chest.is_locked():
+			chest.choose(0)
 		return false
 	_paused_streak = 0
 

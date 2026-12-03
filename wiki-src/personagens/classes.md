@@ -21,7 +21,7 @@ Nenhuma arma ou elemento fica preso à classe: as afinidades só mudam a probabi
 | [[personagens/classe-arqueiro\|Arqueiro]] | Distância e perfuração | Físico, Vento, Veneno | Arco longo | livre |
 | [[personagens/classe-guerreiro\|Guerreiro]] | Corpo a corpo resistente | Físico, Terra | Espada rúnica | livre |
 | [[personagens/classe-necromante\|Necromante]] | Invocações e drenagem | Sombra, Sangue, Gelo | Legião de ossos | 80 Ecos |
-| [[personagens/classe-paladino\|Paladino]] | Tanque sagrado | Luz, Físico | Égide sagrada | 90 Ecos |
+| [[personagens/classe-paladino\|Paladino]] | Tanque sagrado | Luz, Físico | Raio de luz | 90 Ecos |
 | [[personagens/classe-engenheiro\|Engenheiro]] | Torres e construções | Fogo, Raio, Veneno | Torre balística | 80 Ecos |
 | [[personagens/classe-monge\|Monge]] | Corpo a corpo veloz | Vento, Água, Luz | Punhos elementais | 70 Ecos |
 | [[personagens/classe-barbaro\|Bárbaro]] | Fúria e área bruta | Físico, Sangue, Terra | Machado de guerra | 70 Ecos |

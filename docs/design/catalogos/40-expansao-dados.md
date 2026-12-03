@@ -107,7 +107,7 @@ Fonte: `data/*.json`, lidos por `ContentDB` e validados por `ContentValidator` (
 | `arqueiro` | `arco_longo` | `patrulheiro` (`leque_de_laminas`, 0); `atirador_de_elite` (`besta_pesada`, 2); `mestre_das_feras` (`lobos_espirituais`, 4) |
 | `guerreiro` | `espada_runica` | `berserker` (`furia_berserker`, 0); `guardiao` (`muralha_de_pedra`, 2); `cavaleiro_runico` (`lanca_runica`, 4) |
 | `necromante` | `legiao_de_ossos` | `senhor_dos_ossos` (`ossos_giratorios`, 0); `ceifador_de_almas` (`corrente_de_almas`, 2); `lich` (`aura_de_gelo`, 4) |
-| `paladino` | `egide_sagrada` | `inquisidor` (`julgamento`, 0); `bastiao_sagrado` (`muralha_de_pedra`, 2); `cruzado` (`espada_runica`, 4) |
+| `paladino` | `raio_de_luz` | `inquisidor` (`julgamento`, 0); `bastiao_sagrado` (`muralha_de_pedra`, 2); `cruzado` (`espada_runica`, 4) |
 | `engenheiro` | `torre_balistica` | `artifice` (`torre_de_gelo`, 0); `alquimista` (`caldeirao_alquimico`, 2); `mecanico_arcano` (`totem_de_raio`, 4) |
 | `monge` | `punhos_elementais` | `punho_elemental` (`jato_de_agua`, 0); `mestre_do_chi` (`pulso_do_chi`, 2); `andarilho_espiritual` (`espirito_de_luz`, 4) |
 | `barbaro` | `machado_de_guerra` | `furioso` (`nova_de_sangue`, 0); `feral` (`forma_bestial`, 2); `colosso` (`pilar_de_terra`, 4) |

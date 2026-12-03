@@ -283,7 +283,12 @@ func _process(delta: float) -> void:
 		_elapsed += delta
 		_update_encounter()
 		# Abre a escolha no começo do quadro, antes de inimigos e projéteis se moverem.
-		if progression.pending_level_ups > 0 and player.alive and not level_up_panel.is_open():
+		if (
+			progression.pending_level_ups > 0
+			and player.alive
+			and not level_up_panel.is_open()
+			and not expansion.chest_panel.is_open()
+		):
 			_open_level_up()
 	var p := player.global_position
 	_ground.global_position = Vector3(snappedf(p.x, GRID_CELL), 0.0, snappedf(p.z, GRID_CELL))

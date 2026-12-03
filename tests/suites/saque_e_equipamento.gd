@@ -12,6 +12,7 @@ const TESTS := [
 	"test_inventario_equipar_e_reciclar",
 	"test_equipamento_entra_na_ficha_da_partida",
 	"test_chefe_deixa_bau_lendario_e_item",
+	"test_bau_e_level_up_juntos_um_de_cada_vez",
 ]
 
 
@@ -177,3 +178,26 @@ func test_chefe_deixa_bau_lendario_e_item() -> void:
 	game.expansion.on_boss_died(_enemy_point(4.0))
 	_check(game.expansion.chests.chests.back().rarity == "lendario", "baú lendário do chefe")
 	_check(game.expansion.chest_offers.items_found.size() == 1, "item garantido")
+
+
+## Baú e level-up no mesmo quadro: o level-up vem primeiro, o baú espera, e a partida só
+## continua depois dos dois.
+func test_bau_e_level_up_juntos_um_de_cada_vez() -> void:
+	await _new_class_game("mago")
+	var chest_panel: LevelUpPanel = game.expansion.chest_panel
+	game.expansion.chests.spawn(game.player.global_position + Vector3(0.3, 0, 0), "raro", "comum")
+	_grant_level()
+	await _frames(3)
+	_check(game.level_up_panel.is_open(), "level-up aberto primeiro")
+	_check(not chest_panel.is_open(), "o baú espera a vez")
+	while game.level_up_panel.is_locked():
+		await process_frame
+	game.level_up_panel.choose(0)
+	await _frames(3)
+	_check(chest_panel.is_open() and game.get_tree().paused, "depois abre o baú")
+	_check(not game.level_up_panel.is_open(), "sem os dois painéis ao mesmo tempo")
+	while chest_panel.is_locked():
+		await process_frame
+	chest_panel.choose(0)
+	await _frames(2)
+	_check(not game.get_tree().paused, "a partida continua depois dos dois")
