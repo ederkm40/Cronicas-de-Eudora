@@ -9,12 +9,6 @@
       "commit": "62847c8f5a5c256307937da3003f01c5d64808e4",
       "publicado_em": "2026-12-03T18:28:44Z",
       "titulo": "docs(wiki): sincronizar todas as páginas com a 0.5-alpha publicada"
-    },
-    "21": {
-      "branch": "claude/bold-clarke-aixtws",
-      "commit": "f44aa37a298840167a17292612bd6716139bfcc7",
-      "publicado_em": "2026-12-03T23:33:25Z",
-      "titulo": "0.6-alpha: identidade das classes, combate avançado e progressão de builds"
     }
   }
 }
