@@ -9,3 +9,5 @@ A versão 0.5-alpha inclui **60 armas orientadas a dados**, organizadas em **14 
 - [[progressao/passivas-da-expansao|Passivas da expansão]]: 33 opções de build.
 
 Na partida sem classe, permanece o arsenal original: Raio arcano, Aura de brasas e Lâmina orbital. A 0.6-alpha acrescenta habilidades e sinergias de classe, mas não altera a regra de preservação da partida original; a publicação da 0.6 aguarda a validação pós-merge.
+
+{{artigos}}
