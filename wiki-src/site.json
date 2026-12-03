@@ -1,8 +1,8 @@
 {
   "nome": "Crônicas de Eudora",
   "descricao": "Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, armas automáticas e progressão roguelite.",
-  "versao_oficial": "0.3-alpha",
-  "nome_versao": "Grande expansão do combate",
+  "versao_oficial": "0.5-alpha",
+  "nome_versao": "Expansão integrada",
   "categorias": [
     {
       "id": "personagens",
