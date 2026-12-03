@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Testes · Crônicas de Eudora Wiki</title>
-<meta name="description" content="Testes automatizados registrados da 0.3-alpha à 0.5-alpha (em prévia); validação humana ainda pendente.">
+<meta name="description" content="Testes automatizados registrados da 0.3-alpha à 0.6-alpha (em prévia); validação humana ainda pendente.">
 <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/wiki.css">
 </head>
@@ -36,10 +36,14 @@
 <article>
 <h1>Testes</h1>
 
-<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#0-5-alpha-expansao-pr-15-e-correcao-pos-merge-pr-16">0.5-alpha — expansão (PR #15) e correção pós-merge (PR #16)</a></li><li><a href="#manutencao-pos-0-4-alpha-pr-12">Manutenção pós-0.4-alpha — PR #12</a></li><li><a href="#0-4-alpha-pr-10">0.4-alpha — PR #10</a></li><li><a href="#manutencao-pos-0-3-alpha-pr-7">Manutenção pós-0.3-alpha (PR #7)</a></li><li><a href="#0-3-alpha">0.3-alpha</a></li><li><a href="#limite-da-validacao">Limite da validação</a></li></ol></details>
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#0-6-alpha-identidade-das-classes-em-previa">0.6-alpha — identidade das classes (em prévia)</a></li><li><a href="#0-5-alpha-expansao-pr-15-e-correcao-pos-merge-pr-16">0.5-alpha — expansão (PR #15) e correção pós-merge (PR #16)</a></li><li><a href="#manutencao-pos-0-4-alpha-pr-12">Manutenção pós-0.4-alpha — PR #12</a></li><li><a href="#0-4-alpha-pr-10">0.4-alpha — PR #10</a></li><li><a href="#manutencao-pos-0-3-alpha-pr-7">Manutenção pós-0.3-alpha (PR #7)</a></li><li><a href="#0-3-alpha">0.3-alpha</a></li><li><a href="#limite-da-validacao">Limite da validação</a></li></ol></details>
 <p>O projeto utiliza testes automáticos no GitHub Actions antes de exportar o jogo e atualizar o site. Os resultados abaixo são os registrados em cada entrega, não uma nova execução desta atualização editorial.</p>
+<h2 id="0-6-alpha-identidade-das-classes-em-previa">0.6-alpha — identidade das classes (em prévia)</h2>
+<p>Estado: <strong>TESTADO</strong>, ainda não publicado no site oficial. Resultados locais registrados pelo Claude Code em <code>docs/versoes/0.6-alpha/RELATORIO.md</code>.</p>
+<div class="tabela"><table><thead><tr><th>Verificação</th><th>Resultado registrado</th></tr></thead><tbody><tr><td>Testes do Godot</td><td>199 testes, 5.700 verificações, 0 falhas (suítes novas <code>identidade_das_classes</code> e <code>builds_e_recompensas</code>, com as 12 classes e as 36 subclasses uma a uma)</td></tr><tr><td>Smoke test</td><td>sem classe e com Mago no Brejo: OK</td></tr><tr><td>Simulação longa (300 s)</td><td>sem classe e com Druida: OK</td></tr><tr><td>Partida sem classe</td><td>três simulações de equilíbrio idênticas às do <code>main</code></td></tr><tr><td>Simulação com classe (piloto automático)</td><td>cerca de 260 partidas de até 10 min, em todas as classes e subclasses e nos 5 biomas</td></tr><tr><td>Navegador (Playwright, CI do PR #21)</td><td>QA 33 aprovados e 3 pulados; produção 11 aprovados e 1 pulado; computador, celular em pé e deitado (emulados)</td></tr></tbody></table></div>
+<p>O piloto automático não prova diversão nem equilíbrio humano.</p>
 <h2 id="0-5-alpha-expansao-pr-15-e-correcao-pos-merge-pr-16">0.5-alpha — expansão (PR #15) e correção pós-merge (PR #16)</h2>
-<p>Estado: <strong>TESTADO</strong>, ainda não publicado no site oficial.</p>
+<p>Estado: <strong>PUBLICADO</strong> (a correção do PR #16 passou no CI do <code>main</code> e a 0.5-alpha foi publicada, conforme o PR #17).</p>
 <ul><li><strong>Expansão (PR #15):</strong> 168 testes, 5.391 verificações e 0 falhas. Smoke test sem classe e com Mago no Brejo. Simulação longa sem e com classe. Playwright no CI: QA 33 aprovados e 3 pulados; produção 11 aprovados e 1 pulado, nos três perfis.</li><li><strong>Falha depois do merge:</strong> o CI do <code>main</code> reprovou no smoke test ("cada nível ganho deveria ter uma opção escolhida"; "a partida não deveria terminar presa na pausa").<ul><li>Causa: um baú abriu na partida sem classe, e o roteiro não o fechava.</li><li>Consequência: a partida ficou pausada, com um level-up represado.</li><li>Por isso, nada foi publicado.</li></ul></li><li><strong>Correção (PR #16):</strong> resultados locais registrados.</li></ul>
 <div class="tabela"><table><thead><tr><th>Verificação</th><th>Resultado registrado</th></tr></thead><tbody><tr><td>Testes do Godot</td><td>171 testes, 5.435 verificações, 0 falhas</td></tr><tr><td>Smoke test sem classe</td><td>10 de 10 aprovados</td></tr><tr><td>Smoke test com as 12 classes × 5 biomas</td><td>60 de 60 aprovados. Em 3 casos o jogador morreu depois dos 40 s, e o roteiro avisa isso.</td></tr><tr><td>Simulação longa (300 s)</td><td>Aprovada sem classe, com Mago na Caldeira e com Necromante invulnerável no Santuário, sem erros</td></tr><tr><td>Equilíbrio sem classe</td><td>Idêntico ao da versão publicada (<code>7954a67</code>) nos modos dps, partida e chefe</td></tr></tbody></table></div>
 <p>O smoke test agora termina <strong>resolvendo todas as escolhas</strong>:</p>
@@ -73,7 +77,7 @@
 </main>
 </div>
 <footer class="rodape">
-  <p>Crônicas de Eudora · versão oficial 0.3-alpha “Grande expansão do combate” · Wiki Oficial · commit 52ecb6e</p>
+  <p>Crônicas de Eudora · versão oficial 0.3-alpha “Grande expansão do combate” · Wiki Oficial · commit 2565e41</p>
   <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/main/wiki-src/desenvolvimento/testes.md" rel="noopener">Editar esta página no GitHub</a></p>
 </footer>
 <script src="../../assets/busca.js" defer></script>
