@@ -1,24 +1,25 @@
 # Estado atual do projeto
 
-*Atualizado pelo Claude Code a cada entrega. Última atualização: 03/12/2026, 0.5-alpha "expansão integrada" (branch `claude/bold-clarke-aixtws`, PR em revisão).*
+*Atualizado pelo Claude Code a cada entrega. Última atualização: 03/12/2026, correção pós-merge da 0.5-alpha (branch `claude/bold-clarke-aixtws`, PR #16 em revisão).*
 
 | | |
 |---|---|
 | **Versão oficial** | a do `main`: 0.4-alpha "O Despertar de Eudora" com a manutenção pós-0.4 e o menu inicial (0.5-alpha Parte 1, PR #14) |
-| **Commit do `main`** | `7954a67`: menu inicial (PR #14) |
-| **Publicado** | jogo e Wiki oficiais do `main` (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). A build oficial é a de produção, **sem** a ponte de testes (decisão 0011) |
+| **Commit do `main`** | `b660865`: 0.5-alpha integrada (PR #15). **O CI desse commit falhou no smoke test e não publicou**; a versão publicada continua a do `7954a67` (menu inicial, PR #14) |
+| **Publicado** | jogo e Wiki oficiais do `7954a67` (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). Nada da 0.5-alpha está publicado. A build oficial é a de produção, **sem** a ponte de testes (decisão 0011) |
 | **Proteção da `main`** | checks obrigatórios: `Testar e exportar` e `Publicar` |
-| **Etapa em revisão** | 0.5-alpha, expansão integrada (`docs/versoes/0.5-alpha-expansao/RELATORIO.md`): classes, arsenal de dados, elementos, saque, equipamento, mundo e progressão permanente. PR e prévia: ver a seção "PR desta etapa" |
+| **Etapa em revisão** | correção pós-merge da 0.5-alpha (seção "Correção pós-merge" de `docs/versoes/0.5-alpha-expansao/RELATORIO.md`): smoke test, partida sem classe original, laços com mortes em cadeia. PR e prévia: ver a seção "PR desta etapa" |
 | **Fase** | 1, protótipo |
 
 ## PR desta etapa
 
-- PR: https://github.com/ederkm40/Cronicas-de-Eudora/pull/15
-- Prévia: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-15/ (verificada no ar pelo workflow no commit `27c48c4`; CI verde: Playwright QA 33 aprovados e 3 pulados, produção 11 aprovados e 1 pulado)
+- PR da correção: https://github.com/ederkm40/Cronicas-de-Eudora/pull/16
+- Prévia: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-16/ (confirmar no comentário do workflow)
+- PR da expansão (integrado em `b660865`): https://github.com/ederkm40/Cronicas-de-Eudora/pull/15. Prévia verificada no ar no commit `27c48c4`; CI verde: Playwright QA 33 aprovados e 3 pulados, produção 11 aprovados e 1 pulado. O CI do `main` falhou depois do merge (smoke test).
 
-## Em revisão: expansão integrada (0.5-alpha)
+## No `main`, não publicado: expansão integrada (0.5-alpha)
 
-Tudo `implementado e testado` (testes automáticos). Nada testado em celular físico ou por pessoas. O design é `PROPOSTO_NAO_APROVADO` até o proprietário aprovar.
+Tudo `implementado e testado` (testes automáticos). Sem classe, a partida é a original (sem baús, arena original na Planície), conferido pelas simulações de equilíbrio depois da correção. Nada testado em celular físico ou por pessoas. O design é `PROPOSTO_NAO_APROVADO` até o proprietário aprovar.
 
 | Sistema | Arquivos | Situação |
 |---|---|---|
@@ -86,6 +87,7 @@ Mecânicas novas: **propostas experimentais** até o proprietário dizer que fic
 
 ## Estado dos testes
 
-- Desta etapa: `docs/versoes/0.5-alpha-expansao/RELATORIO.md`. Local: 168 testes do Godot, 5.391 verificações, 0 falhas; smoke (sem classe e com `--classe=mago --bioma=brejo`), simulação longa (sem e com classe) e balanceamento (dps, partida, chefe) OK; Wiki, site e catálogos OK.
+- Correção pós-merge: 171 testes, 5.435 verificações, 0 falhas; smoke sem classe 10/10; smoke com as 12 classes × 5 biomas 60/60 (3 mortes depois dos 40 s, avisadas); simulações longas sem erro; equilíbrio idêntico ao `7954a67`. CI e Playwright: no PR #16.
+- Expansão: `docs/versoes/0.5-alpha-expansao/RELATORIO.md`. Local: 168 testes do Godot, 5.391 verificações, 0 falhas; smoke (sem classe e com `--classe=mago --bioma=brejo`), simulação longa (sem e com classe) e balanceamento (dps, partida, chefe) OK; Wiki, site e catálogos OK.
 - Parte 1 do menu: `docs/versoes/0.5-alpha-parte-1/RELATORIO.md`. Local: 86 testes do Godot, 4.704 verificações, 0 falhas; smoke (pelo menu) e simulação longa OK. Playwright no CI: QA 33 aprovados e 3 pulados; produção 11 aprovados e 1 pulado.
 - Históricos: `docs/versoes/manutencao-pos-0.4/`, `0.4-alpha/`, `0.3-alpha/` e `manutencao-pos-0.3/` (não repetidos nem alterados).

@@ -91,7 +91,7 @@ Diferença em relação ao `main` (scripts, dados, testes e ferramentas): 92 arq
 | `long_simulation.gd -- --segundos=300 --classe=mago --bioma=caldeira` | **OK**: média 0,65 ms, p95 2,20 ms, p99 3,11 ms; 3 mortes e reinícios; memória +15,1 MB |
 | `long_simulation.gd -- --segundos=300 --classe=necromante --bioma=santuario --invulneravel` | **OK**: média 2,87 ms, p95 5,06 ms, p99 7,51 ms; 300 inimigos, 400 orbes, 100 efeitos; nível 42 |
 | mesma, sem classe e `--invulneravel` (comparação) | **OK**: média 3,81 ms, p95 6,68 ms, p99 7,78 ms |
-| `balance_simulation.gd` (`dps`, `partida`, `chefe`) | **BALANCEAMENTO: OK** nos três; números da partida original iguais aos de antes (ex.: Coroa de cinzas 342/s; partida: derrota aos 10:12 no nível 14; chefe derrotado em 180,5 s) |
+| `balance_simulation.gd` (`dps`, `partida`, `chefe`) | **BALANCEAMENTO: OK** nos três; números da partida original iguais aos de antes **(afirmação errada, ver Correção pós-merge)** (ex.: Coroa de cinzas 342/s; partida: derrota aos 10:12 no nível 14; chefe derrotado em 180,5 s) |
 | `tools/wiki/test_wiki.py` | OK (14 testes); Wiki gerada com 133 páginas |
 | `tools/site/test_montar_site.py` | OK (7 testes) |
 | `tools/catalogo/gerar_catalogos.py --verificar` | 46 arquivos em dia |
@@ -122,12 +122,66 @@ Tempo por quadro medido na CPU deste servidor, não num celular.
 3. **Estilhaço nunca disparava** (o congelamento zerava os acúmulos antes da checagem). A regra agora confere o congelamento e descongela o alvo.
 4. **Teste de esquiva dependia do acaso.** Agora usa semente fixa e 50 golpes.
 
+## Correção pós-merge: falha do CI no `main` (`b660865`)
+
+Depois do merge do PR #15, o CI do `main` falhou no smoke test ([execução 47147306008](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47147306008/job/144398778381)). O job "Publicar" foi pulado, então **o site oficial continua no `7954a67`** e nada da 0.5-alpha está publicado. Saída real do CI:
+
+```
+Nível: 4 · XP coletada: 32 · Melhorias escolhidas: 2
+FALHOU: cada nível ganho deveria ter uma opção escolhida
+FALHOU: a partida não deveria terminar presa na pausa
+```
+
+### Causa
+
+Não era o intervalo de 0,35 s dos cartões, nem um level-up esquecido pelo roteiro. **Um baú abriu na partida sem classe** (pelo tempo ou ao completar a Fenda do Eco). O roteiro do smoke sem classe não conhecia baús: o painel do baú ficou aberto, a partida ficou pausada e, como o level-up espera o baú fechar, o 3º level-up ficou represado até o fim dos 60 s. No PR a falha não apareceu porque depende do momento em que o baú cai (o acaso do CI).
+
+Isso também mostrou um problema real de jogo: a regra da etapa era "sem classe, a partida é exatamente a original", e **a partida sem classe tinha baús, obstáculos, chão do bioma e um `randi()` a mais** (que desloca todo o sorteio seguinte). A afirmação do relatório de que "os números da partida original eram iguais aos de antes" **estava errada**: eu tinha comparado com uma rodada da própria branch, não com o `main` antigo.
+
+### Correções
+
+1. **Partida sem classe = partida original.** Sem classe não há baús (nem pelo tempo, nem pela Fenda, nem pelo chefe). Na Planície sem classe a arena é a original: sem obstáculos, chão original e sem sortear semente. `RunExpansion.is_original_arena()` e `pending_chests()`. Teste novo: `test_partida_sem_classe_nao_tem_baus` (e o caso com classe continua com baús e obstáculos).
+2. **Smoke test com encerramento determinístico** (não é só "fazer passar"). Aos 59,8 s o roteiro força um level-up (e, com classe, um baú perto do jogador); depois dos 60 s **espera** até 15 s, escolhendo cartões só quando destravam (o intervalo de 0,35 s é respeitado), até não sobrar level-up pendente, painel aberto, baú pendente nem pausa; depois confere que **a partida voltou a correr** (o tempo de jogo avança em 10 quadros). Novas verificações no relatório do smoke: escolhas finais forçadas, `pending_level_ups == 0`, painéis de level-up e de baú fechados, nenhum baú pendente e partida retomada. A tecla D agora conta só o tempo sem pausa.
+3. **Laços seguros com mortes em cadeia** (achado ao rodar o smoke com as 12 classes). Um golpe que mata pode disparar explosões ou reações que matam outros inimigos; `EnemyManager._remove` troca o morto pelo último, e os laços que guardavam índices liam fora da lista ("Out of bounds"). Guardas de índice em `EnemyManager._move`, `SkillRuntime` (corte, feixe, barreira), `SkillEntities` (zonas, órbitas) e `ElementalCombat` (área, salto). A simulação longa do Mago tinha 1 erro desses que passou despercebido no PR. Testes novos, que falhavam antes: `test_mortes_em_cadeia_nao_quebram_os_lacos` (os 14 comportamentos) e `test_morte_por_estado_em_cadeia_no_movimento`.
+4. **Textos da Wiki**: baús só nas partidas com classe; arena original na Planície sem classe; "ainda não publicado no site oficial".
+
+### Fluxo de progressão × baús (investigado)
+
+A ordem level-up → baú está correta e testada (`test_bau_e_level_up_juntos_um_de_cada_vez`): o level-up não abre com o baú aberto e o baú espera o level-up. O problema era só o baú existir onde não devia (sem classe) e o roteiro não fechá-lo.
+
+### Resultados reais depois da correção (locais, Godot 4.7.2 headless)
+
+| Verificação | Resultado |
+|---|---|
+| `run_tests.gd` | **171 testes, 5.435 verificações, 0 falhas**, 0 SCRIPT ERROR |
+| `smoke_test.gd` sem classe | **10 de 10 OK** |
+| smoke com as 12 classes × 5 biomas | **60 de 60 OK**; em 3 o jogador morreu depois dos 40 s (Necromante nos Picos aos 56,0 s, Engenheiro na Caldeira aos 51,8 s, Druida nos Picos aos 55,0 s), e o roteiro avisa que as fases seguintes não rodaram |
+| `long_simulation.gd` 300 s sem classe | OK: média 1,89 ms, p95 4,51 ms, p99 5,43 ms |
+| mesma, Mago na Caldeira | OK: média 0,90 ms; **0 erros** |
+| mesma, Necromante no Santuário, invulnerável | OK: média 3,25 ms; 0 erros |
+| `balance_simulation.gd` (`dps`, `partida`, `chefe`) | **idêntico ao `main` `7954a67`**, conferido com uma cópia do `main` antigo rodando lado a lado |
+| `gerar_catalogos.py --verificar` | em dia |
+
+Equilíbrio, antes e depois:
+
+| Medida | `main` antigo (`7954a67`) | Branch antes da correção | Depois da correção |
+|---|---|---|---|
+| Coroa de cinzas (DPS) | 311/s | 327/s ou 342/s (variava) | 311/s |
+| Partida | derrota aos 10:38, nível 20, 2.008 abates | derrota aos 11:08 ou 10:12 | derrota aos 10:38, nível 20, 2.008 abates |
+| Chefe | vitória aos 14:23, derrotado em 263,5 s | 117,4 s ou 180,5 s | vitória aos 14:23, 263,5 s |
+
+Os números de equilíbrio da tabela "Testes e resultados reais", mais acima, são os da branch antes da correção e ficam como registro do erro.
+
+Observações de equilíbrio (não são falhas do roteiro): o Monge no Santuário mata pouco (2 a 4 abates em 60 s); Druida, Necromante e Engenheiro às vezes morrem nos Picos e na Caldeira; as classes sobem de nível bem mais rápido que a partida original.
+
+A exportação Web e o Playwright rodam no CI do PR da correção (abaixo).
+
 ## Limitações e pendências (honestas)
 
 - **Equilíbrio provisório.** As classes, sobretudo as de invocação, sobem de nível muito mais rápido que a partida original (Necromante invulnerável chegou ao nível 42 em 5 min; sem classe, ao nível 4). `balance_simulation.gd` ainda não tem modo com classe. Os números de dados devem ser ajustados depois de jogar.
 - **Não testado em celular físico nem por pessoas.** Os perfis móveis do Playwright rodam emulados no Chromium do CI.
 - **Arte provisória**: inimigos de dados usam formas simples com cor; projéteis e invocações são esferas.
-- **Elites não deixam baú** (só o tempo, a Fenda e o chefe).
+- **Elites não deixam baú** (só o tempo, a Fenda e o chefe, e só nas partidas com classe).
 - **`EnemyManager`**: 848 linhas e 19 métodos públicos (limite 20). O próximo sistema de inimigos deve ir numa classe auxiliar (decisão 0013).
 - Aviso do Godot ao sair dos testes: "ObjectDB instances leaked at exit" (2 a 13). Não afeta os resultados; não investigado a fundo.
 - O design de todo o conteúdo continua `PROPOSTO_NAO_APROVADO` até o proprietário aprovar. Nomes, quantidades e números podem mudar.
@@ -137,3 +191,5 @@ Tempo por quadro medido na CPU deste servidor, não num celular.
 Commits na branch (do mais antigo para o mais novo): `b123b5b` (catálogos, motor elemental, armas, classes, baús, save v2), `0ad53b9` (validador, painéis, efeitos de classe, suítes, smoke com classe), `b7de00f` (merge do histórico antigo da branch, sem mudar arquivos), `781b2ef` (testes de estados e reações), `6376bf9` (testes de subclasses e biomas), `ce5ce40` (Wiki e catálogo gerados), `9a3fbd7` (baú × level-up, Paladino, simulação com classe) e os commits de documentação.
 
 O link do PR, o resultado do CI (Playwright nos 3 perfis) e o link da prévia ficam registrados em `docs/IA/ESTADO_ATUAL.md` depois que o workflow terminar.
+
+**Correção pós-merge:** `2c46b38` (código, testes e Wiki), `b1f3682` (merge do `main` `b660865`, sem mudar arquivos) e o commit desta documentação, num Pull Request novo, porque o PR #15 já foi integrado e o CI só roda em Pull Request.

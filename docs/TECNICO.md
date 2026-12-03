@@ -163,8 +163,8 @@ Medições: ver `docs/versoes/0.3-alpha/RELATORIO.md`, `docs/versoes/0.4-alpha/R
 
 | Arquivo | O que cobre |
 |---|---|
-| `tests/run_tests.gd` + `tests/suites/` | 86 testes em 7 suítes: menu (13, 0.5); progressão (os 16 da 0.2); armas e ofertas (9); inimigos e chefe (8, com o desenho por tipo); esquiva, encerramento e progressão permanente (9); save e joystick (11, com a Atração do eco); despertar (20, 0.4) |
-| `tests/smoke_test.gd` | abre o menu e toca em JOGAR; 60 s de partida: joystick, tecla D, Espaço, coleta, ofertas escolhidas, pausa; 0.4: elite e fenda forçados, pausa por Esc, sons e estouros |
+| `tests/run_tests.gd` + `tests/suites/` | 86 testes em 7 suítes até a Parte 1 da 0.5 (171 em 14 suítes com a expansão, ver seção 0.5-alpha): menu (13, 0.5); progressão (os 16 da 0.2); armas e ofertas (9); inimigos e chefe (8, com o desenho por tipo); esquiva, encerramento e progressão permanente (9); save e joystick (11, com a Atração do eco); despertar (20, 0.4) |
+| `tests/smoke_test.gd` | abre o menu e toca em JOGAR; 60 s de partida: joystick, tecla D, Espaço, coleta, ofertas escolhidas, pausa; 0.4: elite e fenda forçados, pausa por Esc, sons e estouros; 0.5: encerramento que resolve todas as escolhas pendentes e confere a partida retomada |
 | `tests/long_simulation.gd` | partida longa (`--segundos=N`, `--invulneravel`): tempo por quadro, máximos, nós e memória, com reinícios |
 | `tests/balance_simulation.gd` | **não roda no CI**: comparação de armas (`--modo=dps`), partida com piloto (`--modo=partida`) e encontro final (`--modo=chefe`) |
 
@@ -398,9 +398,13 @@ main: abate → expansion.on_enemy_killed; fenda → on_rift_completed (baú rar
       maestria, conquistas, bestiário, itens)
 ```
 
-- Sem classe (`RunSetup.class_id == ""`) nada disso altera a partida: Raio arcano, ofertas originais, 4 espaços.
+- Sem classe (`RunSetup.class_id == ""`) nada disso altera a partida: Raio arcano, ofertas originais, 4 espaços, **sem baús** (`chests.enabled = false`; `on_rift_completed` e `on_boss_died` retornam cedo) e, na Planície, **arena original** (`RunExpansion.is_original_arena()`: sem obstáculos, chão original, sem `randi()` extra, que deslocaria o sorteio). As três simulações de equilíbrio sem classe são idênticas às do `main` `7954a67`.
 - Com classe: arma inicial da classe (`RunExpansion.starting_weapon`), 6 espaços, ofertas de dados (`LevelUpOffers.data_pool`) com peso por afinidade, subclasse oferecida no nível 8 como cartão `subclasse:<id>`.
-- O level-up sempre vem antes do baú; o baú espera (`main._process` e `RunExpansion._process`).
+- O level-up sempre vem antes do baú; o baú espera (`main._process` e `RunExpansion._process`). `RunExpansion.pending_chests()` diz quantos baús esperam.
+
+### Laços sobre inimigos com mortes em cadeia
+
+`EnemyManager._remove` troca o morto pelo último e encolhe os arrays. Um golpe que mata pode disparar explosões e reações que matam outros, então um laço que guardou índices (de `indices_in_radius` ou de uma varredura) precisa conferir `i < enemies.count` antes de cada acesso, e guardar a posição antes de causar dano. Regra aplicada em `EnemyManager._move`, `SkillRuntime` (corte, feixe, barreira), `SkillEntities` (zonas, órbitas) e `ElementalCombat` (área, salto); testada por `test_mortes_em_cadeia_nao_quebram_os_lacos` e `test_morte_por_estado_em_cadeia_no_movimento`.
 
 ### Armas de dados
 
@@ -424,8 +428,9 @@ Grade 2×3 (botões de 96): Personagens (`ClassPanel`), Missões (`RunOptionsPan
 
 ### Testes e ferramentas
 
-- Suítes: `catalogo` (10), `elementos` (16), `armas_de_dados` (10), `classes` (13), `saque_e_equipamento` (11), `perfil_e_mundo` (13), `interface_expansao` (9).
+- Suítes: `catalogo` (10), `elementos` (16), `armas_de_dados` (12), `classes` (13), `saque_e_equipamento` (12), `perfil_e_mundo` (13), `interface_expansao` (9). Total: 171 testes.
 - `smoke_test.gd -- --classe=<id> [--bioma=<id>]`: partida com classe pelo menu, baú forçado aos 30 s, relatório de fim. O CI roda com `--classe=mago --bioma=brejo`.
+- **Encerramento do smoke (sem e com classe):** aos 59,8 s força um level-up (com classe, também um baú ao lado do jogador); depois dos 60 s solta os controles e espera até 15 s, escolhendo só cartões destravados (intervalo de 0,35 s), até não haver pausa, painel aberto, level-up pendente nem baú pendente; depois confere que o tempo de jogo avança em 10 quadros (partida retomada). A tecla D conta só o tempo sem pausa. Se o jogador morrer, o relatório avisa que as fases seguintes não rodaram.
 - `long_simulation.gd -- --classe=<id> [--bioma=<id>]`.
 - `tools/catalogo/gerar_catalogos.py`: gera 45 páginas da Wiki e o catálogo 40 a partir dos dados; `--verificar` no CI.
 
