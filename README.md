@@ -4,7 +4,7 @@ RPG de ação isométrico para navegador e celular, com partidas de hordas, comb
 
 | | |
 |---|---|
-| **Jogar (versão oficial 0.5-alpha)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
+| **Jogar (versão oficial; 0.6-alpha em publicação)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
 | **Wiki oficial** | https://ederkm40.github.io/Cronicas-de-Eudora/wiki/ |
 | **Prévias em teste** | https://ederkm40.github.io/Cronicas-de-Eudora/previews/ |
 
@@ -12,7 +12,22 @@ A versão oficial acompanha o branch `main` e é publicada pelo GitHub Actions a
 
 ## Estado atual
 
-A versão oficial é a **0.5-alpha — Expansão integrada**, publicada em 03/12/2026. Esta atualização amplia o jogo em várias frentes:
+A versão oficial publicada continua sendo **0.5-alpha — Expansão integrada**. A **0.6-alpha — Identidade das classes, combate avançado e progressão de builds** foi integrada à `main` pelo PR #21 e aguarda validação/publicação pós-merge.
+
+### 0.6-alpha integrada, publicação em validação
+
+- Recurso e habilidade próprios para as 12 classes, automáticos ou associados à esquiva.
+- Especializações mecânicas para as 36 subclasses.
+- 22 sinergias de build e seis essências de elite.
+- Baús de elite com três escolhas e recompensas por risco; baús temporizados nas partidas com classe.
+- HUD com medidor de recurso, resumo da build na pausa e dicas de sinergia.
+- Simulação de equilíbrio específica para classes, subclasses e biomas.
+
+A versão 0.6 só será considerada oficialmente publicada após a conclusão do workflow pós-merge e a verificação da build.
+
+### Conteúdo da versão oficial 0.5-alpha
+
+A versão 0.5-alpha, publicada em 03/12/2026, ampliou o jogo em várias frentes:
 
 ### Personagens e combate
 

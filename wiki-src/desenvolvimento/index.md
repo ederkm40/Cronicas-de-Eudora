@@ -8,10 +8,11 @@ Esta área acompanha o desenvolvimento. A enciclopédia descreve o que existe no
 
 | | |
 |---|---|
-| **Versão oficial** | 0.4-alpha — O Despertar de Eudora {PUBLICADO} |
+| **Versão oficial publicada** | 0.5-alpha — Expansão integrada {PUBLICADO}
+| **Última integração de gameplay** | PR #21 — 0.6-alpha, integrada; publicação pós-merge em validação |
 | **Branch principal** | main |
-| **Última integração técnica** | PR #12, manutenção pós-0.4-alpha, em 27/11/2026 |
-| **Última integração documental** | PR #11, atualização editorial pós-0.4-alpha; a manutenção do PR #12 está sendo registrada |
+| **Última integração de gameplay** | PR #21 — 0.6-alpha, em 03/12/2026 |
+| **Última integração documental** | PR #21 trouxe documentação técnica da 0.6; atualização editorial completa em PR separado |
 | **Fase** | 1, protótipo |
 | **Próxima prioridade** | Continuar a expansão de sistemas e conteúdo antes da validação externa, adiada pelo proprietário |
 
