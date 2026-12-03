@@ -47,7 +47,10 @@ func _process(delta: float) -> void:
 	for k in range(chests.size() - 1, -1, -1):
 		var c := chests[k]
 		var pos: Vector3 = c.node.global_position
-		if Vector2(pos.x - player.global_position.x, pos.z - player.global_position.z).length() < OPEN_RADIUS:
+		if (
+			Vector2(pos.x - player.global_position.x, pos.z - player.global_position.z).length()
+			< OPEN_RADIUS
+		):
 			c.node.queue_free()
 			chests.remove_at(k)
 			chest_opened.emit(String(c.rarity), String(c.source))

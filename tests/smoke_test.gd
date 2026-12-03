@@ -8,6 +8,10 @@ extends SceneTree
 ## sempre que sobe de nível (pode ser arma nova)
 ## -> aos 20 s força um elite e uma Fenda do Eco -> aos 40 s pausa com Esc e retoma
 ## -> confere o ciclo inteiro no final.
+##
+## Expansão: com `-- --classe=mago --bioma=brejo` (bioma opcional) o roteiro escolhe a classe
+## no menu, joga com as armas de dados e, aos 30 s, abre um baú forçado e escolhe a primeira
+## opção. Confere dano das armas de dados, baú aberto e o relatório de fim (missão, maestria).
 
 const SIMULATED_SECONDS := 60.0
 
@@ -26,6 +30,9 @@ var _dodge_phase := 0
 var _event_phase := 0  ## 0.4: elite e fenda forçados, depois pausa pelo teclado.
 var _pause_seen := false
 var _failures: Array[String] = []
+var _class_id := ""
+var _biome_id := ""
+var _chest_phase := 0
 
 
 func _initialize() -> void:
@@ -33,6 +40,11 @@ func _initialize() -> void:
 	GameSettings.path = "user://teste_config_simulacao.json"
 	if FileAccess.file_exists(MetaProgress.path):
 		DirAccess.remove_absolute(MetaProgress.path)
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--classe="):
+			_class_id = arg.trim_prefix("--classe=")
+		elif arg.begins_with("--bioma="):
+			_biome_id = arg.trim_prefix("--bioma=")
 	# Começa como o jogador: pela cena inicial do projeto (o menu) e o botão JOGAR.
 	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
 	_menu = scene.instantiate()
@@ -45,6 +57,11 @@ func _wait_for_game() -> bool:
 	_menu_frames += 1
 	if _menu_frames == 2:
 		_check(_menu is MainMenu, "o jogo deveria abrir no menu")
+		if _class_id != "":
+			_menu.setup.class_id = StringName(_class_id)
+			_menu.setup.character_id = StringName(_class_id)
+		if _biome_id != "":
+			_menu.setup.biome_id = StringName(_biome_id)
 		_menu.play_button().pressed.emit()
 	if current_scene != null and current_scene != _menu and current_scene.has_method("elapsed"):
 		_main = current_scene
@@ -120,6 +137,8 @@ func _process(delta: float) -> bool:
 		_pause_seen = paused and _main.pause_menu.is_open()
 		_main.pause_menu.close()
 
+	_expansion_step()
+
 	# Sobe de nível -> escolhe a primeira melhoria assim que os cartões destravam.
 	var panel: LevelUpPanel = _main.level_up_panel
 	if paused:
@@ -127,6 +146,11 @@ func _process(delta: float) -> bool:
 	if panel.is_open() and not panel.is_locked():
 		panel.choose(0)
 		_choices_made += 1
+	if _class_id != "":
+		var chest_panel: LevelUpPanel = _main.expansion.chest_panel
+		if chest_panel.is_open() and not chest_panel.is_locked():
+			chest_panel.choose(0)
+			_chest_phase = 2
 
 	if _time >= SIMULATED_SECONDS or not player.alive:
 		_report()
@@ -184,6 +208,8 @@ func _report() -> void:
 	_check(played > 0, "os sons deveriam tocar")
 	_check(_main.feel.pops > 0, "os abates deveriam ter estouro no chão")
 	_check(not paused or not player.alive, "a partida não deveria terminar presa na pausa")
+	if _class_id != "":
+		_report_expansion()
 	if _failures.is_empty():
 		print("SMOKE TEST: OK")
 		quit(0)
@@ -191,6 +217,43 @@ func _report() -> void:
 		for failure in _failures:
 			printerr("FALHOU: " + failure)
 		quit(1)
+
+
+## Expansão: aos 30 s, um baú raro aparece no jogador (abre por proximidade).
+func _expansion_step() -> void:
+	if _class_id == "" or _chest_phase != 0 or _time < 30.0 or paused:
+		return
+	_chest_phase = 1
+	var expansion: RunExpansion = _main.expansion
+	expansion.chests.spawn(_main.player.global_position, "raro", "teste")
+
+
+## Expansão: confere a classe, as armas de dados, o baú e o relatório de fim.
+func _report_expansion() -> void:
+	var expansion: RunExpansion = _main.expansion
+	var data_damage := 0.0
+	for id: Variant in expansion.skills.damage_by_weapon:
+		data_damage += float(expansion.skills.damage_by_weapon[id])
+	print(
+		(
+			"Classe: %s · bioma: %s · armas de dados: %s · dano delas: %.0f · baús: %d"
+			% [
+				_class_id,
+				_main.setup.biome_id,
+				expansion.skills.weapon_ids(),
+				data_damage,
+				expansion.chest_offers.opened,
+			]
+		)
+	)
+	_check(String(_main.setup.class_id) == _class_id, "a classe escolhida no menu deveria valer")
+	_check(not expansion.skills.weapon_ids().is_empty(), "a classe deveria ter arma de dados")
+	_check(data_damage > 0.0, "as armas de dados deveriam causar dano")
+	_check(_chest_phase == 2, "o baú forçado deveria abrir e ter uma opção escolhida")
+	_check(expansion.chest_offers.opened >= 1, "o baú deveria contar como aberto")
+	expansion.finish(false, _time, _main._kills)
+	_check(not expansion.last_report.is_empty(), "o fim da partida deveria gerar o relatório")
+	print("Relatório da expansão: %s" % [expansion.extra_lines()])
 
 
 func _check(condition: bool, message: String) -> void:

@@ -15,7 +15,13 @@ const COUNT := 8  ## Tipos originais (fixos neste arquivo). Os de res://data vê
 const INVESTIDA := 100
 const INVOCADOR := 101
 const BASE_IDS := [
-	"errante", "espreitador", "couracado", "lancador", "volatil", "sentinela_do_eco", "tecelao",
+	"errante",
+	"espreitador",
+	"couracado",
+	"lancador",
+	"volatil",
+	"sentinela_do_eco",
+	"tecelao",
 	"semeador"
 ]
 const BEHAVIORS := {
@@ -138,7 +144,6 @@ const SCHEDULE := [
 	{"kind": SEMEADOR, "start": 330.0, "ramp": 300.0, "max": 0.09},
 ]
 
-
 ## Todos os tipos: os 8 originais e os de res://data/inimigos.json (montado uma vez).
 static var _all: Array[Dictionary] = []
 static var _base := PackedInt32Array()
@@ -163,24 +168,29 @@ static func _build() -> void:
 		for element: String in data.get("resistencias", {}):
 			resist[element] = float(data.resistencias[element])
 		for element: String in data.get("vulnerabilidades", {}):
-			resist[element] = float(resist.get(element, 0.0)) - float(data.vulnerabilidades[element])
-		_all.append(
-			{
-				"id": String(data.id),
-				"name": String(data.nome),
-				"hp": float(data.vida),
-				"speed": float(data.velocidade),
-				"contact_dps": float(data.contato),
-				"armor": float(data.armadura),
-				"xp": int(data.xp),
-				"radius": float(data.raio),
-				"height": float(data.altura),
-				"color": Color.html(String(data.cor)),
-				"resist": resist,
-				"immune": data.get("imunidades", []),
-				"shape": String(data.get("forma", "")),
-				"role": String(data.get("papel", "")),
-			}
+			resist[element] = (
+				float(resist.get(element, 0.0)) - float(data.vulnerabilidades[element])
+			)
+		(
+			_all
+			. append(
+				{
+					"id": String(data.id),
+					"name": String(data.nome),
+					"hp": float(data.vida),
+					"speed": float(data.velocidade),
+					"contact_dps": float(data.contato),
+					"armor": float(data.armadura),
+					"xp": int(data.xp),
+					"radius": float(data.raio),
+					"height": float(data.altura),
+					"color": Color.html(String(data.cor)),
+					"resist": resist,
+					"immune": data.get("imunidades", []),
+					"shape": String(data.get("forma", "")),
+					"role": String(data.get("papel", "")),
+				}
+			)
 		)
 		_base.append(int(BEHAVIORS.get(String(data.comportamento), COMUM)))
 

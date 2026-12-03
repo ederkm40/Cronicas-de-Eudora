@@ -77,6 +77,8 @@ const DEFINITIONS := [
 ]
 
 ## Armas extras que recebem os bônus (ligadas por main.gd; podem ficar vazias nos testes).
+static var _data_defs := {}
+
 var aura: AuraWeapon
 var blades: OrbitBlades
 ## Bônus permanentes (MetaProgress), multiplicados em cima das melhorias da partida.
@@ -90,8 +92,6 @@ var xp_multiplier := 1.0
 var sheet: StatSheet
 var skills: SkillRuntime
 
-static var _data_defs := {}
-
 var _stacks := {}
 
 
@@ -100,7 +100,6 @@ func _init() -> void:
 		_stacks[definition.id] = 0
 	for id in data_ids():
 		_stacks[id] = 0
-
 
 
 static func definition(id: StringName) -> Dictionary:

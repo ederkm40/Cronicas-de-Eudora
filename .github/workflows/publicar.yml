@@ -98,6 +98,9 @@ jobs:
       - name: Teste rápido de ponta a ponta (smoke test)
         run: bash tools/ci/rodar_godot.sh ~/godot/godot --headless --path . --fixed-fps 60 --script res://tests/smoke_test.gd
 
+      - name: Teste rápido com classe, armas de dados, bioma e baú (expansão)
+        run: bash tools/ci/rodar_godot.sh ~/godot/godot --headless --path . --fixed-fps 60 --script res://tests/smoke_test.gd -- --classe=mago --bioma=brejo
+
       - name: Simulação prolongada (5 minutos de partida)
         run: bash tools/ci/rodar_godot.sh ~/godot/godot --headless --path . --fixed-fps 60 --script res://tests/long_simulation.gd -- --segundos=300
 

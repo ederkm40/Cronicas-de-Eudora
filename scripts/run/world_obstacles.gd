@@ -37,7 +37,9 @@ func setup(p_biome: Dictionary, p_seed: int) -> void:
 func _process(delta: float) -> void:
 	if player == null or biome.is_empty():
 		return
-	var here := Vector2i(floori(player.global_position.x / CHUNK), floori(player.global_position.z / CHUNK))
+	var here := Vector2i(
+		floori(player.global_position.x / CHUNK), floori(player.global_position.z / CHUNK)
+	)
 	for dx in range(-VIEW, VIEW + 1):
 		for dz in range(-VIEW, VIEW + 1):
 			var key := here + Vector2i(dx, dz)
@@ -66,8 +68,18 @@ func _build_chunk(key: Vector2i) -> Array:
 			kind = "perigo"
 		elif roll > 0.97:
 			kind = "altar"
-		var radius := rng.randf_range(0.6, 1.3) if kind == "obstaculo" else rng.randf_range(1.6, 2.6)
-		out.append({"node": _make(kind, pos, radius), "pos": pos, "raio": radius, "tipo": kind, "usado": false})
+		var radius := (
+			rng.randf_range(0.6, 1.3) if kind == "obstaculo" else rng.randf_range(1.6, 2.6)
+		)
+		out.append(
+			{
+				"node": _make(kind, pos, radius),
+				"pos": pos,
+				"raio": radius,
+				"tipo": kind,
+				"usado": false
+			}
+		)
 	return out
 
 

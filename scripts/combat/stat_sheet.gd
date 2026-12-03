@@ -14,10 +14,31 @@ signal changed
 const BASE_CRIT := 0.05
 const BASE_CRIT_DAMAGE := 1.5
 const KEYS := [
-	"dano", "area", "cadencia", "duracao", "projeteis", "perfuracao", "critico", "dano_critico",
-	"vida_max", "armadura", "reducao_dano", "regeneracao", "roubo_vida", "escudo",
-	"esquiva_chance", "velocidade", "sorte", "ima", "xp", "potencia_estado", "reacao",
-	"invocacoes", "espinhos", "resistencia_elemental", "ecos"
+	"dano",
+	"area",
+	"cadencia",
+	"duracao",
+	"projeteis",
+	"perfuracao",
+	"critico",
+	"dano_critico",
+	"vida_max",
+	"armadura",
+	"reducao_dano",
+	"regeneracao",
+	"roubo_vida",
+	"escudo",
+	"esquiva_chance",
+	"velocidade",
+	"sorte",
+	"ima",
+	"xp",
+	"potencia_estado",
+	"reacao",
+	"invocacoes",
+	"espinhos",
+	"resistencia_elemental",
+	"ecos"
 ]
 
 var _sources := {}

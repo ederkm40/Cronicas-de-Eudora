@@ -56,9 +56,12 @@ func strike(index: int, amount: float, element: int, source: StringName = &"") -
 	amount *= 1.0 - clampf(EnemyTypes.resistance(kind, element_id), -1.0, 0.9)
 	var areas: Array[Dictionary] = []
 	for r in _reactions:
-		if r._elemento != element or not status.has(index, r._estado):
+		if r._elemento != element:
 			continue
-		if r.get("requer_congelado", false) and not status.is_frozen(index):
+		var frozen_only: bool = r.get("requer_congelado", false)
+		if frozen_only and not status.is_frozen(index):
+			continue
+		if not frozen_only and not status.has(index, r._estado):
 			continue
 		if _this_frame >= MAX_REACTIONS_PER_FRAME:
 			break
@@ -72,6 +75,8 @@ func strike(index: int, amount: float, element: int, source: StringName = &"") -
 				if r.has("cura") and enemies.player:
 					enemies.player.heal(amount * float(r.cura))
 				status.clear(index, r._estado)
+				if frozen_only:
+					status.thaw(index)
 			"aplicar":
 				if r._aplica == status.index_of("atordoado"):
 					if not is_boss:

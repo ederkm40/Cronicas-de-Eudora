@@ -104,7 +104,9 @@ func _apply_biome() -> void:
 	obstacles.player = game.player
 	obstacles.setup(biome, randi())
 	game.add_child(obstacles)
-	obstacles.altar_used.connect(func(_p: Vector3) -> void: game.hud.show_banner("Altar: +30% de vida", 2.0))
+	obstacles.altar_used.connect(
+		func(_p: Vector3) -> void: game.hud.show_banner("Altar: +30% de vida", 2.0)
+	)
 	var boss_info := EnemyTypes.info(EnemyTypes.CHEFE)
 	boss_variant = ContentDB.entry("chefes", String(biome.get("chefe", "sentinela_do_eco")))
 	if boss_variant.is_empty():
@@ -159,7 +161,9 @@ func sync_weapons() -> void:
 	var list: Array = []
 	for id in game.arsenal.owned_ids():
 		if WeaponCatalog.is_data_weapon(id):
-			list.append({"id": id, "level": game.arsenal.level(id), "evolved": game.arsenal.is_evolved(id)})
+			list.append(
+				{"id": id, "level": game.arsenal.level(id), "evolved": game.arsenal.is_evolved(id)}
+			)
 	skills.set_weapons(list)
 	var bolt: bool = game.arsenal.owns(WeaponCatalog.BOLT)
 	game.weapon.set_process(bolt)

@@ -68,12 +68,15 @@ func sync(weapons: Array[Dictionary]) -> void:
 		var origin := runtime.player.global_position if runtime.player else Vector3.ZERO
 		while have < want:
 			var angle := randf() * TAU
-			summons.append(
-				{
-					"weapon": w.id,
-					"pos": origin + Vector3(cos(angle), 0.0, sin(angle)) * 1.2,
-					"cd": 0.0,
-				}
+			(
+				summons
+				. append(
+					{
+						"weapon": w.id,
+						"pos": origin + Vector3(cos(angle), 0.0, sin(angle)) * 1.2,
+						"cd": 0.0,
+					}
+				)
 			)
 			have += 1
 
@@ -120,7 +123,10 @@ func fire(w: Dictionary) -> bool:
 				impacts.append({"weapon": w.id, "pos": spot, "time": float(w.s.get("atraso", 0.6))})
 				if runtime.effects:
 					runtime.effects.warn_disc(
-						spot, float(w.s.raio), float(w.s.get("atraso", 0.6)), runtime.element_color(w)
+						spot,
+						float(w.s.raio),
+						float(w.s.get("atraso", 0.6)),
+						runtime.element_color(w)
 					)
 		"torre":
 			_place(towers, w, origin, float(w.s.duracao))
@@ -135,19 +141,24 @@ func _shoot(w: Dictionary, origin: Vector3, forward: Vector3) -> void:
 	var amount := maxi(1, int(w.s.get("quantidade", 1)))
 	var spread := deg_to_rad(float(w.s.get("espalhamento", 12.0)))
 	for n in amount:
-		var offset := 0.0 if amount == 1 else lerpf(-spread * 0.5, spread * 0.5, float(n) / (amount - 1))
+		var offset := (
+			0.0 if amount == 1 else lerpf(-spread * 0.5, spread * 0.5, float(n) / (amount - 1))
+		)
 		if amount > 1 and spread >= TAU * 0.75:
 			offset = TAU * n / amount
 		var dir := forward.rotated(Vector3.UP, offset)
-		projectiles.append(
-			{
-				"weapon": w.id,
-				"pos": origin + Vector3(0, 0.6, 0),
-				"dir": dir,
-				"left": float(w.s.alcance),
-				"pierce": int(w.s.get("perfuracao", 0)),
-				"hit": {},
-			}
+		(
+			projectiles
+			. append(
+				{
+					"weapon": w.id,
+					"pos": origin + Vector3(0, 0.6, 0),
+					"dir": dir,
+					"left": float(w.s.alcance),
+					"pierce": int(w.s.get("perfuracao", 0)),
+					"hit": {},
+				}
+			)
 		)
 
 
@@ -251,7 +262,9 @@ func _orbits(delta: float) -> void:
 	for w in runtime.weapons:
 		if w.behavior != "orbita":
 			continue
-		_orbit_angle[w.id] = float(_orbit_angle.get(w.id, 0.0)) + float(w.s.get("giro", 3.0)) * delta
+		_orbit_angle[w.id] = (
+			float(_orbit_angle.get(w.id, 0.0)) + float(w.s.get("giro", 3.0)) * delta
+		)
 		for point in orbit_positions(w):
 			for i in enemies.indices_in_radius(point, 0.55):
 				var key := "%s:%d" % [w.id, enemies.id_of(i)]
@@ -292,7 +305,9 @@ func _tick_impacts(delta: float) -> void:
 				for i in runtime.enemies.indices_in_radius(hit.pos, float(w.s.raio)):
 					runtime.strike(i, w)
 				if runtime.effects:
-					runtime.effects.burst(hit.pos, 0.3, float(w.s.raio), 0.3, runtime.element_color(w))
+					runtime.effects.burst(
+						hit.pos, 0.3, float(w.s.raio), 0.3, runtime.element_color(w)
+					)
 		k -= 1
 
 

@@ -18,15 +18,19 @@ const CHARACTERS := &"personagens"
 const MISSIONS := &"missoes"
 const SHOP := &"loja"
 const SETTINGS := &"configuracoes"
+const EQUIPMENT := &"equipamento"
+const COLLECTION := &"colecao"
 const TITLES := {
 	CHARACTERS: "Personagens",
 	MISSIONS: "Missões",
+	EQUIPMENT: "Equipamento",
+	COLLECTION: "Coleção",
 	SHOP: "Loja",
 	SETTINGS: "Configurações",
 }
 const CHARACTER_NAME := "Personagem padrão"
 const MISSION_NAME := "Partida padrão"
-const COMING_SOON := "Mais opções chegam nas próximas etapas do menu."
+const COMING_SOON := "Toque numa opção abaixo para escolher."
 
 var meta: MetaProgress
 var settings: GameSettings
@@ -42,6 +46,10 @@ var _shop: ShopPanel
 var _settings_panel: SettingsPanel
 var _back: BackNavigation
 var _starting := false
+var _classes: ClassPanel
+var _run_options: RunOptionsPanel
+var _equipment: EquipmentPanel
+var _collection: CollectionPanel
 
 
 func _ready() -> void:
@@ -56,8 +64,23 @@ func _ready() -> void:
 	add_child(background)
 
 	_screens[HOME] = _build_home()
-	_screens[CHARACTERS] = _build_screen(CHARACTERS, _build_characters())
-	_screens[MISSIONS] = _build_screen(MISSIONS, _build_missions())
+	_classes = ClassPanel.new()
+	_classes.meta = meta
+	_classes.setup = setup
+	_classes.changed.connect(_refresh_home)
+	_screens[CHARACTERS] = _build_screen(CHARACTERS, _stack(_build_characters(), _classes))
+	_run_options = RunOptionsPanel.new()
+	_run_options.meta = meta
+	_run_options.setup = setup
+	_run_options.changed.connect(_refresh_home)
+	_screens[MISSIONS] = _build_screen(MISSIONS, _stack(_build_missions(), _run_options))
+	_equipment = EquipmentPanel.new()
+	_equipment.meta = meta
+	_equipment.changed.connect(_refresh_home)
+	_screens[EQUIPMENT] = _build_screen(EQUIPMENT, _equipment)
+	_collection = CollectionPanel.new()
+	_collection.meta = meta
+	_screens[COLLECTION] = _build_screen(COLLECTION, _collection)
 	_shop = ShopPanel.new()
 	_shop.purchased.connect(func(_id: StringName) -> void: _refresh_home())
 	_screens[SHOP] = _build_screen(SHOP, _shop)
@@ -88,6 +111,11 @@ func show_screen(screen: StringName) -> void:
 	for key in _screens:
 		_screens[key].visible = key == screen
 	_current = screen
+	var panels := {
+		CHARACTERS: _classes, MISSIONS: _run_options, EQUIPMENT: _equipment, COLLECTION: _collection
+	}
+	if panels.has(screen):
+		panels[screen].refresh()
 	if screen == SHOP:
 		_shop.refresh()
 	elif screen == SETTINGS:
@@ -162,8 +190,8 @@ func _build_home() -> Control:
 	grid.add_theme_constant_override("h_separation", 16)
 	grid.add_theme_constant_override("v_separation", 16)
 	column.add_child(grid)
-	for screen: StringName in [CHARACTERS, MISSIONS, SHOP, SETTINGS]:
-		var button := UiStyle.button(TITLES[screen], 30, 112)
+	for screen: StringName in [CHARACTERS, MISSIONS, EQUIPMENT, COLLECTION, SHOP, SETTINGS]:
+		var button := UiStyle.button(TITLES[screen], 30, 96)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(show_screen.bind(screen))
 		grid.add_child(button)
@@ -233,6 +261,15 @@ func _build_missions() -> Control:
 	return _choice_list(MISSION_NAME, lines)
 
 
+## Resumo no alto e a lista de escolhas embaixo.
+func _stack(top: Control, bottom: Control) -> Control:
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 24)
+	column.add_child(top)
+	column.add_child(bottom)
+	return column
+
+
 ## Lista com uma opção (a atual, já escolhida) e o aviso de que outras virão.
 func _choice_list(title: String, lines: Array) -> Control:
 	var column := VBoxContainer.new()
@@ -249,7 +286,7 @@ func _choice_list(title: String, lines: Array) -> Control:
 	name_label.text = title
 	body.add_child(name_label)
 	var chosen := UiStyle.label(24, UiStyle.GOLD)
-	chosen.text = "Escolhido"
+	chosen.text = "Base de todas as partidas"
 	body.add_child(chosen)
 	for line: String in lines:
 		var text := UiStyle.label(24, UiStyle.MUTED)
@@ -268,7 +305,9 @@ func _refresh_home() -> void:
 	if _ecos == null:
 		return
 	_ecos.text = "Ecos: %d" % (meta.ecos if meta else 0)
-	_selection.text = "%s · %s" % [CHARACTER_NAME, MISSION_NAME]
+	_selection.text = (
+		"%s · %s" % [ClassPanel.selection_name(setup), RunOptionsPanel.selection_name(setup)]
+	)
 
 
 ## Coluna centralizada na tela inteira (tela inicial).

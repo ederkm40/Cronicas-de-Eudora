@@ -84,7 +84,10 @@ func refresh_biome_unlocks() -> Array[String]:
 	var opened: Array[String] = []
 	for b: Dictionary in ContentDB.list("biomas"):
 		var rule: Dictionary = b.desbloqueio
-		if rule.get("tipo", "") == "vitorias" and counter("vitoria_bioma_" + String(rule.bioma)) > 0:
+		if (
+			rule.get("tipo", "") == "vitorias"
+			and counter("vitoria_bioma_" + String(rule.bioma)) > 0
+		):
 			if unlock("biomas", String(b.id)):
 				opened.append(String(b.id))
 	return opened
@@ -101,11 +104,6 @@ func mastery_level(class_id: String) -> int:
 	return mini(MAX_MASTERY, mastery_xp(class_id) / MASTERY_PER_LEVEL)
 
 
-## Maestria ganha numa partida: 1 a cada 10 s, 1 a cada 50 abates e 30 por vitória.
-static func mastery_reward(seconds: float, kills: int, won: bool) -> int:
-	return int(seconds / 10.0) + int(kills / 50.0) + (30 if won else 0)
-
-
 func add_mastery(class_id: String, amount: int) -> void:
 	if class_id != "":
 		data.maestria[class_id] = mastery_xp(class_id) + maxi(amount, 0)
@@ -120,20 +118,8 @@ func add_counter(key: String, amount: int = 1) -> void:
 	data.contadores[key] = counter(key) + amount
 
 
-func set_max_counter(key: String, value: int) -> void:
-	data.contadores[key] = maxi(counter(key), value)
-
-
-func see_relic(id: String) -> void:
-	unlock("reliquias_vistas", id)
-
-
 func record_enemy(enemy_id: String, amount: int = 1) -> void:
 	data.bestiario[enemy_id] = int(data.bestiario.get(enemy_id, 0)) + amount
-
-
-func bestiary_count() -> int:
-	return data.bestiario.size()
 
 
 func bestiary_kills(enemy_id: String) -> int:
@@ -158,7 +144,7 @@ func add_item(item: Dictionary) -> bool:
 	return true
 
 
-func item_by_uid(uid: int) -> Dictionary:
+func _item(uid: int) -> Dictionary:
 	for item: Dictionary in data.inventario:
 		if int(item.uid) == uid:
 			return item
@@ -166,7 +152,7 @@ func item_by_uid(uid: int) -> Dictionary:
 
 
 func equip(uid: int) -> bool:
-	var item := item_by_uid(uid)
+	var item := _item(uid)
 	if item.is_empty():
 		return false
 	data.equipado[String(item.espaco)] = uid
@@ -180,7 +166,7 @@ func unequip(slot: String) -> void:
 func equipped_items() -> Array:
 	var out: Array = []
 	for slot: String in data.equipado:
-		var item := item_by_uid(int(data.equipado[slot]))
+		var item := _item(int(data.equipado[slot]))
 		if not item.is_empty():
 			out.append(item)
 	return out
@@ -188,7 +174,7 @@ func equipped_items() -> Array:
 
 ## Remove um item (e tira do espaço se estiver equipado). Devolve Ecos pela reciclagem.
 func salvage(uid: int) -> int:
-	var item := item_by_uid(uid)
+	var item := _item(uid)
 	if item.is_empty():
 		return 0
 	for slot: String in data.equipado.keys():

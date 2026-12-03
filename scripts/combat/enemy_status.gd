@@ -12,13 +12,14 @@ var state_ids: Array[String] = []
 var rules: Array[Dictionary] = []
 var size := 0  ## Quantos estados existem (tamanho do bloco de cada inimigo).
 
+var last_heal := 0.0  ## Cura gerada pelo sangramento no último tick (o EnemyManager repassa).
+
 var _stacks := PackedByteArray()
 var _timer := PackedFloat32Array()
 var _dot := PackedFloat32Array()  ## Dano por segundo de cada acúmulo.
 var _frozen := PackedFloat32Array()
 var _stun := PackedFloat32Array()
 var _count := 0
-var last_heal := 0.0  ## Cura gerada pelo sangramento no último tick (o EnemyManager repassa).
 
 
 func _init() -> void:
@@ -96,6 +97,10 @@ func stun(i: int, seconds: float) -> void:
 
 func freeze(i: int, seconds: float) -> void:
 	_frozen[i] = maxf(_frozen[i], seconds)
+
+
+func thaw(i: int) -> void:
+	_frozen[i] = 0.0
 
 
 func clear(i: int, s: int) -> void:

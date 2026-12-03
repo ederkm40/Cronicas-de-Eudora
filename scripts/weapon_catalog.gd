@@ -95,7 +95,6 @@ const LABELS := {
 	"speed": "Giro",
 }
 
-
 ## Armas de res://data/armas.json, no mesmo formato das originais (montado uma vez).
 ## Têm "data": true; quem executa é o SkillRuntime.
 static var _data_weapons := {}

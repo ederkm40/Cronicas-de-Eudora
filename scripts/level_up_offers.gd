@@ -269,9 +269,13 @@ static func _subclass_id(id: StringName) -> String:
 func detail_of(id: StringName) -> String:
 	if kind_of(id) == KIND_SUBCLASS:
 		var data := RunLoadout.subclass_data(_subclass_id(id))
-		return "%s · assinatura: %s" % [
-			data.get("estilo", ""), WeaponCatalog.definition(StringName(data.arma_assinatura)).name
-		]
+		return (
+			"%s · assinatura: %s"
+			% [
+				data.get("estilo", ""),
+				WeaponCatalog.definition(StringName(data.arma_assinatura)).name
+			]
+		)
 	if kind_of(id) == KIND_EVOLUTION:
 		return "Requisitos cumpridos: " + requirement_text(id)
 	if WeaponCatalog.is_weapon(id):

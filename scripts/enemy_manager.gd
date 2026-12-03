@@ -86,6 +86,13 @@ var count: int:
 	get:
 		return _positions.size()
 
+## Estados elementais e o motor de reações (res://data/elementos.json).
+var status: EnemyStatus
+var combat: ElementalCombat
+var damage_multiplier := 1.0  ## Dificuldade e maldições: dano de contato e de ataques.
+var hp_multiplier := 1.0  ## Dificuldade e maldições: vida dos inimigos que nascem.
+var amount_multiplier := 1.0  ## Dificuldade e maldições: ritmo das hordas.
+
 var _positions := PackedVector3Array()
 var _hp := PackedFloat32Array()
 var _max_hp := PackedFloat32Array()
@@ -112,12 +119,6 @@ var _frame := 0
 var _last_player_pos := Vector3.ZERO
 var _player_velocity := Vector3.ZERO
 var _renderer: EnemyRenderer
-## Estados elementais e o motor de reações (res://data/elementos.json).
-var status: EnemyStatus
-var combat: ElementalCombat
-var damage_multiplier := 1.0  ## Dificuldade e maldições: dano de contato e de ataques.
-var hp_multiplier := 1.0  ## Dificuldade e maldições: vida dos inimigos que nascem.
-var amount_multiplier := 1.0  ## Dificuldade e maldições: ritmo das hordas.
 var _colors := PackedColorArray()  ## Cor de cada inimigo no quadro (reaproveitado).
 ## (célula << 16) | índice, ordenado: inimigos agrupados por célula.
 var _sorted := PackedInt64Array()

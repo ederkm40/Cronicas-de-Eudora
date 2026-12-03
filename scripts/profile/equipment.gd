@@ -23,7 +23,9 @@ static func rarity_index(id: String) -> int:
 
 ## Sorteia a raridade. `luck` (sorte) desloca o peso para as raridades altas;
 ## `min_index` garante uma raridade mínima (baús de chefe, por exemplo).
-static func roll_rarity(rng: RandomNumberGenerator, luck: float = 0.0, min_index: int = 0) -> String:
+static func roll_rarity(
+	rng: RandomNumberGenerator, luck: float = 0.0, min_index: int = 0
+) -> String:
 	var list := rarities()
 	var weights := PackedFloat32Array()
 	var total := 0.0
@@ -49,8 +51,12 @@ static func roll_item(
 		if not uniques.is_empty():
 			var u: Dictionary = uniques[rng.randi() % uniques.size()]
 			return {
-				"espaco": String(u.espaco), "raridade": "lendario", "nome": String(u.nome),
-				"unico": String(u.id), "conjunto": String(u.get("conjunto", "")), "afixos": []
+				"espaco": String(u.espaco),
+				"raridade": "lendario",
+				"nome": String(u.nome),
+				"unico": String(u.id),
+				"conjunto": String(u.get("conjunto", "")),
+				"afixos": []
 			}
 	var slots := ContentDB.list("espacos")
 	var slot_data: Dictionary = ContentDB.entry("espacos", slot)
@@ -68,8 +74,12 @@ static func roll_item(
 	if not chosen.is_empty():
 		item_name += " " + String(chosen[0]).replace("_", " ")
 	return {
-		"espaco": String(slot_data.id), "raridade": rarity_id, "nome": item_name,
-		"unico": "", "conjunto": "", "afixos": chosen
+		"espaco": String(slot_data.id),
+		"raridade": rarity_id,
+		"nome": item_name,
+		"unico": "",
+		"conjunto": "",
+		"afixos": chosen
 	}
 
 
@@ -125,6 +135,12 @@ static func describe(item: Dictionary) -> String:
 		var v := float(stats[key])
 		var flat := key in ["armadura", "escudo", "espinhos", "regeneracao"]
 		parts.append(
-			"%s +%s" % [key.replace("_", " "), str(snappedf(v, 0.1)) if flat else "%d%%" % roundi(v * 100)]
+			(
+				"%s +%s"
+				% [
+					key.replace("_", " "),
+					str(snappedf(v, 0.1)) if flat else "%d%%" % roundi(v * 100)
+				]
+			)
 		)
 	return ", ".join(parts)

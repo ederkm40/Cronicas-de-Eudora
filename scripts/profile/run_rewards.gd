@@ -21,8 +21,10 @@ static func apply(meta: MetaProgress, summary: Dictionary) -> Dictionary:
 	if class_id != "":
 		profile.add_mastery(
 			class_id,
-			PlayerProfile.mastery_reward(
-				float(summary.get("seconds", 0.0)), int(summary.get("kills", 0)), summary.get("won", false)
+			mastery_reward(
+				float(summary.get("seconds", 0.0)),
+				int(summary.get("kills", 0)),
+				summary.get("won", false)
 			)
 		)
 		var played: Array = profile.data.contadores.get("classes_jogadas", [])
@@ -31,7 +33,7 @@ static func apply(meta: MetaProgress, summary: Dictionary) -> Dictionary:
 		if not played.has(class_id):
 			played.append(class_id)
 		profile.data.contadores["classes_jogadas"] = played
-		profile.set_max_counter("maestria", profile.mastery_level(class_id))
+		_set_max(profile, "maestria", profile.mastery_level(class_id))
 	var kinds: Dictionary = summary.get("kills_by_kind", {})
 	for enemy_id: String in kinds:
 		profile.record_enemy(enemy_id, int(kinds[enemy_id]))
@@ -44,7 +46,7 @@ static func apply(meta: MetaProgress, summary: Dictionary) -> Dictionary:
 		profile.add_counter("vitoria_bioma_" + String(summary.get("biome", "planicie")))
 		if String(summary.get("difficulty", "")) == "lenda":
 			profile.add_counter("vitorias_lenda")
-		profile.set_max_counter("vitoria_maldicoes", summary.get("curses", []).size())
+		_set_max(profile, "vitoria_maldicoes", summary.get("curses", []).size())
 	profile.refresh_biome_unlocks()
 	for item: Dictionary in summary.get("items", []):
 		if profile.add_item(item):
@@ -53,6 +55,15 @@ static func apply(meta: MetaProgress, summary: Dictionary) -> Dictionary:
 				profile.add_counter("equip_lendario")
 	report.achievements = check_achievements(meta)
 	return report
+
+
+## Maestria ganha numa partida: 1 a cada 10 s, 1 a cada 50 abates e 30 por vitória.
+static func mastery_reward(seconds: float, kills: int, won: bool) -> int:
+	return int(seconds / 10.0) + int(kills / 50.0) + (30 if won else 0)
+
+
+static func _set_max(profile: PlayerProfile, key: String, value: int) -> void:
+	profile.data.contadores[key] = maxi(profile.counter(key), value)
 
 
 static func mission_done(mission: Dictionary, s: Dictionary) -> bool:
@@ -99,7 +110,7 @@ static func progress_of(meta: MetaProgress, kind: String) -> int:
 			var played: Variant = profile.data.contadores.get("classes_jogadas", [])
 			return played.size() if played is Array else 0
 		"bestiario":
-			return profile.bestiary_count()
+			return profile.data.bestiario.size()
 		"reliquias_vistas":
 			return profile.data.reliquias_vistas.size()
 		"equipamentos":
@@ -112,7 +123,9 @@ static func progress_of(meta: MetaProgress, kind: String) -> int:
 ## Libera as conquistas alcançadas (10 Ecos cada, uma vez). Devolve os ids novos.
 static func check_achievements(meta: MetaProgress) -> Array[String]:
 	var fresh: Array[String] = []
-	var reward := int(ContentDB.table("recompensa_conquista") if ContentDB.table("recompensa_conquista") else 10)
+	var reward := int(
+		ContentDB.table("recompensa_conquista") if ContentDB.table("recompensa_conquista") else 10
+	)
 	for a: Dictionary in ContentDB.list("conquistas"):
 		if meta.profile.is_unlocked("conquistas", String(a.id)):
 			continue

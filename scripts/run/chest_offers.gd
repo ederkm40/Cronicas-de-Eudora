@@ -121,23 +121,23 @@ func apply(id: StringName, p_player: Player, bolt: AutoWeapon) -> bool:
 	var o := option(id)
 	if o.is_empty():
 		return super(id, p_player, bolt)
+	var value: Variant = o.valor
 	match String(o.tipo):
 		"reliquia":
-			return loadout.add_relic(String(o.valor))
+			return loadout.add_relic(String(value))
 		"arma":
-			return arsenal.advance(StringName(o.valor))
+			return arsenal.advance(StringName(value))
 		"passiva":
-			return upgrades.apply(StringName(o.valor), p_player, bolt)
+			return upgrades.apply(StringName(value), p_player, bolt)
 		"cura":
-			p_player.heal(float(o.valor))
-			return true
+			p_player.heal(float(value))
 		"ecos":
-			ecos_found += int(o.valor)
-			return true
+			ecos_found += int(value)
 		"equipamento":
-			items_found.append(o.valor)
-			return true
-	return false
+			items_found.append(value)
+		_:
+			return false
+	return true
 
 
 func tag_of(id: StringName) -> String:
@@ -152,7 +152,11 @@ func tag_of(id: StringName) -> String:
 			var weapon_id := StringName(o.valor)
 			return head + (" · ARMA Nv. %d" % (arsenal.level(weapon_id) + 1))
 		"equipamento":
-			return head + " · EQUIPAMENTO " + String(Equipment.rarity(o.valor.raridade).nome).to_upper()
+			return (
+				head
+				+ " · EQUIPAMENTO "
+				+ String(Equipment.rarity(o.valor.raridade).nome).to_upper()
+			)
 		"passiva":
 			return head + " · PASSIVA"
 	return head
@@ -160,42 +164,35 @@ func tag_of(id: StringName) -> String:
 
 func name_of(id: StringName) -> String:
 	var o := option(id)
-	if o.is_empty():
-		return super(id)
-	match String(o.tipo):
-		"reliquia":
-			return String(ContentDB.entry("reliquias", String(o.valor)).nome)
-		"arma":
-			return WeaponCatalog.definition(StringName(o.valor)).name
-		"passiva":
-			return Upgrades.definition(StringName(o.valor)).name
-		"equipamento":
-			return String(o.valor.nome)
-		"cura":
-			return "Poção do Eco"
-		"ecos":
-			return "Bolsa de Ecos"
-	return ""
+	return super(id) if o.is_empty() else String(_texts(o)[0])
 
 
 func description_of(id: StringName) -> String:
 	var o := option(id)
-	if o.is_empty():
-		return super(id)
+	return super(id) if o.is_empty() else String(_texts(o)[1])
+
+
+## [nome, descrição] de uma opção do baú.
+func _texts(o: Dictionary) -> Array:
+	var value: Variant = o.valor
+	var texts := ["", ""]
 	match String(o.tipo):
 		"reliquia":
-			return String(ContentDB.entry("reliquias", String(o.valor)).descricao)
+			var relic := ContentDB.entry("reliquias", String(value))
+			texts = [relic.nome, relic.descricao]
 		"arma":
-			return WeaponCatalog.definition(StringName(o.valor)).description
+			var weapon := WeaponCatalog.definition(StringName(value))
+			texts = [weapon.name, weapon.description]
 		"passiva":
-			return Upgrades.definition(StringName(o.valor)).description
+			var passive := Upgrades.definition(StringName(value))
+			texts = [passive.name, passive.description]
 		"equipamento":
-			return "Fica no seu inventário depois da partida."
+			texts = [value.nome, "Fica no seu inventário depois da partida."]
 		"cura":
-			return "Recupera %d de vida." % int(o.valor)
+			texts = ["Poção do Eco", "Recupera %d de vida." % int(value)]
 		"ecos":
-			return "+%d Ecos no fim da partida." % int(o.valor)
-	return ""
+			texts = ["Bolsa de Ecos", "+%d Ecos no fim da partida." % int(value)]
+	return texts
 
 
 func detail_of(id: StringName) -> String:
@@ -204,7 +201,9 @@ func detail_of(id: StringName) -> String:
 		return super(id)
 	match String(o.tipo):
 		"arma":
-			return WeaponCatalog.describe_change(StringName(o.valor), arsenal.level(StringName(o.valor)))
+			return WeaponCatalog.describe_change(
+				StringName(o.valor), arsenal.level(StringName(o.valor))
+			)
 		"passiva":
 			return upgrades.describe_next(StringName(o.valor))
 		"equipamento":

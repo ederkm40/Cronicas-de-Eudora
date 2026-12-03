@@ -142,7 +142,9 @@ func passive_affinity(id: StringName) -> float:
 
 
 func can_add_relic(id: String) -> bool:
-	return relics.size() < relic_slots and not relics.has(id) and ContentDB.has_entry("reliquias", id)
+	return (
+		relics.size() < relic_slots and not relics.has(id) and ContentDB.has_entry("reliquias", id)
+	)
 
 
 func add_relic(id: String) -> bool:
@@ -157,7 +159,7 @@ func add_relic(id: String) -> bool:
 	sheet.set_source("reliquias", totals)
 	_rebuild_effects()
 	if profile:
-		profile.see_relic(id)
+		profile.unlock("reliquias_vistas", id)
 	relic_added.emit(id)
 	return true
 
@@ -271,7 +273,9 @@ func _burst(e: Dictionary, where: Vector3) -> void:
 	if enemies == null:
 		return
 	var element := maxi(ContentDB.element_index(String(e.get("elemento", "fisico"))), 0)
-	var amount := float(e.get("dano", 10.0)) * sheet.damage_multiplier(ContentDB.element_id(element))
+	var amount := (
+		float(e.get("dano", 10.0)) * sheet.damage_multiplier(ContentDB.element_id(element))
+	)
 	if progression:
 		amount *= 1.0 + 0.08 * (progression.level - 1)
 	var radius := float(e.get("raio", 2.0)) * (1.0 + sheet.value("area"))
