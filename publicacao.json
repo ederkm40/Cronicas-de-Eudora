@@ -12,8 +12,8 @@
     },
     "21": {
       "branch": "claude/bold-clarke-aixtws",
-      "commit": "0923179074791a0939c4b0d8e4445039ea514622",
-      "publicado_em": "2026-12-03T23:22:38Z",
+      "commit": "f44aa37a298840167a17292612bd6716139bfcc7",
+      "publicado_em": "2026-12-03T23:33:25Z",
       "titulo": "0.6-alpha: identidade das classes, combate avançado e progressão de builds"
     }
   }
