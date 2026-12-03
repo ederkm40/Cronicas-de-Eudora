@@ -23,3 +23,5 @@ Na partida sem classe, permanece a configuração original. O **Raio arcano** é
 | **Vendaval de lâminas** | Lâmina orbital 5 e Passos ligeiros 2 | Adiciona lâminas e altera sua órbita. |
 
 As evoluções e as mecânicas novas seguem `PROPOSTO_NAO_APROVADO` no eixo de design até decisão do proprietário. O conteúdo está publicado e testado automaticamente, mas o equilíbrio permanece provisório.
+
+{{artigos}}

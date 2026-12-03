@@ -11,3 +11,5 @@ A expansão 0.5-alpha inclui um catálogo de **30 inimigos de dados**, distribu�
 A versão também preserva os inimigos introduzidos anteriormente, como Errante, Espreitador, Couraçado, Lançador, Volátil, Tecelão e Semeador, além dos modificadores de elite Veloz, Blindado e Gerador.
 
 O catálogo da expansão está publicado e coberto por testes automáticos. Os valores de equilíbrio são provisórios e as mecânicas novas continuam `PROPOSTO_NAO_APROVADO` no eixo de design até decisão do proprietário.
+
+{{artigos}}

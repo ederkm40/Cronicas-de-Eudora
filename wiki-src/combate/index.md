@@ -18,3 +18,5 @@ A expansão 0.5-alpha reúne sistemas de build, dano elemental, defesa e saque:
 Cada classe pode combinar armas e elementos; afinidades afetam as ofertas, não criam bloqueios de equipamento. As partidas sem classe preservam o combate original.
 
 Os sistemas da expansão estão publicados e cobertos por testes automáticos. Isso não representa aprovação final de design: as novas mecânicas continuam `PROPOSTO_NAO_APROVADO` até decisão do proprietário. O equilíbrio ainda é provisório.
+
+{{artigos}}

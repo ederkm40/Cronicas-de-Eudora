@@ -11,3 +11,5 @@ No menu **Personagens**, escolha uma classe. Cada classe tem três subclasses; a
 - [[personagens/personagens-da-expansao|Personagens da expansão]]: catálogo dos 13 personagens.
 
 O catálogo está disponível na versão oficial 0.5-alpha e tem cobertura de testes automáticos. **Publicado não significa aprovado em design**: as novas mecânicas seguem `PROPOSTO_NAO_APROVADO` até decisão do proprietário, e o equilíbrio continua provisório.
+
+{{artigos}}
