@@ -267,6 +267,11 @@ func _move(delta: float) -> void:
 	# ocupa o lugar dele, e esse já foi processado neste quadro.
 	var i := count - 1
 	while i >= 0:
+		if i >= count:
+			# Uma morte (queimadura, explosão ao abater, reação) pode levar vários de uma vez:
+			# a lista encolheu mais de um, então volta para o último que ainda existe.
+			i = count - 1
+			continue
 		var kind := _kind[i]
 		if _flash[i] > 0.0:
 			_flash[i] -= delta

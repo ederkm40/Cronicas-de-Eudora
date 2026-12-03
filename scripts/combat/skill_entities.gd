@@ -267,6 +267,8 @@ func _orbits(delta: float) -> void:
 		)
 		for point in orbit_positions(w):
 			for i in enemies.indices_in_radius(point, 0.55):
+				if i >= enemies.count:
+					continue  # um golpe pode matar vários: a lista pode ter encolhido
 				var key := "%s:%d" % [w.id, enemies.id_of(i)]
 				if _orbit_cooldown.has(key):
 					continue
@@ -286,10 +288,12 @@ func _tick_zones(delta: float) -> void:
 		elif z.tick <= 0.0:
 			z.tick = ZONE_TICK
 			for i in runtime.enemies.indices_in_radius(z.pos, float(w.s.raio)):
-				runtime.strike(i, w, ZONE_TICK * 2.0)
-				if w.element_id == "vento":
+				if i >= runtime.enemies.count:
+					continue  # um golpe pode matar vários: a lista pode ter encolhido
+				if w.element_id == "vento":  # puxa antes do golpe: depois ele pode ter morrido
 					var pull: Vector3 = z.pos - runtime.enemies.position_of(i)
 					runtime.enemies.apply_effects(i, 0.0, 0.0, 0.0, pull.normalized() * 1.5)
+				runtime.strike(i, w, ZONE_TICK * 2.0)
 		k -= 1
 
 

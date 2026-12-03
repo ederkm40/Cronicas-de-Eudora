@@ -61,6 +61,8 @@ func build(p_game: Node, ui: CanvasLayer) -> void:
 		game.offers.data_pool = true
 	game.offers.loadout = loadout
 	_build_chests(ui)
+	# Sem classe, a partida é a original: nenhum baú (nem do tempo, nem da fenda, nem do chefe).
+	chests.enabled = loadout.has_class()
 	_apply_biome()
 	_apply_modifiers()
 	_apply_cosmetic(profile)
@@ -102,7 +104,10 @@ func _apply_biome() -> void:
 	obstacles = WorldObstacles.new()
 	obstacles.name = "Obstaculos"
 	obstacles.player = game.player
-	obstacles.setup(biome, randi())
+	# Sem classe, na Planície, a arena é a original: sem obstáculos, perigos nem altares, e
+	# sem gastar o gerador aleatório global (isso mudaria hordas e ofertas da partida).
+	if not is_original_arena():
+		obstacles.setup(biome, randi())
 	game.add_child(obstacles)
 	obstacles.altar_used.connect(
 		func(_p: Vector3) -> void: game.hud.show_banner("Altar: +30% de vida", 2.0)
@@ -129,8 +134,16 @@ func _apply_biome() -> void:
 		boss.attack_order = order
 
 
-## Cores do chão do bioma (o main chama depois de criar o chão).
+## Partida sem classe na Planície: o jogo original, sem nada da expansão no mundo.
+func is_original_arena() -> bool:
+	return not loadout.has_class() and String(biome.get("id", "")) == "planicie"
+
+
+## Cores do chão do bioma (o main chama depois de criar o chão). Na arena original, o chão
+## continua o de sempre.
 func paint_ground(ground: MeshInstance3D) -> void:
+	if is_original_arena():
+		return
 	var colors: Array = biome.get("chao", [])
 	if ground == null or colors.size() < 2 or not (ground.material_override is ShaderMaterial):
 		return
@@ -186,10 +199,14 @@ func on_enemy_killed(where: Vector3, kind: int) -> void:
 
 
 func on_rift_completed(where: Vector3) -> void:
+	if not loadout.has_class():
+		return
 	chests.spawn(where + Vector3(1.5, 0, 0), chest_offers.roll_rarity(2), "evento")
 
 
 func on_boss_died(where: Vector3) -> void:
+	if not loadout.has_class():
+		return
 	chests.spawn(where, "lendario", "chefe")
 	chest_offers.items_found.append(Equipment.roll_item(chest_offers.rng, chest_offers.luck, 2))
 
@@ -210,6 +227,11 @@ func _process(_delta: float) -> void:
 	game.joystick.set_enabled(false)
 	chest_panel.open(game.progression.level, ids, chest_offers)
 	game.sounds.play(&"evolucao")
+
+
+## Baús já tocados que ainda esperam a vez de abrir (o level-up vem antes).
+func pending_chests() -> int:
+	return _pending_chests.size()
 
 
 func _on_chest_chosen(id: StringName) -> void:

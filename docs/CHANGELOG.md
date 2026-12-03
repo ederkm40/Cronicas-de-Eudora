@@ -8,6 +8,19 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 
 ---
 
+## 0.5-alpha — Correção pós-merge (em revisão, não publicada)
+
+**Data:** 03/12/2026 · **Branch:** `claude/bold-clarke-aixtws` · **Situação:** o PR #15 foi integrado no `main` (`b660865`), mas o CI do `main` falhou no smoke test e **não publicou**: o site oficial continua no `7954a67`. Esta correção vai num Pull Request novo. *Entrada técnica do Claude Code.*
+
+| Categoria | Descrição | Efeito no jogo | Arquivos / sistemas | Testes |
+|---|---|---|---|---|
+| Correção | Partida sem classe tinha baús, obstáculos e chão de bioma, e um sorteio a mais | Sem classe, a partida volta a ser a original (equilíbrio idêntico ao `7954a67`) | `scripts/run/run_expansion.gd` | `test_partida_sem_classe_nao_tem_baus`; `balance_simulation` |
+| Correção | Mortes em cadeia (explosões, reações) faziam laços lerem inimigos fora da lista | Sem erros "Out of bounds" com muitas mortes no mesmo quadro | `enemy_manager.gd`, `skill_runtime.gd`, `skill_entities.gd`, `elemental_combat.gd` | `test_mortes_em_cadeia_nao_quebram_os_lacos`, `test_morte_por_estado_em_cadeia_no_movimento` |
+| Testes | Smoke test resolve todas as escolhas pendentes depois dos 60 s e confere que a partida retomou | Falha do CI do `main` corrigida pela causa | `tests/smoke_test.gd` | 10/10 sem classe; 60/60 com as 12 classes × 5 biomas |
+| Documentação | Wiki: baús só com classe; arena original na Planície sem classe; "não publicado no site oficial" | — | `tools/catalogo/`, `wiki-src/` | `--verificar` |
+
+Testes: 171 testes, 5.435 verificações, 0 falhas.
+
 ## 0.5-alpha — Expansão integrada (em revisão, não publicada)
 
 **Data:** 03/12/2026 · **Branch:** `claude/bold-clarke-aixtws` · **Situação:** Pull Request em revisão; nada abaixo está na versão oficial. *Entrada técnica do Claude Code; o ChatGPT pode reescrever editorialmente.*
@@ -25,7 +38,7 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 | Correção | Paladino começava sem dano; baú e level-up podiam abrir juntos; Estilhaço não disparava | — | `data/classes.json`, `main.gd`, `run_expansion.gd`, `elemental_combat.gd` | testes novos |
 | Infraestrutura | Save versão 2 com perfil, migração e proteção contra versões futuras | Dados dos jogadores preservados | `meta_progress.gd`, `player_profile.gd`; decisão 0017 | migração v1→v2 |
 | Documentação | Wiki e catálogo técnico gerados dos dados, conferidos no CI | 45 páginas novas na Wiki (TESTADO) | `tools/catalogo/` | `--verificar` no CI |
-| Testes | 168 testes, 5.391 verificações (eram 86); smoke e simulação longa com classe | — | `tests/` | — |
+| Testes | 168 testes, 5.391 verificações (eram 86); smoke e simulação longa com classe (171 e 5.435 depois da correção pós-merge) | — | `tests/` | — |
 
 Relatório técnico: `docs/versoes/0.5-alpha-expansao/RELATORIO.md`.
 

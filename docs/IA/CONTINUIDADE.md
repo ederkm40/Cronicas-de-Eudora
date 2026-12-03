@@ -2,14 +2,16 @@
 
 ## Último estado validado
 
-- **`main`:** `7954a67`: 0.4-alpha, manutenção pós-0.4 e menu inicial (PR #14). Jogo e Wiki oficiais publicados a partir dele.
-- **Em revisão:** branch `claude/bold-clarke-aixtws`: 0.5-alpha, **expansão integrada** (decisões 0015–0017; relatório em `docs/versoes/0.5-alpha-expansao/`). Não fazer merge: o proprietário aprova.
+- **`main`:** `b660865`: 0.5-alpha, expansão integrada (PR #15, decisões 0015–0017; relatório em `docs/versoes/0.5-alpha-expansao/`). **O CI desse commit falhou no smoke test e não publicou.** O site oficial continua no `7954a67` (0.4-alpha, manutenção pós-0.4 e menu inicial, PR #14).
+- **Em revisão:** PR #16, branch `claude/bold-clarke-aixtws`: correção pós-merge (smoke test que resolve todas as escolhas no fim, partida sem classe sem baús e com a arena original, laços seguros com mortes em cadeia). Quando for integrado e o CI do `main` passar, a 0.5-alpha é publicada. Não fazer merge: o proprietário aprova.
 - **O plano antigo das Partes 2 a 4 do menu** (personagens, missões, loja ampliada) foi absorvido pela expansão: classes e personagens, missões, biomas, dificuldades, maldições, equipamento, cosméticos e coleção já estão no menu.
 - **Conteúdo novo vai em `data/*.json`.** Depois de mudar dados, rode `python3 tools/catalogo/gerar_catalogos.py` (o CI confere com `--verificar`) e os testes. Um comportamento novo de arma ou de inimigo precisa de código e teste.
-- **Partida sem classe = jogo original.** Não quebre isso: as simulações de equilíbrio e muitos testes antigos dependem disso.
+- **Partida sem classe = jogo original.** Não quebre isso: as simulações de equilíbrio e muitos testes antigos dependem disso. Sem classe não há baús e a Planície usa a arena original (`RunExpansion.is_original_arena()`). Para conferir, rode `balance_simulation.gd` nos três modos no `main` antigo e na branch, lado a lado: comparar com uma rodada da própria branch não prova nada (erro cometido no PR #15).
+- **Laços sobre inimigos:** uma morte pode matar outros no mesmo quadro (explosões, reações), e `_remove` troca índices. Confira `i < enemies.count` antes de cada acesso num laço que guardou índices.
+- **Smoke test:** o roteiro termina resolvendo todas as escolhas (level-up e baú) e confere que a partida voltou a correr. Um sistema novo que abra painel ou pause a partida precisa entrar em `_choices_pending()`.
 - **Mecânicas da 0.4 e todo o conteúdo da expansão:** design `PROPOSTO_NAO_APROVADO` até o proprietário dizer o que fica.
 - **Proteção da `main`:** checks `Testar e exportar` e `Publicar`. Mantenha esses nomes de job.
-- **Branch da sessão:** a `claude/bold-clarke-aixtws` foi reaproveitada depois do merge do PR #14 (squash). Os commits antigos foram unidos por merge (`b7de00f`), sem mudar arquivos, porque o `push --force` é bloqueado.
+- **Branch da sessão:** a `claude/bold-clarke-aixtws` foi reaproveitada depois dos merges dos PRs #14 e #15 (squash). O `main` foi unido por merge (`b7de00f`, `b1f3682`), sem mudar arquivos, porque o `push --force` é bloqueado.
 
 ## Onde procurar antes de criar algo
 

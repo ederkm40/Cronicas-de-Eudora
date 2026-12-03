@@ -204,8 +204,8 @@ def cabecalho(titulo: str, resumo: str, ordem: int, estado: str = ESTADO_WIKI) -
 
 NOTA_ESTADO = (
     "Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). "
-    "Ainda **não está na versão oficial**: aparece nas prévias de Pull Request até o proprietário "
-    "aprovar o merge. Valores de equilíbrio são provisórios.\n\n"
+    "Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. "
+    "Valores de equilíbrio são provisórios.\n\n"
 )
 
 
@@ -530,7 +530,8 @@ def paginas_itens(c: Contexto) -> dict[str, str]:
     t = cabecalho("Baús", "Baús de quatro raridades que oferecem relíquias, armas, equipamentos e mais.", 10)
     t += NOTA_ESTADO
     t += (
-        "Nas partidas com classe, um baú aparece no chão a cada 75 s (maldição Escassez aumenta o "
+        "Baús só existem nas **partidas com classe** (sem classe, a partida é a original). Um baú "
+        "aparece no chão a cada 75 s, o primeiro aos 40 s (maldição Escassez aumenta o "
         "intervalo); 12% deles são **secretos** (longe e lendários). Completar uma Fenda do Eco deixa "
         "um baú raro ou melhor; o chefe deixa um baú **lendário** e um equipamento. O baú abre ao encostar "
         "e pausa a partida com até 3 opções: relíquia, arma, equipamento persistente, passiva, cura ou Ecos.\n\n"
@@ -643,7 +644,9 @@ def paginas_mundo(c: Contexto) -> dict[str, str]:
     t += tabela(["Bioma", "Inimigos próprios", "Perigo", "Obstáculo", "Chefe", "Desbloqueio"], linhas)
     t += (
         "\n## Obstáculos, perigos e altares\n\n"
-        "O mundo é dividido em blocos de 16 m gerados com semente ao redor do jogador. Nada nasce a "
+        "Na **Planície sem classe**, a arena é a original: sem obstáculos, perigos nem altares, e com o "
+        "chão de sempre. Nos outros casos, o mundo é dividido em blocos de 16 m gerados com semente "
+        "ao redor do jogador. Nada nasce a "
         "menos de 4 m do ponto de partida.\n\n"
         "- **Obstáculo**: bloqueia e empurra o jogador.\n"
         "- **Perigo**: lama e gelo deixam o jogador 30% mais lento; fogo e sombra causam 5 de dano por segundo.\n"

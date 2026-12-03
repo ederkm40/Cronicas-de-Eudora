@@ -6,4 +6,4 @@ Por enquanto existe um único personagem jogável, ainda sem nome nem classe. Cl
 
 {{artigos}}
 
-**Expansão 0.5-alpha (em prévia, {TESTADO}):** 12 [[personagens/classes|classes]] com 3 subclasses cada e 13 [[personagens/personagens-da-expansao|personagens]]. Ainda não estão na versão oficial.
+**Expansão 0.5-alpha (em prévia, {TESTADO}):** 12 [[personagens/classes|classes]] com 3 subclasses cada e 13 [[personagens/personagens-da-expansao|personagens]]. Ainda não publicados no site oficial.

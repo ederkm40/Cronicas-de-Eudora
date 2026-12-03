@@ -7,13 +7,18 @@ extends SceneTree
 ## -> esquiva (Espaço) -> anda em círculos coletando orbes -> escolhe a primeira oferta
 ## sempre que sobe de nível (pode ser arma nova)
 ## -> aos 20 s força um elite e uma Fenda do Eco -> aos 40 s pausa com Esc e retoma
-## -> confere o ciclo inteiro no final.
+## -> aos 59,8 s força um level-up (e, com classe, um baú) para que o fim sempre caia com
+## escolhas abertas -> ao chegar aos 60 s, para de andar e resolve tudo o que estiver pendente:
+## espera os cartões destravarem (0,35 s), escolhe até não sobrar level-up nem baú, confere
+## que nenhum painel ficou aberto e que a partida voltou a correr -> confere o ciclo inteiro.
 ##
 ## Expansão: com `-- --classe=mago --bioma=brejo` (bioma opcional) o roteiro escolhe a classe
 ## no menu, joga com as armas de dados e, aos 30 s, abre um baú forçado e escolhe a primeira
 ## opção. Confere dano das armas de dados, baú aberto e o relatório de fim (missão, maestria).
 
 const SIMULATED_SECONDS := 60.0
+const SETTLE_LIMIT := 15.0  ## Segundos reais, depois dos 60 s, para resolver as escolhas.
+const RESUME_FRAMES := 10  ## Quadros sem pausa para confirmar que a partida voltou a correr.
 
 var _main: Node
 var _menu: Node
@@ -24,6 +29,8 @@ var _touched := false
 var _moved_with_joystick := false
 var _key_start := Vector3.ZERO
 var _key_phase := 0
+var _key_play := 0.0  ## Tempo com a tecla D apertada e a partida correndo (sem pausas).
+var _key_paused_frames := 0  ## Quadros pausados (level-up) com a tecla D apertada.
 var _choices_made := 0
 var _paused_frames := 0
 var _dodge_phase := 0
@@ -33,6 +40,12 @@ var _failures: Array[String] = []
 var _class_id := ""
 var _biome_id := ""
 var _chest_phase := 0
+var _final_forced := false  ## Level-up (e baú) forçados perto do fim.
+var _opened_before_final := 0  ## Baús abertos antes do baú forçado do fim.
+var _settle_time := 0.0
+var _resume_elapsed := -1.0
+var _resume_frames := 0
+var _resumed := false
 
 
 func _initialize() -> void:
@@ -105,11 +118,23 @@ func _process(delta: float) -> bool:
 		_key_phase = 1
 		_key_start = player.global_position
 		_send_key(KEY_D, true)
-	elif _key_phase == 1 and _time > 2.0:
+	elif _key_phase == 1:
+		if paused:
+			_key_paused_frames += 1
+		else:
+			_key_play += delta
+	# Meio segundo de partida correndo: uma pausa de level-up no meio não encurta o teste.
+	if _key_phase == 1 and _key_play >= 0.5:
 		_key_phase = 2
 		_send_key(KEY_D, false)
-		var moved := player.global_position.distance_to(_key_start)
-		_check(moved > 1.5, "a tecla D deveria mover o jogador (moveu %.2f m)" % moved)
+		var offset := player.global_position - _key_start
+		_check(
+			offset.length() > 1.5,
+			(
+				"a tecla D deveria mover o jogador (moveu %.2f m: %s; quadros pausados no meio: %d)"
+				% [offset.length(), offset, _key_paused_frames]
+			)
+		)
 
 	# Esquiva pelo teclado.
 	if _dodge_phase == 0 and _key_phase == 2 and _time > 2.5 and not paused:
@@ -152,10 +177,61 @@ func _process(delta: float) -> bool:
 			chest_panel.choose(0)
 			_chest_phase = 2
 
-	if _time >= SIMULATED_SECONDS or not player.alive:
+	if not player.alive:
 		_report()
 		return true
+	if not _final_forced and _time >= SIMULATED_SECONDS - 0.2:
+		_force_final_choices()
+	if _time >= SIMULATED_SECONDS:
+		return _settle(delta)
 	return false
+
+
+## Perto do fim, força um level-up (e, com classe, um baú no jogador): o encerramento precisa
+## lidar com escolhas abertas, e não só quando o acaso as deixa para o último segundo.
+func _force_final_choices() -> void:
+	_final_forced = true
+	var progression: Progression = _main.progression
+	progression.add_xp(progression.xp_to_next() - progression.xp)
+	if _class_id != "":
+		_opened_before_final = _main.expansion.chest_offers.opened
+		_main.expansion.chests.spawn(_main.player.global_position, "comum", "teste")
+
+
+## Depois do tempo mínimo: para de andar e só encerra quando não houver level-up nem baú
+## pendente, nenhum painel aberto, a partida sem pausa e o tempo de jogo voltando a correr.
+func _settle(delta: float) -> bool:
+	_settle_time += delta
+	_main.player.scripted_input = Vector2.ZERO
+	if _settle_time > SETTLE_LIMIT:
+		_check(false, "as escolhas pendentes deveriam se resolver em %.0f s" % SETTLE_LIMIT)
+		_report()
+		return true
+	if _choices_pending():
+		_resume_elapsed = -1.0
+		return false
+	if _resume_elapsed < 0.0:
+		_resume_elapsed = _main.elapsed()
+		_resume_frames = 0
+		return false
+	_resume_frames += 1
+	if _resume_frames < RESUME_FRAMES:
+		return false
+	_resumed = _main.elapsed() > _resume_elapsed
+	_report()
+	return true
+
+
+## Ainda há algo a resolver: pausa, painel aberto, level-up pendente ou baú esperando.
+func _choices_pending() -> bool:
+	if paused or _main.level_up_panel.is_open() or _main.progression.pending_level_ups > 0:
+		return true
+	var expansion: RunExpansion = _main.expansion
+	if expansion.chest_panel.is_open() or expansion.pending_chests() > 0:
+		return true
+	# Com classe, o baú forçado no jogador precisa ter sido aberto (outros baús do mundo podem
+	# estar longe, e o jogador parado não os alcança: isso não é escolha pendente).
+	return _class_id != "" and expansion.chest_offers.opened <= _opened_before_final
 
 
 func _report() -> void:
@@ -163,6 +239,13 @@ func _report() -> void:
 	var enemies: EnemyManager = _main.enemies
 	print("Tempo simulado: %.1f s" % _time)
 	print("Vida do jogador: %.1f / %.1f (vivo: %s)" % [player.hp, player.max_hp, player.alive])
+	if not player.alive:
+		print(
+			(
+				"O jogador morreu aos %.1f s: as verificações das fases seguintes não chegaram a rodar"
+				% _time
+			)
+		)
 	print("Inimigos ativos: %d" % enemies.count)
 	print("Abates: %d" % _main._kills)
 	var progression: Progression = _main.progression
@@ -208,6 +291,19 @@ func _report() -> void:
 	_check(played > 0, "os sons deveriam tocar")
 	_check(_main.feel.pops > 0, "os abates deveriam ter estouro no chão")
 	_check(not paused or not player.alive, "a partida não deveria terminar presa na pausa")
+	if player.alive:
+		print(
+			(
+				"Encerramento: %.2f s para resolver as escolhas finais · level-ups pendentes: %d"
+				% [_settle_time, progression.pending_level_ups]
+			)
+		)
+		_check(_final_forced, "o level-up final forçado deveria ter acontecido")
+		_check(progression.pending_level_ups == 0, "nenhum level-up deveria ficar pendente")
+		_check(not _main.level_up_panel.is_open(), "o painel de level-up deveria estar fechado")
+		_check(not _main.expansion.chest_panel.is_open(), "o painel do baú deveria estar fechado")
+		_check(_main.expansion.pending_chests() == 0, "nenhum baú deveria ficar esperando")
+		_check(_resumed, "a partida deveria voltar a correr depois das escolhas")
 	if _class_id != "":
 		_report_expansion()
 	if _failures.is_empty():

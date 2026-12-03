@@ -16,4 +16,4 @@ Na versão 0.4-alpha, o jogador pode montar builds com evoluções de armas e me
 
 {{artigos}}
 
-**Expansão 0.5-alpha (em prévia, {TESTADO}):** [[combate/elementos|elementos e estados]], [[combate/reacoes|reações elementais]] e [[combate/defesa|defesa do jogador]]. Ainda não estão na versão oficial.
+**Expansão 0.5-alpha (em prévia, {TESTADO}):** [[combate/elementos|elementos e estados]], [[combate/reacoes|reações elementais]] e [[combate/defesa|defesa do jogador]]. Ainda não publicados no site oficial.

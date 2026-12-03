@@ -218,7 +218,7 @@ func _slash(w: Dictionary) -> bool:
 		if effects:
 			effects.warn_strip(origin, dir, reach, reach * 0.9, 0.12, element_color(w, 0.45))
 	for i in enemies.indices_in_radius(origin, reach):
-		if marked.has(enemies.id_of(i)):
+		if i < enemies.count and marked.has(enemies.id_of(i)):  # lista pode ter encolhido
 			strike(i, w)
 	return true
 
@@ -247,7 +247,7 @@ func _beam(w: Dictionary) -> bool:
 		if effects:
 			effects.warn_strip(origin, dir, reach, width, 0.15, element_color(w, 0.7))
 	for i in enemies.indices_in_radius(origin, reach + width):
-		if marked.has(enemies.id_of(i)):
+		if i < enemies.count and marked.has(enemies.id_of(i)):  # lista pode ter encolhido
 			strike(i, w)
 	return true
 
@@ -302,6 +302,8 @@ func _barrier_tick(w: Dictionary) -> void:
 	var center := player.global_position
 	var radius := float(w.s.get("raio", 2.5))
 	for i in enemies.indices_in_radius(center, radius):
+		if i >= enemies.count:
+			continue  # um golpe pode matar vários: a lista pode ter encolhido
 		var away := enemies.position_of(i) - center
 		away.y = 0.0
 		enemies.apply_effects(i, 0.0, 0.0, 0.0, away.normalized() * float(w.s.get("empurrao", 6)))

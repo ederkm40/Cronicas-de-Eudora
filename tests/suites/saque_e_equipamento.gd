@@ -13,6 +13,7 @@ const TESTS := [
 	"test_equipamento_entra_na_ficha_da_partida",
 	"test_chefe_deixa_bau_lendario_e_item",
 	"test_bau_e_level_up_juntos_um_de_cada_vez",
+	"test_partida_sem_classe_nao_tem_baus",
 ]
 
 
@@ -201,3 +202,30 @@ func test_bau_e_level_up_juntos_um_de_cada_vez() -> void:
 	chest_panel.choose(0)
 	await _frames(2)
 	_check(not game.get_tree().paused, "a partida continua depois dos dois")
+
+
+## Sem classe, a partida é a original: nenhum baú do tempo, da Fenda do Eco ou do chefe, e
+## (na Planície) nenhum obstáculo. As simulações de equilíbrio dão o mesmo resultado do main
+## de antes da expansão (relatório da correção).
+## (O CI do main falhou porque um baú abria na partida sem classe e ninguém o escolhia.)
+func test_partida_sem_classe_nao_tem_baus() -> void:
+	await _new_game()
+	var expansion: RunExpansion = game.expansion
+	_check(not expansion.chests.enabled, "baús do tempo desligados")
+	await _frames(3)
+	expansion.on_rift_completed(game.player.global_position)
+	expansion.on_boss_died(game.player.global_position)
+	await _frames(3)
+	_check(expansion.chests.count() == 0, "fenda e chefe não deixam baú")
+	_check(expansion.pending_chests() == 0, "nenhum baú esperando")
+	_check(not expansion.chest_panel.is_open(), "painel do baú fechado")
+	_check(expansion.chest_offers.items_found.is_empty(), "o chefe não deixa equipamento")
+	_check(not game.get_tree().paused, "a partida não pausa")
+	_check(expansion.is_original_arena(), "sem classe na Planície: arena original")
+	await _frames(30)
+	_check(expansion.obstacles.obstacle_count() == 0, "arena original sem obstáculos")
+	await _new_class_game("mago")
+	_check(game.expansion.chests.enabled, "com classe, os baús continuam")
+	_check(not game.expansion.is_original_arena(), "com classe, o mundo da expansão")
+	await _frames(30)
+	_check(game.expansion.obstacles.obstacle_count() > 0, "com classe, a Planície tem obstáculos")

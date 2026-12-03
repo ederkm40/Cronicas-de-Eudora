@@ -1,9 +1,36 @@
 ---
 titulo: Testes
-resumo: Testes automatizados registrados nas versões 0.3-alpha e 0.4-alpha; validação humana ainda pendente.
+resumo: Testes automatizados registrados da 0.3-alpha à 0.5-alpha (em prévia); validação humana ainda pendente.
 ordem: 40
 ---
 O projeto utiliza testes automáticos no GitHub Actions antes de exportar o jogo e atualizar o site. Os resultados abaixo são os registrados em cada entrega, não uma nova execução desta atualização editorial.
+
+## 0.5-alpha — expansão (PR #15) e correção pós-merge (PR #16)
+
+Estado: **TESTADO**, ainda não publicado no site oficial.
+
+- **Expansão (PR #15):** 168 testes, 5.391 verificações e 0 falhas. Smoke test sem classe e com Mago no Brejo. Simulação longa sem e com classe. Playwright no CI: QA 33 aprovados e 3 pulados; produção 11 aprovados e 1 pulado, nos três perfis.
+- **Falha depois do merge:** o CI do `main` reprovou no smoke test ("cada nível ganho deveria ter uma opção escolhida"; "a partida não deveria terminar presa na pausa").
+  - Causa: um baú abriu na partida sem classe, e o roteiro não o fechava.
+  - Consequência: a partida ficou pausada, com um level-up represado.
+  - Por isso, nada foi publicado.
+- **Correção (PR #16):** resultados locais registrados.
+
+| Verificação | Resultado registrado |
+|---|---|
+| Testes do Godot | 171 testes, 5.435 verificações, 0 falhas |
+| Smoke test sem classe | 10 de 10 aprovados |
+| Smoke test com as 12 classes × 5 biomas | 60 de 60 aprovados. Em 3 casos o jogador morreu depois dos 40 s, e o roteiro avisa isso. |
+| Simulação longa (300 s) | Aprovada sem classe, com Mago na Caldeira e com Necromante invulnerável no Santuário, sem erros |
+| Equilíbrio sem classe | Idêntico ao da versão publicada (`7954a67`) nos modos dps, partida e chefe |
+
+O smoke test agora termina **resolvendo todas as escolhas**:
+
+1. Respeita o intervalo de 0,35 s dos cartões e escolhe até não sobrar level-up nem baú.
+2. Confere que nenhum painel ficou aberto.
+3. Confere que a partida voltou a correr.
+
+No CI do PR #16, os mesmos testes passaram. O Playwright teve 33 aprovados e 3 pulados na build de QA e 11 aprovados e 1 pulado na de produção, nos três perfis.
 
 ## Manutenção pós-0.4-alpha — PR #12
 

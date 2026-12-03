@@ -2,6 +2,34 @@
 
 *Pacote de fatos técnicos da última entrega do Claude Code, para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md`. Não é um artigo: são dados. Os pacotes anteriores (0.4-alpha, manutenção pós-0.4, menu Parte 1) estão no histórico do git e nos relatórios em `docs/versoes/`.*
 
+## Atualização: correção pós-merge (PR #16)
+
+| | |
+|---|---|
+| **Situação** | o PR #15 foi integrado no `main` (`b660865`), mas o CI do `main` falhou no smoke test e **não publicou**. O site oficial continua no `7954a67`. **Nada da 0.5-alpha é PUBLICADO**; a Wiki continua com TESTADO |
+| **PR da correção** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/16 (prévia: `/previews/pr-16/`) |
+| **Relatório** | seção "Correção pós-merge" de `docs/versoes/0.5-alpha-expansao/RELATORIO.md` |
+
+Fatos para o changelog e a Wiki:
+
+- **Correção (jogabilidade):** sem classe, a partida voltou a ser a original. Antes, ela tinha baús, obstáculos e o chão do bioma. Agora, **baús só existem nas partidas com classe**, e **a Planície sem classe usa a arena original**. As simulações de equilíbrio sem classe são idênticas às do `7954a67`.
+- **Correção da documentação:** a frase "sem classe, mesmos números nas simulações de equilíbrio" estava errada no PR #15 (a comparação foi com a própria branch). Agora é verdadeira e foi conferida com o `main` antigo.
+- **Correção (estabilidade):** muitas mortes no mesmo quadro (explosões e reações em cadeia) causavam erros "Out of bounds". Foi corrigido em todos os laços de combate.
+- **Testes:**
+  - 171 testes, 5.435 verificações, 0 falhas.
+  - O smoke test resolve todas as escolhas pendentes no fim e confere que a partida retomou.
+  - Smoke com as 12 classes × 5 biomas: 60 de 60 OK.
+- **Páginas da Wiki já atualizadas pelo gerador:**
+  - `itens/baus` e `mapas/biomas`;
+  - a nota de estado de todas as páginas geradas ("ainda não publicado no site oficial").
+- **Páginas atualizadas à mão:**
+  - `desenvolvimento/testes`;
+  - `desenvolvimento/problemas-conhecidos`;
+  - `itens/index`.
+- **Limitações novas a citar:**
+  - Monge no Santuário mata pouco (2 a 4 abates em 60 s).
+  - Druida, Necromante e Engenheiro às vezes morrem antes de 1 min nos Picos e na Caldeira.
+
 ## Identificação
 
 | | |
@@ -39,7 +67,7 @@ O proprietário pediu a Wiki oficial com estados. Para não copiar mais de 1.000
   - baús de 4 raridades; 16 relíquias; equipamento persistente (5 raridades, 5 espaços, 26 afixos, 4 conjuntos, 11 únicos);
   - 30 inimigos novos; 5 chefes por bioma; 5 biomas com obstáculos, perigos e altares;
   - 3 dificuldades, 8 maldições, 12 missões, 30 conquistas, maestria, bestiário e 12 cosméticos.
-- **Sem classe, a partida é exatamente a original** (mesmos números nas simulações de equilíbrio).
+- **Sem classe, a partida é exatamente a original** (sem baús; arena original na Planície; mesmos números nas simulações de equilíbrio, conferidos na correção pós-merge).
 - **Interface:** o menu ganhou Equipamento e Coleção, numa grade 2×3. Personagens agora escolhe a classe; Missões escolhe missão, bioma, dificuldade e maldições. A tela de combate não ganhou elementos fixos; baú e subclasse usam os cartões do level-up.
 - **Save:** versão 2 com a seção "perfil". Quem já jogava mantém Ecos e melhorias. Arquivo de versão futura nunca é salvo.
 - **Correções:** o Paladino começava sem dano (arma inicial agora é o Raio de luz); baú e level-up não abrem mais juntos; a reação Estilhaço passou a funcionar.

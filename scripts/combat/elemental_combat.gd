@@ -137,7 +137,9 @@ func _area(r: Dictionary, where: Vector3, amount: float, source: StringName) -> 
 	var hit := amount * float(r.get("fracao", 1.0)) * reaction_power
 	var element := ContentDB.element_index(String(r.get("elemento_efeito", "fisico")))
 	var resist_kind := 0
-	for i in targets:  # em ordem decrescente: remover um não muda os índices seguintes
+	for i in targets:  # em ordem decrescente: remover um não muda os índices seguintes...
+		if i >= enemies.count:
+			continue  # ...mas uma morte pode disparar outras (ao abater) e encolher a lista
 		resist_kind = enemies.kind_of(i)
 		var element_id := ContentDB.element_id(element)
 		var dealt := hit * (1.0 - clampf(EnemyTypes.resistance(resist_kind, element_id), -1.0, 0.9))
@@ -161,8 +163,9 @@ func _flash(where: Vector3, radius: float, element_or_state: String) -> void:
 
 func _jump(where: Vector3, skip_id: int, amount: float, source: StringName) -> void:
 	for i in enemies.indices_in_radius(where, 4.0):
-		if enemies.id_of(i) != skip_id:
+		if i < enemies.count and enemies.id_of(i) != skip_id:
+			var at := enemies.position_of(i)  # antes do dano: depois ele pode ter sido removido
 			enemies.damage(i, amount, source)
 			if enemies.effects:
-				enemies.effects.burst(enemies.position_of(i), 0.2, 0.6, 0.2, Color(1, 0.95, 0.4))
+				enemies.effects.burst(at, 0.2, 0.6, 0.2, Color(1, 0.95, 0.4))
 			return
