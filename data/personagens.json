@@ -1,0 +1,172 @@
+{
+	"versao": 1,
+	"descricao": "Personagens jogáveis. Cada um tem uma classe natural, mas qualquer classe desbloqueada pode ser escolhida. 'padrao' é o personagem original (sem classe).",
+	"personagens": [
+		{
+			"id": "padrao",
+			"nome": "Viajante",
+			"classe": "",
+			"descricao": "O personagem original: sem classe, com o Raio arcano.",
+			"atributos": {},
+			"desbloqueio": {
+				"tipo": "livre"
+			}
+		},
+		{
+			"id": "ilsa_vantera",
+			"nome": "Ilsa Vantera",
+			"classe": "mago",
+			"descricao": "Estudiosa das ruínas que ouviu o Eco primeiro.",
+			"atributos": {
+				"area": 0.05
+			},
+			"desbloqueio": {
+				"tipo": "classe",
+				"classe": "mago"
+			}
+		},
+		{
+			"id": "hald_brunar",
+			"nome": "Hald Brunar",
+			"classe": "guerreiro",
+			"descricao": "Ferreiro que trocou o martelo pela espada.",
+			"atributos": {
+				"armadura": 2
+			},
+			"desbloqueio": {
+				"tipo": "classe",
+				"classe": "guerreiro"
+			}
+		},
+		{
+			"id": "maren_solde",
+			"nome": "Maren Solde",
+			"classe": "clerigo",
+			"descricao": "Curandeira de um vilarejo esquecido.",
+			"atributos": {
+				"regeneracao": 0.3
+			},
+			"desbloqueio": {
+				"tipo": "classe",
+				"classe": "clerigo"
+			}
+		},
+		{
+			"id": "tavi_corvo",
+			"nome": "Tavi Corvo",
+			"classe": "assassino",
+			"descricao": "Ladra que rouba dos ecos.",
+			"atributos": {
+				"critico": 0.03
+			},
+			"desbloqueio": {
+				"tipo": "classe",
+				"classe": "assassino"
+			}
+		},
+		{
+			"id": "nara_vesk",
+			"nome": "Nara Vesk",
+			"classe": "arqueiro",
+			"descricao": "Batedora das planícies.",
+			"atributos": {
+				"velocidade": 0.04
+			},
+			"desbloqueio": {
+				"tipo": "classe",
+				"classe": "arqueiro"
+			}
+		},
+		{
+			"id": "osric_vale",
+			"nome": "Osric Vale",
+			"classe": "necromante",
+			"descricao": "Coveiro que escuta os mortos.",
+			"atributos": {
+				"potencia_estado": 0.03
+			},
+			"desbloqueio": {
+				"tipo": "classe",
+				"classe": "necromante"
+			}
+		},
+		{
+			"id": "lia_dorne",
+			"nome": "Lia Dorne",
+			"classe": "paladino",
+			"descricao": "Juramentada da última vigília.",
+			"atributos": {
+				"escudo": 10
+			},
+			"desbloqueio": {
+				"tipo": "classe",
+				"classe": "paladino"
+			}
+		},
+		{
+			"id": "bram_kettel",
+			"nome": "Bram Kettel",
+			"classe": "engenheiro",
+			"descricao": "Inventor de engenhocas improváveis.",
+			"atributos": {
+				"duracao": 0.05
+			},
+			"desbloqueio": {
+				"tipo": "classe",
+				"classe": "engenheiro"
+			}
+		},
+		{
+			"id": "sen_aruma",
+			"nome": "Sen Aruma",
+			"classe": "monge",
+			"descricao": "Andarilho de um templo silencioso.",
+			"atributos": {
+				"esquiva_chance": 0.02
+			},
+			"desbloqueio": {
+				"tipo": "classe",
+				"classe": "monge"
+			}
+		},
+		{
+			"id": "goran_fel",
+			"nome": "Goran Fel",
+			"classe": "barbaro",
+			"descricao": "Guerreiro das terras geladas.",
+			"atributos": {
+				"vida_max": 0.05
+			},
+			"desbloqueio": {
+				"tipo": "classe",
+				"classe": "barbaro"
+			}
+		},
+		{
+			"id": "elara_voss",
+			"nome": "Elara Voss",
+			"classe": "cavaleiro",
+			"descricao": "Herdeira de uma ordem de cavaleiros.",
+			"atributos": {
+				"reducao_dano": 0.02
+			},
+			"desbloqueio": {
+				"tipo": "classe",
+				"classe": "cavaleiro"
+			}
+		},
+		{
+			"id": "ewyn_musgo",
+			"nome": "Ewyn Musgo",
+			"classe": "druida",
+			"descricao": "Guardiã das clareiras.",
+			"atributos": {
+				"regeneracao": 0.2
+			},
+			"desbloqueio": {
+				"tipo": "classe",
+				"classe": "druida"
+			}
+		}
+	]
+}

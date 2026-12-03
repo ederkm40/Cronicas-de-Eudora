@@ -158,6 +158,8 @@ func show_results(data: Dictionary, meta: MetaProgress) -> void:
 	_add_line("Elites derrotados", str(data.get("elites", 0)))
 	_add_line("Fendas do Eco fechadas", str(data.get("rifts", 0)))
 	_add_line("Armas evoluídas", str(data.get("evolutions", 0)))
+	for pair: Array in data.get("extras", []):
+		_add_line(String(pair[0]), String(pair[1]))
 	if data.boss_seconds >= 0.0:
 		_add_line("Tempo contra o chefe", Hud.format_time(data.boss_seconds))
 	_add_header("Armas")

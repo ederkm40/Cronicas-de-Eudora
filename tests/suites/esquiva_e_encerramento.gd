@@ -186,7 +186,8 @@ func test_derrota_e_estatisticas_reais() -> void:
 	var reward := MetaProgress.reward_for(game.elapsed(), 3, 0)
 	_check(game.ecos_earned == reward, "Ecos ganhos pela fórmula (%d)" % game.ecos_earned)
 	var saved := MetaProgress.load_from(TEST_SAVE)
-	_check(saved.ecos == reward and saved.runs == 1, "o resultado foi salvo")
+	var bonus := _expansion_ecos(game)
+	_check(saved.ecos == reward + bonus and saved.runs == 1, "o resultado foi salvo")
 
 
 func test_reinicio_apos_vitoria_limpa_tudo() -> void:
@@ -205,7 +206,7 @@ func test_reinicio_apos_vitoria_limpa_tudo() -> void:
 	game.enemies.damage(game.enemies.boss_index(), 1.0e7, &"teste")
 	await _frames(2)
 	_check(game.is_victory(), "vitória antes do reinício")
-	var earned: int = game.ecos_earned
+	var earned: int = game.ecos_earned + _expansion_ecos(game)
 	var old := game
 	game.results.restart_requested.emit()
 	await _frames(3)
@@ -301,3 +302,10 @@ func test_progressao_migracao_e_protecao() -> void:
 	_check(FileAccess.file_exists(TEST_SAVE + ".corrompido"), "cópia do arquivo corrompido")
 	_check(MetaProgress.reward_for(600.0, 300, 1) == 30 + 20 + 40, "fórmula da recompensa")
 	_delete_save()
+
+
+## Ecos extras do fim de partida da expansão (conquistas e missão), para conferir o total.
+func _expansion_ecos(scene: Node) -> int:
+	var report: Dictionary = scene.expansion.last_report
+	var reward := int(ContentDB.table("recompensa_conquista"))
+	return report.get("achievements", []).size() * reward + int(report.get("mission_ecos", 0))

@@ -13,8 +13,8 @@ var _drawn := PackedInt32Array()
 
 ## Cria um MultiMesh por tipo. O chefe tem capacidade própria (poucos ao mesmo tempo).
 func setup(max_enemies: int, boss_capacity: int) -> void:
-	_drawn.resize(EnemyTypes.COUNT)
-	for kind in EnemyTypes.COUNT:
+	_drawn.resize(EnemyTypes.count())
+	for kind in EnemyTypes.count():
 		var capacity := boss_capacity if kind == EnemyTypes.CHEFE else max_enemies
 		var multimesh := MultiMesh.new()
 		multimesh.transform_format = MultiMesh.TRANSFORM_3D
@@ -47,7 +47,7 @@ func draw(
 	colors: PackedColorArray
 ) -> void:
 	var counts := PackedInt32Array()
-	counts.resize(EnemyTypes.COUNT)
+	counts.resize(EnemyTypes.count())
 	for i in count:
 		var kind := kinds[i]
 		var b := counts[kind] * FLOATS
@@ -61,14 +61,14 @@ func draw(
 		buffer[b + 5] = size
 		buffer[b + 10] = size
 		buffer[b + 3] = pos.x
-		buffer[b + 7] = pos.y + float(EnemyTypes.STATS[kind].height) * size
+		buffer[b + 7] = pos.y + float(EnemyTypes.info(kind).height) * size
 		buffer[b + 11] = pos.z
 		buffer[b + 12] = color.r
 		buffer[b + 13] = color.g
 		buffer[b + 14] = color.b
 		buffer[b + 15] = 1.0
 		counts[kind] += 1
-	for kind in EnemyTypes.COUNT:
+	for kind in EnemyTypes.count():
 		if counts[kind] == 0 and _drawn[kind] == 0:
 			continue
 		_meshes[kind].buffer = _buffers[kind]

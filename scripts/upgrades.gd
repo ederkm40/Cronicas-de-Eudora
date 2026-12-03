@@ -84,6 +84,13 @@ var meta_damage_multiplier := 1.0
 var meta_hp_multiplier := 1.0
 ## Experiência recebida (Pacto do eco). Lida por main.gd ao coletar orbes.
 var xp_multiplier := 1.0
+## Ficha de atributos e armas de dados (com classe). As passivas de res://data/passivas.json
+## somam na fonte "passivas" da ficha; as melhorias originais valem também para as armas
+## de dados (dano, cadência, campo e projéteis).
+var sheet: StatSheet
+var skills: SkillRuntime
+
+static var _data_defs := {}
 
 var _stacks := {}
 
@@ -91,13 +98,35 @@ var _stacks := {}
 func _init() -> void:
 	for definition in DEFINITIONS:
 		_stacks[definition.id] = 0
+	for id in data_ids():
+		_stacks[id] = 0
+
 
 
 static func definition(id: StringName) -> Dictionary:
 	for d in DEFINITIONS:
 		if d.id == id:
 			return d
-	return {}
+	if _data_defs.is_empty():
+		for p: Dictionary in ContentDB.list("passivas"):
+			_data_defs[StringName(p.id)] = {
+				"id": StringName(p.id),
+				"name": String(p.nome),
+				"description": String(p.descricao),
+				"max": int(p.max),
+				"per_level": p.por_nivel,
+				"tags": p.get("etiquetas", []),
+				"data": true,
+			}
+	return _data_defs.get(id, {})
+
+
+## As passivas de res://data/passivas.json (oferecidas nas partidas com classe).
+static func data_ids() -> Array[StringName]:
+	var ids: Array[StringName] = []
+	for p: Dictionary in ContentDB.list("passivas"):
+		ids.append(StringName(p.id))
+	return ids
 
 
 static func all_ids() -> Array[StringName]:
@@ -139,6 +168,8 @@ func roll_choices(amount: int = 3, rng: RandomNumberGenerator = null) -> Array[S
 func describe_next(id: StringName) -> String:
 	var n := stacks(id)
 	var text := ""
+	if definition(id).get("data", false):
+		return _describe_data(id, n)
 	match id:
 		DAMAGE:
 			text = _percent_change("Dano", DAMAGE_PER_STACK, n)
@@ -164,6 +195,25 @@ func describe_next(id: StringName) -> String:
 				]
 			)
 	return text
+
+
+static func _describe_data(id: StringName, n: int) -> String:
+	var parts: Array[String] = []
+	var per: Dictionary = definition(id).per_level
+	for key: String in per:
+		var v := float(per[key])
+		var flat := key in ["armadura", "escudo", "espinhos", "projeteis", "perfuracao"]
+		flat = flat or key in ["invocacoes", "regeneracao"]
+		var label := key.capitalize().replace("_", " ")
+		if flat:
+			parts.append("%s: +%s » +%s" % [label, _num(v * n), _num(v * (n + 1))])
+		else:
+			parts.append(_percent_change(label, v, n))
+	return " · ".join(parts)
+
+
+static func _num(value: float) -> String:
+	return str(roundi(value)) if is_equal_approx(value, roundf(value)) else ("%.1f" % value)
 
 
 ## "Rótulo: +X% » +Y%", do nível atual (n) para o próximo.
@@ -208,7 +258,26 @@ func refresh(player: Player, weapon: AutoWeapon) -> void:
 		aura.area_multiplier = 1.0 + reach * AURA_RANGE_SHARE
 	if blades:
 		blades.damage_multiplier = damage
+	if sheet:
+		var totals := {}
+		for id in data_ids():
+			var level := stacks(id)
+			if level > 0:
+				var per: Dictionary = definition(id).per_level
+				for key: String in per:
+					totals[key] = float(totals.get(key, 0.0)) + float(per[key]) * level
+		sheet.set_source("passivas", totals)
+	if skills:
+		skills.global_damage = damage
+		skills.global_rate = rate
+		skills.global_area = 1.0 + reach * AURA_RANGE_SHARE
+		skills.extra_projectiles = stacks(PROJECTILE)
+		skills.refresh()
+	var sheet_hp := 1.0 + (sheet.value("vida_max") if sheet else 0.0)
 	player.speed_multiplier = 1.0 + SPEED_PER_STACK * stacks(SPEED)
 	player.set_max_hp_multiplier(
-		(1.0 + VITALITY_HP_PER_STACK * stacks(VITALITY)) * meta_hp_multiplier
+		(1.0 + VITALITY_HP_PER_STACK * stacks(VITALITY)) * meta_hp_multiplier * maxf(sheet_hp, 0.2)
 	)
+	if sheet:
+		player.speed_multiplier += sheet.value("velocidade")
+		xp_multiplier += sheet.value("xp")

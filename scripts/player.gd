@@ -33,6 +33,20 @@ var controls_enabled := true  ## Desligado no fim da partida.
 var dodges_used := 0
 var damage_taken_multiplier := 1.0  ## Pacto do eco aumenta o dano recebido.
 var joystick: FloatingJoystick
+## Defesa vinda da ficha de atributos (StatSheet), aplicada por RunLoadout.
+var armor := 0.0  ## Pontos: reduz o dano em armadura / (armadura + 30).
+var damage_reduction := 0.0  ## Fração.
+var evade_chance := 0.0  ## Chance de ignorar um golpe por completo.
+var regeneration := 0.0  ## Vida por segundo.
+var elemental_resist := 0.0  ## Fração do dano de ataques (não contato) ignorada.
+var stat_shield_max := 0.0  ## Escudo da ficha (passivas, relíquias, equipamento).
+var weapon_shield_max := 0.0  ## Escudo das armas de barreira.
+var shield := 0.0  ## Absorve dano antes da vida.
+var shield_regen_delay := 3.0  ## Segundos sem dano até o escudo da ficha voltar.
+var time_since_hit := 99.0
+var evaded := 0  ## Golpes evitados pela chance de esquiva (estatística).
+var body_color := BODY_COLOR  ## Cor do corpo (cosmético).
+var terrain_multiplier := 1.0  ## Lama e gelo do bioma desaceleram.
 var camera_rig: CameraRig
 var effects: GroundEffects
 
@@ -48,7 +62,7 @@ func _ready() -> void:
 	max_hp = base_max_hp
 	hp = max_hp
 	_material = StandardMaterial3D.new()
-	_material.albedo_color = BODY_COLOR
+	_material.albedo_color = body_color
 	_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 
 	var body := MeshInstance3D.new()
@@ -77,13 +91,14 @@ func _process(delta: float) -> void:
 	if _iframes > 0.0:
 		_iframes -= delta
 		if _iframes <= 0.0:
-			_material.albedo_color = BODY_COLOR
+			_material.albedo_color = body_color
 	if _flash > 0.0:
 		_flash -= delta
 		if _flash <= 0.0:
-			_material.albedo_color = DODGE_COLOR if _iframes > 0.0 else BODY_COLOR
+			_material.albedo_color = DODGE_COLOR if _iframes > 0.0 else body_color
 	if not alive:
 		return
+	_tick_defense(delta)
 
 	if _dodge_time > 0.0:
 		var step := minf(_dodge_time, delta)
@@ -164,13 +179,26 @@ func facing() -> Vector3:
 
 
 func effective_speed() -> float:
-	return move_speed * speed_multiplier
+	return move_speed * speed_multiplier * terrain_multiplier
 
 
 ## Muda a vida máxima sem mexer na vida atual (a cura vem separada, quando houver).
 func set_max_hp_multiplier(multiplier: float) -> void:
 	max_hp = base_max_hp * multiplier
 	hp = minf(hp, max_hp)
+
+
+func shield_capacity() -> float:
+	return stat_shield_max + weapon_shield_max
+
+
+## Regeneração de vida e do escudo da ficha (depois de alguns segundos sem levar dano).
+func _tick_defense(delta: float) -> void:
+	time_since_hit += delta
+	if regeneration > 0.0:
+		heal(regeneration * delta)
+	if time_since_hit > shield_regen_delay and shield < stat_shield_max:
+		shield = minf(shield + stat_shield_max * 0.25 * delta, shield_capacity())
 
 
 func heal(amount: float) -> void:
@@ -203,6 +231,9 @@ func take_damage(amount: float, source: String = "") -> void:
 	if not alive or is_invulnerable() or amount <= 0.0:
 		return
 	amount *= damage_taken_multiplier
+	amount = _mitigate(amount, source)
+	if amount <= 0.0:
+		return
 	var dealt := minf(amount, hp)
 	hp = maxf(hp - amount, 0.0)
 	damaged.emit(dealt, source)
@@ -211,3 +242,21 @@ func take_damage(amount: float, source: String = "") -> void:
 	if hp <= 0.0:
 		alive = false
 		died.emit()
+
+
+## Defesa antes da vida: chance de evitar, redução, armadura, resistência e escudo.
+func _mitigate(amount: float, source: String) -> float:
+	time_since_hit = 0.0
+	if evade_chance > 0.0 and randf() < minf(evade_chance, 0.6):
+		evaded += 1
+		return 0.0
+	amount *= 1.0 - clampf(damage_reduction, -1.0, 0.75)
+	if armor > 0.0:
+		amount *= 30.0 / (30.0 + armor)
+	if source != "Contato":
+		amount *= 1.0 - clampf(elemental_resist, 0.0, 0.6)
+	if shield > 0.0:
+		var absorbed := minf(shield, amount)
+		shield -= absorbed
+		amount -= absorbed
+	return amount

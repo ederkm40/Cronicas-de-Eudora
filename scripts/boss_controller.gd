@@ -27,6 +27,12 @@ enum State {
 	PREPARAR_PRISAO,
 }
 
+const ATTACK_IDS := {
+	"investida": State.PREPARAR_INVESTIDA,
+	"erupcao": State.PREPARAR_ERUPCAO,
+	"rajada": State.PREPARAR_RAJADA,
+	"prisao": State.PREPARAR_PRISAO,
+}
 const ATTACKS := [
 	State.PREPARAR_INVESTIDA,
 	State.PREPARAR_ERUPCAO,
@@ -60,6 +66,8 @@ const DANGER := Color(1.0, 0.2, 0.25, 0.45)
 @export var phase_two_ratio := 0.5
 @export var reinforcements := 6
 
+## Ordem dos ataques (as variantes de chefe por bioma trocam; ver res://data/chefes.json).
+var attack_order: Array = ATTACKS.duplicate()
 var enemies: EnemyManager
 var player: Player
 var effects: GroundEffects
@@ -146,7 +154,7 @@ func _process(delta: float) -> void:
 			if to_player.length() > 1.2:
 				_move(index, pos, to_player.normalized() * chase_speed * delta)
 			if _time >= chase_time * _speed_up():
-				_enter(ATTACKS[_cycle % ATTACKS.size()])
+				_enter(attack_order[_cycle % attack_order.size()])
 				_cycle += 1
 		State.PREPARAR_INVESTIDA:
 			_tint(Color(1.0, 0.3, 0.3), _time / _windup(charge_windup))
@@ -337,7 +345,7 @@ func _enter_phase_two(pos: Vector3) -> void:
 		var kind := EnemyTypes.EXPLOSIVO if k % 2 == 0 else EnemyTypes.RAPIDO
 		if k == 0:
 			kind = EnemyTypes.TECELAO
-		var hp := enemies.base_hp * float(EnemyTypes.STATS[kind].hp) * enemies.time_hp_multiplier()
+		var hp := enemies.base_hp * float(EnemyTypes.info(kind).hp) * enemies.time_hp_multiplier()
 		enemies.spawn_at(pos + Vector3(cos(angle), 0.0, sin(angle)) * 3.0, hp, kind)
 
 

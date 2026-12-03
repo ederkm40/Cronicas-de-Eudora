@@ -112,10 +112,21 @@ var _frame := 0
 var _last_player_pos := Vector3.ZERO
 var _player_velocity := Vector3.ZERO
 var _renderer: EnemyRenderer
+## Estados elementais e o motor de reações (res://data/elementos.json).
+var status: EnemyStatus
+var combat: ElementalCombat
+var damage_multiplier := 1.0  ## Dificuldade e maldições: dano de contato e de ataques.
+var hp_multiplier := 1.0  ## Dificuldade e maldições: vida dos inimigos que nascem.
+var amount_multiplier := 1.0  ## Dificuldade e maldições: ritmo das hordas.
 var _colors := PackedColorArray()  ## Cor de cada inimigo no quadro (reaproveitado).
 ## (célula << 16) | índice, ordenado: inimigos agrupados por célula.
 var _sorted := PackedInt64Array()
 var _cell_start := {}  ## célula -> posição em _sorted onde ela começa.
+
+
+func _init() -> void:
+	status = EnemyStatus.new()
+	combat = ElementalCombat.new(self, status)
 
 
 func _ready() -> void:
@@ -145,7 +156,7 @@ func time_hp_multiplier() -> float:
 
 
 func _speed_for(kind: int) -> float:
-	return float(EnemyTypes.STATS[kind].speed) * base_speed / 2.2
+	return float(EnemyTypes.info(kind).speed) * base_speed / 2.2
 
 
 func _spawn(delta: float) -> void:
@@ -153,7 +164,7 @@ func _spawn(delta: float) -> void:
 	if _spawn_timer > 0.0:
 		return
 	var interval := maxf(spawn_interval_min, spawn_interval_start - elapsed * 0.012)
-	_spawn_timer = interval / maxf(spawn_rate_multiplier, 0.05)
+	_spawn_timer = interval / maxf(spawn_rate_multiplier * amount_multiplier, 0.05)
 	var batch := 1 + int(elapsed / batch_growth_seconds)
 	for i in batch:
 		if count >= max_enemies:
@@ -161,7 +172,7 @@ func _spawn(delta: float) -> void:
 		var kind := EnemyTypes.pick(elapsed, randf())
 		if excluded_kinds.has(kind):
 			kind = EnemyTypes.COMUM
-		var hp := base_hp * float(EnemyTypes.STATS[kind].hp) * time_hp_multiplier()
+		var hp := base_hp * float(EnemyTypes.info(kind).hp) * time_hp_multiplier() * hp_multiplier
 		_append(_random_spawn_point(), kind, hp, _speed_for(kind) * randf_range(0.85, 1.15))
 
 
@@ -174,7 +185,7 @@ func spawn_at(
 	if count >= max_enemies and kind != EnemyTypes.CHEFE and elite == 0:
 		return -1
 	if hp <= 0.0:
-		hp = base_hp * float(EnemyTypes.STATS[kind].hp)
+		hp = base_hp * float(EnemyTypes.info(kind).hp)
 	var speed := _speed_for(kind)
 	if elite != EnemyTypes.SEM_ELITE:
 		hp *= EnemyTypes.ELITE_HP
@@ -196,9 +207,10 @@ func _append(point: Vector3, kind: int, hp: float, speed: float) -> int:
 	_kind.append(kind)
 	_state.append(NORMAL)
 	var first_timer := 0.0
-	if kind == EnemyTypes.ATIRADOR:
+	var base := EnemyTypes.base_of(kind)
+	if base == EnemyTypes.ATIRADOR:
 		first_timer = shooter_interval * randf_range(0.4, 1.0)
-	elif kind == EnemyTypes.SEMEADOR:
+	elif base == EnemyTypes.SEMEADOR or base == EnemyTypes.INVOCADOR:
 		first_timer = sower_interval * randf_range(0.3, 1.0)
 	_timer.append(first_timer)
 	_blade_cd.append(0.0)
@@ -212,6 +224,7 @@ func _append(point: Vector3, kind: int, hp: float, speed: float) -> int:
 	_shielded.append(0)
 	_ids.append(_next_id)
 	_next_id += 1
+	status.append()
 	if kind == EnemyTypes.CHEFE:
 		_boss_index = count - 1
 	return count - 1
@@ -266,7 +279,8 @@ func _move(delta: float) -> void:
 		var dist := to_player.length()
 		if dist < _contact_reach(i) and hitters < max_contact_hitters:
 			hitters += 1
-			var hit := float(EnemyTypes.STATS[kind].contact_dps)
+			var hit := float(EnemyTypes.info(kind).contact_dps)
+			hit *= status.contact_factor(i) * damage_multiplier
 			contact_dps += hit * (EnemyTypes.ELITE_CONTACT if _elite[i] != 0 else 1.0)
 		if kind == EnemyTypes.CHEFE:
 			i -= 1
@@ -280,13 +294,14 @@ func _move(delta: float) -> void:
 		# A outra metade reaproveita o empurrão anterior: quase não se nota e corta o custo.
 		if (i + _frame) % 2 == 0:
 			_push[i] = _separation(i, pos, sep_sq)
-		var weight := 0.3 if kind == EnemyTypes.RESISTENTE else 1.0
+		var base := EnemyTypes.base_of(kind)
+		var weight := 0.3 if base == EnemyTypes.RESISTENTE else 1.0
 		var velocity := _push[i] * separation_strength * weight
 		var dir := to_player / dist if dist > 0.05 else Vector3.ZERO
-		var slow := SLOW_FACTOR if _slow[i] > 0.0 else 1.0
+		var slow := (SLOW_FACTOR if _slow[i] > 0.0 else 1.0) * status.speed_factor(i)
 		if _elite[i] == EnemyTypes.GERADOR:
 			_elite_spawner(i, pos, delta)
-		match kind:
+		match base:
 			EnemyTypes.RAPIDO:
 				velocity += _rapid_velocity(i, pos, target, dist) * slow
 			EnemyTypes.ATIRADOR:
@@ -295,6 +310,11 @@ func _move(delta: float) -> void:
 				velocity += _keep_distance(i, dir, dist, 7.0, 9.5) * slow
 			EnemyTypes.SEMEADOR:
 				velocity += _sower_velocity(i, pos, dir, dist, delta) * slow
+			EnemyTypes.INVESTIDA:
+				velocity += _charge_velocity(i, dir, dist, delta) * slow
+			EnemyTypes.INVOCADOR:
+				velocity += _keep_distance(i, dir, dist, 6.0, 8.5) * slow
+				_summon_tick(i, pos, delta)
 			EnemyTypes.EXPLOSIVO:
 				if _exploder_tick(i, pos, dist, delta):
 					i -= 1
@@ -318,10 +338,51 @@ func _move(delta: float) -> void:
 func _tick_statuses(i: int, delta: float) -> bool:
 	if _slow[i] > 0.0:
 		_slow[i] -= delta
+	var dot := status.tick(i, delta)
+	if status.last_heal > 0.0 and player:
+		player.heal(status.last_heal)
+	if dot > 0.0 and _hurt(i, dot, &"estado", false):
+		return true
 	if _burn[i] <= 0.0:
 		return false
 	_burn[i] -= delta
 	return _hurt(i, _burn_dps[i] * delta, BURN_SOURCE, false)
+
+
+## Investida: ao chegar a 6 m, para e brilha (aviso) e então avança rápido em linha reta.
+func _charge_velocity(i: int, dir: Vector3, dist: float, delta: float) -> Vector3:
+	_timer[i] -= delta
+	if _state[i] == ACTIVE:
+		if _timer[i] > 0.6:
+			return Vector3.ZERO  # preparando
+		if _timer[i] > 0.0:
+			return _knock_dir(i) * _speed[i] * 3.2
+		_state[i] = NORMAL
+		_timer[i] = 2.5
+		return dir * _speed[i]
+	if dist < 6.0 and _timer[i] <= 0.0:
+		_state[i] = ACTIVE
+		_timer[i] = 1.2
+		_knock[i] = dir * 0.001  # guarda a direção da investida
+	return dir * _speed[i]
+
+
+func _knock_dir(i: int) -> Vector3:
+	return _knock[i].normalized() if _knock[i].length_squared() > 0.0 else Vector3.ZERO
+
+
+## Invocador: a cada 6 s chama dois Errantes ao lado.
+func _summon_tick(i: int, pos: Vector3, delta: float) -> void:
+	_timer[i] -= delta
+	if _timer[i] > 0.0:
+		return
+	_timer[i] = 6.0
+	for n in 2:
+		var angle := randf() * TAU
+		var hp := base_hp * time_hp_multiplier() * hp_multiplier * 0.8
+		spawn_at(pos + Vector3(cos(angle), 0.0, sin(angle)) * 1.4, hp, EnemyTypes.COMUM)
+	if effects:
+		effects.burst(pos, 0.4, 1.8, 0.4, Color(0.7, 0.4, 1.0, 0.8))
 
 
 ## Tecelão: fica atrás, a 7–9,5 m, andando de lado. O perigo dele é proteger os outros.
@@ -365,14 +426,18 @@ func _elite_spawner(i: int, pos: Vector3, delta: float) -> void:
 func _update_weavers() -> void:
 	_weavers.resize(0)
 	for i in count:
-		if _kind[i] == EnemyTypes.TECELAO:
+		if EnemyTypes.base_of(_kind[i]) == EnemyTypes.TECELAO:
 			_weavers.append(_positions[i])
 	var r_sq := weaver_radius * weaver_radius
 	for i in count:
 		var shielded := 0
 		# O chefe não recebe escudo: a luta contra ele fica previsível.
 		var kind := _kind[i]
-		if not _weavers.is_empty() and kind != EnemyTypes.TECELAO and kind != EnemyTypes.CHEFE:
+		if (
+			not _weavers.is_empty()
+			and EnemyTypes.base_of(kind) != EnemyTypes.TECELAO
+			and kind != EnemyTypes.CHEFE
+		):
 			var p := _positions[i]
 			for w in _weavers:
 				if Vector2(p.x - w.x, p.z - w.z).length_squared() < r_sq:
@@ -387,7 +452,7 @@ func _reposition(i: int) -> void:
 	if _fx[i] != 0 and effects:
 		effects.cancel(_fx[i])
 	_fx[i] = 0
-	if _kind[i] == EnemyTypes.ATIRADOR:
+	if EnemyTypes.base_of(_kind[i]) == EnemyTypes.ATIRADOR:
 		_timer[i] = shooter_interval * randf_range(0.4, 1.0)
 
 
@@ -520,10 +585,11 @@ func _draw_instances() -> void:
 
 ## Cor de cada inimigo neste quadro: pisca branco ao levar dano e brilha nos avisos.
 func _color_of(i: int, kind: int) -> Color:
-	var color: Color = EnemyTypes.STATS[kind].color
-	if kind == EnemyTypes.ATIRADOR and _state[i] == ACTIVE:
+	var color: Color = EnemyTypes.info(kind).color
+	var base := EnemyTypes.base_of(kind)
+	if (base == EnemyTypes.ATIRADOR or base == EnemyTypes.INVESTIDA) and _state[i] == ACTIVE:
 		color = color.lerp(Color(1.0, 0.85, 1.0), 0.75)
-	elif kind == EnemyTypes.EXPLOSIVO and _state[i] == ACTIVE:
+	elif base == EnemyTypes.EXPLOSIVO and _state[i] == ACTIVE:
 		var progress := 1.0 - _timer[i] / exploder_fuse
 		var blink := 0.5 + 0.5 * sin(elapsed * lerpf(18.0, 50.0, progress))
 		color = color.lerp(Color(1.0, 1.0, 0.85), blink)
@@ -600,7 +666,7 @@ func indices_in_radius(center: Vector3, radius: float) -> PackedInt32Array:
 
 
 func body_radius(index: int) -> float:
-	return float(EnemyTypes.STATS[_kind[index]].radius)
+	return float(EnemyTypes.info(_kind[index]).radius)
 
 
 ## Distância em que o inimigo encosta no jogador e causa dano de contato.
@@ -661,10 +727,11 @@ func damage(index: int, amount: float, source: StringName = &"") -> bool:
 ## da vulnerabilidade do chefe. `flash` = piscar em branco (a queimadura não pisca).
 func _hurt(index: int, amount: float, source: StringName, flash: bool) -> bool:
 	var kind := _kind[index]
-	var armor := float(EnemyTypes.STATS[kind].armor)
+	var armor := float(EnemyTypes.info(kind).armor)
 	if _elite[index] == EnemyTypes.BLINDADO:
 		armor = minf(armor + 0.3, 0.75)
-	var dealt := amount * (1.0 - armor)
+	armor = maxf(armor - status.armor_loss(index), 0.0)
+	var dealt := amount * (1.0 - armor) * status.damage_taken(index)
 	if _shielded[index] != 0:
 		dealt *= 1.0 - weaver_reduction
 	if kind == EnemyTypes.CHEFE and boss_vulnerable:
@@ -680,7 +747,7 @@ func _hurt(index: int, amount: float, source: StringName, flash: bool) -> bool:
 	if _hp[index] > 0.0:
 		return false
 	var where := _positions[index]
-	var xp := int(EnemyTypes.STATS[kind].xp)
+	var xp := int(EnemyTypes.info(kind).xp)
 	var elite := _elite[index]
 	_remove(index)
 	if stats:
@@ -691,6 +758,12 @@ func _hurt(index: int, amount: float, source: StringName, flash: bool) -> bool:
 		elite_killed.emit(where, kind, elite)
 	enemy_killed.emit(where, kind, xp)
 	return true
+
+
+## Golpe elemental (armas de dados): resistências, estados e reações. `element` é o índice
+## do elemento em ContentDB (0 = físico). Retorna true se o inimigo morreu.
+func hit_element(index: int, amount: float, element: int, source: StringName = &"") -> bool:
+	return combat.strike(index, amount, element, source)
 
 
 ## Estados e empurrão de um golpe (armas evoluídas e Raio). Zeros = nada.
@@ -707,7 +780,8 @@ func apply_effects(
 	if slow_seconds > 0.0 and _kind[index] != EnemyTypes.CHEFE:
 		_slow[index] = maxf(_slow[index], slow_seconds)
 	if knock != Vector3.ZERO and _kind[index] != EnemyTypes.CHEFE:
-		var weight := 0.3 if _kind[index] == EnemyTypes.RESISTENTE or _elite[index] != 0 else 1.0
+		var heavy := EnemyTypes.base_of(_kind[index]) == EnemyTypes.RESISTENTE
+		var weight := 0.3 if heavy or _elite[index] != 0 else 1.0
 		_knock[index] += Vector3(knock.x, 0.0, knock.z) * weight
 
 
@@ -752,6 +826,7 @@ func _remove(index: int) -> void:
 	_slow[index] = _slow[last]
 	_knock[index] = _knock[last]
 	_shielded[index] = _shielded[last]
+	status.remove(index)
 	_positions.resize(last)
 	_hp.resize(last)
 	_max_hp.resize(last)

@@ -1,0 +1,418 @@
+{
+	"versao": 1,
+	"descricao": "Passivas de partida (level-up), somadas por nível ao StatSheet. As 7 melhorias originais continuam em scripts/upgrades.gd.",
+	"passivas": [
+		{
+			"id": "afiacao",
+			"nome": "Afiação",
+			"descricao": "Chance de crítico.",
+			"max": 5,
+			"por_nivel": {
+				"critico": 0.06
+			},
+			"etiquetas": [
+				"critico"
+			]
+		},
+		{
+			"id": "golpe_letal",
+			"nome": "Golpe letal",
+			"descricao": "Dano crítico maior.",
+			"max": 5,
+			"por_nivel": {
+				"dano_critico": 0.25
+			},
+			"etiquetas": [
+				"critico"
+			]
+		},
+		{
+			"id": "amplitude",
+			"nome": "Amplitude",
+			"descricao": "Área de todas as armas.",
+			"max": 5,
+			"por_nivel": {
+				"area": 0.1
+			},
+			"etiquetas": [
+				"area"
+			]
+		},
+		{
+			"id": "persistencia",
+			"nome": "Persistência",
+			"descricao": "Duração de zonas, torres, armadilhas e estados.",
+			"max": 5,
+			"por_nivel": {
+				"duracao": 0.12
+			},
+			"etiquetas": [
+				"zona",
+				"torre"
+			]
+		},
+		{
+			"id": "ritmo",
+			"nome": "Ritmo",
+			"descricao": "Cadência de todas as armas.",
+			"max": 5,
+			"por_nivel": {
+				"cadencia": 0.08
+			},
+			"etiquetas": [
+				"cadencia"
+			]
+		},
+		{
+			"id": "multiplicidade",
+			"nome": "Multiplicidade",
+			"descricao": "Projéteis, órbitas e invocações extras.",
+			"max": 3,
+			"por_nivel": {
+				"projeteis": 1
+			},
+			"etiquetas": [
+				"projetil"
+			]
+		},
+		{
+			"id": "penetracao",
+			"nome": "Penetração",
+			"descricao": "Projéteis atravessam mais inimigos.",
+			"max": 3,
+			"por_nivel": {
+				"perfuracao": 1
+			},
+			"etiquetas": [
+				"projetil"
+			]
+		},
+		{
+			"id": "couraca",
+			"nome": "Couraça",
+			"descricao": "Armadura: reduz cada golpe recebido.",
+			"max": 5,
+			"por_nivel": {
+				"armadura": 3
+			},
+			"etiquetas": [
+				"defesa"
+			]
+		},
+		{
+			"id": "egide",
+			"nome": "Égide",
+			"descricao": "Escudo que se recompõe fora de combate.",
+			"max": 5,
+			"por_nivel": {
+				"escudo": 10
+			},
+			"etiquetas": [
+				"defesa"
+			]
+		},
+		{
+			"id": "vigor",
+			"nome": "Vigor",
+			"descricao": "Regeneração de vida por segundo.",
+			"max": 5,
+			"por_nivel": {
+				"regeneracao": 0.5
+			},
+			"etiquetas": [
+				"defesa",
+				"cura"
+			]
+		},
+		{
+			"id": "resiliencia",
+			"nome": "Resiliência",
+			"descricao": "Reduz todo o dano recebido.",
+			"max": 5,
+			"por_nivel": {
+				"reducao_dano": 0.04
+			},
+			"etiquetas": [
+				"defesa"
+			]
+		},
+		{
+			"id": "sede_de_sangue",
+			"nome": "Sede de sangue",
+			"descricao": "Roubo de vida em cada golpe.",
+			"max": 5,
+			"por_nivel": {
+				"roubo_vida": 0.01
+			},
+			"etiquetas": [
+				"cura",
+				"sangue"
+			]
+		},
+		{
+			"id": "reflexos",
+			"nome": "Reflexos",
+			"descricao": "Chance de evitar um golpe por completo.",
+			"max": 5,
+			"por_nivel": {
+				"esquiva_chance": 0.04
+			},
+			"etiquetas": [
+				"defesa",
+				"mobilidade"
+			]
+		},
+		{
+			"id": "sorte_do_viajante",
+			"nome": "Sorte do viajante",
+			"descricao": "Sorte: baús e ofertas melhores.",
+			"max": 5,
+			"por_nivel": {
+				"sorte": 0.1
+			},
+			"etiquetas": [
+				"saque"
+			]
+		},
+		{
+			"id": "magnetismo",
+			"nome": "Magnetismo",
+			"descricao": "Raio do ímã dos orbes.",
+			"max": 4,
+			"por_nivel": {
+				"ima": 0.25
+			},
+			"etiquetas": [
+				"utilidade"
+			]
+		},
+		{
+			"id": "sabedoria",
+			"nome": "Sabedoria",
+			"descricao": "Experiência ganha.",
+			"max": 5,
+			"por_nivel": {
+				"xp": 0.08
+			},
+			"etiquetas": [
+				"utilidade"
+			]
+		},
+		{
+			"id": "potencia_elemental",
+			"nome": "Potência elemental",
+			"descricao": "Estados mais fortes e duradouros.",
+			"max": 5,
+			"por_nivel": {
+				"potencia_estado": 0.12
+			},
+			"etiquetas": [
+				"estado"
+			]
+		},
+		{
+			"id": "catalise",
+			"nome": "Catálise",
+			"descricao": "Reações elementais mais fortes.",
+			"max": 5,
+			"por_nivel": {
+				"reacao": 0.15
+			},
+			"etiquetas": [
+				"estado"
+			]
+		},
+		{
+			"id": "comando",
+			"nome": "Comando",
+			"descricao": "Invocações mais fortes e numerosas.",
+			"max": 3,
+			"por_nivel": {
+				"invocacoes": 1
+			},
+			"etiquetas": [
+				"invocacao"
+			]
+		},
+		{
+			"id": "espinhos",
+			"nome": "Espinhos",
+			"descricao": "Devolve dano a quem encosta em você.",
+			"max": 5,
+			"por_nivel": {
+				"espinhos": 4
+			},
+			"etiquetas": [
+				"defesa"
+			]
+		},
+		{
+			"id": "resistencia_elemental",
+			"nome": "Resistência elemental",
+			"descricao": "Reduz dano elemental recebido.",
+			"max": 5,
+			"por_nivel": {
+				"resistencia_elemental": 0.06
+			},
+			"etiquetas": [
+				"defesa"
+			]
+		},
+		{
+			"id": "afinidade_fisico",
+			"nome": "Afinidade: Físico",
+			"descricao": "+12% de dano de Físico.",
+			"max": 5,
+			"por_nivel": {
+				"dano_fisico": 0.12
+			},
+			"etiquetas": [
+				"elemento",
+				"fisico"
+			]
+		},
+		{
+			"id": "afinidade_fogo",
+			"nome": "Afinidade: Fogo",
+			"descricao": "+12% de dano de Fogo.",
+			"max": 5,
+			"por_nivel": {
+				"dano_fogo": 0.12
+			},
+			"etiquetas": [
+				"elemento",
+				"fogo"
+			]
+		},
+		{
+			"id": "afinidade_agua",
+			"nome": "Afinidade: Água",
+			"descricao": "+12% de dano de Água.",
+			"max": 5,
+			"por_nivel": {
+				"dano_agua": 0.12
+			},
+			"etiquetas": [
+				"elemento",
+				"agua"
+			]
+		},
+		{
+			"id": "afinidade_gelo",
+			"nome": "Afinidade: Gelo",
+			"descricao": "+12% de dano de Gelo.",
+			"max": 5,
+			"por_nivel": {
+				"dano_gelo": 0.12
+			},
+			"etiquetas": [
+				"elemento",
+				"gelo"
+			]
+		},
+		{
+			"id": "afinidade_terra",
+			"nome": "Afinidade: Terra",
+			"descricao": "+12% de dano de Terra.",
+			"max": 5,
+			"por_nivel": {
+				"dano_terra": 0.12
+			},
+			"etiquetas": [
+				"elemento",
+				"terra"
+			]
+		},
+		{
+			"id": "afinidade_vento",
+			"nome": "Afinidade: Vento",
+			"descricao": "+12% de dano de Vento.",
+			"max": 5,
+			"por_nivel": {
+				"dano_vento": 0.12
+			},
+			"etiquetas": [
+				"elemento",
+				"vento"
+			]
+		},
+		{
+			"id": "afinidade_raio",
+			"nome": "Afinidade: Raio",
+			"descricao": "+12% de dano de Raio.",
+			"max": 5,
+			"por_nivel": {
+				"dano_raio": 0.12
+			},
+			"etiquetas": [
+				"elemento",
+				"raio"
+			]
+		},
+		{
+			"id": "afinidade_luz",
+			"nome": "Afinidade: Luz",
+			"descricao": "+12% de dano de Luz.",
+			"max": 5,
+			"por_nivel": {
+				"dano_luz": 0.12
+			},
+			"etiquetas": [
+				"elemento",
+				"luz"
+			]
+		},
+		{
+			"id": "afinidade_sombra",
+			"nome": "Afinidade: Sombra",
+			"descricao": "+12% de dano de Sombra.",
+			"max": 5,
+			"por_nivel": {
+				"dano_sombra": 0.12
+			},
+			"etiquetas": [
+				"elemento",
+				"sombra"
+			]
+		},
+		{
+			"id": "afinidade_veneno",
+			"nome": "Afinidade: Veneno",
+			"descricao": "+12% de dano de Veneno.",
+			"max": 5,
+			"por_nivel": {
+				"dano_veneno": 0.12
+			},
+			"etiquetas": [
+				"elemento",
+				"veneno"
+			]
+		},
+		{
+			"id": "afinidade_sangue",
+			"nome": "Afinidade: Sangue",
+			"descricao": "+12% de dano de Sangue.",
+			"max": 5,
+			"por_nivel": {
+				"dano_sangue": 0.12
+			},
+			"etiquetas": [
+				"elemento",
+				"sangue"
+			]
+		},
+		{
+			"id": "afinidade_arcano",
+			"nome": "Afinidade: Arcano",
+			"descricao": "+12% de dano de Arcano.",
+			"max": 5,
+			"por_nivel": {
+				"dano_arcano": 0.12
+			},
+			"etiquetas": [
+				"elemento",
+				"arcano"
+			]
+		}
+	]
+}

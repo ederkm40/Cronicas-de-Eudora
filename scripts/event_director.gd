@@ -142,7 +142,7 @@ func spawn_elite() -> int:
 		+ camera_rig.ground_right() * cos(angle) * half.x * 0.85
 		+ camera_rig.ground_forward() * sin(angle) * half.y * 0.6
 	)
-	var hp := enemies.base_hp * float(EnemyTypes.STATS[kind].hp) * enemies.time_hp_multiplier()
+	var hp := enemies.base_hp * float(EnemyTypes.info(kind).hp) * enemies.time_hp_multiplier()
 	var index := enemies.spawn_at(point, hp, kind, modifier)
 	if index != -1:
 		if effects:

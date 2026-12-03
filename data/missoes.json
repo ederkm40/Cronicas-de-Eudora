@@ -1,0 +1,102 @@
+{
+	"versao": 1,
+	"descricao": "Objetivos da partida. Concluir dá Ecos extras (uma vez por partida).",
+	"missoes": [
+		{
+			"id": "padrao",
+			"nome": "Partida padrão",
+			"descricao": "Sobreviva até o chefe e derrote-o.",
+			"tipo": "vencer",
+			"meta": 1,
+			"recompensa": 0
+		},
+		{
+			"id": "cacador",
+			"nome": "Caçador",
+			"descricao": "Derrote 800 inimigos.",
+			"tipo": "abates",
+			"meta": 800,
+			"recompensa": 30
+		},
+		{
+			"id": "sobrevivente",
+			"nome": "Sobrevivente",
+			"descricao": "Sobreviva 8 minutos.",
+			"tipo": "tempo",
+			"meta": 480,
+			"recompensa": 25
+		},
+		{
+			"id": "exterminador_de_elites",
+			"nome": "Exterminador de elites",
+			"descricao": "Derrote 8 elites.",
+			"tipo": "elites",
+			"meta": 8,
+			"recompensa": 30
+		},
+		{
+			"id": "colecionador",
+			"nome": "Colecionador",
+			"descricao": "Abra 6 baús.",
+			"tipo": "baus",
+			"meta": 6,
+			"recompensa": 25
+		},
+		{
+			"id": "elementalista",
+			"nome": "Elementalista",
+			"descricao": "Provoque 40 reações elementais.",
+			"tipo": "reacoes",
+			"meta": 40,
+			"recompensa": 35
+		},
+		{
+			"id": "arsenal_completo",
+			"nome": "Arsenal completo",
+			"descricao": "Tenha 5 armas ao mesmo tempo.",
+			"tipo": "armas",
+			"meta": 5,
+			"recompensa": 25
+		},
+		{
+			"id": "evolucao",
+			"nome": "Evolução",
+			"descricao": "Evolua uma arma.",
+			"tipo": "evolucoes",
+			"meta": 1,
+			"recompensa": 35
+		},
+		{
+			"id": "intocavel",
+			"nome": "Intocável",
+			"descricao": "Chegue ao nível 15 com mais de 50% de vida.",
+			"tipo": "nivel_com_vida",
+			"meta": 15,
+			"recompensa": 40
+		},
+		{
+			"id": "relicario",
+			"nome": "Relicário",
+			"descricao": "Tenha 3 relíquias.",
+			"tipo": "reliquias",
+			"meta": 3,
+			"recompensa": 30
+		},
+		{
+			"id": "matador_de_chefes",
+			"nome": "Matador de chefes",
+			"descricao": "Derrote o chefe em Lenda.",
+			"tipo": "vencer_lenda",
+			"meta": 1,
+			"recompensa": 80
+		},
+		{
+			"id": "explorador",
+			"nome": "Explorador",
+			"descricao": "Vença no Santuário Partido.",
+			"tipo": "vencer_bioma_santuario",
+			"meta": 1,
+			"recompensa": 80
+		}
+	]
+}

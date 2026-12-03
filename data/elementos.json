@@ -1,0 +1,47 @@
+{
+	"versao": 1,
+	"descricao": "Sistema elemental: tipos de dano, estados que eles aplicam nos inimigos e reações entre estados. Lido por ContentDB; regras em scripts/combat/enemy_status.gd.",
+	"elementos": [
+		{"id": "fisico", "nome": "Físico", "cor": "#e0d8c8", "estado": "", "descricao": "Dano de lâminas, flechas e impactos. Reduzido pela armadura do inimigo."},
+		{"id": "fogo", "nome": "Fogo", "cor": "#ff7a2a", "estado": "queimadura", "descricao": "Queima o alvo por alguns segundos."},
+		{"id": "agua", "nome": "Água", "cor": "#3aa0ff", "estado": "encharcado", "descricao": "Encharca: o alvo recebe mais dano de Raio e Gelo (reações)."},
+		{"id": "gelo", "nome": "Gelo", "cor": "#9ee6ff", "estado": "resfriado", "descricao": "Desacelera; três acúmulos congelam o alvo."},
+		{"id": "terra", "nome": "Terra", "cor": "#b98a4a", "estado": "abalado", "descricao": "Abala a defesa: o alvo perde armadura."},
+		{"id": "vento", "nome": "Vento", "cor": "#bff7d0", "estado": "desequilibrado", "descricao": "Empurra e deixa o alvo exposto a mais dano."},
+		{"id": "raio", "nome": "Raio", "cor": "#ffe74a", "estado": "eletrizado", "descricao": "Eletriza: parte de cada golpe salta para um inimigo próximo."},
+		{"id": "luz", "nome": "Luz", "cor": "#fff3b0", "estado": "ofuscado", "descricao": "Ofusca: o alvo causa menos dano. Ignora a proteção do Tecelão (purificação)."},
+		{"id": "sombra", "nome": "Sombra", "cor": "#9a6bff", "estado": "amaldicoado", "descricao": "Amaldiçoa: o alvo recebe mais dano de todas as fontes."},
+		{"id": "veneno", "nome": "Veneno", "cor": "#7fdc4a", "estado": "envenenado", "descricao": "Veneno que acumula em camadas."},
+		{"id": "sangue", "nome": "Sangue", "cor": "#e0304a", "estado": "sangramento", "descricao": "Sangramento: dano contínuo, e parte dele cura você."},
+		{"id": "arcano", "nome": "Arcano", "cor": "#ff6bd6", "estado": "marca_arcana", "descricao": "Marca arcana: no quinto acúmulo, a marca detona."}
+	],
+	"estados": [
+		{"id": "queimadura", "nome": "Queimadura", "elemento": "fogo", "duracao": 3.0, "max_acumulos": 1, "dps": 0.35, "descricao": "Dano por segundo igual a 35% do golpe que aplicou, por 3 s."},
+		{"id": "encharcado", "nome": "Encharcado", "elemento": "agua", "duracao": 4.0, "max_acumulos": 1, "lentidao": 0.15, "descricao": "15% mais lento. Base das reações Eletrocução, Vapor, Lama e Tempestade gélida."},
+		{"id": "resfriado", "nome": "Resfriado", "elemento": "gelo", "duracao": 2.5, "max_acumulos": 3, "lentidao": 0.15, "congela_em": 3, "congelamento": 1.4, "descricao": "15% mais lento por acúmulo; no terceiro, congela por 1,4 s (para totalmente)."},
+		{"id": "abalado", "nome": "Abalado", "elemento": "terra", "duracao": 4.0, "max_acumulos": 3, "armadura": 0.12, "descricao": "Perde 12 pontos percentuais de armadura por acúmulo (redução de defesa)."},
+		{"id": "desequilibrado", "nome": "Desequilibrado", "elemento": "vento", "duracao": 2.5, "max_acumulos": 1, "dano_recebido": 0.12, "empurrao": 3.0, "descricao": "Empurrado e exposto: recebe 12% mais dano."},
+		{"id": "eletrizado", "nome": "Eletrizado", "elemento": "raio", "duracao": 3.0, "max_acumulos": 1, "salto": 0.3, "descricao": "Corrente elétrica: 30% de cada golpe recebido salta para o inimigo mais próximo."},
+		{"id": "ofuscado", "nome": "Ofuscado", "elemento": "luz", "duracao": 3.0, "max_acumulos": 1, "dano_causado": 0.35, "descricao": "Causa 35% menos dano de contato."},
+		{"id": "amaldicoado", "nome": "Amaldiçoado", "elemento": "sombra", "duracao": 4.0, "max_acumulos": 3, "dano_recebido": 0.08, "descricao": "Maldição: recebe 8% mais dano por acúmulo (vulnerabilidade)."},
+		{"id": "envenenado", "nome": "Envenenado", "elemento": "veneno", "duracao": 4.0, "max_acumulos": 6, "dps": 0.12, "descricao": "Cada acúmulo causa 12% do golpe por segundo, até 6 acúmulos."},
+		{"id": "sangramento", "nome": "Sangramento", "elemento": "sangue", "duracao": 3.0, "max_acumulos": 3, "dps": 0.15, "roubo_vida": 0.2, "descricao": "15% do golpe por segundo por acúmulo; 20% desse dano cura você."},
+		{"id": "marca_arcana", "nome": "Marca arcana", "elemento": "arcano", "duracao": 5.0, "max_acumulos": 5, "detona_em": 5, "detonacao": 1.5, "raio_detonacao": 2.2, "descricao": "No quinto acúmulo detona: 150% do golpe em área de 2,2 m."},
+		{"id": "atordoado", "nome": "Atordoado", "elemento": "", "duracao": 1.0, "max_acumulos": 1, "atordoa": true, "descricao": "Não se move. Aplicado por reações e por algumas armas pesadas."},
+		{"id": "vulneravel", "nome": "Vulnerável", "elemento": "", "duracao": 3.0, "max_acumulos": 1, "dano_recebido": 0.2, "descricao": "Recebe 20% mais dano. Aplicado por reações e por relíquias."}
+	],
+	"reacoes": [
+		{"id": "eletrocucao", "nome": "Eletrocução", "estado": "encharcado", "elemento": "raio", "efeito": "explosao", "fracao": 1.2, "raio": 2.5, "elemento_efeito": "raio", "descricao": "Raio num alvo encharcado: descarga de 120% do golpe em 2,5 m."},
+		{"id": "vapor", "nome": "Vapor", "estado": "encharcado", "elemento": "fogo", "efeito": "espalhar", "aplica": "ofuscado", "raio": 3.0, "descricao": "Fogo num alvo encharcado: névoa que ofusca os inimigos em 3 m."},
+		{"id": "lama", "nome": "Lama", "estado": "encharcado", "elemento": "terra", "efeito": "aplicar", "aplica": "atordoado", "duracao": 1.2, "descricao": "Terra num alvo encharcado: atordoa por 1,2 s."},
+		{"id": "tempestade_gelida", "nome": "Tempestade gélida", "estado": "encharcado", "elemento": "gelo", "efeito": "aplicar", "aplica": "resfriado", "acumulos": 3, "descricao": "Gelo num alvo encharcado: congela na hora."},
+		{"id": "choque_termico", "nome": "Choque térmico", "estado": "queimadura", "elemento": "gelo", "efeito": "explosao", "fracao": 1.0, "raio": 2.0, "elemento_efeito": "fisico", "descricao": "Gelo num alvo queimando: estilhaça, 100% do golpe em 2 m."},
+		{"id": "incendio", "nome": "Incêndio", "estado": "queimadura", "elemento": "vento", "efeito": "espalhar", "aplica": "queimadura", "raio": 3.0, "descricao": "Vento num alvo queimando: a queimadura se espalha em 3 m."},
+		{"id": "explosao_toxica", "nome": "Explosão tóxica", "estado": "envenenado", "elemento": "fogo", "efeito": "explosao", "fracao": 1.4, "raio": 2.4, "elemento_efeito": "veneno", "descricao": "Fogo num alvo envenenado: 140% do golpe em 2,4 m."},
+		{"id": "estilhaco", "nome": "Estilhaço", "estado": "resfriado", "elemento": "fisico", "efeito": "multiplicar", "fracao": 1.0, "requer_congelado": true, "descricao": "Golpe físico num alvo congelado: o golpe causa o dobro."},
+		{"id": "eclipse", "nome": "Eclipse", "estado": "amaldicoado", "elemento": "luz", "efeito": "multiplicar", "fracao": 1.0, "descricao": "Luz num alvo amaldiçoado: o golpe causa o dobro."},
+		{"id": "hemorragia", "nome": "Hemorragia", "estado": "sangramento", "elemento": "sombra", "efeito": "multiplicar", "fracao": 0.6, "cura": 0.15, "descricao": "Sombra num alvo sangrando: +60% de dano e 15% vira cura."},
+		{"id": "sobrecarga", "nome": "Sobrecarga", "estado": "marca_arcana", "elemento": "raio", "efeito": "detonar", "descricao": "Raio num alvo com marca arcana: a marca detona na hora."},
+		{"id": "tempestade_de_areia", "nome": "Tempestade de areia", "estado": "abalado", "elemento": "vento", "efeito": "espalhar", "aplica": "abalado", "raio": 3.0, "descricao": "Vento num alvo abalado: espalha o Abalado em 3 m."}
+	]
+}

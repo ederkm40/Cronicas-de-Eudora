@@ -1,0 +1,793 @@
+{
+	"versao": 1,
+	"descricao": "Inimigos por dados. 'vida' multiplica a vida base. 'resistencias' e 'vulnerabilidades' por elemento (fração do dano reduzida ou somada). 'imunidades' lista estados. Os 8 tipos originais continuam em scripts/enemy_types.gd.",
+	"comportamentos_inimigos": [
+		"perseguir",
+		"rapido",
+		"tanque",
+		"distancia",
+		"explosivo",
+		"tecelao",
+		"semeador",
+		"investida",
+		"invocador"
+	],
+	"inimigos": [
+		{
+			"id": "lodoso",
+			"nome": "Lodoso",
+			"comportamento": "perseguir",
+			"vida": 1.4,
+			"velocidade": 1.8,
+			"contato": 9,
+			"armadura": 0.0,
+			"xp": 1,
+			"raio": 0.36,
+			"altura": 0.4,
+			"cor": "#5a7a3a",
+			"forma": "monte",
+			"papel": "massa",
+			"resistencias": {
+				"veneno": 0.5
+			},
+			"vulnerabilidades": {
+				"fogo": 0.3
+			},
+			"imunidades": [],
+			"biomas": [
+				"brejo"
+			]
+		},
+		{
+			"id": "sanguessuga",
+			"nome": "Sanguessuga",
+			"comportamento": "rapido",
+			"vida": 0.5,
+			"velocidade": 4.0,
+			"contato": 8,
+			"armadura": 0.0,
+			"xp": 1,
+			"raio": 0.24,
+			"altura": 0.3,
+			"cor": "#8a2a3a",
+			"forma": "capsula",
+			"papel": "enxame",
+			"resistencias": {
+				"sangue": 0.5
+			},
+			"vulnerabilidades": {
+				"luz": 0.3
+			},
+			"imunidades": [],
+			"biomas": [
+				"brejo"
+			]
+		},
+		{
+			"id": "bruxa_do_pantano",
+			"nome": "Bruxa do pântano",
+			"comportamento": "distancia",
+			"vida": 1.3,
+			"velocidade": 2.2,
+			"contato": 6,
+			"armadura": 0.0,
+			"xp": 2,
+			"raio": 0.32,
+			"altura": 0.7,
+			"cor": "#4a8a5a",
+			"forma": "prisma",
+			"papel": "atirador",
+			"resistencias": {
+				"veneno": 0.6
+			},
+			"vulnerabilidades": {
+				"fogo": 0.4
+			},
+			"imunidades": [],
+			"biomas": [
+				"brejo"
+			]
+		},
+		{
+			"id": "sapo_inchado",
+			"nome": "Sapo inchado",
+			"comportamento": "explosivo",
+			"vida": 1.0,
+			"velocidade": 2.6,
+			"contato": 6,
+			"armadura": 0.0,
+			"xp": 2,
+			"raio": 0.44,
+			"altura": 0.4,
+			"cor": "#7aa04a",
+			"forma": "esfera",
+			"papel": "explosivo",
+			"resistencias": {},
+			"vulnerabilidades": {
+				"gelo": 0.3
+			},
+			"imunidades": [
+				"envenenado"
+			],
+			"biomas": [
+				"brejo"
+			]
+		},
+		{
+			"id": "raiz_errante",
+			"nome": "Raiz errante",
+			"comportamento": "tanque",
+			"vida": 4.0,
+			"velocidade": 1.3,
+			"contato": 14,
+			"armadura": 0.3,
+			"xp": 4,
+			"raio": 0.5,
+			"altura": 0.6,
+			"cor": "#5a4a2a",
+			"forma": "caixa",
+			"papel": "tanque",
+			"resistencias": {
+				"terra": 0.5,
+				"agua": 0.5
+			},
+			"vulnerabilidades": {
+				"fogo": 0.5
+			},
+			"imunidades": [],
+			"biomas": [
+				"brejo"
+			]
+		},
+		{
+			"id": "xama_lodoso",
+			"nome": "Xamã lodoso",
+			"comportamento": "invocador",
+			"vida": 2.0,
+			"velocidade": 1.8,
+			"contato": 5,
+			"armadura": 0.0,
+			"xp": 4,
+			"raio": 0.36,
+			"altura": 0.75,
+			"cor": "#3a6a4a",
+			"forma": "cilindro",
+			"papel": "suporte",
+			"resistencias": {},
+			"vulnerabilidades": {
+				"luz": 0.3
+			},
+			"imunidades": [],
+			"biomas": [
+				"brejo"
+			]
+		},
+		{
+			"id": "lobo_de_gelo",
+			"nome": "Lobo de gelo",
+			"comportamento": "rapido",
+			"vida": 0.6,
+			"velocidade": 4.4,
+			"contato": 8,
+			"armadura": 0.0,
+			"xp": 1,
+			"raio": 0.28,
+			"altura": 0.42,
+			"cor": "#bfe6ff",
+			"forma": "capsula",
+			"papel": "enxame",
+			"resistencias": {
+				"gelo": 0.7
+			},
+			"vulnerabilidades": {
+				"fogo": 0.5
+			},
+			"imunidades": [
+				"resfriado"
+			],
+			"biomas": [
+				"picos"
+			]
+		},
+		{
+			"id": "golem_de_neve",
+			"nome": "Golem de neve",
+			"comportamento": "tanque",
+			"vida": 5.5,
+			"velocidade": 1.2,
+			"contato": 16,
+			"armadura": 0.35,
+			"xp": 5,
+			"raio": 0.55,
+			"altura": 0.65,
+			"cor": "#e0f2ff",
+			"forma": "caixa",
+			"papel": "tanque",
+			"resistencias": {
+				"gelo": 0.8,
+				"fisico": 0.2
+			},
+			"vulnerabilidades": {
+				"fogo": 0.6
+			},
+			"imunidades": [
+				"resfriado"
+			],
+			"biomas": [
+				"picos"
+			]
+		},
+		{
+			"id": "arqueiro_glacial",
+			"nome": "Arqueiro glacial",
+			"comportamento": "distancia",
+			"vida": 1.2,
+			"velocidade": 2.4,
+			"contato": 6,
+			"armadura": 0.0,
+			"xp": 2,
+			"raio": 0.32,
+			"altura": 0.62,
+			"cor": "#8ac6ff",
+			"forma": "prisma",
+			"papel": "atirador",
+			"resistencias": {
+				"gelo": 0.5
+			},
+			"vulnerabilidades": {
+				"fogo": 0.3
+			},
+			"imunidades": [],
+			"biomas": [
+				"picos"
+			]
+		},
+		{
+			"id": "aparicao_da_nevasca",
+			"nome": "Aparição da nevasca",
+			"comportamento": "perseguir",
+			"vida": 1.0,
+			"velocidade": 2.8,
+			"contato": 9,
+			"armadura": 0.0,
+			"xp": 1,
+			"raio": 0.32,
+			"altura": 0.55,
+			"cor": "#d0e8ff",
+			"forma": "capsula",
+			"papel": "massa",
+			"resistencias": {
+				"gelo": 0.5,
+				"fisico": 0.3
+			},
+			"vulnerabilidades": {
+				"luz": 0.4
+			},
+			"imunidades": [],
+			"biomas": [
+				"picos"
+			]
+		},
+		{
+			"id": "carneiro_das_rochas",
+			"nome": "Carneiro das rochas",
+			"comportamento": "investida",
+			"vida": 2.4,
+			"velocidade": 2.2,
+			"contato": 14,
+			"armadura": 0.15,
+			"xp": 3,
+			"raio": 0.44,
+			"altura": 0.5,
+			"cor": "#9a8a7a",
+			"forma": "caixa",
+			"papel": "investida",
+			"resistencias": {
+				"terra": 0.3
+			},
+			"vulnerabilidades": {
+				"raio": 0.3
+			},
+			"imunidades": [],
+			"biomas": [
+				"picos"
+			]
+		},
+		{
+			"id": "cristal_vivo",
+			"nome": "Cristal vivo",
+			"comportamento": "tecelao",
+			"vida": 2.2,
+			"velocidade": 1.8,
+			"contato": 5,
+			"armadura": 0.0,
+			"xp": 3,
+			"raio": 0.34,
+			"altura": 0.8,
+			"cor": "#aaf0ff",
+			"forma": "prisma",
+			"papel": "suporte",
+			"resistencias": {
+				"arcano": 0.4
+			},
+			"vulnerabilidades": {
+				"terra": 0.4
+			},
+			"imunidades": [],
+			"biomas": [
+				"picos"
+			]
+		},
+		{
+			"id": "diabrete_de_cinza",
+			"nome": "Diabrete de cinza",
+			"comportamento": "rapido",
+			"vida": 0.5,
+			"velocidade": 4.2,
+			"contato": 8,
+			"armadura": 0.0,
+			"xp": 1,
+			"raio": 0.26,
+			"altura": 0.42,
+			"cor": "#ff6a2a",
+			"forma": "capsula",
+			"papel": "enxame",
+			"resistencias": {
+				"fogo": 0.8
+			},
+			"vulnerabilidades": {
+				"agua": 0.5,
+				"gelo": 0.3
+			},
+			"imunidades": [
+				"queimadura"
+			],
+			"biomas": [
+				"caldeira"
+			]
+		},
+		{
+			"id": "magmatico",
+			"nome": "Magmático",
+			"comportamento": "tanque",
+			"vida": 5.0,
+			"velocidade": 1.3,
+			"contato": 16,
+			"armadura": 0.3,
+			"xp": 5,
+			"raio": 0.55,
+			"altura": 0.6,
+			"cor": "#c0401a",
+			"forma": "caixa",
+			"papel": "tanque",
+			"resistencias": {
+				"fogo": 0.9,
+				"terra": 0.3
+			},
+			"vulnerabilidades": {
+				"agua": 0.6
+			},
+			"imunidades": [
+				"queimadura"
+			],
+			"biomas": [
+				"caldeira"
+			]
+		},
+		{
+			"id": "salamandra",
+			"nome": "Salamandra",
+			"comportamento": "investida",
+			"vida": 1.6,
+			"velocidade": 2.6,
+			"contato": 11,
+			"armadura": 0.0,
+			"xp": 2,
+			"raio": 0.36,
+			"altura": 0.4,
+			"cor": "#ff8a3a",
+			"forma": "capsula",
+			"papel": "investida",
+			"resistencias": {
+				"fogo": 0.6
+			},
+			"vulnerabilidades": {
+				"gelo": 0.5
+			},
+			"imunidades": [
+				"queimadura"
+			],
+			"biomas": [
+				"caldeira"
+			]
+		},
+		{
+			"id": "piromante_caido",
+			"nome": "Piromante caído",
+			"comportamento": "distancia",
+			"vida": 1.4,
+			"velocidade": 2.2,
+			"contato": 6,
+			"armadura": 0.0,
+			"xp": 2,
+			"raio": 0.32,
+			"altura": 0.65,
+			"cor": "#e04a2a",
+			"forma": "prisma",
+			"papel": "atirador",
+			"resistencias": {
+				"fogo": 0.5
+			},
+			"vulnerabilidades": {
+				"agua": 0.4
+			},
+			"imunidades": [],
+			"biomas": [
+				"caldeira"
+			]
+		},
+		{
+			"id": "brasa_viva",
+			"nome": "Brasa viva",
+			"comportamento": "explosivo",
+			"vida": 0.8,
+			"velocidade": 3.2,
+			"contato": 6,
+			"armadura": 0.0,
+			"xp": 2,
+			"raio": 0.4,
+			"altura": 0.42,
+			"cor": "#ffb02a",
+			"forma": "esfera",
+			"papel": "explosivo",
+			"resistencias": {
+				"fogo": 0.7
+			},
+			"vulnerabilidades": {
+				"agua": 0.5
+			},
+			"imunidades": [
+				"queimadura"
+			],
+			"biomas": [
+				"caldeira"
+			]
+		},
+		{
+			"id": "forjador",
+			"nome": "Forjador",
+			"comportamento": "semeador",
+			"vida": 2.0,
+			"velocidade": 2.0,
+			"contato": 7,
+			"armadura": 0.1,
+			"xp": 3,
+			"raio": 0.42,
+			"altura": 0.45,
+			"cor": "#a0502a",
+			"forma": "monte",
+			"papel": "suporte",
+			"resistencias": {
+				"fogo": 0.4
+			},
+			"vulnerabilidades": {
+				"agua": 0.3
+			},
+			"imunidades": [],
+			"biomas": [
+				"caldeira"
+			]
+		},
+		{
+			"id": "eco_corrompido",
+			"nome": "Eco corrompido",
+			"comportamento": "perseguir",
+			"vida": 1.2,
+			"velocidade": 2.4,
+			"contato": 10,
+			"armadura": 0.0,
+			"xp": 1,
+			"raio": 0.32,
+			"altura": 0.55,
+			"cor": "#7a4aff",
+			"forma": "capsula",
+			"papel": "massa",
+			"resistencias": {
+				"sombra": 0.5
+			},
+			"vulnerabilidades": {
+				"luz": 0.5
+			},
+			"imunidades": [],
+			"biomas": [
+				"santuario"
+			]
+		},
+		{
+			"id": "sentinela_quebrada",
+			"nome": "Sentinela quebrada",
+			"comportamento": "tanque",
+			"vida": 5.0,
+			"velocidade": 1.4,
+			"contato": 15,
+			"armadura": 0.4,
+			"xp": 5,
+			"raio": 0.52,
+			"altura": 0.7,
+			"cor": "#8a8aa0",
+			"forma": "caixa",
+			"papel": "tanque",
+			"resistencias": {
+				"fisico": 0.3,
+				"arcano": 0.3
+			},
+			"vulnerabilidades": {
+				"raio": 0.5
+			},
+			"imunidades": [],
+			"biomas": [
+				"santuario"
+			]
+		},
+		{
+			"id": "vigia_sem_rosto",
+			"nome": "Vigia sem rosto",
+			"comportamento": "distancia",
+			"vida": 1.4,
+			"velocidade": 2.3,
+			"contato": 6,
+			"armadura": 0.0,
+			"xp": 2,
+			"raio": 0.32,
+			"altura": 0.7,
+			"cor": "#c0a0ff",
+			"forma": "prisma",
+			"papel": "atirador",
+			"resistencias": {
+				"arcano": 0.5
+			},
+			"vulnerabilidades": {
+				"sombra": 0.3
+			},
+			"imunidades": [],
+			"biomas": [
+				"santuario"
+			]
+		},
+		{
+			"id": "sombra_veloz",
+			"nome": "Sombra veloz",
+			"comportamento": "rapido",
+			"vida": 0.5,
+			"velocidade": 4.6,
+			"contato": 8,
+			"armadura": 0.0,
+			"xp": 1,
+			"raio": 0.26,
+			"altura": 0.42,
+			"cor": "#3a2a5a",
+			"forma": "capsula",
+			"papel": "enxame",
+			"resistencias": {
+				"sombra": 0.7
+			},
+			"vulnerabilidades": {
+				"luz": 0.6
+			},
+			"imunidades": [
+				"amaldicoado"
+			],
+			"biomas": [
+				"santuario"
+			]
+		},
+		{
+			"id": "arauto_do_vazio",
+			"nome": "Arauto do vazio",
+			"comportamento": "invocador",
+			"vida": 2.4,
+			"velocidade": 1.8,
+			"contato": 5,
+			"armadura": 0.0,
+			"xp": 4,
+			"raio": 0.38,
+			"altura": 0.8,
+			"cor": "#5a2a8a",
+			"forma": "cilindro",
+			"papel": "suporte",
+			"resistencias": {
+				"sombra": 0.5
+			},
+			"vulnerabilidades": {
+				"luz": 0.5
+			},
+			"imunidades": [],
+			"biomas": [
+				"santuario"
+			]
+		},
+		{
+			"id": "cavaleiro_oco",
+			"nome": "Cavaleiro oco",
+			"comportamento": "investida",
+			"vida": 3.0,
+			"velocidade": 2.3,
+			"contato": 15,
+			"armadura": 0.25,
+			"xp": 4,
+			"raio": 0.46,
+			"altura": 0.65,
+			"cor": "#6a6a8a",
+			"forma": "caixa",
+			"papel": "investida",
+			"resistencias": {
+				"fisico": 0.3
+			},
+			"vulnerabilidades": {
+				"luz": 0.4
+			},
+			"imunidades": [
+				"atordoado"
+			],
+			"biomas": [
+				"santuario"
+			]
+		},
+		{
+			"id": "tecelao_runico",
+			"nome": "Tecelão rúnico",
+			"comportamento": "tecelao",
+			"vida": 2.4,
+			"velocidade": 1.9,
+			"contato": 5,
+			"armadura": 0.0,
+			"xp": 3,
+			"raio": 0.34,
+			"altura": 0.8,
+			"cor": "#ff6bd6",
+			"forma": "prisma",
+			"papel": "suporte",
+			"resistencias": {
+				"arcano": 0.6
+			},
+			"vulnerabilidades": {
+				"fisico": 0.2
+			},
+			"imunidades": [],
+			"biomas": [
+				"santuario"
+			]
+		},
+		{
+			"id": "besouro_couracado",
+			"nome": "Besouro couraçado",
+			"comportamento": "tanque",
+			"vida": 3.5,
+			"velocidade": 1.6,
+			"contato": 12,
+			"armadura": 0.45,
+			"xp": 3,
+			"raio": 0.42,
+			"altura": 0.4,
+			"cor": "#4a5a3a",
+			"forma": "monte",
+			"papel": "tanque",
+			"resistencias": {
+				"fisico": 0.4
+			},
+			"vulnerabilidades": {
+				"raio": 0.5,
+				"veneno": 0.3
+			},
+			"imunidades": [],
+			"biomas": [
+				"planicie",
+				"brejo"
+			]
+		},
+		{
+			"id": "javali_do_eco",
+			"nome": "Javali do Eco",
+			"comportamento": "investida",
+			"vida": 2.0,
+			"velocidade": 2.4,
+			"contato": 13,
+			"armadura": 0.1,
+			"xp": 3,
+			"raio": 0.42,
+			"altura": 0.5,
+			"cor": "#8a5a3a",
+			"forma": "caixa",
+			"papel": "investida",
+			"resistencias": {},
+			"vulnerabilidades": {
+				"fogo": 0.2
+			},
+			"imunidades": [],
+			"biomas": [
+				"planicie"
+			]
+		},
+		{
+			"id": "invocador_errante",
+			"nome": "Invocador errante",
+			"comportamento": "invocador",
+			"vida": 2.0,
+			"velocidade": 1.9,
+			"contato": 5,
+			"armadura": 0.0,
+			"xp": 4,
+			"raio": 0.34,
+			"altura": 0.75,
+			"cor": "#a05ac0",
+			"forma": "cilindro",
+			"papel": "suporte",
+			"resistencias": {
+				"arcano": 0.3
+			},
+			"vulnerabilidades": {
+				"fisico": 0.2
+			},
+			"imunidades": [],
+			"biomas": [
+				"planicie"
+			]
+		},
+		{
+			"id": "vespa_gigante",
+			"nome": "Vespa gigante",
+			"comportamento": "rapido",
+			"vida": 0.6,
+			"velocidade": 4.5,
+			"contato": 7,
+			"armadura": 0.0,
+			"xp": 1,
+			"raio": 0.26,
+			"altura": 0.6,
+			"cor": "#e0c02a",
+			"forma": "esfera",
+			"papel": "enxame",
+			"resistencias": {
+				"veneno": 0.5
+			},
+			"vulnerabilidades": {
+				"vento": 0.5
+			},
+			"imunidades": [
+				"envenenado"
+			],
+			"biomas": [
+				"brejo",
+				"planicie"
+			]
+		},
+		{
+			"id": "espirito_tempestuoso",
+			"nome": "Espírito tempestuoso",
+			"comportamento": "distancia",
+			"vida": 1.3,
+			"velocidade": 2.6,
+			"contato": 6,
+			"armadura": 0.0,
+			"xp": 2,
+			"raio": 0.32,
+			"altura": 0.7,
+			"cor": "#ffe74a",
+			"forma": "esfera",
+			"papel": "atirador",
+			"resistencias": {
+				"raio": 0.7
+			},
+			"vulnerabilidades": {
+				"terra": 0.5
+			},
+			"imunidades": [
+				"eletrizado"
+			],
+			"biomas": [
+				"picos",
+				"caldeira"
+			]
+		}
+	]
+}

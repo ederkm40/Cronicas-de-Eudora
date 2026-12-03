@@ -1,0 +1,101 @@
+{
+	"versao": 1,
+	"descricao": "Dificuldades e maldições (multiplicadores da partida; maldições somam recompensa).",
+	"dificuldades": [
+		{
+			"id": "aprendiz",
+			"nome": "Aprendiz",
+			"descricao": "Inimigos mais fracos.",
+			"vida_inimigos": 0.75,
+			"dano_inimigos": 0.7,
+			"quantidade": 0.85,
+			"recompensa": 0.8,
+			"desbloqueio": {
+				"tipo": "livre"
+			}
+		},
+		{
+			"id": "viajante",
+			"nome": "Viajante",
+			"descricao": "A experiência padrão.",
+			"vida_inimigos": 1.0,
+			"dano_inimigos": 1.0,
+			"quantidade": 1.0,
+			"recompensa": 1.0,
+			"desbloqueio": {
+				"tipo": "livre"
+			}
+		},
+		{
+			"id": "lenda",
+			"nome": "Lenda",
+			"descricao": "Para quem venceu o chefe.",
+			"vida_inimigos": 1.5,
+			"dano_inimigos": 1.4,
+			"quantidade": 1.2,
+			"recompensa": 1.6,
+			"desbloqueio": {
+				"tipo": "vitorias",
+				"quantidade": 1
+			}
+		}
+	],
+	"maldicoes": [
+		{
+			"id": "horda",
+			"nome": "Horda",
+			"descricao": "+25% de inimigos.",
+			"quantidade": 0.25,
+			"recompensa": 0.15
+		},
+		{
+			"id": "furia",
+			"nome": "Fúria",
+			"descricao": "Inimigos 20% mais rápidos.",
+			"velocidade_inimigos": 0.2,
+			"recompensa": 0.15
+		},
+		{
+			"id": "fragilidade",
+			"nome": "Fragilidade",
+			"descricao": "-25% de vida máxima.",
+			"vida_jogador": -0.25,
+			"recompensa": 0.2
+		},
+		{
+			"id": "couraca_inimiga",
+			"nome": "Couraça inimiga",
+			"descricao": "Inimigos com +40% de vida.",
+			"vida_inimigos": 0.4,
+			"recompensa": 0.2
+		},
+		{
+			"id": "cegueira",
+			"nome": "Cegueira",
+			"descricao": "-30% no raio do ímã.",
+			"ima": -0.3,
+			"recompensa": 0.1
+		},
+		{
+			"id": "escassez",
+			"nome": "Escassez",
+			"descricao": "Menos baús.",
+			"baus": -0.5,
+			"recompensa": 0.15
+		},
+		{
+			"id": "elites",
+			"nome": "Elites",
+			"descricao": "O dobro de elites.",
+			"elites": 1.0,
+			"recompensa": 0.2
+		},
+		{
+			"id": "golpes_duros",
+			"nome": "Golpes duros",
+			"descricao": "Inimigos causam +30% de dano.",
+			"dano_inimigos": 0.3,
+			"recompensa": 0.2
+		}
+	]
+}

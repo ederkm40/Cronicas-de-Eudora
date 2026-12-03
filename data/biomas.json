@@ -1,0 +1,133 @@
+{
+	"versao": 1,
+	"descricao": "Biomas: cores do chão, inimigos extras (somados aos 8 tipos originais), perigo, obstáculos, chefe e desbloqueio.",
+	"biomas": [
+		{
+			"id": "planicie",
+			"nome": "Planície do Eco",
+			"descricao": "Campos abertos onde o Eco nasceu.",
+			"chao": [
+				"#2b3a2b",
+				"#3c5a3c"
+			],
+			"inimigos": [],
+			"perigo": "",
+			"dificuldade_extra": 0.0,
+			"chefe": "sentinela_do_eco",
+			"desbloqueio": {
+				"tipo": "livre"
+			},
+			"obstaculo": "pedra",
+			"densidade_obstaculos": 0.6
+		},
+		{
+			"id": "brejo",
+			"nome": "Brejo Sombrio",
+			"descricao": "Lama, veneno e raízes vivas.",
+			"chao": [
+				"#1f2b24",
+				"#35503c"
+			],
+			"inimigos": [
+				"lodoso",
+				"sanguessuga",
+				"bruxa_do_pantano",
+				"sapo_inchado",
+				"raiz_errante",
+				"xama_lodoso",
+				"besouro_couracado",
+				"vespa_gigante"
+			],
+			"perigo": "lama",
+			"dificuldade_extra": 0.15,
+			"chefe": "matriarca_do_lodo",
+			"desbloqueio": {
+				"tipo": "vitorias",
+				"bioma": "planicie"
+			},
+			"obstaculo": "arvore",
+			"densidade_obstaculos": 0.9
+		},
+		{
+			"id": "picos",
+			"nome": "Picos Gélidos",
+			"descricao": "Vento cortante e neve funda.",
+			"chao": [
+				"#2a3440",
+				"#5a7088"
+			],
+			"inimigos": [
+				"lobo_de_gelo",
+				"golem_de_neve",
+				"arqueiro_glacial",
+				"aparicao_da_nevasca",
+				"carneiro_das_rochas",
+				"cristal_vivo",
+				"espirito_tempestuoso"
+			],
+			"perigo": "gelo",
+			"dificuldade_extra": 0.2,
+			"chefe": "rei_da_geada",
+			"desbloqueio": {
+				"tipo": "vitorias",
+				"bioma": "brejo"
+			},
+			"obstaculo": "cristal",
+			"densidade_obstaculos": 0.8
+		},
+		{
+			"id": "caldeira",
+			"nome": "Caldeira de Cinzas",
+			"descricao": "Rios de magma e cinzas no ar.",
+			"chao": [
+				"#2a1a14",
+				"#5a2a1a"
+			],
+			"inimigos": [
+				"diabrete_de_cinza",
+				"magmatico",
+				"salamandra",
+				"piromante_caido",
+				"brasa_viva",
+				"forjador",
+				"espirito_tempestuoso"
+			],
+			"perigo": "fogo",
+			"dificuldade_extra": 0.25,
+			"chefe": "colosso_de_magma",
+			"desbloqueio": {
+				"tipo": "vitorias",
+				"bioma": "picos"
+			},
+			"obstaculo": "rocha",
+			"densidade_obstaculos": 0.8
+		},
+		{
+			"id": "santuario",
+			"nome": "Santuário Partido",
+			"descricao": "Ruínas onde o Eco se partiu.",
+			"chao": [
+				"#1c1a28",
+				"#3a3458"
+			],
+			"inimigos": [
+				"eco_corrompido",
+				"sentinela_quebrada",
+				"vigia_sem_rosto",
+				"sombra_veloz",
+				"arauto_do_vazio",
+				"cavaleiro_oco",
+				"tecelao_runico"
+			],
+			"perigo": "sombra",
+			"dificuldade_extra": 0.3,
+			"chefe": "guardiao_partido",
+			"desbloqueio": {
+				"tipo": "vitorias",
+				"bioma": "caldeira"
+			},
+			"obstaculo": "pilar",
+			"densidade_obstaculos": 0.9
+		}
+	]
+}
