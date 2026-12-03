@@ -4,6 +4,7 @@ resumo: Versões oficiais e etapas de infraestrutura integradas.
 ordem: 10
 ---
 | Versão / etapa | Nome | Data | Estado | Destaques | Relatório |
+| 0.5-alpha | Expansão integrada | 03/12/2026 | {PUBLICADO} | 12 classes, 36 subclasses, 60 armas, combate elemental, baús, equipamento, cinco biomas, missões e progressão permanente (PR #15 e correção #16) | [[desenvolvimento/relatorios|relatórios técnicos]] |
 |---|---|---|---|---|---|
 | 0.4-alpha | O Despertar de Eudora | 26/11/2026 | {PUBLICADO} | Configurações mobile, som e feedback, evoluções, Pacto do Eco, Tecelão, Semeador, elites, eventos e novas mecânicas da Sentinela | [[desenvolvimento/relatorios|relatórios técnicos]] |
 | Infraestrutura | Manutenção pós-0.3 + Documento Mestre (PR #7) | 26/11/2026 | {PUBLICADO} | Separação das builds de produção e QA, recuperação de save, retomada do joystick, testes ampliados e Documento Mestre de Sistemas; sem nova versão de gameplay | [[desenvolvimento/relatorios|relatórios técnicos]] |

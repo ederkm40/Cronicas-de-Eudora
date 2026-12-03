@@ -2,33 +2,19 @@
 
 *Pacote de fatos técnicos da última entrega do Claude Code, para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md`. Não é um artigo: são dados. Os pacotes anteriores (0.4-alpha, manutenção pós-0.4, menu Parte 1) estão no histórico do git e nos relatórios em `docs/versoes/`.*
 
-## Atualização: correção pós-merge (PR #16)
+## Atualização: publicação oficial da 0.5-alpha (PR #16)
 
 | | |
 |---|---|
-| **Situação** | o PR #15 foi integrado no `main` (`b660865`), mas o CI do `main` falhou no smoke test e **não publicou**. O site oficial continua no `7954a67`. **Nada da 0.5-alpha é PUBLICADO**; a Wiki continua com TESTADO |
-| **PR da correção** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/16 (prévia: `/previews/pr-16/`) |
-| **Relatório** | seção "Correção pós-merge" de `docs/versoes/0.5-alpha-expansao/RELATORIO.md` |
+| **Situação** | PR #15 e PR #16 integrados à `main`; commit `efe8893` publicado. Jogo e Wiki oficiais responderam HTTP 200 e exibiram o commit correto. |
+| **Execução** | https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47162265724 |
+| **PRs** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/15 · https://github.com/ederkm40/Cronicas-de-Eudora/pull/16 |
 
-Fatos para o changelog e a Wiki:
+**Validação final:** 171 testes, 5.435 verificações, 0 falhas; smoke sem classe 10/10; 12 classes × 5 biomas 60/60; simulação de 5 minutos; testes da Wiki/site e Playwright em computador e perfis mobile emulados. A publicação oficial foi verificada no commit `efe8893`.
 
-- **Correção (jogabilidade):** sem classe, a partida voltou a ser a original. Antes, ela tinha baús, obstáculos e o chão do bioma. Agora, **baús só existem nas partidas com classe**, e **a Planície sem classe usa a arena original**. As simulações de equilíbrio sem classe são idênticas às do `7954a67`.
-- **Correção da documentação:** a frase "sem classe, mesmos números nas simulações de equilíbrio" estava errada no PR #15 (a comparação foi com a própria branch). Agora é verdadeira e foi conferida com o `main` antigo.
-- **Correção (estabilidade):** muitas mortes no mesmo quadro (explosões e reações em cadeia) causavam erros "Out of bounds". Foi corrigido em todos os laços de combate.
-- **Testes:**
-  - 171 testes, 5.435 verificações, 0 falhas.
-  - O smoke test resolve todas as escolhas pendentes no fim e confere que a partida retomou.
-  - Smoke com as 12 classes × 5 biomas: 60 de 60 OK.
-- **Páginas da Wiki já atualizadas pelo gerador:**
-  - `itens/baus` e `mapas/biomas`;
-  - a nota de estado de todas as páginas geradas ("ainda não publicado no site oficial").
-- **Páginas atualizadas à mão:**
-  - `desenvolvimento/testes`;
-  - `desenvolvimento/problemas-conhecidos`;
-  - `itens/index`.
-- **Limitações novas a citar:**
-  - Monge no Santuário mata pouco (2 a 4 abates em 60 s).
-  - Druida, Necromante e Engenheiro às vezes morrem antes de 1 min nos Picos e na Caldeira.
+**Correções:** partidas sem classe preservam a arena e o equilíbrio originais; baús aparecem apenas em partidas com classe; mortes em cadeia não quebram os laços de combate; smoke resolve escolhas pendentes e confirma que a partida retoma.
+
+**Limitações:** equilíbrio provisório. Monge no Santuário mata pouco; Druida, Necromante e Engenheiro podem morrer cedo nos Picos e na Caldeira. Sem testes com pessoas ou celulares físicos. As novas mecânicas continuam `PROPOSTO_NAO_APROVADO` até aprovação do proprietário.
 
 ## Identificação
 
