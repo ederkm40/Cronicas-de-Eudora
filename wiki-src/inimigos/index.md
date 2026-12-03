@@ -1,8 +1,8 @@
 ---
 titulo: Inimigos
-resumo: Sete tipos de inimigos, incluindo suporte e controle de área, além de elites modificados.
+resumo: Catálogo de 30 inimigos de dados, comportamentos e variantes por bioma.
 ---
-A versão 0.4-alpha reúne sete tipos de inimigos comuns/especiais. O **Errante** é o inimigo comum. Os outros entram gradualmente conforme o tempo de partida avança.
+A versão 0.5-alpha reúne 30 inimigos orientados a dados, além dos tipos originais e modificadores de elite. O **Errante** é o inimigo comum. Os outros entram gradualmente conforme o tempo de partida avança.
 
 | Inimigo | Arquétipo | Comportamento |
 |---|---|---|

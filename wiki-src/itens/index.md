@@ -14,6 +14,6 @@ Há também uma camada de progressão entre partidas: as quatro [[progressao/mel
 | Baú de elite e essências de elite (0.6-alpha, só na prévia) | {TESTADO} |
 | Itens que mudam as regras das armas (estilo RPG de ação) | {PLANEJADO}, depois do protótipo |
 
-A 0.6-alpha (só na prévia) acrescenta o [[itens/essencias-de-elite|baú de elite e as essências]].
+A 0.6-alpha, integrada à main e aguardando publicação, acrescenta o [[itens/essencias-de-elite|baú de elite e as essências]].
 
 {{artigos}}

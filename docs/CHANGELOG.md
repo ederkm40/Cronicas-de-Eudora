@@ -8,9 +8,9 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 
 ---
 
-## 0.6-alpha — Identidade das classes (em revisão, não publicada)
+## 0.6-alpha — Identidade das classes (integrada à main; publicação em validação)
 
-**Data:** 03/12/2026 · **Branch:** `claude/bold-clarke-aixtws` · **Relatório:** `docs/versoes/0.6-alpha/RELATORIO.md`. Entrada técnica curta do Claude Code; a redação final é do ChatGPT depois da publicação.
+**Data:** 03/12/2026 · **PR:** [#21](https://github.com/ederkm40/Cronicas-de-Eudora/pull/21), integrado no commit `2565e41` · **Relatório:** `docs/versoes/0.6-alpha/RELATORIO.md`. A versão oficial permanece 0.5-alpha até a conclusão do workflow pós-merge.
 
 - **Jogabilidade:**
   - cada classe ganha recurso e habilidade própria (automática ou na esquiva, recarga de 10 s, posto pelo nível);
