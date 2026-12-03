@@ -30,7 +30,7 @@ O smoke test agora termina **resolvendo todas as escolhas**:
 2. Confere que nenhum painel ficou aberto.
 3. Confere que a partida voltou a correr.
 
-Os resultados do CI e do Playwright desta correção ficam no relatório técnico da 0.5-alpha.
+No CI do PR #16, os mesmos testes passaram. O Playwright teve 33 aprovados e 3 pulados na build de QA e 11 aprovados e 1 pulado na de produção, nos três perfis.
 
 ## Manutenção pós-0.4-alpha — PR #12
 

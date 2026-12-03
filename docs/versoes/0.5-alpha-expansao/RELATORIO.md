@@ -174,7 +174,14 @@ Os números de equilíbrio da tabela "Testes e resultados reais", mais acima, s�
 
 Observações de equilíbrio (não são falhas do roteiro): o Monge no Santuário mata pouco (2 a 4 abates em 60 s); Druida, Necromante e Engenheiro às vezes morrem nos Picos e na Caldeira; as classes sobem de nível bem mais rápido que a partida original.
 
-A exportação Web e o Playwright rodam no CI do PR da correção (abaixo).
+### CI do PR #16 (commit `398e307`)
+
+| Etapa | Resultado |
+|---|---|
+| `Testar e exportar` | sucesso: gdlint sem problemas, `gdformat --check` nos 8 `.gd` alterados, **171 testes / 5.435 verificações / 0 falhas**, smoke sem classe OK (encerramento em 0,35 s, 0 level-ups pendentes), smoke com Mago no Brejo OK (0,75 s, 0 pendentes), simulação longa OK (média 1,79 ms, p95 4,33 ms, p99 4,54 ms), Wiki (14) e site (7) OK, catálogos em dia (46), exportações de produção e QA |
+| Playwright, build Web QA | **33 aprovados, 3 pulados** nos perfis computador, celular em pé e celular deitado; WebGL 2: ANGLE (Mesa, llvmpipe) nos três |
+| Playwright, build de produção | **11 aprovados, 1 pulado**; WebGL 2 em Mesa/llvmpipe nos três perfis |
+| `Publicar` | sucesso; prévia **verificada no ar** (jogo e Wiki respondem com o commit `398e307`): https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-16/ |
 
 ## Limitações e pendências (honestas)
 

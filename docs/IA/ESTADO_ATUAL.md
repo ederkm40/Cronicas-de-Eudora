@@ -14,7 +14,7 @@
 ## PR desta etapa
 
 - PR da correção: https://github.com/ederkm40/Cronicas-de-Eudora/pull/16
-- Prévia: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-16/ (confirmar no comentário do workflow)
+- Prévia: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-16/ (verificada no ar pelo workflow no commit `398e307`; CI verde: Playwright QA 33 aprovados e 3 pulados, produção 11 aprovados e 1 pulado, WebGL 2 em Mesa/llvmpipe)
 - PR da expansão (integrado em `b660865`): https://github.com/ederkm40/Cronicas-de-Eudora/pull/15. Prévia verificada no ar no commit `27c48c4`; CI verde: Playwright QA 33 aprovados e 3 pulados, produção 11 aprovados e 1 pulado. O CI do `main` falhou depois do merge (smoke test).
 
 ## No `main`, não publicado: expansão integrada (0.5-alpha)
@@ -87,7 +87,7 @@ Mecânicas novas: **propostas experimentais** até o proprietário dizer que fic
 
 ## Estado dos testes
 
-- Correção pós-merge: 171 testes, 5.435 verificações, 0 falhas; smoke sem classe 10/10; smoke com as 12 classes × 5 biomas 60/60 (3 mortes depois dos 40 s, avisadas); simulações longas sem erro; equilíbrio idêntico ao `7954a67`. CI e Playwright: no PR #16.
+- Correção pós-merge: 171 testes, 5.435 verificações, 0 falhas; smoke sem classe 10/10; smoke com as 12 classes × 5 biomas 60/60 (3 mortes depois dos 40 s, avisadas); simulações longas sem erro; equilíbrio idêntico ao `7954a67`. CI do PR #16 verde (mesmos números, Playwright QA 33/3 pulados, produção 11/1 pulado).
 - Expansão: `docs/versoes/0.5-alpha-expansao/RELATORIO.md`. Local: 168 testes do Godot, 5.391 verificações, 0 falhas; smoke (sem classe e com `--classe=mago --bioma=brejo`), simulação longa (sem e com classe) e balanceamento (dps, partida, chefe) OK; Wiki, site e catálogos OK.
 - Parte 1 do menu: `docs/versoes/0.5-alpha-parte-1/RELATORIO.md`. Local: 86 testes do Godot, 4.704 verificações, 0 falhas; smoke (pelo menu) e simulação longa OK. Playwright no CI: QA 33 aprovados e 3 pulados; produção 11 aprovados e 1 pulado.
 - Históricos: `docs/versoes/manutencao-pos-0.4/`, `0.4-alpha/`, `0.3-alpha/` e `manutencao-pos-0.3/` (não repetidos nem alterados).
