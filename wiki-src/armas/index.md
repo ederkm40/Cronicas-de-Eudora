@@ -26,4 +26,4 @@ O [[progressao/level-up|level-up]] pode oferecer uma arma nova, evolução ou me
 
 {{artigos}}
 
-**Expansão 0.5-alpha (em prévia, {TESTADO}):** o [[armas/arsenal-da-expansao|arsenal da expansão]] traz 60 armas em 14 comportamentos, cada uma com evolução. Ainda não publicado no site oficial.
+**Expansão 0.5-alpha ({PUBLICADO}):** o [[armas/arsenal-da-expansao|arsenal da expansão]] traz 60 armas em 14 comportamentos, cada uma com evolução.

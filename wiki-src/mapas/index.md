@@ -6,4 +6,4 @@ Hoje existe um único ambiente de testes. Fases com arte e ambientação própri
 
 {{artigos}}
 
-**Expansão 0.5-alpha (em prévia, {TESTADO}):** 5 [[mapas/biomas|biomas]] com obstáculos, perigos e altares. Ainda não publicados no site oficial.
+**Expansão 0.5-alpha ({PUBLICADO}):** 5 [[mapas/biomas|biomas]] com obstáculos, perigos e altares.

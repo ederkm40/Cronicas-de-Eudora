@@ -31,6 +31,27 @@ Fonte: `data/*.json`, lidos por `ContentDB` e validados por `ContentValidator` (
 | Missões | 12 |
 | Conquistas | 30 |
 | Cosméticos | 12 |
+| Mecânicas de classe (0.6-alpha) | 12 |
+| Especializações de subclasse (0.6-alpha) | 36 |
+| Sinergias de build (0.6-alpha) | 22 |
+| Essências de elite (0.6-alpha) | 6 |
+
+## Mecânicas das classes (0.6-alpha)
+
+| Classe | Recurso | Máximo | Ganho | Habilidade | Disparo |
+|---|---|---|---|---|---|
+| `mago` | Sobrecarga | 24 | reacao 1,2, abate 0,17 | Ruptura arcana (`nova`) | auto |
+| `clerigo` | Fé | 24 | abate 0,21, dano_recebido 0,25 | Bênção (`barreira`) | auto |
+| `assassino` | Combo | 8 | esquiva 2, abate 0,14 | Golpe das sombras (`nova`) | esquiva |
+| `arqueiro` | Foco | 10 | parado 2, abate 0,1, esquiva 1 | Saraivada (`projetil`) | auto |
+| `guerreiro` | Fúria | 20 | acerto 0,03, dano_recebido 0,3, abate 0,17 | Golpe giratório (`corte`) | auto |
+| `necromante` | Almas | 12 | abate 0,24 | Exército dos mortos (`invocacao`) | auto |
+| `paladino` | Juramento | 24 | dano_recebido 0,4, abate 0,14 | Consagração (`zona`) | auto |
+| `engenheiro` | Sucata | 12 | abate 0,21, dano_recebido 0,5 | Torre de emergência (`torre`) | auto |
+| `monge` | Chi | 8 | esquiva 2, movendo 0,5 | Rajada de golpes (`nova`) | esquiva |
+| `barbaro` | Sede | 20 | abate 0,21, dano_recebido 0,3 | Fúria (`transformacao`) | auto |
+| `cavaleiro` | Ímpeto | 10 | movendo 1, abate 0,07 | Investida (`nova`) | esquiva |
+| `druida` | Ciclo | 18 | abate 0,17, tempo 0,35 | Fúria da terra (`zona`) | auto |
 
 ## Armas (id → comportamento, elemento, evolução)
 

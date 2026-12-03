@@ -28,6 +28,7 @@ Não inventar texto para preencher lacunas. Quando o prompt original estiver dis
 | Etapa 3 / PR #10 | O Despertar de Eudora, evolução do núcleo de gameplay | Resumo recuperado |
 | PR #12 | Manutenção pós-0.4-alpha | Resumo recuperado |
 | 0.5-alpha — Expansão integrada | Classes, arsenal, elementos, saque, equipamento, mundo e progressão | Resumo recuperado, com trechos literais |
+| 0.6-alpha — Identidade das classes | Mecânicas de classe, combate avançado, builds, sinergias e recompensas de elite | Transcrição literal recuperada |
 | Próximas etapas | Novos pedidos de desenvolvimento | A registrar literalmente |
 
 ## 0.1-alpha — Projeto base
@@ -201,3 +202,162 @@ As regras abaixo devem acompanhar os próximos pedidos de desenvolvimento, salvo
 **Restrição adicional:** não copiar a identidade, os nomes nem a ambientação de outro jogo usado como referência; nenhuma arte de terceiros no repositório.
 
 **Resultado:** ver `docs/versoes/0.5-alpha-expansao/RELATORIO.md` (no Painel de desenvolvimento, em Relatórios).
+
+## 0.6-alpha — Identidade das classes, combate avançado e progressão de builds
+
+- **Data:** 03/12/2026
+- **PR/branch:** branch `claude/bold-clarke-aixtws`; o PR é aberto ao fim da etapa (ver o relatório da 0.6-alpha).
+- **Situação do texto:** transcrição literal recuperada da conversa com o Claude Code.
+- **Prompt 1:**
+
+> ETAPA 0.6-ALPHA: IDENTIDADE DAS CLASSES, COMBATE AVANÇADO E PROGRESSÃO DE BUILDS
+> Quero iniciar a próxima grande etapa de desenvolvimento de Crônicas de Eudora.
+> A versão 0.5-alpha introduziu a estrutura de 12 classes, 36 subclasses, 60 armas, 14 comportamentos, 33 passivas, 12 elementos, reações, baús, relíquias, equipamento persistente, cinco biomas e sistemas de progressão.
+> Agora quero transformar essa estrutura em uma experiência de jogo muito mais profunda, variada e integrada.
+> Não quero uma nova rodada de planejamento ou apenas uma auditoria. Quero desenvolvimento e implementação efetivos, aproveitando ao máximo sua capacidade e o que já existe no projeto.
+> 1. Identidade real das classes e subclasses
+> Audite as 12 classes e suas 36 subclasses.
+> Cada classe precisa ter identidade mecânica reconhecível, com características próprias de combate, defesa, progressão e sinergias.
+> As subclasses precisam representar especializações reais, não apenas alterações pequenas de atributos.
+> Aprofunde:
+>
+> * Habilidades e efeitos característicos de cada classe.
+> * Especializações das subclasses.
+> * Sinergias entre classe, subclasse, armas e elementos.
+> * Efeitos passivos e comportamentos de combate próprios.
+> * Evolução das habilidades durante a partida.
+> * Interação com relíquias e equipamentos.
+>
+> Aproveite os 14 comportamentos de armas existentes e crie novos comportamentos reutilizáveis somente quando necessário.
+> Não transforme cada habilidade em um script isolado e duplicado.
+> 2. Combate e habilidades
+> Amplie as possibilidades ofensivas e defensivas.
+> Considere:
+>
+> * Invocações e companheiros temporários.
+> * Ataques em área, correntes, explosões e projéteis especiais.
+> * Barreiras, escudos, cura e proteção.
+> * Armadilhas, torres e zonas persistentes.
+> * Transformações e efeitos temporários.
+> * Reações elementais e combinações de estados.
+> * Habilidades que interajam com a movimentação e a esquiva.
+>
+> Respeite a filosofia mobile-first: joystick flutuante, controle com um dedo e ausência de excesso de botões fixos na tela.
+> Habilidades podem ser automáticas, contextuais ou ativadas por gestos simples. Não comprometa a jogabilidade mobile para atender ao computador.
+> 3. Recompensas e inimigos de elite
+> Evolua o sistema de recompensas.
+>
+> * Implemente uma recompensa relevante para inimigos de elite.
+> * Integre as recompensas com baús, relíquias, equipamentos e progressão da partida.
+> * Crie diferenciação de recompensas conforme dificuldade e risco.
+> * Evite excesso de baús e inflação de poder.
+> * Faça com que enfrentar elites tenha valor real para o jogador.
+>
+> As recompensas precisam oferecer escolhas interessantes, e não apenas entregar números maiores.
+> 4. Builds, sinergias e equipamentos
+> Aprofunde a construção de builds.
+> Quero combinações significativas entre:
+>
+> * Classes e subclasses.
+> * Armas e evoluções.
+> * Elementos e reações.
+> * Passivas e habilidades.
+> * Relíquias.
+> * Equipamentos, afixos e conjuntos.
+>
+> Investigue novas possibilidades de sinergia e implemente as que forem viáveis na arquitetura atual.
+> Uma build precisa ter identidade e consequências perceptíveis no combate.
+> 5. Balanceamento baseado em dados
+> Esta é uma prioridade obrigatória.
+> O sistema atual não possui uma simulação de balanceamento completa para as 12 classes.
+> Implemente um modo específico em `balance_simulation.gd` que permita analisar classes e subclasses em diferentes biomas.
+> Registre, no mínimo:
+>
+> * Sobrevivência e tempo até a morte.
+> * Nível alcançado.
+> * Experiência coletada.
+> * Inimigos derrotados.
+> * Dano causado por arma e habilidade.
+> * Eficiência das invocações.
+> * Reações elementais realizadas.
+> * Recompensas coletadas.
+> * Resultado da partida.
+>
+> Use múltiplas sementes e cenários representativos.
+> Identifique classes muito fortes, classes inviáveis e subclasses que não apresentam impacto suficiente.
+> Ajuste os números de forma fundamentada.
+> Preserve rigorosamente o equilíbrio da partida sem classe. Ela precisa continuar equivalente à versão original publicada, incluindo a arena original da Planície e a ausência de baús.
+> Não use os resultados do piloto automático como prova de diversão ou equilíbrio humano. Eles são instrumentos de comparação técnica.
+> 6. Interface e apresentação
+> Melhore a apresentação das informações para que o jogador compreenda:
+>
+> * A identidade da classe e da subclasse.
+> * O que cada habilidade faz.
+> * Quais sinergias estão ativas.
+> * Como as armas e os elementos interagem.
+> * O que mudou após cada escolha.
+> * Por que determinada recompensa é relevante.
+>
+> Melhore efeitos visuais e feedback de combate, substituindo gradualmente representações geométricas provisórias quando houver uma solução viável dentro do projeto.
+> Mantenha a tela de combate limpa e legível.
+> 7. Arquitetura e desempenho
+> Antes de acrescentar sistemas, verifique a arquitetura existente.
+> Restrições:
+>
+> * Continuar em Godot 4.7.2.
+> * Manter a cena 3D com câmera ortográfica de aparência isométrica.
+> * Não converter o projeto para 2D.
+> * Não ultrapassar os limites de manutenção do `EnemyManager`.
+> * Reutilizar sistemas existentes.
+> * Não duplicar código desnecessariamente.
+> * Preservar compatibilidade e migração dos saves.
+> * Não apagar ou reinicializar dados de jogadores.
+>
+> 8. Testes e validação
+> Crie testes para todas as mecânicas novas.
+> Mantenha:
+>
+> * Testes das 12 classes.
+> * Testes das 36 subclasses.
+> * Testes das combinações de biomas.
+> * Testes de armas, habilidades, estados e reações.
+> * Testes de baús e recompensas.
+> * Simulações de equilíbrio.
+> * Smoke tests completos.
+> * Testes de navegador no computador e nos dois perfis mobile emulados.
+>
+> Controle o custo de GitHub Actions: utilize o workflow existente, evite execuções redundantes e não crie novos workflows dispendiosos.
+> Não exija testes físicos em celulares nesta etapa. Essa validação continua adiada.
+> 9. Documentação obrigatória
+> Atualize tudo o que for necessário:
+>
+> * Documento Mestre de Sistemas.
+> * Catálogos e arquivos de dados.
+> * Decisões técnicas.
+> * Relatório completo da versão 0.6-alpha.
+> * Changelog.
+> * Wiki pública e suas páginas.
+> * Histórico de prompts.
+> * Documentação de continuidade para outras IAs.
+>
+> A Wiki precisa representar o jogo efetivamente publicado.
+> Preserve a classificação de design: implementação, testes e publicação não significam aprovação automática das mecânicas. Novas propostas permanecem `PROPOSTO_NAO_APROVADO` até decisão do proprietário.
+> 10. Execução
+> Não pare depois de apresentar um plano.
+> Faça a auditoria necessária e avance diretamente para implementação, integrando o máximo de escopo viável em uma única entrega coerente.
+> Trabalhe em uma branch própria, nunca diretamente na `main`.
+> Não faça merge. O proprietário controla a aprovação.
+> Não contrate serviços, APIs ou dependências pagas. Aproveite as ferramentas já disponíveis.
+> Ao final, entregue:
+>
+> 1. Pull Request único e completo.
+> 2. Prévia jogável e Wiki da prévia.
+> 3. Relatório das funcionalidades implementadas.
+> 4. Resultados dos testes.
+> 5. Problemas conhecidos e limitações.
+> 6. Lista do que ficou pendente e justificativa técnica.
+>
+> Objetivo final: fazer Crônicas de Eudora deixar de ser apenas um jogo com muitas opções de conteúdo e se tornar um ARPG de hordas com classes distintas, builds profundas, combate expressivo e progressão realmente interessante.
+
+- **Mensagem anterior na mesma conversa:** "Para de me responder em inglês. Eu quero respostas em português do brasil."
+- **Resultado:** relatório em `docs/versoes/0.6-alpha/RELATORIO.md`.

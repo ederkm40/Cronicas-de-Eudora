@@ -1,13 +1,13 @@
 ---
 titulo: Dificuldades e maldições
 resumo: 3 dificuldades e 8 maldições que mudam a partida.
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 44
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (`tests/suites/`). Valores de equilíbrio são provisórios.
 
 Escolhidas no menu (**Missões**). A dificuldade Lenda pede uma vitória. Maldições somam riscos e aumentam a recompensa em Ecos. Teste: `test_dificuldade_e_maldicoes`.
 

@@ -1,13 +1,13 @@
 ---
 titulo: Passivas da expansão
 resumo: 33 passivas de partida, incluindo uma afinidade por elemento.
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 40
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (`tests/suites/`). Valores de equilíbrio são provisórios.
 
 Aparecem no level-up das partidas com classe, junto das 7 melhorias originais. As afinidades elementais têm mais chance quando o elemento é da classe ou da subclasse.
 

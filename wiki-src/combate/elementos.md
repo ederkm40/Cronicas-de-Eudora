@@ -1,13 +1,13 @@
 ---
 titulo: Elementos
 resumo: Os 11 elementos e o Físico, com o estado que cada um aplica.
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 40
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (`tests/suites/`). Valores de equilíbrio são provisórios.
 
 Todo golpe tem um elemento. O dano passa pela **resistência** ou **vulnerabilidade** do inimigo àquele elemento, depois pelo estado e pelas [[combate/reacoes|reações]]. O Físico é reduzido pela armadura do inimigo. Testes: `tests/suites/elementos.gd` (cada elemento aplica o seu estado; cada reação dispara).
 

@@ -1,13 +1,13 @@
 ---
 titulo: Comportamento: Zona persistente
 resumo: 4 armas que usam o comportamento Zona persistente.
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 65
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (`tests/suites/`). Valores de equilíbrio são provisórios.
 
 Valores base do comportamento: dano 7, raio (m) 1,8, duração (s) 3, intervalo (s) 3, quantidade 1, alcance (m) 8.
 

@@ -2,8 +2,10 @@
 titulo: Personagens
 resumo: Personagens jogáveis.
 ---
-Por enquanto existe um único personagem jogável, ainda sem nome nem classe. Classes com habilidades próprias fazem parte do plano para depois do protótipo {PLANEJADO}.
+Sem classe, a partida usa o [[personagens/personagem-jogavel|personagem original]], ainda sem nome. Desde a 0.5-alpha há 12 classes jogáveis, escolhidas no menu.
 
 {{artigos}}
 
-**Expansão 0.5-alpha (em prévia, {TESTADO}):** 12 [[personagens/classes|classes]] com 3 subclasses cada e 13 [[personagens/personagens-da-expansao|personagens]]. Ainda não publicados no site oficial.
+**Expansão 0.5-alpha ({PUBLICADO}):** 12 [[personagens/classes|classes]] com 3 subclasses cada e 13 [[personagens/personagens-da-expansao|personagens]].
+
+**Novidade da 0.6-alpha (só na prévia, {TESTADO}):** cada classe ganha recurso e habilidade próprios, e cada subclasse uma especialização. Veja [[personagens/mecanicas-das-classes|mecânicas das classes]].

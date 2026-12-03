@@ -1,13 +1,13 @@
 ---
 titulo: Chefes por bioma
 resumo: As 5 variantes do chefe, uma por bioma.
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 20
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (`tests/suites/`). Valores de equilíbrio são provisórios.
 
 Cada bioma troca o chefe do fim da partida por uma variante: o mesmo controlador modular (`BossController`), com outro nome, cor, vida, ordem de ataques, resistências e vulnerabilidades. Abaixo de 50% de vida, todos entram na fase 2 (mais rápidos). Teste: `test_todos_os_biomas_montam_a_partida`.
 

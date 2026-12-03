@@ -1,13 +1,13 @@
 ---
 titulo: Comportamento: Corte em arco
 resumo: 5 armas que usam o comportamento Corte em arco.
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 61
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (`tests/suites/`). Valores de equilíbrio são provisórios.
 
 Valores base do comportamento: dano 16, intervalo (s) 1, alcance (m) 2,4, ângulo (graus) 110, golpes 1.
 

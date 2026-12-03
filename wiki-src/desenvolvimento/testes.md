@@ -1,13 +1,28 @@
 ---
 titulo: Testes
-resumo: Testes automatizados registrados da 0.3-alpha à 0.5-alpha (em prévia); validação humana ainda pendente.
+resumo: Testes automatizados registrados da 0.3-alpha à 0.6-alpha (em prévia); validação humana ainda pendente.
 ordem: 40
 ---
 O projeto utiliza testes automáticos no GitHub Actions antes de exportar o jogo e atualizar o site. Os resultados abaixo são os registrados em cada entrega, não uma nova execução desta atualização editorial.
 
+## 0.6-alpha — identidade das classes (em prévia)
+
+Estado: **TESTADO**, ainda não publicado no site oficial. Resultados locais registrados pelo Claude Code em `docs/versoes/0.6-alpha/RELATORIO.md`.
+
+| Verificação | Resultado registrado |
+|---|---|
+| Testes do Godot | 199 testes, 5.700 verificações, 0 falhas (suítes novas `identidade_das_classes` e `builds_e_recompensas`, com as 12 classes e as 36 subclasses uma a uma) |
+| Smoke test | sem classe e com Mago no Brejo: OK |
+| Simulação longa (300 s) | sem classe e com Druida: OK |
+| Partida sem classe | três simulações de equilíbrio idênticas às do `main` |
+| Simulação com classe (piloto automático) | cerca de 260 partidas de até 10 min, em todas as classes e subclasses e nos 5 biomas |
+| Navegador (Playwright) | no CI do Pull Request |
+
+O piloto automático não prova diversão nem equilíbrio humano.
+
 ## 0.5-alpha — expansão (PR #15) e correção pós-merge (PR #16)
 
-Estado: **TESTADO**, ainda não publicado no site oficial.
+Estado: **PUBLICADO** (a correção do PR #16 passou no CI do `main` e a 0.5-alpha foi publicada, conforme o PR #17).
 
 - **Expansão (PR #15):** 168 testes, 5.391 verificações e 0 falhas. Smoke test sem classe e com Mago no Brejo. Simulação longa sem e com classe. Playwright no CI: QA 33 aprovados e 3 pulados; produção 11 aprovados e 1 pulado, nos três perfis.
 - **Falha depois do merge:** o CI do `main` reprovou no smoke test ("cada nível ganho deveria ter uma opção escolhida"; "a partida não deveria terminar presa na pausa").
