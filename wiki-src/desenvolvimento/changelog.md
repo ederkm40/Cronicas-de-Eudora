@@ -1,3 +1,9 @@
+---
+titulo: Histórico de atualizações
+resumo: Histórico editorial das atualizações publicadas do jogo.
+ordem: 95
+---
+
 ## 0.5-alpha — Expansão integrada
 
 **Publicada em 03/12/2026 · PRs #15 e #16.**
