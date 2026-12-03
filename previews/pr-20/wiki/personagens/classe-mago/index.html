@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classe: Mago · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Dano à distância em área. Fica longe e derrete grupos com magia elemental.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #20, branch <code>docs/wiki-0-5-publicada-completa-20261203</code>, commit <code>62847c8</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Personagens</a></nav>
+<article>
+<h1>Classe: Mago</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: disponível na versão oficial 0.5-alpha e coberto por testes automáticos (<code>tests/suites/</code>). A publicação não representa aprovação de design; as novas mecânicas seguem <code>PROPOSTO_NAO_APROVADO</code> até decisão do proprietário. Valores de equilíbrio são provisórios.</p>
+<p>Estudioso dos ecos elementais. Frágil, mas com o maior dano em área do grupo.</p>
+<div class="tabela"><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>Papel</td><td>Dano à distância em área</td></tr><tr><td>Estilo</td><td>Fica longe e derrete grupos com magia elemental.</td></tr><tr><td>Elementos</td><td>Fogo, Gelo, Raio, Arcano</td></tr><tr><td>Atributos</td><td>-10% de vida máxima; +10% de área; +10% de dano de Fogo; +10% de dano de Gelo; +10% de dano de Raio</td></tr><tr><td>Arma inicial</td><td>Cajado de brasas</td></tr><tr><td>Armas afins</td><td>Cajado de brasas, Orbe glacial, Cetro do trovão, Foco arcano, Chuva de fogo, Tempestade de gelo, Feixe arcano, Esferas de fogo</td></tr><tr><td>Passiva</td><td><strong>Conduíte elemental</strong>: +15% de potência dos estados elementais.</td></tr><tr><td>Desbloqueio</td><td>livre desde o início</td></tr></tbody></table></div>
+<p><strong>Efeitos da classe:</strong></p>
+<ul><li>Ao abater: 5% de chance, explosão de Arcano de 14 em 2 m.</li></ul>
+<p><strong>Sinergias:</strong></p>
+<ul><li>Reações: Eletrocução e Choque térmico combinam gelo, fogo e raio.</li><li>Relíquias de área e de estado.</li></ul>
+<h2 id="subclasses">Subclasses</h2>
+<h3 id="piromante">Piromante</h3>
+<p>Domina o fogo: queimaduras mais fortes, e abates em chamas explodem.</p>
+<ul><li>Estilo: Queimaduras que se espalham</li><li>Elementos: Fogo</li><li>Atributos: +25% de dano de Fogo; +20% de potência dos estados</li><li>Arma de assinatura: Chuva de fogo</li><li>Desbloqueio: livre</li><li>Efeito: Ao abater: 15% de chance, explosão de Fogo de 18 em 2,2 m.</li><li>Sinergia: Vento espalha a queimadura (Incêndio).</li></ul>
+<h3 id="criomante">Criomante</h3>
+<p>Congela hordas e estilhaça os alvos presos.</p>
+<ul><li>Estilo: Controle e congelamento</li><li>Elementos: Gelo, Água</li><li>Atributos: +25% de dano de Gelo; +6% de redução de dano</li><li>Arma de assinatura: Tempestade de gelo</li><li>Desbloqueio: maestria 2 em Mago</li><li>Efeito: Resfriado 1,5× mais forte.</li><li>Sinergia: Golpes físicos em congelados: Estilhaço.</li></ul>
+<h3 id="tempestario">Tempestário</h3>
+<p>Raios em cadeia que saltam pela horda.</p>
+<ul><li>Estilo: Correntes elétricas</li><li>Elementos: Raio, Vento</li><li>Atributos: +25% de dano de Raio; +8% de cadência</li><li>Arma de assinatura: Anel de raios</li><li>Desbloqueio: maestria 4 em Mago</li><li>Efeito: Ao acertar: 10% de chance de aplicar Eletrizado.</li><li>Sinergia: Água + Raio: Eletrocução.</li></ul>
+<h2 id="nota-de-equilibrio">Nota de equilíbrio</h2>
+<p>Compensa a vida baixa com área; testar contra Espreitadores. (vida relativa planejada: 0,9×).</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.5-alpha “Expansão integrada” · Wiki Prévia · commit 62847c8</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/wiki-0-5-publicada-completa-20261203/wiki-src/personagens/classe-mago.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progressão · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Builds durante a partida, baús, maestria e progressão permanente.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-raiz="../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #20, branch <code>docs/wiki-0-5-publicada-completa-20261203</code>, commit <code>62847c8</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../personagens/">Personagens</a></li><li><a href="../armas/">Armas</a></li><li><a href="../melhorias/">Melhorias</a></li><li><a href="../inimigos/">Inimigos</a></li><li><a href="../chefes/">Chefes</a></li><li><a href="../itens/">Itens e equipamentos</a></li><li><a href="../mapas/">Mapas e ambientes</a></li><li><a href="../combate/">Sistemas de combate</a></li><li><a href="./" aria-current=page>Progressão</a></li><li><a href="../controles/">Controles</a></li><li><a href="../estrategias/">Estratégias</a></li><li><a href="../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../personagens/">Personagens</a></li><li><a href="../armas/">Armas</a></li><li><a href="../melhorias/">Melhorias</a></li><li><a href="../inimigos/">Inimigos</a></li><li><a href="../chefes/">Chefes</a></li><li><a href="../itens/">Itens e equipamentos</a></li><li><a href="../mapas/">Mapas e ambientes</a></li><li><a href="../combate/">Sistemas de combate</a></li><li><a href="./" aria-current=page>Progressão</a></li><li><a href="../controles/">Controles</a></li><li><a href="../estrategias/">Estratégias</a></li><li><a href="../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../">Wiki</a></nav>
+<article>
+<h1>Progressão</h1>
+
+
+<p>A progressão tem duas camadas conectadas:</p>
+<ol><li><strong>Durante a partida:</strong> inimigos deixam orbes; a XP aumenta o nível; o level-up oferece armas, evoluções, passivas e melhorias. Em partidas com classe, também há escolha de subclasse no nível 8 e baús com recompensas.</li><li><strong>Entre partidas:</strong> missões concluídas, conquistas e outras atividades concedem Ecos; o jogador desenvolve maestria, desbloqueia conteúdo e guarda equipamentos no perfil.</li></ol>
+<h2 id="sistemas-da-versao-0-5-alpha">Sistemas da versão 0.5-alpha</h2>
+<ul><li><a href="passivas-da-expansao/">Passivas da expansão</a>: 33 passivas para criar builds.</li><li><a href="maestria/">Maestria</a>: progressão por classe e desbloqueio de subclasses.</li><li><a href="conquistas/">Conquistas</a>: 30 objetivos com recompensas em Ecos.</li><li><a href="missoes/">Missões</a>: objetivos e condições de partida.</li><li><a href="dificuldades-e-maldicoes/">Dificuldades e maldições</a>: três dificuldades e oito maldições.</li><li><a href="cosmeticos/">Cosméticos</a>: 12 itens cosméticos.</li><li><a href="bestiario-e-colecao/">Bestiário e coleção</a>: registros de inimigos, relíquias e arsenal.</li><li><a href="../itens/baus/">Baús</a>, <a href="../itens/reliquias/">relíquias</a> e <a href="../itens/equipamento-persistente/">equipamento persistente</a>: recompensas durante a run e itens guardados no perfil.</li></ul>
+<h2 id="fluxo-resumido">Fluxo resumido</h2>
+<pre><code>inimigo derrotado → orbe → coleta → XP → nível → oferta → combate
+baú / chefe / missão → recompensa → Ecos ou equipamento → perfil → próxima partida</code></pre>
+<p>A expansão está publicada e coberta por testes automáticos. As novas mecânicas continuam <code>PROPOSTO_NAO_APROVADO</code> no eixo de design até decisão do proprietário; valores de equilíbrio permanecem provisórios.</p>
+<ul class="lista-artigos"><li><a href="experiencia/">Experiência</a> <span class="selo selo-publicado">Publicado</span><span class="resumo">A XP vem dos orbes deixados pelos inimigos derrotados e aumenta o nível da partida.</span></li><li><a href="orbes-de-experiencia/">Orbes de experiência</a> <span class="selo selo-publicado">Publicado</span><span class="resumo">Cristais de experiência deixados pelos inimigos derrotados e coletados por proximidade.</span></li><li><a href="level-up/">Level-up</a> <span class="selo selo-publicado">Publicado</span><span class="resumo">Ao subir de nível, a partida pausa e você escolhe entre armas novas, evoluções ou melhorias.</span></li><li><a href="ecos/">Ecos</a> <span class="selo selo-publicado">Publicado</span><span class="resumo">Recurso permanente recebido ao fim da partida e usado para comprar melhorias entre partidas.</span></li><li><a href="passivas-da-expansao/">Passivas da expansão</a> <span class="selo selo-publicado">Publicado</span><span class="resumo">33 passivas de partida, incluindo uma afinidade por elemento.</span></li><li><a href="maestria/">Maestria</a> <span class="selo selo-publicado">Publicado</span><span class="resumo">Nível por classe que libera subclasses.</span></li><li><a href="conquistas/">Conquistas</a> <span class="selo selo-publicado">Publicado</span><span class="resumo">30 conquistas permanentes.</span></li><li><a href="missoes/">Missões</a> <span class="selo selo-publicado">Publicado</span><span class="resumo">12 objetivos de partida.</span></li><li><a href="dificuldades-e-maldicoes/">Dificuldades e maldições</a> <span class="selo selo-publicado">Publicado</span><span class="resumo">3 dificuldades e 8 maldições que mudam a partida.</span></li><li><a href="cosmeticos/">Cosméticos</a> <span class="selo selo-publicado">Publicado</span><span class="resumo">12 cores de personagem compradas com Ecos.</span></li><li><a href="bestiario-e-colecao/">Bestiário e coleção</a> <span class="selo selo-publicado">Publicado</span><span class="resumo">Registro permanente de abates, relíquias e armas vistas.</span></li><li><a href="melhorias-permanentes/">Melhorias permanentes</a> <span class="selo selo-publicado">Publicado</span><span class="resumo">Quatro melhorias compradas com Ecos e mantidas entre as partidas.</span></li><li><a href="resultados/">Resultados da partida</a> <span class="selo selo-publicado">Publicado</span><span class="resumo">Resumo de vitória ou derrota com estatísticas e acesso à progressão permanente.</span></li></ul>
+
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.5-alpha “Expansão integrada” · Wiki Prévia · commit 62847c8</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/wiki-0-5-publicada-completa-20261203/wiki-src/progressao/index.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../assets/busca.js" defer></script>
+</body>
+</html>
