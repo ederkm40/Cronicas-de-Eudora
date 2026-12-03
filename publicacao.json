@@ -3,5 +3,12 @@
     "commit": "efe8893f5d8569350a6c87af63b71062e3a37e3f",
     "publicado_em": "2026-12-03T17:34:42Z"
   },
-  "previas": {}
+  "previas": {
+    "17": {
+      "branch": "docs/publicar-wiki-0.5-alpha",
+      "commit": "ebc803bc49e7568bcf178055f017a6fd961846ff",
+      "publicado_em": "2026-12-03T17:55:15Z",
+      "titulo": "Atualizar Wiki e changelog para a 0.5-alpha publicada"
+    }
+  }
 }
