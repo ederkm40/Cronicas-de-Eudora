@@ -1,8 +1,8 @@
 ---
 titulo: Chefes
-resumo: A Sentinela do Eco e as mecânicas experimentais introduzidas na versão 0.4-alpha.
+resumo: Cinco variantes de chefe por bioma e a Sentinela do Eco.
 ---
-A versão 0.4-alpha mantém um chefe: a [[chefes/sentinela-do-eco|Sentinela do Eco]]. Ela aparece aos dez minutos de partida. O cronômetro não encerra a partida automaticamente: é preciso derrotá-la para obter a vitória.
+A versão 0.5-alpha inclui cinco variantes de chefe, uma por bioma, além do encontro original com a [[chefes/sentinela-do-eco|Sentinela do Eco]]. Ela aparece aos dez minutos de partida. O cronômetro não encerra a partida automaticamente: é preciso derrotá-la para obter a vitória.
 
 ## Mecânicas experimentais da 0.4-alpha
 

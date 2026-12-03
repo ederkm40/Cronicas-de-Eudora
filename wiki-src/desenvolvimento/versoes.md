@@ -4,6 +4,7 @@ resumo: Versões oficiais e etapas de infraestrutura integradas.
 ordem: 10
 ---
 | Versão / etapa | Nome | Data | Estado | Destaques | Relatório |
+| 0.6-alpha | Identidade das classes, combate avançado e builds | 03/12/2026 | {EM_DESENVOLVIMENTO} | Recurso e habilidade por classe, especializações, 22 sinergias, essências e baús de elite; PR #21 integrado, publicação pós-merge em validação | [[desenvolvimento/relatorios|relatórios técnicos]] |
 | 0.5-alpha | Expansão integrada | 03/12/2026 | {PUBLICADO} | 12 classes, 36 subclasses, 60 armas, combate elemental, baús, equipamento, cinco biomas, missões e progressão permanente (PR #15 e correção #16) | [[desenvolvimento/relatorios|relatórios técnicos]] |
 |---|---|---|---|---|---|
 | 0.4-alpha | O Despertar de Eudora | 26/11/2026 | {PUBLICADO} | Configurações mobile, som e feedback, evoluções, Pacto do Eco, Tecelão, Semeador, elites, eventos e novas mecânicas da Sentinela | [[desenvolvimento/relatorios|relatórios técnicos]] |
@@ -14,4 +15,4 @@ ordem: 10
 | 0.2-alpha | Ecos da Evolução | 26/11/2026 | {PUBLICADO} | Experiência, orbes, level-up e seis melhorias | [[desenvolvimento/relatorios/0.2-alpha|relatório 0.2-alpha]] |
 | 0.1-alpha | Projeto base | 26/11/2026 | {PUBLICADO} | Joystick flutuante, câmera isométrica, arma automática e hordas | [[desenvolvimento/relatorios/0.1-alpha|relatório 0.1-alpha]] |
 
-A versão oficial atual é a **0.4-alpha**. A 0.4 amplia o núcleo de gameplay, mas não representa a conclusão da fase de protótipo nem a validação com pessoas.
+A versão oficial publicada permanece **0.5-alpha** até a conclusão do workflow pós-merge da 0.6. A 0.6-alpha já está integrada à `main`, mas ainda não deve ser apresentada como publicada. A validação com pessoas e celulares físicos continua adiada.

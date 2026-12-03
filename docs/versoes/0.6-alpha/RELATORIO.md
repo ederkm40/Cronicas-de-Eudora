@@ -6,7 +6,7 @@
 | **Branch** | `claude/bold-clarke-aixtws` (a partir do `main` `52ecb6e`, 0.5-alpha publicada) |
 | **Pull Request** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/21 |
 | **Prévia** | https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-21/ (Wiki: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-21/wiki/), verificada no ar pelo workflow no commit `0923179` |
-| **Situação** | Em revisão. Nada desta etapa está na versão oficial: só o proprietário faz o merge |
+| **Situação** | PR #21 integrado no commit `2565e41`; publicação oficial aguardando conclusão do workflow pós-merge |
 | **Decisão técnica** | 0018 (habilidade de classe como arma virtual, sinergias em dados, baú de elite) |
 
 ## Objetivo

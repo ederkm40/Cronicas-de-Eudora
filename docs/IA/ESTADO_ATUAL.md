@@ -1,21 +1,21 @@
 # Estado atual do projeto
 
-*Atualizado pelo Claude Code a cada entrega. Última atualização: 03/12/2026, 0.6-alpha "Identidade das classes" (branch `claude/bold-clarke-aixtws`, PR em revisão).*
+*Atualizado pelo Claude Code a cada entrega. Última atualização: 03/12/2026, PR #21 integrado; workflow pós-merge ainda em execução.*
 
 | | |
 |---|---|
 | **Versão oficial** | **0.5-alpha** "Expansão integrada" (PRs #15 e #16; Wiki e changelog no PR #17; README no PR #18) |
-| **Commit do `main`** | `52ecb6e` |
+| **Commit do `main`** | `2565e41` |
 | **Publicado** | jogo e Wiki oficiais da 0.5-alpha (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). Build de produção **sem** a ponte de testes (decisão 0011) |
 | **Proteção da `main`** | checks obrigatórios: `Testar e exportar` e `Publicar` |
-| **Etapa em revisão** | 0.6-alpha: identidade das classes, combate avançado e builds (`docs/versoes/0.6-alpha/RELATORIO.md`, decisão 0018) |
+| **Etapa integrada, publicação pendente** | 0.6-alpha: identidade das classes, combate avançado e builds (`docs/versoes/0.6-alpha/RELATORIO.md`, decisão 0018) |
 | **Fase** | 1, protótipo |
 
 ## PR desta etapa
 
 - PR da 0.6-alpha: https://github.com/ederkm40/Cronicas-de-Eudora/pull/21
 - Prévia: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-21/ (Wiki: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-21/wiki/)
-- CI do PR verde no commit `0923179`: 199 testes, 5.700 verificações, 0 falhas; dois smoke tests e simulação longa OK; Playwright QA 33 aprovados e 3 pulados, produção 11 aprovados e 1 pulado, nos três perfis (computador, celular em pé, celular deitado), WebGL 2 em Mesa/llvmpipe; prévia verificada no ar pelo workflow.
+- CI do PR verde no commit `f44aa37`: 199 testes, 5.700 verificações, 0 falhas; dois smoke tests e simulação longa OK; Playwright QA 33 aprovados e 3 pulados, produção 11 aprovados e 1 pulado, nos três perfis (computador, celular em pé, celular deitado), WebGL 2 em Mesa/llvmpipe; prévia verificada no ar pelo workflow; PR integrado no commit `2565e41`, com workflow pós-merge ainda em execução.
 
 ## Em revisão, não publicado: 0.6-alpha
 

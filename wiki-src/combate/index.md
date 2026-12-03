@@ -4,9 +4,9 @@ resumo: Ataques automáticos, arsenal, hordas, estados, eventos, esquiva, inimig
 ---
 O combate combina **ataques automáticos** com movimento e posicionamento controlados pelo jogador. O personagem não precisa apertar um botão para atacar: as armas procuram alvos ou atingem áreas ao redor.
 
-Na versão 0.4-alpha, o jogador pode montar builds com evoluções de armas e melhorias, enfrentar inimigos de suporte e controle de área, lidar com elites e eventos temporários e explorar as novas mecânicas experimentais da [[chefes/sentinela-do-eco|Sentinela do Eco]].
+Na versão 0.5-alpha, o jogador monta builds com 60 armas, 33 passivas, 12 elementos, 13 estados, 12 reações, sistemas defensivos e biomas. A 0.6-alpha adiciona recursos e habilidades de classe, especializações e sinergias; a publicação pós-merge está em validação. O jogador também enfrenta elites e explora as mecânicas da [[chefes/sentinela-do-eco|Sentinela do Eco]].
 
-- [[armas|Armas]]: três opções e suas evoluções experimentais.
+- [[armas|Armas]]: 60 armas de dados, 14 comportamentos e o arsenal original.
 - [[combate/arsenal|Arsenal]]: espaços, aquisição e evolução das armas.
 - [[combate/hordas|Hordas]]: surgimento, elites e eventos.
 - [[combate/dano-e-derrota|Dano, vitória e derrota]].

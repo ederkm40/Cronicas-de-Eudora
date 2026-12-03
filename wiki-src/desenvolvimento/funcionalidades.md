@@ -1,6 +1,6 @@
 ---
 titulo: Funcionalidades
-resumo: Funcionalidades presentes na versão oficial 0.4-alpha e conteúdo ainda planejado.
+resumo: Funcionalidades da versão oficial 0.5-alpha e novidades da 0.6-alpha integradas à main, aguardando publicação.
 ordem: 30
 ---
 ## No jogo oficial
@@ -68,3 +68,19 @@ As mecânicas novas de gameplay da 0.4 estão publicadas como **experimentos** e
 | Exportação Android (APK) | {PLANEJADO}, fase 2 |
 
 Os sistemas planejados não devem ser confundidos com funcionalidades presentes na versão oficial.
+
+
+## Integrada à main: 0.6-alpha (publicação em validação)
+
+| Funcionalidade | Estado | Artigo |
+|---|---|---|
+| Recurso e habilidade próprios para as 12 classes | {EM_DESENVOLVIMENTO} | [[personagens/mecanicas-das-classes]] |
+| Especialização mecânica das 36 subclasses | {EM_DESENVOLVIMENTO} | [[personagens/mecanicas-das-classes]] |
+| 22 sinergias de build | {EM_DESENVOLVIMENTO} | [[progressao/sinergias]] |
+| Seis essências de elite | {EM_DESENVOLVIMENTO} | [[itens/essencias-de-elite]] |
+| Baú de elite com três escolhas e raridade ligada ao risco | {EM_DESENVOLVIMENTO} | [[itens/essencias-de-elite]] |
+| Baús temporizados a cada 120 s em partidas com classe | {EM_DESENVOLVIMENTO} | [[itens/baus]] |
+| Medidor de recurso, resumo da build e dicas de sinergia | {EM_DESENVOLVIMENTO} | [[personagens/mecanicas-das-classes]] |
+| Simulação de equilíbrio no modo classes | {EM_DESENVOLVIMENTO} | [[desenvolvimento/testes]] |
+
+O PR #21 foi integrado à `main`. A 0.6 só será marcada como `{PUBLICADO}` depois do workflow pós-merge e da verificação da build. As mecânicas permanecem `PROPOSTO_NAO_APROVADO` em design até decisão do proprietário.
