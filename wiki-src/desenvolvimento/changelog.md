@@ -1,3 +1,21 @@
+## 0.5-alpha — Expansão integrada
+
+**Publicada em 03/12/2026 · PRs #15 e #16.**
+
+- **Classes:** 12 classes, 36 subclasses e 13 personagens.
+- **Arsenal:** 60 armas de dados, 14 comportamentos reutilizáveis e 33 passivas.
+- **Combate elemental:** 12 elementos, 13 estados, 12 reações, resistências, vulnerabilidades e imunidades.
+- **Defesa:** esquiva, redução de dano, armadura, resistência elemental, escudos, regeneração, roubo de vida, espinhos e barreiras.
+- **Saque:** baús de quatro raridades, 16 relíquias e equipamento persistente com afixos, conjuntos e itens únicos.
+- **Mundo:** 30 inimigos, cinco biomas, cinco variantes de chefe, obstáculos, perigos, altares, três dificuldades, oito maldições e 12 missões.
+- **Progressão permanente:** maestria, 30 conquistas, bestiário, coleção, 12 cosméticos e recompensas em Ecos.
+- **Menu:** Personagens, Missões, Loja, Equipamento, Coleção e Configurações.
+- **Correções do PR #16:** partidas sem classe preservam a arena e o equilíbrio originais; baús só aparecem em partidas com classe; mortes em cadeia não quebram os laços de combate; smoke test resolve escolhas pendentes e confirma a retomada da partida.
+
+**Validação:** 171 testes, 5.435 verificações e 0 falhas; smoke sem classe 10/10; smoke com 12 classes × 5 biomas 60/60; simulações de 5 minutos; testes da Wiki e do site; Playwright em computador e perfis mobile emulados. Publicação oficial verificada no commit `efe8893`.
+
+**Limitações:** equilíbrio das classes ainda provisório. Monge no Santuário tem baixo desempenho; Druida, Necromante e Engenheiro podem morrer cedo em alguns biomas. Sem testes com pessoas ou celulares físicos. As mecânicas novas continuam `PROPOSTO_NAO_APROVADO` até aprovação de design.
+
 ---
 titulo: Changelog
 resumo: Registro editorial das mudanças funcionais das versões publicadas.
