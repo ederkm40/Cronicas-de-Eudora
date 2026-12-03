@@ -28,6 +28,8 @@ const TESTS := [
 	"test_chefe_nao_congela",
 	"test_sangramento_cura_o_jogador",
 	"test_eletrizado_salta",
+	"test_todo_elemento_aplica_seu_estado",
+	"test_todas_as_reacoes_disparam",
 ]
 
 
@@ -211,3 +213,47 @@ func test_eletrizado_salta() -> void:
 	game.enemies.damage(a, 0.0)
 	game.enemies.hit_element(a, 100.0, 0)
 	_check(_near(before - game.enemies.hp_of(1), 30.0, 0.5), "30% do golpe saltou")
+
+
+## Cada elemento de dados (menos o Físico) aplica o estado declarado em elementos.json.
+func test_todo_elemento_aplica_seu_estado() -> void:
+	await _setup()
+	var status: EnemyStatus = game.enemies.status
+	var k := 0
+	for e: Dictionary in ContentDB.list("elementos"):
+		if String(e.estado) == "":
+			continue
+		k += 1
+		var i: int = _spread(k)
+		game.enemies.hit_element(i, 1.0, ContentDB.element_index(String(e.id)))
+		var state := status.index_of(String(e.estado))
+		_check(status.has(i, state), "%s aplica %s" % [e.id, e.estado])
+
+
+## Cada reação de elementos.json dispara quando o elemento atinge um alvo no estado pedido.
+func test_todas_as_reacoes_disparam() -> void:
+	await _setup()
+	var status: EnemyStatus = game.enemies.status
+	var combat: ElementalCombat = game.enemies.combat
+	var k := 0
+	for r: Dictionary in ContentDB.list("reacoes"):
+		k += 1
+		var i: int = _spread(k)
+		_spread(k, 0.8)
+		var state := status.index_of(String(r.estado))
+		if bool(r.get("requer_congelado", false)):
+			status.freeze(i, 2.0)
+		else:
+			status.apply(i, state, 10.0, 1.0, false)
+		var before := int(combat.reactions_by_id.get(String(r.id), 0))
+		game.enemies.hit_element(i, 10.0, ContentDB.element_index(String(r.elemento)))
+		_check(
+			int(combat.reactions_by_id.get(String(r.id), 0)) == before + 1,
+			"reação %s dispara (%s + %s)" % [r.id, r.estado, r.elemento]
+		)
+
+
+## Inimigos de teste separados (20 m entre grupos) para que um teste não afete o outro.
+func _spread(group: int, offset: float = 0.0) -> int:
+	var at: Vector3 = game.player.global_position + Vector3(6.0 + offset, 0.0, group * 20.0)
+	return game.enemies.spawn_at(at, 1.0e6)

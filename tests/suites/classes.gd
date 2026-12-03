@@ -124,9 +124,17 @@ func test_defesa_armadura_reducao_e_esquiva() -> void:
 	_check(_near(hp - p.hp, 10.0, 0.01), "redução de 50%")
 	p.damage_reduction = 0.0
 	p.evade_chance = 1.0
+	p.max_hp = 1.0e6
+	p.hp = p.max_hp
 	hp = p.hp
-	p.take_damage(20.0, "teste")
-	_check(p.hp == hp and p.evaded == 1, "esquiva por chance (limitada a 60%) evitou")
+	seed(7)
+	for n in 50:
+		p.take_damage(1.0, "teste")
+		p.time_since_hit = 99.0
+	var lost := int(round(hp - p.hp))
+	_check(lost + p.evaded == 50, "cada golpe ou foi evitado ou causou dano (%d)" % lost)
+	_check(p.evaded >= 15 and p.evaded <= 45, "esquiva limitada a 60%% (%d/50)" % p.evaded)
+	p.hp = p.max_hp
 	p.evade_chance = 0.0
 	p.elemental_resist = 0.5
 	hp = p.hp
