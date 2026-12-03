@@ -7,7 +7,7 @@ ordem: 68
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está na versão oficial**: aparece nas prévias de Pull Request até o proprietário aprovar o merge. Valores de equilíbrio são provisórios.
+Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
 
 Valores base do comportamento: dano 26, raio (m) 1,8, intervalo (s) 2,2, quantidade 2, atraso (s) 0,6, alcance (m) 9.
 

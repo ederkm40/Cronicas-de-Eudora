@@ -13,6 +13,8 @@ const TESTS := [
 	"test_transformacao_da_bonus_temporario",
 	"test_melhorias_originais_valem_para_armas_de_dados",
 	"test_critico_e_roubo_de_vida",
+	"test_mortes_em_cadeia_nao_quebram_os_lacos",
+	"test_morte_por_estado_em_cadeia_no_movimento",
 ]
 
 
@@ -156,3 +158,64 @@ func test_critico_e_roubo_de_vida() -> void:
 	var crit := loadout.sheet.crit_multiplier()
 	_check(_near(dealt, float(w.s.dano) * crit, 0.5), "crítico garantido (%.1f)" % dealt)
 	_check(game.player.hp > 50.0, "roubo de vida curou")
+
+
+## Uma arma de cada comportamento contra um aglomerado frágil, com explosão garantida ao
+## abater e estados que disparam reações em área, saltos e detonações: um golpe mata vários
+## inimigos de uma vez, e os laços sobre listas de índices não podem ler fora do fim.
+## (O smoke test com Bárbaro mostrou "Out of bounds get index" num caso assim; o CI reprova
+## qualquer SCRIPT ERROR no log.)
+func test_mortes_em_cadeia_nao_quebram_os_lacos() -> void:
+	var ids := ["espada_runica", "arco_longo", "cetro_do_trovao", "aura_sagrada"]
+	ids.append_array(["martelo_sismico", "redemoinho", "chuva_de_fogo", "raio_de_luz"])
+	ids.append_array(["esferas_de_fogo", "legiao_de_ossos", "totem_de_raio", "mina_de_fogo"])
+	ids.append_array(["muralha_de_pedra", "furia_berserker", "feixe_arcano", "nova_de_sangue"])
+	for id: String in ids:
+		await _new_class_game("guerreiro")
+		_disable_bolt()
+		game.player.invulnerable = true
+		var loadout: RunLoadout = game.expansion.loadout
+		var boom := {"tipo": "ao_abater", "chance": 1.0, "elemento": "raio", "dano": 50.0}
+		boom["raio"] = 1.2
+		loadout.effects_list.append(boom)
+		var status: EnemyStatus = game.enemies.status
+		var center: Vector3 = game.player.global_position
+		for n in 48:
+			var ring := 1.0 + (n % 4) * 0.7
+			var at := center + Vector3(cos(n * 0.9), 0, sin(n * 0.9)) * ring
+			var i: int = game.enemies.spawn_at(at, 6.0)
+			status.apply(i, status.index_of("encharcado"), 5.0, 1.0, false)
+			status.apply(i, status.index_of("eletrizado"), 5.0, 1.0, false)
+			for k in 4:
+				status.apply(i, status.index_of("marca_arcana"), 5.0, 1.0, false)
+		game.expansion.skills.set_weapons([{"id": StringName(id), "level": 5}])
+		var before: int = game._kills
+		await _frames(120)
+		_check(game._kills - before >= 10, "%s: mortes em cadeia (%d)" % [id, game._kills - before])
+		_check(game.enemies.count >= 0, "%s: gerenciador íntegro" % id)
+
+
+## Uma queimadura mata um inimigo durante o movimento (EnemyManager._move) e a explosão ao
+## abater mata vários de uma vez: o laço do movimento não pode ler além do fim da lista.
+## (A simulação longa com Mago mostrou "Out of bounds" em _move num caso assim.)
+func test_morte_por_estado_em_cadeia_no_movimento() -> void:
+	await _new_class_game("guerreiro")
+	_disable_bolt()
+	game.expansion.skills.set_weapons([])
+	game.player.invulnerable = true
+	var loadout: RunLoadout = game.expansion.loadout
+	var boom := {"tipo": "ao_abater", "chance": 1.0, "elemento": "fisico", "dano": 99.0}
+	boom["raio"] = 2.5
+	loadout.effects_list.append(boom)
+	var status: EnemyStatus = game.enemies.status
+	var burn := status.index_of("queimadura")
+	var far: Vector3 = _ahead(9.0)
+	for n in 60:
+		var at := far + Vector3(cos(n * 0.7), 0, sin(n * 0.7)) * (0.3 + (n % 5) * 0.4)
+		var i: int = game.enemies.spawn_at(at, 2.0 + n * 0.05)
+		status.apply(i, burn, 40.0, 1.0, false)
+	var before: int = game._kills
+	await _frames(120)
+	_check(
+		game._kills - before >= 50, "queimadura e explosões em cadeia (%d)" % (game._kills - before)
+	)

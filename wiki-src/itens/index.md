@@ -10,9 +10,9 @@ Já existe uma camada diferente de progressão entre partidas: as quatro [[progr
 |---|---|
 | Melhorias passivas durante a partida | {PUBLICADO} |
 | Ecos e melhorias permanentes | {PUBLICADO} |
-| Baús, relíquias e equipamento persistente (expansão 0.5-alpha, em prévia) | {TESTADO} |
+| Baús, relíquias e equipamento persistente (expansão 0.5-alpha, ainda não publicada) | {TESTADO} |
 | Itens que mudam as regras das armas (estilo RPG de ação) | {PLANEJADO}, depois do protótipo |
 
-A expansão 0.5-alpha (ainda em Pull Request, fora da versão oficial) acrescenta [[itens/baus|baús]], [[itens/reliquias|relíquias]] e [[itens/equipamento-persistente|equipamento persistente]].
+A expansão 0.5-alpha (no `main`, ainda não publicada no site oficial) acrescenta [[itens/baus|baús]], [[itens/reliquias|relíquias]] e [[itens/equipamento-persistente|equipamento persistente]].
 
 {{artigos}}

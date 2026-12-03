@@ -7,6 +7,6 @@ ordem: 41
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está na versão oficial**: aparece nas prévias de Pull Request até o proprietário aprovar o merge. Valores de equilíbrio são provisórios.
+Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
 
 Cada partida com classe dá pontos de maestria àquela classe: 1 a cada 10 s de partida, 1 a cada 50 abates e 30 pela vitória. Cada 100 pontos sobem um nível, até o 10. Maestria 2 libera a 2ª subclasse e maestria 4, a 3ª. A tela **Coleção** mostra a maestria de cada classe. Teste: `test_subclasse_bloqueada_pela_maestria`, `test_fim_de_partida_atualiza_perfil`.

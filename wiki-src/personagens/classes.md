@@ -7,7 +7,7 @@ ordem: 20
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está na versão oficial**: aparece nas prévias de Pull Request até o proprietário aprovar o merge. Valores de equilíbrio são provisórios.
+Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
 
 A classe é escolhida no menu (**Personagens**). Sem classe, a partida é a original, com o Raio arcano. Com classe, a partida começa com a arma da classe, a ficha recebe os atributos e a passiva da classe, e o level-up passa a oferecer as 60 armas e 33 passivas do arsenal de dados, com mais chance para as afins à classe. No **nível 8** aparece a escolha da subclasse: ela dá uma arma de assinatura (num espaço extra), atributos e efeitos. A 2ª e a 3ª subclasse pedem maestria 2 e 4 na classe.
 

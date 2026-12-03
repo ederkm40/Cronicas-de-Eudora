@@ -20,4 +20,4 @@ O Pacto e as novas mecânicas de evento são experimentais no eixo de design (PR
 
 {{artigos}}
 
-**Expansão 0.5-alpha (em prévia, {TESTADO}):** [[progressao/passivas-da-expansao|passivas]], [[progressao/maestria|maestria]], [[progressao/conquistas|conquistas]], [[progressao/missoes|missões]], [[progressao/dificuldades-e-maldicoes|dificuldades e maldições]], [[progressao/cosmeticos|cosméticos]] e [[progressao/bestiario-e-colecao|bestiário e coleção]]. Ainda não estão na versão oficial.
+**Expansão 0.5-alpha (em prévia, {TESTADO}):** [[progressao/passivas-da-expansao|passivas]], [[progressao/maestria|maestria]], [[progressao/conquistas|conquistas]], [[progressao/missoes|missões]], [[progressao/dificuldades-e-maldicoes|dificuldades e maldições]], [[progressao/cosmeticos|cosméticos]] e [[progressao/bestiario-e-colecao|bestiário e coleção]]. Ainda não publicados no site oficial.

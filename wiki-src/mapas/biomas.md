@@ -7,7 +7,7 @@ ordem: 10
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está na versão oficial**: aparece nas prévias de Pull Request até o proprietário aprovar o merge. Valores de equilíbrio são provisórios.
+Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
 
 Escolhidos no menu (**Missões**). Cada bioma muda a cor do chão, soma inimigos próprios ao sorteio, espalha obstáculos, perigos e altares, e troca o chefe. Os biomas são liberados por vitórias. Testes: `test_todos_os_biomas_montam_a_partida`, `test_obstaculos_empurram_e_altar_cura`.
 
@@ -21,7 +21,7 @@ Escolhidos no menu (**Missões**). Cada bioma muda a cor do chão, soma inimigos
 
 ## Obstáculos, perigos e altares
 
-O mundo é dividido em blocos de 16 m gerados com semente ao redor do jogador. Nada nasce a menos de 4 m do ponto de partida.
+Na **Planície sem classe**, a arena é a original: sem obstáculos, perigos nem altares, e com o chão de sempre. Nos outros casos, o mundo é dividido em blocos de 16 m gerados com semente ao redor do jogador. Nada nasce a menos de 4 m do ponto de partida.
 
 - **Obstáculo**: bloqueia e empurra o jogador.
 - **Perigo**: lama e gelo deixam o jogador 30% mais lento; fogo e sombra causam 5 de dano por segundo.
