@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classe: Arqueiro · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Distância e perfuração. Mantém distância e atravessa fileiras.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #15, branch <code>claude/bold-clarke-aixtws</code>, commit <code>27c48c4</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Personagens</a></nav>
+<article>
+<h1>Classe: Arqueiro</h1>
+<p class="selos"><span class="selo selo-testado">Testado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-testado">Testado</span></strong>: implementado e coberto por testes automáticos (<code>tests/suites/</code>). Ainda <strong>não está na versão oficial</strong>: aparece nas prévias de Pull Request até o proprietário aprovar o merge. Valores de equilíbrio são provisórios.</p>
+<p>Batedor das fronteiras de Eudora. Preciso e veloz.</p>
+<div class="tabela"><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>Papel</td><td>Distância e perfuração</td></tr><tr><td>Estilo</td><td>Mantém distância e atravessa fileiras.</td></tr><tr><td>Elementos</td><td>Físico, Vento, Veneno</td></tr><tr><td>Atributos</td><td>+5% de chance de crítico; +1 de perfuração; +5% de velocidade</td></tr><tr><td>Arma inicial</td><td>Arco longo</td></tr><tr><td>Armas afins</td><td>Arco longo, Besta pesada, Arco venenoso, Leque de lâminas, Lobos espirituais, Torre balística</td></tr><tr><td>Passiva</td><td><strong>Olho de falcão</strong>: +1 de perfuração em todas as armas de projétil.</td></tr><tr><td>Desbloqueio</td><td>livre desde o início</td></tr></tbody></table></div>
+<p><strong>Efeitos da classe:</strong></p>
+<ul><li>Ao acertar: 8% de chance de aplicar Vulnerável.</li></ul>
+<p><strong>Sinergias:</strong></p>
+<ul><li>Projéteis + Multiplicidade.</li><li>Feras com Comando.</li></ul>
+<h2 id="subclasses">Subclasses</h2>
+<h3 id="patrulheiro">Patrulheiro</h3>
+<p>Atira em movimento e é mais rápido.</p>
+<ul><li>Estilo: Mobilidade</li><li>Elementos: Vento</li><li>Atributos: +10% de velocidade; +12% de cadência</li><li>Arma de assinatura: Leque de lâminas</li><li>Desbloqueio: livre</li><li>Sinergia: Vento + Queimadura: Incêndio.</li></ul>
+<h3 id="atirador-de-elite">Atirador de Elite</h3>
+<p>Tiros pesados, críticos e com alcance maior.</p>
+<ul><li>Estilo: Precisão</li><li>Elementos: Físico</li><li>Atributos: +10% de chance de crítico; +40% de dano crítico; +15% de dano de Físico</li><li>Arma de assinatura: Besta pesada</li><li>Desbloqueio: maestria 2 em Arqueiro</li><li>Sinergia: Estilhaço em alvos congelados.</li></ul>
+<h3 id="mestre-das-feras">Mestre das Feras</h3>
+<p>Lobos espirituais lutam ao seu lado.</p>
+<ul><li>Estilo: Matilha</li><li>Elementos: Físico, Sangue</li><li>Atributos: +1 de invocações; +10% de dano de Físico</li><li>Arma de assinatura: Lobos espirituais</li><li>Desbloqueio: maestria 4 em Arqueiro</li><li>Sinergia: Comando aumenta a matilha.</li></ul>
+<h2 id="nota-de-equilibrio">Nota de equilíbrio</h2>
+<p>Perfuração grátis; limite de projéteis por arma evita excesso. (vida relativa planejada: 0,95×).</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.3-alpha “Grande expansão do combate” · Wiki Prévia · commit 27c48c4</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/claude/bold-clarke-aixtws/wiki-src/personagens/classe-arqueiro.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>
