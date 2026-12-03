@@ -3,12 +3,5 @@
     "commit": "7954a675d5ab8589d6cfe31235766bfe62519a9e",
     "publicado_em": "2026-11-27T17:09:49Z"
   },
-  "previas": {
-    "15": {
-      "branch": "claude/bold-clarke-aixtws",
-      "commit": "27c48c4efd259e362c28e3c6d30e38e754ba6ab5",
-      "publicado_em": "2026-12-03T16:08:51Z",
-      "titulo": "0.5-alpha: expansão integrada (classes, arsenal de dados, elementos, saque, equipamento, mundo e progressão)"
-    }
-  }
+  "previas": {}
 }
