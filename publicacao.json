@@ -3,12 +3,5 @@
     "commit": "2565e414160d19de097abddc64bce3075cb3dd5e",
     "publicado_em": "2026-12-03T23:43:51Z"
   },
-  "previas": {
-    "22": {
-      "branch": "docs/sincronizacao-0-6-readme-wiki-20261203",
-      "commit": "9e38c9f30d9bf6217342bfc5dccd2c4158c7533d",
-      "publicado_em": "2026-12-03T23:57:30Z",
-      "titulo": "docs: sincronizar README e Wiki com a 0.6-alpha integrada"
-    }
-  }
+  "previas": {}
 }
