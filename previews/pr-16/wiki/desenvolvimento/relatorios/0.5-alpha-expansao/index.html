@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../../../assets/wiki.css">
 </head>
 <body data-raiz="../../../">
-<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #16, branch <code>claude/bold-clarke-aixtws</code>, commit <code>398e307</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #16, branch <code>claude/bold-clarke-aixtws</code>, commit <code>df60af6</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
 <header class="topo">
   <a class="marca" href="../../../"><img src="../../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
   <form class="busca" action="../../../busca/" method="get" role="search">
@@ -83,7 +83,8 @@ FALHOU: a partida não deveria terminar presa na pausa</code></pre>
 <div class="tabela"><table><thead><tr><th>Medida</th><th><code>main</code> antigo (<code>7954a67</code>)</th><th>Branch antes da correção</th><th>Depois da correção</th></tr></thead><tbody><tr><td>Coroa de cinzas (DPS)</td><td>311/s</td><td>327/s ou 342/s (variava)</td><td>311/s</td></tr><tr><td>Partida</td><td>derrota aos 10:38, nível 20, 2.008 abates</td><td>derrota aos 11:08 ou 10:12</td><td>derrota aos 10:38, nível 20, 2.008 abates</td></tr><tr><td>Chefe</td><td>vitória aos 14:23, derrotado em 263,5 s</td><td>117,4 s ou 180,5 s</td><td>vitória aos 14:23, 263,5 s</td></tr></tbody></table></div>
 <p>Os números de equilíbrio da tabela "Testes e resultados reais", mais acima, são os da branch antes da correção e ficam como registro do erro.</p>
 <p>Observações de equilíbrio (não são falhas do roteiro): o Monge no Santuário mata pouco (2 a 4 abates em 60 s); Druida, Necromante e Engenheiro às vezes morrem nos Picos e na Caldeira; as classes sobem de nível bem mais rápido que a partida original.</p>
-<p>A exportação Web e o Playwright rodam no CI do PR da correção (abaixo).</p>
+<h3 id="ci-do-pr-16-commit-398e307">CI do PR #16 (commit <code>398e307</code>)</h3>
+<div class="tabela"><table><thead><tr><th>Etapa</th><th>Resultado</th></tr></thead><tbody><tr><td><code>Testar e exportar</code></td><td>sucesso: gdlint sem problemas, <code>gdformat --check</code> nos 8 <code>.gd</code> alterados, <strong>171 testes / 5.435 verificações / 0 falhas</strong>, smoke sem classe OK (encerramento em 0,35 s, 0 level-ups pendentes), smoke com Mago no Brejo OK (0,75 s, 0 pendentes), simulação longa OK (média 1,79 ms, p95 4,33 ms, p99 4,54 ms), Wiki (14) e site (7) OK, catálogos em dia (46), exportações de produção e QA</td></tr><tr><td>Playwright, build Web QA</td><td><strong>33 aprovados, 3 pulados</strong> nos perfis computador, celular em pé e celular deitado; WebGL 2: ANGLE (Mesa, llvmpipe) nos três</td></tr><tr><td>Playwright, build de produção</td><td><strong>11 aprovados, 1 pulado</strong>; WebGL 2 em Mesa/llvmpipe nos três perfis</td></tr><tr><td><code>Publicar</code></td><td>sucesso; prévia <strong>verificada no ar</strong> (jogo e Wiki respondem com o commit <code>398e307</code>): https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-16/</td></tr></tbody></table></div>
 <h2 id="limitacoes-e-pendencias-honestas">Limitações e pendências (honestas)</h2>
 <ul><li><strong>Equilíbrio provisório.</strong> As classes, sobretudo as de invocação, sobem de nível muito mais rápido que a partida original (Necromante invulnerável chegou ao nível 42 em 5 min; sem classe, ao nível 4). <code>balance_simulation.gd</code> ainda não tem modo com classe. Os números de dados devem ser ajustados depois de jogar.</li><li><strong>Não testado em celular físico nem por pessoas.</strong> Os perfis móveis do Playwright rodam emulados no Chromium do CI.</li><li><strong>Arte provisória</strong>: inimigos de dados usam formas simples com cor; projéteis e invocações são esferas.</li><li><strong>Elites não deixam baú</strong> (só o tempo, a Fenda e o chefe, e só nas partidas com classe).</li><li><strong><code>EnemyManager</code></strong>: 848 linhas e 19 métodos públicos (limite 20). O próximo sistema de inimigos deve ir numa classe auxiliar (decisão 0013).</li><li>Aviso do Godot ao sair dos testes: "ObjectDB instances leaked at exit" (2 a 13). Não afeta os resultados; não investigado a fundo.</li><li>O design de todo o conteúdo continua <code>PROPOSTO_NAO_APROVADO</code> até o proprietário aprovar. Nomes, quantidades e números podem mudar.</li></ul>
 <h2 id="commits-e-pr">Commits e PR</h2>
@@ -94,7 +95,7 @@ FALHOU: a partida não deveria terminar presa na pausa</code></pre>
 </main>
 </div>
 <footer class="rodape">
-  <p>Crônicas de Eudora · versão oficial 0.3-alpha “Grande expansão do combate” · Wiki Prévia · commit 398e307</p>
+  <p>Crônicas de Eudora · versão oficial 0.3-alpha “Grande expansão do combate” · Wiki Prévia · commit df60af6</p>
   <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/claude/bold-clarke-aixtws/docs/versoes/0.5-alpha-expansao/RELATORIO.md" rel="noopener">Ver o documento de origem</a></p>
 </footer>
 <script src="../../../assets/busca.js" defer></script>
