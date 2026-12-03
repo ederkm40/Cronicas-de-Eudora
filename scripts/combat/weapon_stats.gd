@@ -29,8 +29,12 @@ const LABELS := {
 
 static func behavior(id: String) -> Dictionary:
 	var weapon := ContentDB.entry("armas", id)
+	return behavior_data(String(weapon.get("comportamento", "")))
+
+
+static func behavior_data(behavior_id: String) -> Dictionary:
 	for b: Dictionary in ContentDB.list("comportamentos"):
-		if b.id == weapon.get("comportamento", ""):
+		if b.id == behavior_id:
 			return b
 	return {}
 
@@ -39,7 +43,15 @@ static func compute(id: String, level: int, evolved: bool = false) -> Dictionary
 	var weapon := ContentDB.entry("armas", id)
 	if weapon.is_empty():
 		return {}
-	var values: Dictionary = behavior(id).get("base", {}).duplicate()
+	return compute_from(weapon, level, evolved)
+
+
+## Mesma regra de `compute` para qualquer definição com "comportamento", "base",
+## "crescimento", "marcos" e "evolucao" (as habilidades de classe usam o mesmo formato).
+static func compute_from(weapon: Dictionary, level: int, evolved: bool = false) -> Dictionary:
+	var values: Dictionary = (
+		behavior_data(String(weapon.get("comportamento", ""))).get("base", {}).duplicate()
+	)
 	for key: String in weapon.get("base", {}):
 		values[key] = float(weapon.base[key])
 	var growth: Dictionary = weapon.get("crescimento", {})

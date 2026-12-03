@@ -19,6 +19,8 @@ const SUITES := [
 	"res://tests/suites/saque_e_equipamento.gd",
 	"res://tests/suites/perfil_e_mundo.gd",
 	"res://tests/suites/interface_expansao.gd",
+	"res://tests/suites/identidade_das_classes.gd",
+	"res://tests/suites/builds_e_recompensas.gd",
 ]
 const TEST_SAVE := "user://teste_progresso.json"
 const TEST_SETTINGS := "user://teste_configuracoes.json"
@@ -40,7 +42,14 @@ func _run_all() -> void:
 	seed(20261126)
 	var total := 0
 	var failed_tests := 0
+	# Opcional, para desenvolver: -- --suite=identidade_das_classes roda só essa suíte.
+	var only := ""
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--suite="):
+			only = arg.get_slice("=", 1)
 	for path in SUITES:
+		if only != "" and path.get_file().get_basename() != only:
+			continue
 		var script := load(path) as GDScript
 		if script == null or not script.can_instantiate():
 			# Suíte com erro de sintaxe: conta como falha e segue, em vez de travar o executor.

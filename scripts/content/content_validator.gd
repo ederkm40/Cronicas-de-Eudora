@@ -4,6 +4,24 @@ extends RefCounted
 ## conhecidos e comportamentos existentes. Devolve a lista de problemas (vazia = tudo certo).
 ## Rodado pelos testes (tests/suites/catalogo.gd) a cada mudança.
 
+## Fontes de recurso das mecânicas de classe (ClassMechanics.gain).
+const GAIN_SOURCES := [
+	"abate", "reacao", "esquiva", "dano_recebido", "acerto", "movendo", "parado", "tempo"
+]
+const EFFECT_TRIGGERS := [
+	"ao_abater", "ao_reagir", "ao_esquivar", "ao_receber_dano", "habilidade_de_classe"
+]
+const SYNERGY_KEYS := [
+	"classe",
+	"subclasse",
+	"elementos",
+	"comportamentos",
+	"elementos_distintos",
+	"evolucoes",
+	"reliquias",
+	"essencias"
+]
+
 
 static func validate() -> Array[String]:
 	var issues: Array[String] = []
@@ -19,6 +37,8 @@ static func validate() -> Array[String]:
 	_check_weapons(issues)
 	_check_world(issues)
 	_check_items(issues)
+	_check_mechanics(issues)
+	_check_builds(issues)
 	return issues
 
 
@@ -115,3 +135,89 @@ static func _check_items(issues: Array[String]) -> void:
 	for s: Dictionary in ContentDB.list("conjuntos"):
 		for pieces: String in s.bonus:
 			_attrs(issues, "conjunto " + String(s.id), s.bonus[pieces])
+
+
+## Uma habilidade no formato de arma: comportamento, elemento e estado extra existentes.
+static func _ability(issues: Array[String], where: String, h: Variant) -> void:
+	if not (h is Dictionary) or String(h.get("nome", "")) == "":
+		issues.append("%s: habilidade sem nome" % where)
+		return
+	if not ContentDB.ids("comportamentos").has(String(h.get("comportamento", ""))):
+		issues.append("%s: comportamento desconhecido" % where)
+	_element(issues, where, String(h.get("elemento", "fisico")))
+	var extra: Dictionary = h.get("estado_extra", {})
+	if not extra.is_empty() and not ContentDB.has_entry("estados", String(extra.get("estado", ""))):
+		issues.append("%s: estado extra inexistente %s" % [where, extra.get("estado", "")])
+	if WeaponStats.compute_from(h, 5).is_empty():
+		issues.append("%s: sem atributos" % where)
+
+
+static func _effects(issues: Array[String], where: String, list: Array) -> void:
+	for e: Dictionary in list:
+		match String(e.get("tipo", "")):
+			"habilidade":
+				if not EFFECT_TRIGGERS.has(String(e.get("gatilho", ""))):
+					issues.append("%s: gatilho desconhecido %s" % [where, e.get("gatilho", "")])
+				_ability(issues, where, e.get("habilidade", {}))
+			"postura":
+				if not ["parado", "movendo"].has(String(e.get("modo", ""))):
+					issues.append("%s: postura com modo desconhecido" % where)
+				_attrs(issues, where, e.get("atributos", {}))
+			"ganho_de_carga":
+				if not GAIN_SOURCES.has(String(e.get("fonte", ""))):
+					issues.append("%s: fonte de carga desconhecida" % where)
+
+
+static func _check_mechanics(issues: Array[String]) -> void:
+	for c: Dictionary in ContentDB.list("classes"):
+		var where := "mecânica de " + String(c.id)
+		var m: Dictionary = c.get("mecanica", {})
+		if m.is_empty():
+			issues.append(where + ": ausente")
+			continue
+		for source: String in m.get("ganho", {}):
+			if not GAIN_SOURCES.has(source):
+				issues.append("%s: fonte desconhecida %s" % [where, source])
+		_ability(issues, where, m.get("habilidade", {}))
+		_effects(issues, "classe " + String(c.id), c.get("efeitos", []))
+		for s: Dictionary in c.subclasses:
+			var sub_where := "especialização de " + String(s.id)
+			var spec: Dictionary = s.get("especializacao", {})
+			if String(spec.get("nome", "")) == "" or String(spec.get("descricao", "")) == "":
+				issues.append(sub_where + ": sem nome ou descrição")
+			for source: String in spec.get("mecanica", {}).get("ganho", {}):
+				if not GAIN_SOURCES.has(source):
+					issues.append("%s: fonte desconhecida %s" % [sub_where, source])
+			var combined := ClassMechanics.combined(String(c.id), String(s.id))
+			_ability(issues, sub_where, combined.get("habilidade", {}))
+			_effects(issues, "subclasse " + String(s.id), s.get("efeitos", []))
+
+
+static func _check_builds(issues: Array[String]) -> void:
+	for s: Dictionary in ContentDB.list("sinergias"):
+		var where := "sinergia " + String(s.id)
+		var req: Dictionary = s.get("requisitos", {})
+		if req.is_empty():
+			issues.append(where + ": sem requisitos")
+		for key: String in req:
+			if not SYNERGY_KEYS.has(key):
+				issues.append("%s: requisito desconhecido %s" % [where, key])
+		for e: String in req.get("elementos", {}):
+			_element(issues, where, e)
+		for b: String in req.get("comportamentos", {}):
+			if not ContentDB.ids("comportamentos").has(b):
+				issues.append("%s: comportamento desconhecido %s" % [where, b])
+		for id: String in req.get("classe", []):
+			if not ContentDB.has_entry("classes", id):
+				issues.append("%s: classe inexistente %s" % [where, id])
+		for id: String in req.get("subclasse", []):
+			if RunLoadout.subclass_data(id).is_empty():
+				issues.append("%s: subclasse inexistente %s" % [where, id])
+		_attrs(issues, where, s.get("atributos", {}))
+		_effects(issues, where, s.get("efeitos", []))
+	for e: Dictionary in ContentDB.list("essencias"):
+		var where := "essência " + String(e.id)
+		if not ["veloz", "blindado", "gerador"].has(String(e.get("elite", ""))):
+			issues.append(where + ": tipo de elite desconhecido")
+		_attrs(issues, where, e.get("atributos", {}))
+		_effects(issues, where, e.get("efeitos", []))

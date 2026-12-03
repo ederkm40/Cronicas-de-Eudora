@@ -28,6 +28,9 @@ var execute_below := 0.0  ## Executa inimigos (não chefes) abaixo desta fraçã
 var damage_by_weapon := {}
 
 var weapons: Array[Dictionary] = []
+## Habilidades de classe (ClassMechanics): o mesmo formato das armas, mas disparadas sob
+## demanda por `cast()`, nunca pelo temporizador. O dano entra nas estatísticas pelo id.
+var abilities: Array[Dictionary] = []
 var entities: SkillEntities
 var _shield_max := 0.0
 
@@ -63,9 +66,67 @@ func set_weapons(list: Array) -> void:
 	refresh()
 
 
+## Cria ou atualiza uma habilidade a partir de uma definição no formato de arma
+## ("comportamento", "elemento", "base", "crescimento", "marcos").
+func set_ability(id: StringName, definition: Dictionary, level: int) -> Dictionary:
+	var w := find(id)
+	if w.is_empty() or not w.has("ability"):
+		w = {"id": id, "timer": 0.0, "state": {}, "ability": true}
+		abilities.append(w)
+	w["level"] = level
+	w["evolved"] = false
+	w["behavior"] = String(definition.get("comportamento", "nova"))
+	w["element_id"] = String(definition.get("elemento", "fisico"))
+	w["element"] = maxi(ContentDB.element_index(w.element_id), 0)
+	w["extra"] = definition.get("estado_extra", {})
+	w["raw"] = WeaponStats.compute_from(definition, level)
+	w["s"] = final_stats(w)
+	return w
+
+
+## Arma ou habilidade pelo id (vazio se não houver).
+func find(id: StringName) -> Dictionary:
+	for w in weapons:
+		if w.id == id:
+			return w
+	for w in abilities:
+		if w.id == id:
+			return w
+	return {}
+
+
+## Dispara uma vez, pelo comportamento. Retorna true se agiu (havia alvo, por exemplo).
+## Invocação cria companheiros temporários; transformação e barreira valem como habilidade.
+func cast(w: Dictionary) -> bool:
+	if player == null or enemies == null or not player.alive:
+		return false
+	var acted := true
+	match String(w.behavior):
+		"aura", "nova":
+			_pulse(w)
+		"corte":
+			acted = _slash(w)
+		"feixe":
+			acted = _beam(w)
+		"cadeia":
+			acted = _chain(w)
+		"barreira":
+			_barrier_burst(w, float(w.s.get("escudo", 0.0)))
+		"transformacao":
+			_transform_start(w)
+		"invocacao":
+			var amount := maxi(1, int(w.s.get("quantidade", 1)))
+			entities.summon(w, amount, float(w.s.get("duracao", 8.0)))
+		_:
+			acted = entities.fire(w)
+	return acted
+
+
 ## Recalcula os atributos finais de todas as armas (chame quando a ficha mudar).
 func refresh() -> void:
 	for w in weapons:
+		w["s"] = final_stats(w)
+	for w in abilities:
 		w["s"] = final_stats(w)
 	_refresh_barrier()
 	if entities:
@@ -152,6 +213,9 @@ func _process(delta: float) -> void:
 			_:
 				if w.timer <= 0.0 and entities.fire(w):
 					w.timer = float(w.s.get("intervalo", 1.0))
+	for w in abilities:
+		if w.behavior == "transformacao":
+			_transform_active(w, delta)
 
 
 ## O golpe de uma arma num inimigo. Retorna true se ele morreu.
@@ -298,7 +362,12 @@ func _barrier_tick(w: Dictionary) -> void:
 	if w.timer > 0.0:
 		return
 	w.timer = float(w.s.get("recarga", 8.0)) / maxf(0.2, 1.0 + _v("cadencia"))
-	player.shield = player.shield_capacity()
+	_barrier_burst(w, 0.0)
+
+
+## Recompõe o escudo (e soma `bonus` acima da capacidade, para as habilidades) e empurra.
+func _barrier_burst(w: Dictionary, bonus: float) -> void:
+	player.shield = maxf(player.shield, player.shield_capacity()) + bonus
 	var center := player.global_position
 	var radius := float(w.s.get("raio", 2.5))
 	for i in enemies.indices_in_radius(center, radius):
@@ -314,6 +383,16 @@ func _barrier_tick(w: Dictionary) -> void:
 
 ## Transformação: a cada `intervalo` s, fica `duracao` s mais forte, com dano ao redor.
 func _transform_tick(w: Dictionary, delta: float) -> void:
+	if _transform_active(w, delta):
+		return
+	if w.timer > 0.0:
+		return
+	w.timer = float(w.s.get("intervalo", 18.0))
+	_transform_start(w)
+
+
+## Enquanto ativa: pulsos ao redor; no fim, tira o bônus. Retorna true se estava ativa.
+func _transform_active(w: Dictionary, delta: float) -> bool:
 	var state: Dictionary = w.state
 	var left := float(state.get("ativa", 0.0))
 	if left > 0.0:
@@ -324,13 +403,16 @@ func _transform_tick(w: Dictionary, delta: float) -> void:
 			state["pulso"] = 0.5
 			var center := player.global_position
 			for i in enemies.indices_in_radius(center, float(w.s.get("raio", 2.2))):
-				strike(i, w, 0.5)
+				if i < enemies.count:  # um golpe pode matar vários: a lista pode ter encolhido
+					strike(i, w, 0.5)
 		if left <= 0.0 and sheet:
 			sheet.clear_source(TRANSFORM_SOURCE + String(w.id))
-		return
-	if w.timer > 0.0:
-		return
-	w.timer = float(w.s.get("intervalo", 18.0))
+		return true
+	return false
+
+
+func _transform_start(w: Dictionary) -> void:
+	var state: Dictionary = w.state
 	state["ativa"] = float(w.s.get("duracao", 6.0))
 	if sheet:
 		var bonus := {
@@ -344,7 +426,7 @@ func _transform_tick(w: Dictionary, delta: float) -> void:
 
 
 func is_transformed() -> bool:
-	for w in weapons:
+	for w in weapons + abilities:
 		if w.behavior == "transformacao" and float(w.state.get("ativa", 0.0)) > 0.0:
 			return true
 	return false

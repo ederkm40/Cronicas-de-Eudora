@@ -4,10 +4,16 @@ extends Node
 ## (RunLoadout), armas de dados (SkillRuntime), baús (WorldChests e ChestOffers), bioma
 ## (chão, inimigos, obstáculos, perigos, chefe), dificuldade e maldições, cosmético e o
 ## fim de partida (RunRewards: missão, maestria, bestiário, conquistas, equipamento).
+## 0.6-alpha: mecânica da classe (ClassMechanics), sinergias e essências (RunBuild) e o baú
+## de elite (todo elite derrotado deixa um, com essência, arma e equipamento).
+
+const CLASS_CHEST_INTERVAL := 120.0  ## Com a recompensa de elite, baús do tempo ficam mais raros.
+const ELITE_NAMES := {1: "veloz", 2: "blindado", 3: "gerador"}
 
 var game: Node  ## main.gd
 var setup: RunSetup
 var loadout: RunLoadout
+var mechanics: ClassMechanics
 var skills: SkillRuntime
 var chests: WorldChests
 var chest_offers: ChestOffers
@@ -53,6 +59,15 @@ func build(p_game: Node, ui: CanvasLayer) -> void:
 	var equipment := Equipment.equipped_stats(profile.equipped_items())
 	loadout.setup(String(setup.character_id), String(setup.class_id), {}, equipment)
 	skills.sheet = loadout.sheet
+	mechanics = ClassMechanics.new()
+	mechanics.name = "MecanicaDaClasse"
+	mechanics.loadout = loadout
+	mechanics.skills = skills
+	mechanics.player = game.player
+	mechanics.progression = game.progression
+	game.add_child(mechanics)
+	loadout.effects_changed.connect(mechanics.rebuild)
+	mechanics.rebuild()
 	game.upgrades.sheet = loadout.sheet
 	game.upgrades.skills = skills
 	loadout.sheet.changed.connect(_on_sheet_changed)
@@ -63,6 +78,7 @@ func build(p_game: Node, ui: CanvasLayer) -> void:
 	_build_chests(ui)
 	# Sem classe, a partida é a original: nenhum baú (nem do tempo, nem da fenda, nem do chefe).
 	chests.enabled = loadout.has_class()
+	chests.interval = CLASS_CHEST_INTERVAL
 	_apply_biome()
 	_apply_modifiers()
 	_apply_cosmetic(profile)
@@ -70,11 +86,30 @@ func build(p_game: Node, ui: CanvasLayer) -> void:
 	game.player.damaged.connect(func(amount: float, _s: String) -> void: loadout.on_damaged(amount))
 	loadout.subclass_chosen.connect(_on_subclass_chosen)
 	loadout.relic_added.connect(_on_relic)
+	if loadout.has_class():
+		_connect_mechanics()
+		game.pause_menu.build_text = build_summary
+
+
+func _connect_mechanics() -> void:
+	game.player.dodged.connect(func(_d: Vector3) -> void: mechanics.on_dodged())
+	game.player.damaged.connect(
+		func(amount: float, _s: String) -> void: mechanics.on_damaged(amount)
+	)
+	skills.struck.connect(func(_id: StringName, _a: float) -> void: mechanics.on_struck())
+	game.enemies.combat.reaction.connect(
+		func(_id: String, _p: Vector3) -> void: mechanics.on_reaction()
+	)
+	mechanics.rank_changed.connect(_on_rank_changed)
+	mechanics.charge_full.connect(_on_charge_full)
+	loadout.build.synergy_activated.connect(_on_synergy)
 
 
 func _build_chests(ui: CanvasLayer) -> void:
 	chest_offers = ChestOffers.new(game.upgrades, game.arsenal, game.player)
 	chest_offers.loadout = loadout
+	chest_offers.mechanics = mechanics
+	chest_offers.reward_multiplier = float(mods.get("recompensa", 1.0))
 	chest_offers.data_pool = game.offers.data_pool
 	chest_offers.luck = loadout.sheet.value("sorte")
 	chests = WorldChests.new()
@@ -178,6 +213,7 @@ func sync_weapons() -> void:
 				{"id": id, "level": game.arsenal.level(id), "evolved": game.arsenal.is_evolved(id)}
 			)
 	skills.set_weapons(list)
+	loadout.build.set_weapons(list)
 	var bolt: bool = game.arsenal.owns(WeaponCatalog.BOLT)
 	game.weapon.set_process(bolt)
 	game.weapon.visible = bolt
@@ -194,8 +230,19 @@ func _on_sheet_changed() -> void:
 
 func on_enemy_killed(where: Vector3, kind: int) -> void:
 	loadout.on_enemy_killed(where)
+	mechanics.on_enemy_killed()
 	var id := String(EnemyTypes.info(kind).id)
 	_kills_by_id[id] = int(_kills_by_id.get(id, 0)) + 1
+
+
+## Elite derrotado (com classe): metade do recurso da classe e um baú de elite no lugar,
+## de raridade maior conforme o risco (dificuldade e maldições).
+func on_elite_killed(where: Vector3, modifier: int) -> void:
+	if not loadout.has_class():
+		return
+	mechanics.add_fraction(ClassMechanics.ELITE_CHARGE)
+	var elite := String(ELITE_NAMES.get(modifier, "veloz"))
+	chests.spawn(where, chest_offers.elite_rarity(), "elite_" + elite)
 
 
 func on_rift_completed(where: Vector3) -> void:
@@ -216,6 +263,9 @@ func _on_chest_opened(rarity: String, source: String) -> void:
 
 
 func _process(_delta: float) -> void:
+	if mechanics.is_active():
+		var c := ContentDB.element_color(int(mechanics.ability_element()))
+		game.hud.set_class_meter(true, mechanics.ratio(), _meter_text(), c)
 	if _pending_chests.is_empty() or game.is_over() or game.get_tree().paused:
 		return
 	if game.level_up_panel.is_open() or game.progression.pending_level_ups > 0:
@@ -242,8 +292,31 @@ func _on_chest_chosen(id: StringName) -> void:
 	game.joystick.set_enabled(true)
 
 
+func _meter_text() -> String:
+	if mechanics.is_full() and mechanics.fires_on_dodge():
+		return "%s pronta: esquive!" % mechanics.ability_name()
+	return mechanics.resource_name()
+
+
+func _on_rank_changed(rank: int) -> void:
+	if rank > 1:
+		game.hud.show_banner("%s: posto %d" % [mechanics.ability_name(), rank], 2.0)
+
+
+func _on_charge_full() -> void:
+	if mechanics.fires_on_dodge():
+		game.hud.show_banner("%s pronta: esquive para usar" % mechanics.ability_name(), 1.6)
+
+
+func _on_synergy(id: String) -> void:
+	game.hud.show_banner("Sinergia: %s" % BuildSynergies.data(id).nome, 2.5)
+	game.sounds.play(&"evolucao")
+
+
 func _on_subclass_chosen(id: String) -> void:
-	game.hud.show_banner("Subclasse: %s!" % RunLoadout.subclass_data(id).nome, 2.5)
+	var data := RunLoadout.subclass_data(id)
+	var spec: Dictionary = data.get("especializacao", {})
+	game.hud.show_banner("%s: %s!" % [data.nome, spec.get("nome", "")], 2.5)
 
 
 func _on_relic(id: String) -> void:
@@ -279,6 +352,48 @@ func finish(won: bool, elapsed: float, kills: int) -> void:
 	last_report = RunRewards.apply(meta, summary)
 
 
+## Resumo da build para a pausa: classe e habilidade, sinergias (e a próxima ao alcance),
+## essências e relíquias.
+func build_summary() -> String:
+	if not loadout.has_class():
+		return ""
+	var lines: Array[String] = []
+	var name := String(RunLoadout.class_data(loadout.class_id).nome)
+	if loadout.subclass_id != "":
+		name += " · " + String(RunLoadout.subclass_data(loadout.subclass_id).nome)
+	lines.append("%s — %s" % [name, mechanics.describe()])
+	var active: Array[String] = []
+	for id in loadout.build.synergies:
+		active.append(String(BuildSynergies.data(id).nome))
+	var near := ""
+	for s: Dictionary in BuildSynergies.all():
+		if not loadout.build.synergies.has(String(s.id)):
+			var missing: String = BuildSynergies.missing_text(s, loadout.build.state())
+			if missing != "":
+				near = "%s (%s)" % [s.nome, missing]
+				break
+	var synergy_line := "Sinergias: " + (", ".join(active) if not active.is_empty() else "nenhuma")
+	if near != "":
+		synergy_line += " · perto: " + near
+	lines.append(synergy_line)
+	var essences: Array[String] = []
+	for id in loadout.build.essences:
+		essences.append(String(ContentDB.entry("essencias", id).nome))
+	lines.append(
+		(
+			"Essências %d/%d%s · Relíquias %d/%d"
+			% [
+				essences.size(),
+				RunBuild.ESSENCE_SLOTS,
+				(": " + ", ".join(essences)) if not essences.is_empty() else "",
+				loadout.relics.size(),
+				loadout.relic_slots
+			]
+		)
+	)
+	return "\n".join(lines)
+
+
 func extra_lines() -> Array:
 	var lines: Array = []
 	if loadout.has_class():
@@ -286,6 +401,15 @@ func extra_lines() -> Array:
 		if loadout.subclass_id != "":
 			name += " · " + String(RunLoadout.subclass_data(loadout.subclass_id).nome)
 		lines.append(["Classe", name])
+		if mechanics.is_active():
+			lines.append([mechanics.ability_name(), "%d vezes" % mechanics.casts])
+		if not loadout.build.synergies.is_empty():
+			var names: Array[String] = []
+			for id in loadout.build.synergies:
+				names.append(String(BuildSynergies.data(id).nome))
+			lines.append(["Sinergias", ", ".join(names)])
+		if not loadout.build.essences.is_empty():
+			lines.append(["Essências de elite", str(loadout.build.essences.size())])
 	lines.append(["Bioma", String(biome.get("nome", ""))])
 	lines.append(["Reações elementais", str(game.enemies.combat.reactions_total)])
 	lines.append(["Baús abertos", str(chest_offers.opened)])

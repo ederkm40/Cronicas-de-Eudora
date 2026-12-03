@@ -1,0 +1,36 @@
+{
+	"versao": 1,
+	"descricao": "Sinergias de build e essências de elite (0.6-alpha). Uma sinergia ativa quando todos os requisitos valem ao mesmo tempo: classe ou subclasse (qualquer da lista), quantidade de armas de dados por elemento ou por comportamento, elementos diferentes, relíquias, essências e evoluções. Dá atributos e, às vezes, efeitos (os mesmos tipos das classes). Essências vêm só do baú de elite: cada tipo de elite (veloz, blindado, gerador) oferece as suas; até 3 por partida.",
+	"sinergias": [
+		{"id": "inferno", "nome": "Inferno", "descricao": "Duas armas de fogo: chamas mais fortes e queimaduras mais potentes.", "requisitos": {"elementos": {"fogo": 2}}, "atributos": {"dano_fogo": 0.15, "potencia_estado": 0.1}},
+		{"id": "inverno", "nome": "Inverno", "descricao": "Duas armas de gelo: mais dano de gelo e um pouco de proteção.", "requisitos": {"elementos": {"gelo": 2}}, "atributos": {"dano_gelo": 0.15, "reducao_dano": 0.04}},
+		{"id": "tempestade", "nome": "Tempestade", "descricao": "Duas armas de raio: mais dano de raio e reações mais fortes.", "requisitos": {"elementos": {"raio": 2}}, "atributos": {"dano_raio": 0.15, "reacao": 0.15}},
+		{"id": "vapor", "nome": "Vapor", "descricao": "Fogo e água juntos: reações muito mais fortes.", "requisitos": {"elementos": {"fogo": 1, "agua": 1}}, "atributos": {"reacao": 0.25}},
+		{"id": "eletrocucao", "nome": "Circuito", "descricao": "Água e raio juntos: reações mais fortes e cadência maior.", "requisitos": {"elementos": {"agua": 1, "raio": 1}}, "atributos": {"reacao": 0.2, "cadencia": 0.05}},
+		{"id": "peste", "nome": "Peste sombria", "descricao": "Veneno e sombra juntos: estados muito mais potentes.", "requisitos": {"elementos": {"veneno": 1, "sombra": 1}}, "atributos": {"potencia_estado": 0.2, "duracao": 0.1}},
+		{"id": "tempestade_de_areia", "nome": "Tempestade de areia", "descricao": "Terra e vento juntos: áreas maiores.", "requisitos": {"elementos": {"terra": 1, "vento": 1}}, "atributos": {"area": 0.15}},
+		{"id": "luz_sagrada", "nome": "Luz sagrada", "descricao": "Clérigo ou Paladino com duas armas de luz: regeneração e dano de luz.", "requisitos": {"classe": ["clerigo", "paladino"], "elementos": {"luz": 2}}, "atributos": {"regeneracao": 1.0, "dano_luz": 0.12}},
+		{"id": "prisma", "nome": "Prisma elemental", "descricao": "Armas de três elementos diferentes: estados mais potentes e áreas maiores.", "requisitos": {"elementos_distintos": 3}, "atributos": {"potencia_estado": 0.12, "area": 0.08}},
+		{"id": "legiao", "nome": "Legião", "descricao": "Duas armas de invocação: um companheiro a mais em cada uma.", "requisitos": {"comportamentos": {"invocacao": 2}}, "atributos": {"invocacoes": 1}},
+		{"id": "engenharia", "nome": "Engenharia de campo", "descricao": "Torre e armadilha juntas: tudo dura mais e dispara mais rápido.", "requisitos": {"comportamentos": {"torre": 1, "armadilha": 1}}, "atributos": {"duracao": 0.2, "cadencia": 0.05}},
+		{"id": "laminas", "nome": "Mestre das lâminas", "descricao": "Dois cortes: alcance e dano físico maiores.", "requisitos": {"comportamentos": {"corte": 2}}, "atributos": {"area": 0.1, "dano_fisico": 0.12}},
+		{"id": "artilharia", "nome": "Artilharia", "descricao": "Dois projéteis: um projétil a mais em cada disparo.", "requisitos": {"comportamentos": {"projetil": 2}}, "atributos": {"projeteis": 1}},
+		{"id": "fortaleza", "nome": "Fortaleza", "descricao": "Guerreiro, Paladino ou Cavaleiro com uma barreira: armadura e espinhos.", "requisitos": {"classe": ["guerreiro", "paladino", "cavaleiro"], "comportamentos": {"barreira": 1}}, "atributos": {"armadura": 3, "espinhos": 0.3}},
+		{"id": "olho_de_cacador", "nome": "Olho de caçador", "descricao": "Arqueiro ou Assassino com dois projéteis: crítico e dano crítico.", "requisitos": {"classe": ["arqueiro", "assassino"], "comportamentos": {"projetil": 2}}, "atributos": {"critico": 0.05, "dano_critico": 0.25}},
+		{"id": "pacto_das_almas", "nome": "Pacto das almas", "descricao": "Necromante com duas invocações: as almas enchem mais rápido.", "requisitos": {"classe": ["necromante"], "comportamentos": {"invocacao": 2}}, "atributos": {"dano_sombra": 0.1}, "efeitos": [{"tipo": "ganho_de_carga", "fonte": "abate", "valor": 0.3}]},
+		{"id": "condutor", "nome": "Condutor", "descricao": "Tempestário com duas armas de raio: reações enchem a Sobrecarga muito mais rápido.", "requisitos": {"subclasse": ["tempestario"], "elementos": {"raio": 2}}, "atributos": {"dano_raio": 0.1}, "efeitos": [{"tipo": "ganho_de_carga", "fonte": "reacao", "valor": 1.0}]},
+		{"id": "fogo_eterno", "nome": "Fogo eterno", "descricao": "Piromante com três armas de fogo: a Chuva de cinzas cai com mais frequência.", "requisitos": {"subclasse": ["piromante"], "elementos": {"fogo": 3}}, "atributos": {"dano_fogo": 0.1}, "efeitos": [{"tipo": "ganho_de_carga", "fonte": "abate", "valor": 0.5}]},
+		{"id": "evoluido", "nome": "Arma lendária", "descricao": "Uma arma evoluída: +10% de dano.", "requisitos": {"evolucoes": 1}, "atributos": {"dano": 0.1}},
+		{"id": "arsenal_lendario", "nome": "Arsenal lendário", "descricao": "Duas armas evoluídas: +10% de dano e de área.", "requisitos": {"evolucoes": 2}, "atributos": {"dano": 0.1, "area": 0.1}},
+		{"id": "colecionador", "nome": "Colecionador", "descricao": "Três relíquias: sorte maior nos baús.", "requisitos": {"reliquias": 3}, "atributos": {"sorte": 0.2}},
+		{"id": "cacador_de_elites", "nome": "Caçador de elites", "descricao": "Três essências de elite: velocidade e crítico.", "requisitos": {"essencias": 3}, "atributos": {"velocidade": 0.05, "critico": 0.05}}
+	],
+	"essencias": [
+		{"id": "essencia_da_pressa", "nome": "Essência da pressa", "elite": "veloz", "descricao": "Velocidade e cadência maiores.", "atributos": {"velocidade": 0.1, "cadencia": 0.06}},
+		{"id": "essencia_do_relampago", "nome": "Essência do relâmpago", "elite": "veloz", "descricao": "Esquiva mais e cada esquiva solta um raio em volta.", "atributos": {"esquiva_chance": 0.04}, "efeitos": [{"tipo": "habilidade", "gatilho": "ao_esquivar", "recarga": 0.6, "habilidade": {"nome": "Relâmpago", "comportamento": "nova", "elemento": "raio", "base": {"dano": 30, "raio": 2.6}, "crescimento": {"dano": 0.3}, "estado_extra": {"chance": 1.0, "estado": "eletrizado"}}}]},
+		{"id": "essencia_da_couraca", "nome": "Essência da couraça", "elite": "blindado", "descricao": "Armadura e redução de dano.", "atributos": {"armadura": 4, "reducao_dano": 0.04}},
+		{"id": "essencia_do_espinho", "nome": "Essência do espinho", "elite": "blindado", "descricao": "Espinhos e escudo: quem encosta se fere.", "atributos": {"espinhos": 0.6, "escudo": 20}},
+		{"id": "essencia_da_colmeia", "nome": "Essência da colmeia", "elite": "gerador", "descricao": "Um companheiro a mais em cada invocação, torre e armadilha; tudo dura mais.", "atributos": {"invocacoes": 1, "duracao": 0.1}},
+		{"id": "essencia_do_eco", "nome": "Essência do eco", "elite": "gerador", "descricao": "Mais experiência, e abates enchem o recurso da classe mais rápido.", "atributos": {"xp": 0.1}, "efeitos": [{"tipo": "ganho_de_carga", "fonte": "abate", "valor": 0.3}]}
+	]
+}
