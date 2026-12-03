@@ -8,39 +8,16 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 
 ---
 
-## 0.5-alpha — Correção pós-merge (em revisão, não publicada)
+## 0.5-alpha — Expansão integrada (publicada)
 
-**Data:** 03/12/2026 · **Branch:** `claude/bold-clarke-aixtws` · **Situação:** o PR #15 foi integrado no `main` (`b660865`), mas o CI do `main` falhou no smoke test e **não publicou**: o site oficial continua no `7954a67`. Esta correção vai num Pull Request novo. *Entrada técnica do Claude Code.*
+**Data:** 03/12/2026 · **PRs:** [#15](https://github.com/ederkm40/Cronicas-de-Eudora/pull/15) e [#16](https://github.com/ederkm40/Cronicas-de-Eudora/pull/16) · **Publicação:** commit `efe8893`; [workflow #47162265724](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47162265724). Jogo e Wiki oficiais verificados.
 
-| Categoria | Descrição | Efeito no jogo | Arquivos / sistemas | Testes |
-|---|---|---|---|---|
-| Correção | Partida sem classe tinha baús, obstáculos e chão de bioma, e um sorteio a mais | Sem classe, a partida volta a ser a original (equilíbrio idêntico ao `7954a67`) | `scripts/run/run_expansion.gd` | `test_partida_sem_classe_nao_tem_baus`; `balance_simulation` |
-| Correção | Mortes em cadeia (explosões, reações) faziam laços lerem inimigos fora da lista | Sem erros "Out of bounds" com muitas mortes no mesmo quadro | `enemy_manager.gd`, `skill_runtime.gd`, `skill_entities.gd`, `elemental_combat.gd` | `test_mortes_em_cadeia_nao_quebram_os_lacos`, `test_morte_por_estado_em_cadeia_no_movimento` |
-| Testes | Smoke test resolve todas as escolhas pendentes depois dos 60 s e confere que a partida retomou | Falha do CI do `main` corrigida pela causa | `tests/smoke_test.gd` | 10/10 sem classe; 60/60 com as 12 classes × 5 biomas |
-| Documentação | Wiki: baús só com classe; arena original na Planície sem classe; "não publicado no site oficial" | — | `tools/catalogo/`, `wiki-src/` | `--verificar` |
-
-Testes: 171 testes, 5.435 verificações, 0 falhas.
-
-## 0.5-alpha — Expansão integrada (em revisão, não publicada)
-
-**Data:** 03/12/2026 · **Branch:** `claude/bold-clarke-aixtws` · **Situação:** Pull Request em revisão; nada abaixo está na versão oficial. *Entrada técnica do Claude Code; o ChatGPT pode reescrever editorialmente.*
-
-| Categoria | Descrição | Efeito no jogo | Arquivos / sistemas | Testes |
-|---|---|---|---|---|
-| Jogabilidade | 12 classes, 36 subclasses (nível 8, maestria), 13 personagens | Escolha de classe no menu; sem classe a partida é a original | `data/classes.json`, `data/personagens.json`, `scripts/run/run_loadout.gd` | todas as classes e subclasses, uma a uma |
-| Jogabilidade | 60 armas de dados em 14 comportamentos, com evoluções; 33 passivas | Level-up com conteúdo novo nas partidas com classe | `data/armas.json`, `data/passivas.json`, `scripts/combat/` | todas as armas causam dano |
-| Jogabilidade | 12 elementos, 13 estados, 12 reações; resistências, vulnerabilidades e imunidades | Combate elemental | `data/elementos.json`, `enemy_status.gd`, `elemental_combat.gd` | cada estado e cada reação |
-| Jogabilidade | Defesa: esquiva por chance, redução, armadura, resistência elemental, escudo, regeneração, roubo de vida, espinhos, barreiras | Builds defensivas | `player.gd`, `stat_sheet.gd` | testes de defesa |
-| Jogabilidade | Baús (4 raridades), 16 relíquias, equipamento persistente (raridades, afixos, conjuntos, únicos) | Saque durante a partida e inventário no perfil | `data/reliquias.json`, `data/equipamentos.json`, `scripts/run/`, `scripts/profile/` | suíte `saque_e_equipamento` |
-| Jogabilidade | 30 inimigos, 5 chefes por bioma, 5 biomas com obstáculos, perigos e altares; 3 dificuldades, 8 maldições, 12 missões | Variedade de partidas | `data/inimigos.json`, `data/chefes.json`, `data/biomas.json`, `data/dificuldades.json`, `data/missoes.json` | todos os biomas |
-| Jogabilidade | Progressão permanente: 30 conquistas, maestria, bestiário, coleção, 12 cosméticos | Metas entre partidas | `data/conquistas.json`, `data/cosmeticos.json`, `run_rewards.gd` | suíte `perfil_e_mundo` |
-| Interface | Menu em grade 2×3 com Equipamento e Coleção; Personagens escolhe a classe; Missões escolhe missão, bioma, dificuldade e maldições | Tudo com um toque; HUD de combate sem elementos novos | `scripts/ui/`, `main_menu.gd` | suíte `interface_expansao` |
-| Correção | Paladino começava sem dano; baú e level-up podiam abrir juntos; Estilhaço não disparava | — | `data/classes.json`, `main.gd`, `run_expansion.gd`, `elemental_combat.gd` | testes novos |
-| Infraestrutura | Save versão 2 com perfil, migração e proteção contra versões futuras | Dados dos jogadores preservados | `meta_progress.gd`, `player_profile.gd`; decisão 0017 | migração v1→v2 |
-| Documentação | Wiki e catálogo técnico gerados dos dados, conferidos no CI | 45 páginas novas na Wiki (TESTADO) | `tools/catalogo/` | `--verificar` no CI |
-| Testes | 168 testes, 5.391 verificações (eram 86); smoke e simulação longa com classe (171 e 5.435 depois da correção pós-merge) | — | `tests/` | — |
-
-Relatório técnico: `docs/versoes/0.5-alpha-expansao/RELATORIO.md`.
+- **Conteúdo:** 12 classes, 36 subclasses, 13 personagens, 60 armas, 14 comportamentos, 33 passivas, 12 elementos, 13 estados, 12 reações, defesa completa, baús, 16 relíquias e equipamento persistente.
+- **Mundo e progressão:** 30 inimigos, cinco biomas, cinco chefes por bioma, três dificuldades, oito maldições, 12 missões, maestria, 30 conquistas, bestiário, coleção e 12 cosméticos.
+- **Interface:** menu com Personagens, Missões, Loja, Equipamento, Coleção e Configurações.
+- **Correções do PR #16:** partida sem classe preserva arena e equilíbrio originais; baús só aparecem em partidas com classe; mortes em cadeia não quebram os laços de combate; smoke resolve escolhas pendentes e confirma retomada da partida.
+- **Testes finais:** 171 testes, 5.435 verificações, 0 falhas; smoke sem classe 10/10; 12 classes × 5 biomas 60/60; simulação de 5 minutos; testes da Wiki/site e Playwright em computador e perfis mobile emulados.
+- **Limitações:** equilíbrio das classes provisório; Monge no Santuário tem baixo desempenho e Druida, Necromante e Engenheiro podem morrer cedo em alguns biomas. Sem testes com pessoas ou celulares físicos. Novas mecânicas permanecem `PROPOSTO_NAO_APROVADO` até aprovação de design.
 
 ---
 
