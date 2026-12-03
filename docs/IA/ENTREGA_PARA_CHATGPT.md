@@ -29,7 +29,7 @@
 
 ## Situação da Wiki em 03/12/2026
 
-O PR #17 atualizou a página inicial, o changelog editorial e o histórico de versões, mas a conferência da publicação revelou fontes ainda desatualizadas: `wiki-src/site.json` (versão 0.3), o estado do gerador e das 45 páginas geradas, textos de categorias que ainda diziam “em prévia” e o painel de desenvolvimento que ainda dizia 0.4. A última versão observada em `gh-pages` continuava com a capa 0.4-alpha.
+O PR #17 atualizou a página inicial, o changelog editorial e o histórico de versões. A publicação foi concluída depois: a capa pública passou a mostrar 0.5-alpha, mas a auditoria em `gh-pages` encontrou páginas internas desatualizadas. Personagens ainda dizia que existia um único personagem e que a expansão estava em prévia; Armas ainda descrevia três armas e a expansão em prévia; Versões continuava declarando 0.4-alpha; os rodapés de categorias apontavam para 0.3. O README foi atualizado e integrado pelo PR #18 (merge `52ecb6e`; CI #47170548185 aprovado).
 
 A correção documental desta etapa sincroniza:
 - `wiki-src/site.json` e o texto global da versão oficial;

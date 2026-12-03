@@ -1,6 +1,6 @@
 ---
 titulo: Problemas conhecidos
-resumo: Limitações da versão 0.4-alpha e da 0.5-alpha (em prévia) que ainda precisam de observação, correção ou validação.
+resumo: Limitações da versão 0.4-alpha e da 0.5-alpha publicada que ainda precisam de observação, correção ou validação.
 ordem: 50
 ---
 | Problema ou limitação | Situação |

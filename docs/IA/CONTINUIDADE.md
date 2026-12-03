@@ -2,17 +2,17 @@
 
 ## Último estado validado
 
-- **Jogo oficial:** 0.5-alpha — Expansão integrada, publicada no commit `efe8893` após os PRs [#15](https://github.com/ederkm40/Cronicas-de-Eudora/pull/15) e [#16](https://github.com/ederkm40/Cronicas-de-Eudora/pull/16). O workflow de publicação do jogo passou: [Actions #47162265724](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47162265724).
-- **`main`:** `5b3a5c1` (03/12/2026), atualização editorial parcial pelo PR [#17](https://github.com/ederkm40/Cronicas-de-Eudora/pull/17). Esse PR marcou a página inicial e o changelog como 0.5-alpha, mas deixou metadados globais, artigos de categoria e páginas geradas em estado antigo.
-- **Wiki pública:** na última conferência, `gh-pages` ainda servia a página antiga que dizia 0.4-alpha. O workflow pós-merge #47168132974 ainda estava em Playwright QA; não declarar a Wiki atualizada até verificar o deploy e o conteúdo servido.
-- **README:** o repositório ainda tinha o README da 0.3; a correção está proposta no PR [#18](https://github.com/ederkm40/Cronicas-de-Eudora/pull/18), aberto na última conferência e alterando somente README.md.
-- **Sincronização da Wiki:** atualizar `wiki-src/site.json`, `tools/catalogo/gerar_catalogos.py`, os 45 artigos gerados, páginas de categoria e painel de desenvolvimento. Confirmar a publicação em `gh-pages`.
-- **O plano antigo das Partes 2 a 4 do menu** foi absorvido pela expansão: classes e personagens, missões, biomas, dificuldades, maldições, equipamento, cosméticos e coleção já estão no menu.
+- **Jogo oficial:** 0.5-alpha — Expansão integrada, publicada no commit `efe8893` após os PRs [#15](https://github.com/ederkm40/Cronicas-de-Eudora/pull/15) e [#16](https://github.com/ederkm40/Cronicas-de-Eudora/pull/16). Workflow do jogo: [Actions #47162265724](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47162265724).
+- **`main`:** `52ecb6e` (03/12/2026), após merge do PR [#18](https://github.com/ederkm40/Cronicas-de-Eudora/pull/18), que atualizou o README para 0.5-alpha. CI do PR #18: [Actions #47170548185](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47170548185), sucesso.
+- **Wiki pública:** `gh-pages` no commit `183699f`; a capa já diz 0.5-alpha. Entretanto, categorias e rodapés ainda estão desatualizados: Personagens diz que existe um único personagem e 0.5 está em prévia; Armas ainda fala em três armas; Versões ainda diz 0.4; vários rodapés apontam para 0.3. A Wiki só deve ser considerada integralmente sincronizada depois de publicar a correção documental.
+- **PR #17:** atualizou a capa, o changelog e o histórico de versões, mas não todas as fontes editoriais.
+- **Sincronização da Wiki:** a branch `docs/wiki-0-5-publicada-completa-20261203` contém atualização de `wiki-src/site.json`, gerador, 45 artigos gerados, categorias, Funcionalidades, painel de desenvolvimento, README/roadmap documental e handoffs. Acompanhar o PR documental associado e confirmar a saída em `gh-pages`.
+- **O plano antigo das Partes 2 a 4 do menu** foi absorvido pela expansão: classes, personagens, missões, biomas, dificuldades, maldições, equipamento, cosméticos e coleção já existem.
 - **Conteúdo novo vai em `data/*.json`.** Depois de mudar dados, rode `python3 tools/catalogo/gerar_catalogos.py` (o CI confere com `--verificar`) e os testes. Um comportamento novo de arma ou de inimigo precisa de código e teste.
-- **Partida sem classe = jogo original.** Não quebre isso: sem classe não há baús e a Planície usa a arena original (`RunExpansion.is_original_arena()`). Para comparar equilíbrio, use `balance_simulation.gd` nos três modos com o `main` antigo e a branch, lado a lado.
+- **Partida sem classe = jogo original.** Sem classe não há baús e a Planície usa a arena original (`RunExpansion.is_original_arena()`). Compare equilíbrio com `balance_simulation.gd` nos três modos entre o `main` antigo e a branch.
 - **Laços sobre inimigos:** uma morte pode matar outros no mesmo quadro (explosões, reações), e `_remove` troca índices. Confira `i < enemies.count` antes de cada acesso num laço que guardou índices.
-- **Smoke test:** o roteiro termina resolvendo todas as escolhas (level-up e baú) e confere que a partida voltou a correr. Um sistema novo que abra painel ou pause a partida precisa entrar em `_choices_pending()`.
-- **Mecânicas da 0.4 e todo o conteúdo novo da expansão:** design `PROPOSTO_NAO_APROVADO` até o proprietário dizer o que fica.
+- **Smoke test:** resolve todas as escolhas (level-up e baú) e confere que a partida voltou a correr. Um sistema novo que abra painel ou pause a partida precisa entrar em `_choices_pending()`.
+- **Mecânicas da 0.4 e todo o conteúdo novo da expansão:** design `PROPOSTO_NAO_APROVADO` até o proprietário decidir o que fica.
 - **Proteção da `main`:** checks `Testar e exportar` e `Publicar`. Mantenha esses nomes de job.
 - **Nunca fazer merge:** o proprietário revisa e integra os Pull Requests.
 

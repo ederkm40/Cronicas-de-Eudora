@@ -10,7 +10,7 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 
 ## 0.5-alpha — Expansão integrada (publicada)
 
-**Data:** 03/12/2026 · **PRs:** [#15](https://github.com/ederkm40/Cronicas-de-Eudora/pull/15) e [#16](https://github.com/ederkm40/Cronicas-de-Eudora/pull/16) · **Publicação:** commit `efe8893`; [workflow #47162265724](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47162265724). Jogo oficial publicado e verificado. Na conferência de 03/12, a Wiki pública ainda servia a versão 0.4-alpha; a sincronização editorial integral ficou registrada como correção documental separada.
+**Data:** 03/12/2026 · **PRs:** [#15](https://github.com/ederkm40/Cronicas-de-Eudora/pull/15) e [#16](https://github.com/ederkm40/Cronicas-de-Eudora/pull/16) · **Publicação:** commit `efe8893`; [workflow #47162265724](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47162265724). Jogo oficial publicado e verificado. A capa pública da Wiki já mostrava 0.5-alpha, mas páginas internas ainda mantinham dados e rodapés de 0.3/0.4 e o texto “em prévia”; a sincronização editorial integral está nesta correção documental.
 
 - **Conteúdo:** 12 classes, 36 subclasses, 13 personagens, 60 armas, 14 comportamentos, 33 passivas, 12 elementos, 13 estados, 12 reações, defesa completa, baús, 16 relíquias e equipamento persistente.
 - **Mundo e progressão:** 30 inimigos, cinco biomas, cinco chefes por bioma, três dificuldades, oito maldições, 12 missões, maestria, 30 conquistas, bestiário, coleção e 12 cosméticos.
