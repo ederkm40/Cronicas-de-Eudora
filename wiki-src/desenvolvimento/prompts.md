@@ -26,6 +26,8 @@ Não inventar texto para preencher lacunas. Quando o prompt original estiver dis
 | PR #7 | Manutenção pós-0.3-alpha + Documento Mestre de Sistemas | Resumo recuperado |
 | PR #8 | Atualização da Wiki e changelog após PR #7 | Resumo recuperado |
 | Etapa 3 / PR #10 | O Despertar de Eudora, evolução do núcleo de gameplay | Resumo recuperado |
+| PR #12 | Manutenção pós-0.4-alpha | Resumo recuperado |
+| 0.5-alpha — Expansão integrada | Classes, arsenal, elementos, saque, equipamento, mundo e progressão | Resumo recuperado, com trechos literais |
 | Próximas etapas | Novos pedidos de desenvolvimento | A registrar literalmente |
 
 ## 0.1-alpha — Projeto base
@@ -165,3 +167,37 @@ As regras abaixo devem acompanhar os próximos pedidos de desenvolvimento, salvo
 **Resultado:** PR #12 integrado. A versão oficial continua **0.4-alpha**. A manutenção não altera equilíbrio, conteúdo, progressão ou economia. Os testes de navegador e a prévia foram verificados no workflow do GitHub; perfis móveis foram emulados no Chromium, não testados em aparelhos físicos.
 
 **Referências:** [PR #12](https://github.com/ederkm40/Cronicas-de-Eudora/pull/12) · [relatório da manutenção](https://github.com/ederkm40/Cronicas-de-Eudora/blob/main/docs/versoes/manutencao-pos-0.4/RELATORIO.md) · [pacote de fatos](https://github.com/ederkm40/Cronicas-de-Eudora/blob/main/docs/IA/ENTREGA_PARA_CHATGPT.md).
+
+## 0.5-alpha — Expansão máxima e integrada
+
+**Situação do registro:** resumo recuperado, com trechos literais. O texto integral do prompt ("COMANDO DE EXECUÇÃO: EXPANSÃO MÁXIMA E INTEGRADA DE CRÔNICAS DE EUDORA") não foi preservado no contexto de quem escreveu este registro.
+
+**Pedido confirmado:**
+
+- 12 classes com 3 subclasses cada, todas funcionais.
+- Arsenal orientado a dados com comportamentos reutilizáveis, evoluções e sinergias.
+- 11 elementos mais o Físico, com estados e reações.
+- Defesa completa.
+- Baús de raridades e tipos variados, relíquias, armas e equipamentos.
+- Equipamento persistente separado do inventário da partida, com afixos, únicos e conjuntos.
+- Inimigos e chefes modulares, com resistências, vulnerabilidades e fases.
+- Biomas, obstáculos, objetos interativos, eventos, missões, dificuldades e maldições.
+- Progressão permanente: Ecos, desbloqueios, maestria, conquistas, bestiário, coleções e cosméticos.
+- Interface para celular e computador, com um dedo e sem sobrecarregar a tela de combate.
+- Arquitetura orientada a dados e save com migração versionada.
+- Documentação completa, Wiki oficial com os estados PLANEJADO, EM_DESENVOLVIMENTO, IMPLEMENTADO, TESTADO e PUBLICADO, testes abrangentes e relatório final.
+
+**Trechos literais preservados:**
+
+- "Não quero outra rodada de planejamento. Quero implementação."
+- "Não faça commits diretamente na main. Trabalhe em uma branch apropriada. Não sobrescreva alterações existentes. Não faça merge sem autorização explícita do proprietário. Preserve o histórico."
+- "Não adicione serviços pagos, APIs pagas ou dependências comerciais sem autorização."
+- "Não converta o projeto para 2D."
+- "Não remova funcionalidades existentes."
+- "Não apague nem reinicie os dados dos jogadores."
+- "Não marque algo como testado sem testes correspondentes. Não marque como publicado algo que não esteja na versão oficial."
+- "DIRETRIZ FINAL: PARE DE APENAS PLANEJAR. IMPLEMENTE A EXPANSÃO MÁXIMA POSSÍVEL, DE FORMA INTEGRADA, TESTÁVEL E DOCUMENTADA."
+
+**Restrição adicional:** não copiar a identidade, os nomes nem a ambientação de outro jogo usado como referência; nenhuma arte de terceiros no repositório.
+
+**Resultado:** ver `docs/versoes/0.5-alpha-expansao/RELATORIO.md` (no Painel de desenvolvimento, em Relatórios).

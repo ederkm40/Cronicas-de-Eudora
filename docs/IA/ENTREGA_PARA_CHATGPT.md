@@ -1,83 +1,67 @@
 # Entrega para o ChatGPT
 
-*Pacote de fatos técnicos da última entrega do Claude Code. Use para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md`. Não é um artigo: são dados. O Claude Code **não** alterou o changelog nem a Wiki nesta etapa. Os pacotes anteriores (0.4-alpha e manutenção pós-0.4) continuam no histórico do git e nos relatórios em `docs/versoes/`.*
+*Pacote de fatos técnicos da última entrega do Claude Code, para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md`. Não é um artigo: são dados. Os pacotes anteriores (0.4-alpha, manutenção pós-0.4, menu Parte 1) estão no histórico do git e nos relatórios em `docs/versoes/`.*
 
 ## Identificação
 
 | | |
 |---|---|
-| **Etapa** | 0.5-alpha, Parte 1 de 4: menu inicial |
-| **Versão do jogo** | continua **0.4-alpha** até o merge. A 0.5-alpha será fechada nas próximas partes |
-| **Branch** | `claude/bold-clarke-aixtws` (a partir do `main` `baea23d`) |
-| **Pull Request** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/14 |
-| **Prévia** | https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-14/ |
-| **Relatório** | `docs/versoes/0.5-alpha-parte-1/RELATORIO.md` (com capturas de tela) |
+| **Etapa** | 0.5-alpha: expansão integrada (classes, arsenal de dados, elementos, saque, equipamento, mundo e progressão permanente) |
+| **Versão oficial** | continua a do `main` até o merge. Nada desta etapa é PUBLICADO |
+| **Branch** | `claude/bold-clarke-aixtws` (a partir do `main` `7954a67`) |
+| **Pull Request / prévia** | ver `docs/IA/ESTADO_ATUAL.md` (preenchido depois que o workflow terminar) |
+| **Relatório** | `docs/versoes/0.5-alpha-expansao/RELATORIO.md` |
+| **Decisões** | 0015, 0016, 0017 |
 
-**Importante:** nada foi testado em celular físico. O PR #13 (Wiki da manutenção pós-0.4) continua valendo; esta entrega não o altera.
+## O que o Claude Code já fez na Wiki (excepcionalmente, a pedido do proprietário)
 
-## Fatos para a Wiki (só depois do merge)
+O proprietário pediu a Wiki oficial com estados. Para não copiar mais de 1.000 números à mão, as páginas de conteúdo são **geradas dos dados** por `tools/catalogo/gerar_catalogos.py`. Cada uma diz no topo, num comentário HTML, que não deve ser editada à mão. O CI reprova se ficarem desatualizadas.
 
-### Menu inicial (página nova sugerida, por exemplo `interface/menu-inicial` ou dentro de `controles/`)
+- **Páginas geradas (45), todas `estado: TESTADO`, `versao: 0.5-alpha`:**
+  - `personagens/classes`, `personagens/classe-<id>` (12) e `personagens/personagens-da-expansao`;
+  - `armas/arsenal-da-expansao` e `armas/comportamento-<id>` (14);
+  - `combate/elementos`, `combate/reacoes` e `combate/defesa`;
+  - `progressao/passivas-da-expansao`, `maestria`, `conquistas`, `missoes`, `dificuldades-e-maldicoes`, `cosmeticos` e `bestiario-e-colecao`;
+  - `itens/baus`, `itens/reliquias` e `itens/equipamento-persistente`;
+  - `inimigos/inimigos-da-expansao`, `chefes/chefes-por-bioma` e `mapas/biomas`.
+- **Páginas de categoria editadas à mão:** um parágrafo "Expansão 0.5-alpha (em prévia, {TESTADO})" no fim de `personagens`, `armas`, `combate`, `inimigos`, `chefes`, `mapas` e `progressao`; em `itens/index.md`, uma linha nova na tabela.
+- **Por que TESTADO e não PUBLICADO:** tudo tem teste automático, mas nada está na versão oficial. **Depois do merge**, troque para PUBLICADO mudando `ESTADO_WIKI` em `tools/catalogo/gerar_catalogos.py`, rodando o script e atualizando as notas das categorias.
+- **Pendente para o ChatGPT:** texto editorial (guias, estratégias, glossário com os termos novos: classe, subclasse, maestria, elemento, estado, reação, relíquia, afixo, conjunto, único, bioma, maldição), changelog editorial e o registro do prompt no histórico (a entrada já criada é um resumo recuperado).
 
-- O jogo agora **abre num menu**, e não mais direto na partida.
-- **Tela inicial:** título "Crônicas de Eudora", contador de Ecos, botão **JOGAR** (grande, dourado, brilhando devagar) e, embaixo, quatro botões: **Personagens**, **Missões**, **Loja** e **Configurações**. Uma linha mostra a escolha atual: "Personagem padrão · Partida padrão".
-- **Personagens:** mostra só o personagem atual ("Personagem padrão"): vida 100, velocidade 5,0 m/s, arma inicial Raio arcano, esquiva por duplo toque no joystick. Aviso: "Mais opções chegam nas próximas etapas do menu." Use `{PLANEJADO}` para novos personagens.
-- **Missões:** mostra só a missão atual ("Partida padrão"): sobreviver às hordas; aos 10:00 surge a Sentinela do Eco; vitória ao derrotá-la. O mesmo aviso. Use `{PLANEJADO}` para novas missões.
-- **Loja:** as mesmas 4 melhorias permanentes (preços e efeitos sem mudança). Continua também nos resultados.
-- **Configurações:** as mesmas 7 opções da pausa (mão, joystick, tamanho, altura, som, tremor, números). Mudar no menu vale na pausa, e vice-versa.
-- "Personagem padrão" e "Partida padrão" são **nomes provisórios**, sem história.
+## Fatos para o changelog
 
-### Controles (`controles/`)
+- **Jogabilidade:**
+  - 12 classes com 3 subclasses cada (36), 13 personagens;
+  - 60 armas de dados em 14 comportamentos, cada uma com evolução; 33 passivas;
+  - 12 elementos com 13 estados e 12 reações;
+  - defesa completa (esquiva por chance, redução, armadura, resistência elemental, escudo, regeneração, roubo de vida, espinhos, barreiras);
+  - baús de 4 raridades; 16 relíquias; equipamento persistente (5 raridades, 5 espaços, 26 afixos, 4 conjuntos, 11 únicos);
+  - 30 inimigos novos; 5 chefes por bioma; 5 biomas com obstáculos, perigos e altares;
+  - 3 dificuldades, 8 maldições, 12 missões, 30 conquistas, maestria, bestiário e 12 cosméticos.
+- **Sem classe, a partida é exatamente a original** (mesmos números nas simulações de equilíbrio).
+- **Interface:** o menu ganhou Equipamento e Coleção, numa grade 2×3. Personagens agora escolhe a classe; Missões escolhe missão, bioma, dificuldade e maldições. A tela de combate não ganhou elementos fixos; baú e subclasse usam os cartões do level-up.
+- **Save:** versão 2 com a seção "perfil". Quem já jogava mantém Ecos e melhorias. Arquivo de versão futura nunca é salvo.
+- **Correções:** o Paladino começava sem dano (arma inicial agora é o Raio de luz); baú e level-up não abrem mais juntos; a reação Estilhaço passou a funcionar.
+- **Testes:** 168 testes, 5.391 verificações, 0 falhas (eram 86); smoke test com classe no CI; simulação longa com classe.
 
-- **Voltar:** toda tela do menu tem um botão "‹ Voltar". O **voltar do celular** (navegador ou Android) e o **Esc** fazem o mesmo.
-- **Antes, o voltar do navegador do celular saía da página do jogo.** Agora:
-  - no menu, volta à tela inicial;
-  - na partida, abre a pausa (ou continua, se a pausa estiver aberta);
-  - no level-up e nos resultados, não faz nada.
-- Limitação: no navegador, o voltar só é tratado depois do primeiro toque na página.
-- **Botão de pausa:** o "II" no alto da tela ficou bem visível (fundo roxo, borda clara, maior). Antes era cinza sobre o chão cinza e difícil de achar.
+## Números úteis
 
-### Pausa e resultados
+| Item | Valor |
+|---|---|
+| Subclasse | no nível 8; 2ª e 3ª pedem maestria 2 e 4 |
+| Espaços de arma | 4 sem classe; 6 com classe; +1 pela arma de assinatura |
+| Arma de dados | nível máximo 5; evolução = nível 5 + passiva pedida |
+| Baú | a cada 75 s; 12% secretos; pesos 62/26/9,5/2,5; até 3 opções |
+| Relíquias | até 3 por partida |
+| Maestria | 1 ponto/10 s, 1/50 abates, 30 pela vitória; 100 por nível; máx. 10 |
+| Conquista | 10 Ecos, uma vez |
+| Inventário | até 60 itens; reciclar dá Ecos |
+| Defesa | esquiva ≤ 60%, redução ≤ 75%, armadura 30 = metade do dano, resistência elemental ≤ 60% |
+| Perigos | lama e gelo: ×0,7 de velocidade; fogo e sombra: 5 de dano/s; altar: cura 30% |
 
-- Pausa: novo botão **Encerrar partida**. Ele pede um segundo toque ("Toque de novo para encerrar"). Encerrar termina a partida como derrota (os Ecos da partida contam) e mostra os resultados com o título "Partida encerrada".
-- Resultados: **Jogar de novo**, **Voltar ao menu** e **Loja**.
+## Limitações a citar
 
-### Testes (`desenvolvimento/testes.md`)
-
-- **Godot:** 86 testes em 7 suítes (antes, 73). Suíte nova `menu.gd`, com 13 testes.
-- **Smoke test:** agora começa pelo menu e toca em JOGAR.
-- **Playwright:** arquivo novo `menu.spec.js`, com 3 testes nos 3 perfis:
-  - navegação por toque e voltar do navegador sem sair da página;
-  - configuração e compra no menu valendo na partida, encerrar e voltar ao menu;
-  - voltar do navegador pausando a partida.
-- Todos os testes antigos de jogabilidade agora abrem a partida tocando em JOGAR.
-
-### Problemas conhecidos (`desenvolvimento/problemas-conhecidos.md`)
-
-- **Novo:** o voltar do navegador só é tratado depois do primeiro toque na página.
-- **Novo:** Personagens e Missões ainda não têm escolha (Partes 2 e 3).
-- **Sai da lista**, se estiver lá: "botão de pausa difícil de ver".
-
-## Para o changelog (sugestão)
-
-- **Adicionado:**
-  - menu inicial com JOGAR, Personagens, Missões, Loja e Configurações;
-  - Voltar em todas as telas;
-  - Encerrar partida na pausa;
-  - Voltar ao menu nos resultados.
-- **Alterado:**
-  - o jogo abre no menu;
-  - o voltar do celular não sai mais do jogo;
-  - o botão de pausa ficou visível;
-  - os botões das telas ganharam fundo e borda.
-- **Técnico:**
-  - decisão 0014;
-  - `RunSetup` leva a escolha à partida;
-  - painéis de configurações e loja compartilhados.
-
-## Documento Mestre
-
-- Versão 0.1.3, seção 27.1:
-  - menu principal, loja e configurações no menu: `APROVADO` · `IMPLEMENTADO (PR #14)` · `TESTADO`;
-  - seleção de personagem e missão: `IMPLEMENTADO_PARCIALMENTE` (só a opção atual);
-  - perfil: `APROVADO` (plano), `NÃO_IMPLEMENTADO`.
+- Equilíbrio provisório. Classes com invocação sobem de nível muito mais rápido que a partida original.
+- Não testado em celular físico nem por pessoas.
+- Formas e cores provisórias para os inimigos novos; projéteis e invocações são esferas.
+- Todo o design novo é `PROPOSTO_NAO_APROVADO` até o proprietário aprovar.

@@ -1,16 +1,37 @@
 # Estado atual do projeto
 
-*Atualizado pelo Claude Code a cada entrega. Última atualização: 27/11/2026, 0.5-alpha Parte 1 "menu inicial" (branch `claude/bold-clarke-aixtws`, PR #14, em revisão).*
+*Atualizado pelo Claude Code a cada entrega. Última atualização: 03/12/2026, 0.5-alpha "expansão integrada" (branch `claude/bold-clarke-aixtws`, PR em revisão).*
 
 | | |
 |---|---|
-| **Versão oficial** | **0.4-alpha "O Despertar de Eudora"** (PR #10, `f51db23`), com a manutenção pós-0.4 (PR #12, `baea23d`) |
-| **Commit do `main`** | `baea23d`: manutenção pós-0.4 (PR #12) |
+| **Versão oficial** | a do `main`: 0.4-alpha "O Despertar de Eudora" com a manutenção pós-0.4 e o menu inicial (0.5-alpha Parte 1, PR #14) |
+| **Commit do `main`** | `7954a67`: menu inicial (PR #14) |
 | **Publicado** | jogo e Wiki oficiais do `main` (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). A build oficial é a de produção, **sem** a ponte de testes (decisão 0011) |
 | **Proteção da `main`** | checks obrigatórios: `Testar e exportar` e `Publicar` |
-| **Etapa em revisão** | 0.5-alpha, Parte 1 de 4: menu inicial (PR #14, `docs/versoes/0.5-alpha-parte-1/RELATORIO.md`). O jogo passa a abrir no menu; a partida continua igual |
-| **Também aberto** | PR #13 (ChatGPT): Wiki e changelog da manutenção pós-0.4 |
+| **Etapa em revisão** | 0.5-alpha, expansão integrada (`docs/versoes/0.5-alpha-expansao/RELATORIO.md`): classes, arsenal de dados, elementos, saque, equipamento, mundo e progressão permanente. PR e prévia: ver a seção "PR desta etapa" |
 | **Fase** | 1, protótipo |
+
+## PR desta etapa
+
+- PR: *(preenchido depois da abertura)*
+- Prévia: *(preenchida depois do workflow)*
+
+## Em revisão: expansão integrada (0.5-alpha)
+
+Tudo `implementado e testado` (testes automáticos). Nada testado em celular físico ou por pessoas. O design é `PROPOSTO_NAO_APROVADO` até o proprietário aprovar.
+
+| Sistema | Arquivos | Situação |
+|---|---|---|
+| Conteúdo em dados (14 JSON), validador | `data/`, `scripts/content/` | testado (`catalogo`) |
+| 12 elementos, 13 estados, 12 reações | `scripts/combat/enemy_status.gd`, `elemental_combat.gd` | testado: cada estado e cada reação (`elementos`) |
+| 60 armas em 14 comportamentos, evoluções | `skill_runtime.gd`, `skill_entities.gd`, `weapon_stats.gd`, `weapon_catalog.gd` | testado: todas causam dano (`armas_de_dados`) |
+| Ficha por fontes, 33 passivas, defesa | `stat_sheet.gd`, `upgrades.gd`, `player.gd` | testado |
+| 12 classes, 36 subclasses, 13 personagens | `scripts/run/run_loadout.gd`, `data/classes.json` | testado: todas, uma a uma (`classes`) |
+| Baús, relíquias, equipamento persistente | `chest_offers.gd`, `world_chests.gd`, `scripts/profile/equipment.gd` | testado (`saque_e_equipamento`) |
+| 30 inimigos, 5 chefes por bioma, 5 biomas, obstáculos | `enemy_types.gd`, `enemy_manager.gd`, `boss_controller.gd`, `world_obstacles.gd`, `run_expansion.gd` | testado: todos os biomas (`perfil_e_mundo`) |
+| Dificuldades, maldições, missões, conquistas, maestria, bestiário, cosméticos | `run_setup.gd`, `run_rewards.gd`, `player_profile.gd` | testado |
+| Save v2 (perfil) | `meta_progress.gd`, `player_profile.gd` | testado: migração, versão futura, perfil inválido |
+| Menu: Personagens, Missões, Equipamento, Coleção | `scripts/ui/`, `main_menu.gd` | testado (`interface_expansao`); Playwright no CI |
 
 ## Sistemas do jogo (no `main`)
 
@@ -27,7 +48,7 @@
 | Vitória, derrota, resultados, reinício limpo | `main.gd`, `results_screen.gd`, `run_stats.gd` | publicado |
 | Ecos e 4 melhorias permanentes, save validado | `meta_progress.gd` | publicado |
 
-## Em revisão no PR #14 (0.5-alpha, Parte 1)
+## Menu inicial (0.5-alpha Parte 1, PR #14, no `main`)
 
 | Sistema | Arquivo | Situação |
 |---|---|---|
@@ -55,14 +76,16 @@ Mecânicas novas: **propostas experimentais** até o proprietário dizer que fic
 
 ## Incompleto, ausente e limitações
 
+- Expansão: equilíbrio provisório (classes com invocação sobem de nível muito mais rápido); `balance_simulation.gd` sem modo com classe; elites não deixam baú; formas provisórias.
+- `EnemyManager`: 848 linhas e 19 de 20 métodos públicos depois da expansão.
 - Não testado em celular físico nem por pessoas; FPS no celular não medido. O custo de CPU por quadro subiu de 10 a 20% em média e cerca de 33% no p99 em relação à 0.3.
 - Equilíbrio medido só com piloto automático.
 - Ações contextuais (mobile) continuam não implementadas.
 - Orbes distantes ficam no chão.
 - Sem arte final; som provisório.
-- `EnemyManager`: 772 linhas e 18 métodos públicos depois da manutenção pós-0.4 (decisão 0013); antes, 890 e 20 (o limite).
 
 ## Estado dos testes
 
-- Desta etapa: `docs/versoes/0.5-alpha-parte-1/RELATORIO.md`. Local: 86 testes do Godot, 4.704 verificações, 0 falhas; smoke (pelo menu) e simulação longa OK. Playwright no CI: QA 33 aprovados e 3 pulados; produção 11 aprovados e 1 pulado.
+- Desta etapa: `docs/versoes/0.5-alpha-expansao/RELATORIO.md`. Local: 168 testes do Godot, 5.391 verificações, 0 falhas; smoke (sem classe e com `--classe=mago --bioma=brejo`), simulação longa (sem e com classe) e balanceamento (dps, partida, chefe) OK; Wiki, site e catálogos OK.
+- Parte 1 do menu: `docs/versoes/0.5-alpha-parte-1/RELATORIO.md`. Local: 86 testes do Godot, 4.704 verificações, 0 falhas; smoke (pelo menu) e simulação longa OK. Playwright no CI: QA 33 aprovados e 3 pulados; produção 11 aprovados e 1 pulado.
 - Históricos: `docs/versoes/manutencao-pos-0.4/`, `0.4-alpha/`, `0.3-alpha/` e `manutencao-pos-0.3/` (não repetidos nem alterados).

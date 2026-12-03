@@ -318,7 +318,7 @@ Usa `EnemyManager.elapsed`. Só começa eventos com `spawning_enabled` e antes d
 
 `web_bridge.gd` (só na build Web QA) informa também `pausa` (aberta, retângulos do botão II, da opção "mão" e de Continuar, `canhoto`) e `joystick_ativo`.
 
-## 0.5-alpha, Parte 1: menu inicial (PR #14, em revisão)
+## 0.5-alpha, Parte 1: menu inicial (PR #14)
 
 ### Fluxo entre cenas
 
@@ -357,6 +357,78 @@ main.tscn --resultados: "Voltar ao menu"--> menu.tscn
 - Godot: `tests/suites/menu.gd` (13 testes). O smoke test começa pelo menu e toca em JOGAR.
 - Playwright: `menu.spec.js` (3 testes: telas e voltar do navegador; configuração e compra valendo na partida, encerrar e voltar ao menu; voltar do navegador na partida). `abrirPartida` passa pelo menu e toca em JOGAR.
 
+## 0.5-alpha: expansão integrada (em revisão)
+
+Relatório: `docs/versoes/0.5-alpha-expansao/RELATORIO.md`. Decisões 0015 (dados), 0016 (motor elemental, ficha, `RunExpansion`) e 0017 (save v2). Tabelas completas: `docs/design/catalogos/40-expansao-dados.md` (gerado).
+
+### Dados (`data/*.json` → `ContentDB`)
+
+| Arquivo | Tabelas |
+|---|---|
+| `elementos.json` | `elementos` (12), `estados` (13), `reacoes` (12) |
+| `classes.json` | `classes` (12, cada uma com 3 `subclasses`) |
+| `personagens.json` | `personagens` (13) |
+| `armas.json` | `comportamentos` (14), `armas` (60) |
+| `passivas.json` | `passivas` (33) |
+| `reliquias.json` | `espacos_reliquia` (3), `reliquias` (16) |
+| `equipamentos.json` | `raridades`, `espacos`, `afixos`, `conjuntos`, `unicos`, `inventario_max` |
+| `inimigos.json` | `comportamentos_inimigos` (9), `inimigos` (30) |
+| `chefes.json` | `ataques`, `chefes` (5) |
+| `biomas.json` | `biomas` (5) |
+| `dificuldades.json` | `dificuldades` (3), `maldicoes` (8) |
+| `missoes.json`, `conquistas.json`, `cosmeticos.json` | `missoes` (12); `conquistas` (30), `recompensa_conquista` (10); `cosmeticos` (12) |
+
+`ContentDB.list/entry/table/ids`, `element_index/element_id/element_color`. `ContentValidator.validate()` devolve a lista de problemas (vazia = tudo certo). O export inclui `data/*.json`.
+
+### Partida com classe (`RunExpansion`, filho do `main`)
+
+```
+main._ready → expansion.build(main, ui)
+  RunLoadout     ficha (StatSheet) por fontes: classe, subclasse, personagem, passivas, reliquias,
+                 equipamento, modificadores; efeitos (ao_abater, ao_acertar, ao_esquivar,
+                 ao_receber_dano, vida_baixa, executar, potencia_estado); subclasse no nível 8
+  SkillRuntime   armas de dados (14 comportamentos) + SkillEntities (MultiMesh, até 600 esferas)
+  WorldChests    baú a cada 75 s (× maldição), 12% secretos; abre ao encostar
+  ChestOffers    raridade (pesos 62/26/9,5/2,5 × (1+sorte)^i); até 3 opções
+  WorldObstacles blocos de 16 m com semente: obstáculo, perigo (lama/gelo ×0,7; fogo/sombra 5/s), altar (30%)
+  bioma          chão, EnemyTypes.biome_kinds, variante do chefe (nome, cor, vida, ordem de ataques, resistências)
+  modificadores  dificuldade e maldições → EnemyManager.hp/damage/amount_multiplier, Player, ímã, baús
+main: abate → expansion.on_enemy_killed; fenda → on_rift_completed (baú raro+); chefe → on_boss_died
+      (baú lendário + equipamento); fim → expansion.finish → RunRewards.apply (perfil, missão,
+      maestria, conquistas, bestiário, itens)
+```
+
+- Sem classe (`RunSetup.class_id == ""`) nada disso altera a partida: Raio arcano, ofertas originais, 4 espaços.
+- Com classe: arma inicial da classe (`RunExpansion.starting_weapon`), 6 espaços, ofertas de dados (`LevelUpOffers.data_pool`) com peso por afinidade, subclasse oferecida no nível 8 como cartão `subclasse:<id>`.
+- O level-up sempre vem antes do baú; o baú espera (`main._process` e `RunExpansion._process`).
+
+### Armas de dados
+
+Atributo no nível N = `base × (1 + crescimento × (N − 1))`, mais os `marcos` (somas) até N; nível máximo 5. Evolução: nível 5 + passiva pedida (`requer`), aplica `mult` e `soma`. `WeaponCatalog` expõe armas e evoluções de dados junto das originais (`is_data_weapon`, `data_ids`, `all_evolutions`). As melhorias originais (Poder arcano, Cadência, Projétil adicional, Campo de ruptura) valem também para as armas de dados (`global_damage`, `global_rate`, `extra_projectiles`, `global_area`). Crítico: chance base 5%, dano base 150%.
+
+### Elementos
+
+`EnemyManager.hit_element(i, dano, elemento)` → `ElementalCombat.strike`: resistência/vulnerabilidade do tipo → reação (se o alvo tem o estado pedido) → estado do elemento (potência × `potencia_estado`) → `_hurt`. Estados em `EnemyStatus` (arrays por inimigo × estado): dano contínuo, lentidão, congelamento (3 acúmulos de Resfriado; chefes não congelam), perda de armadura, dano recebido, dano de contato, salto do Eletrizado (30%), detonação da Marca arcana (5 acúmulos, 150% em 2,2 m). Reações contadas em `reactions_by_id`.
+
+### Defesa do jogador (`Player._mitigate`)
+
+Ordem: esquiva por chance (máx. 60%) → redução (máx. 75%) → armadura `× 30/(30+armadura)` → resistência elemental fora do contato (máx. 60%) → escudo. Mais regeneração, roubo de vida, espinhos (a cada 0,5 s) e barreiras.
+
+### Perfil e save v2
+
+`MetaProgress.VERSION` = 2; seção `perfil` → `PlayerProfile` (desbloqueios, maestria 100 pontos/nível até 10, contadores, bestiário, inventário até 60, equipados). Versão futura: somente leitura, nunca salva.
+
+### Menu
+
+Grade 2×3 (botões de 96): Personagens (`ClassPanel`), Missões (`RunOptionsPanel`), Loja, Equipamento (`EquipmentPanel`), Coleção (`CollectionPanel`), Configurações. Os painéis usam `MenuList` (seções e opções de um toque, estados `normal`, `escolhido`, `bloqueado`).
+
+### Testes e ferramentas
+
+- Suítes: `catalogo` (10), `elementos` (16), `armas_de_dados` (10), `classes` (13), `saque_e_equipamento` (11), `perfil_e_mundo` (13), `interface_expansao` (9).
+- `smoke_test.gd -- --classe=<id> [--bioma=<id>]`: partida com classe pelo menu, baú forçado aos 30 s, relatório de fim. O CI roda com `--classe=mago --bioma=brejo`.
+- `long_simulation.gd -- --classe=<id> [--bioma=<id>]`.
+- `tools/catalogo/gerar_catalogos.py`: gera 45 páginas da Wiki e o catálogo 40 a partir dos dados; `--verificar` no CI.
+
 ## Limitações conhecidas
 
 - **Sem teste em celular físico.** Os testes de navegador emulam toque e tela de Pixel 7 num Chromium de computador.
@@ -364,4 +436,5 @@ main.tscn --resultados: "Voltar ao menu"--> menu.tscn
 - **Tela deitada:** na 0.4 a câmera passa a mostrar 11 m na vertical (antes, uma faixa fina); as interfaces continuam numa coluna central. Não testado em aparelho.
 - **Destro/canhoto e ajuste do joystick:** implementados na 0.4 (PR #10); não testados em celular físico.
 - **Orbes distantes** ficam no chão até o jogador passar perto.
+- **Expansão (0.5-alpha):** equilíbrio das classes provisório (sobem de nível bem mais rápido que a partida original); `balance_simulation.gd` ainda sem modo com classe; inimigos de dados com formas simples.
 - **Som provisório (procedural) e sem arte final.** O som da 0.4 não foi ouvido por uma pessoa nesta etapa.
