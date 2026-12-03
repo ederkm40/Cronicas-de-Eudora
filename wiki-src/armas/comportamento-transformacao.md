@@ -1,13 +1,13 @@
 ---
 titulo: Comportamento: Transformação
 resumo: 5 armas que usam o comportamento Transformação.
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 73
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: disponível na versão oficial 0.5-alpha e coberto por testes automáticos (`tests/suites/`). A publicação não representa aprovação de design; as novas mecânicas seguem `PROPOSTO_NAO_APROVADO` até decisão do proprietário. Valores de equilíbrio são provisórios.
 
 Valores base do comportamento: intervalo (s) 18, duração (s) 6, bônus de dano 0,3, bônus de velocidade 0,15, redução de dano 0,15, dano 10, raio (m) 2,2.
 

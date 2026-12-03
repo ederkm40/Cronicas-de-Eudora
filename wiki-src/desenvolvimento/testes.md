@@ -1,19 +1,19 @@
 ---
 titulo: Testes
-resumo: Testes automatizados registrados da 0.3-alpha à 0.5-alpha (em prévia); validação humana ainda pendente.
+resumo: Testes automatizados registrados até a 0.5-alpha publicada; validação humana ainda pendente.
 ordem: 40
 ---
 O projeto utiliza testes automáticos no GitHub Actions antes de exportar o jogo e atualizar o site. Os resultados abaixo são os registrados em cada entrega, não uma nova execução desta atualização editorial.
 
 ## 0.5-alpha — expansão (PR #15) e correção pós-merge (PR #16)
 
-Estado: **TESTADO**, ainda não publicado no site oficial.
+Estado atual: **PUBLICADO** na versão oficial 0.5-alpha. Abaixo ficam os resultados registrados e o histórico da falha corrigida após o primeiro merge.
 
 - **Expansão (PR #15):** 168 testes, 5.391 verificações e 0 falhas. Smoke test sem classe e com Mago no Brejo. Simulação longa sem e com classe. Playwright no CI: QA 33 aprovados e 3 pulados; produção 11 aprovados e 1 pulado, nos três perfis.
 - **Falha depois do merge:** o CI do `main` reprovou no smoke test ("cada nível ganho deveria ter uma opção escolhida"; "a partida não deveria terminar presa na pausa").
   - Causa: um baú abriu na partida sem classe, e o roteiro não o fechava.
   - Consequência: a partida ficou pausada, com um level-up represado.
-  - Por isso, nada foi publicado.
+  - Essa execução não publicou a versão. A falha foi corrigida no PR #16; os testes de regressão passaram e a 0.5-alpha foi publicada no commit `efe8893`.
 - **Correção (PR #16):** resultados locais registrados.
 
 | Verificação | Resultado registrado |

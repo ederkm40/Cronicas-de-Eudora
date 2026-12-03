@@ -21,27 +21,27 @@
 | | |
 |---|---|
 | **Etapa** | 0.5-alpha: expansão integrada (classes, arsenal de dados, elementos, saque, equipamento, mundo e progressão permanente) |
-| **Versão oficial** | continua a do `main` até o merge. Nada desta etapa é PUBLICADO |
-| **Branch** | `claude/bold-clarke-aixtws` (a partir do `main` `7954a67`) |
-| **Pull Request** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/15 |
-| **Prévia** | https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-15/ |
+| **Versão oficial do jogo** | publicada em `efe8893` após PRs #15 e #16 |
+| **PRs** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/15 · https://github.com/ederkm40/Cronicas-de-Eudora/pull/16 |
+| **Atualização editorial inicial** | PR #17, commit de merge `5b3a5c1` |
 | **Relatório** | `docs/versoes/0.5-alpha-expansao/RELATORIO.md` |
 | **Decisões** | 0015, 0016, 0017 |
 
-## O que o Claude Code já fez na Wiki (excepcionalmente, a pedido do proprietário)
+## Situação da Wiki em 03/12/2026
 
-O proprietário pediu a Wiki oficial com estados. Para não copiar mais de 1.000 números à mão, as páginas de conteúdo são **geradas dos dados** por `tools/catalogo/gerar_catalogos.py`. Cada uma diz no topo, num comentário HTML, que não deve ser editada à mão. O CI reprova se ficarem desatualizadas.
+O PR #17 atualizou a página inicial, o changelog editorial e o histórico de versões, mas a conferência da publicação revelou fontes ainda desatualizadas: `wiki-src/site.json` (versão 0.3), o estado do gerador e das 45 páginas geradas, textos de categorias que ainda diziam “em prévia” e o painel de desenvolvimento que ainda dizia 0.4. A última versão observada em `gh-pages` continuava com a capa 0.4-alpha.
 
-- **Páginas geradas (45), todas `estado: TESTADO`, `versao: 0.5-alpha`:**
-  - `personagens/classes`, `personagens/classe-<id>` (12) e `personagens/personagens-da-expansao`;
-  - `armas/arsenal-da-expansao` e `armas/comportamento-<id>` (14);
-  - `combate/elementos`, `combate/reacoes` e `combate/defesa`;
-  - `progressao/passivas-da-expansao`, `maestria`, `conquistas`, `missoes`, `dificuldades-e-maldicoes`, `cosmeticos` e `bestiario-e-colecao`;
-  - `itens/baus`, `itens/reliquias` e `itens/equipamento-persistente`;
-  - `inimigos/inimigos-da-expansao`, `chefes/chefes-por-bioma` e `mapas/biomas`.
-- **Páginas de categoria editadas à mão:** um parágrafo "Expansão 0.5-alpha (em prévia, {TESTADO})" no fim de `personagens`, `armas`, `combate`, `inimigos`, `chefes`, `mapas` e `progressao`; em `itens/index.md`, uma linha nova na tabela.
-- **Por que TESTADO e não PUBLICADO:** tudo tem teste automático, mas nada está na versão oficial. **Depois do merge**, troque para PUBLICADO mudando `ESTADO_WIKI` em `tools/catalogo/gerar_catalogos.py`, rodando o script e atualizando as notas das categorias.
-- **Pendente para o ChatGPT:** texto editorial (guias, estratégias, glossário com os termos novos: classe, subclasse, maestria, elemento, estado, reação, relíquia, afixo, conjunto, único, bioma, maldição), changelog editorial e o registro do prompt no histórico (a entrada já criada é um resumo recuperado).
+A correção documental desta etapa sincroniza:
+- `wiki-src/site.json` e o texto global da versão oficial;
+- `tools/catalogo/gerar_catalogos.py` e as 45 páginas geradas, para estado {PUBLICADO};
+- páginas de categoria e painel de desenvolvimento;
+- documentos de continuidade/estado para que futuras IAs não reintroduzam a situação anterior.
+
+O status PUBLICADO descreve disponibilidade na versão oficial. Não altera o status de design: as mecânicas novas seguem `PROPOSTO_NAO_APROVADO` até decisão do proprietário.
+
+## O que o Claude Code já fez na Wiki
+
+O conteúdo detalhado da expansão é gerado de `data/*.json` por `tools/catalogo/gerar_catalogos.py`. As páginas geradas não devem ser editadas à mão; os dados ou o gerador são a fonte. O CI verifica os catálogos com `--verificar`.
 
 ## Fatos para o changelog
 

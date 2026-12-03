@@ -14,4 +14,4 @@ ordem: 10
 | 0.2-alpha | Ecos da Evolução | 26/11/2026 | {PUBLICADO} | Experiência, orbes, level-up e seis melhorias | [[desenvolvimento/relatorios/0.2-alpha|relatório 0.2-alpha]] |
 | 0.1-alpha | Projeto base | 26/11/2026 | {PUBLICADO} | Joystick flutuante, câmera isométrica, arma automática e hordas | [[desenvolvimento/relatorios/0.1-alpha|relatório 0.1-alpha]] |
 
-A versão oficial atual é a **0.4-alpha**. A 0.4 amplia o núcleo de gameplay, mas não representa a conclusão da fase de protótipo nem a validação com pessoas.
+A versão oficial atual é a **0.5-alpha — Expansão integrada**. A fase de protótipo continua em andamento; a publicação não significa conclusão do projeto nem validação com pessoas. A 0.4 amplia o núcleo de gameplay, mas não representa a conclusão da fase de protótipo nem a validação com pessoas.

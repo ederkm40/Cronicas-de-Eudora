@@ -1,13 +1,13 @@
 ---
 titulo: Biomas
 resumo: Os 5 biomas: chão, inimigos, perigos, obstáculos e chefe.
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 10
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: disponível na versão oficial 0.5-alpha e coberto por testes automáticos (`tests/suites/`). A publicação não representa aprovação de design; as novas mecânicas seguem `PROPOSTO_NAO_APROVADO` até decisão do proprietário. Valores de equilíbrio são provisórios.
 
 Escolhidos no menu (**Missões**). Cada bioma muda a cor do chão, soma inimigos próprios ao sorteio, espalha obstáculos, perigos e altares, e troca o chefe. Os biomas são liberados por vitórias. Testes: `test_todos_os_biomas_montam_a_partida`, `test_obstaculos_empurram_e_altar_cura`.
 

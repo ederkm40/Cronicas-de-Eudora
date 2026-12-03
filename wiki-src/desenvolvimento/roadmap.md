@@ -14,11 +14,11 @@ O projeto está na **fase 1, protótipo**. O critério para sair dela continua s
 | Infraestrutura | Wiki, prévias por PR, memória e ferramentas de QA | {PUBLICADO} |
 | 0.3-alpha | Expansão do combate e progressão inicial | {PUBLICADO} |
 | Manutenção pós-0.3 + Documento Mestre | Estabilidade, save, build de produção/QA e documentação | {PUBLICADO} |
-| 0.4-alpha — O Despertar de Eudora | Configurações mobile, feedback audiovisual, evoluções, inimigos, elites, eventos e chefe | {PUBLICADO} |
+| 0.4-alpha — O Despertar de Eudora | Configurações mobile, feedback audiovisual, evoluções, inimigos, elites, eventos e chefe | {PUBLICADO} |\n| 0.5-alpha — Expansão integrada | 12 classes, 36 subclasses, arsenal de 60 armas, combate elemental, saque, cinco biomas, missões e progressão | {PUBLICADO} |
 
-## Situação após a 0.4-alpha
+## Situação após a 0.5-alpha
 
-A 0.4 ampliou o núcleo de gameplay e implementou a personalização mobile aprovada. As mecânicas novas de gameplay (evoluções, Pacto do Eco, novos inimigos e elites, eventos e alterações no chefe) permanecem experimentais no eixo de design até decisão do proprietário.
+A 0.5 ampliou classes, subclasses, arsenal, combate elemental, saque, biomas, missões e progressão permanente. O equilíbrio das classes permanece provisório; o Monge no Santuário tem baixo desempenho e Druida, Necromante e Engenheiro podem morrer cedo em algumas combinações de bioma. As novas mecânicas continuam `PROPOSTO_NAO_APROVADO` no eixo de design até decisão do proprietário.
 
 ## Próxima prioridade
 

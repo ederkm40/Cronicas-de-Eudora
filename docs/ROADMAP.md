@@ -1,72 +1,76 @@
 # Roadmap
 
-O plano segue as fases do documento de criação: conceito → protótipo → vertical slice → produção → testes → lançamento. Estamos na **fase 1, protótipo**. A pergunta desta fase é uma só: sobreviver e ficar mais forte, com joystick no celular, é divertido?
+O plano segue as fases do documento de criação: conceito → protótipo → vertical slice → produção → testes → lançamento. O projeto continua na **fase 1, protótipo**. A 0.5-alpha ampliou conteúdo e sistemas, mas não encerra a fase nem substitui a validação com pessoas, que permanece adiada pelo proprietário.
 
 ## Feito
 
 ### 0.1-alpha: projeto base
 - Projeto Godot 4.7 em texto puro, com publicação automática no GitHub Pages.
-- Câmera isométrica em retrato, joystick flutuante, WASD e setas.
+- Cena 3D com câmera ortográfica de aparência isométrica, joystick flutuante, WASD e setas.
 - Arma automática e hordas crescentes de até 300 inimigos com MultiMesh.
 - HUD, derrota e reinício. Smoke test no workflow.
 
 ### 0.2-alpha: Ecos da Evolução
-- Orbes de experiência com coleta por proximidade (ímã) e barra de XP no HUD.
-- Curva de experiência crescente e vários níveis na mesma partida.
-- Level-up com pausa total e 3 melhorias distintas, em cartões grandes para o polegar.
-- 6 melhorias com acúmulo e limites.
-- 16 testes específicos, smoke test de ponta a ponta e simulação prolongada.
-- Workflow valida Pull Requests sem publicar.
+- Orbes de experiência com coleta por proximidade, barra de XP e curva de experiência crescente.
+- Level-up com pausa total, três ofertas e seis melhorias acumuláveis.
+- Testes específicos, smoke test de ponta a ponta e simulação prolongada.
 
 ### Infraestrutura: Wiki, prévias e memória
-- Wiki pública em `/wiki/`, gerada a partir de `wiki-src/`, com 12 categorias e painel de desenvolvimento.
+- Wiki pública em `/wiki/`, gerada a partir de `wiki-src/`, com categorias e painel de desenvolvimento.
 - Prévia jogável e Wiki candidata para cada Pull Request, em `/previews/pr-N/`.
-- Memória permanente: `AGENTS.md`, `docs/IA/`, relatórios por versão, decisões técnicas e changelog.
-- Divisão de papéis: Claude Code desenvolve, ChatGPT documenta.
+- `AGENTS.md`, `docs/IA/`, relatórios por versão, decisões técnicas e changelog.
+- Claude Code desenvolve; ChatGPT acompanha e mantém a documentação editorial; o proprietário faz merge.
 
-### Infraestrutura: ferramentas de QA (PR #4)
-- GDScript Toolkit no CI e testes de navegador (Playwright) em 3 perfis.
+### 0.3-alpha: grande expansão do combate (PR #5)
+- Aura de brasas e Lâmina orbital em espaços próprios, com cinco níveis; ofertas de armas novas, evoluções e melhorias; troca e bloqueio de opções.
+- Inimigos com comportamentos próprios e entrada gradual; Sentinela do Eco aos dez minutos.
+- Esquiva por duplo toque no joystick ou Espaço no computador; vitória ao derrotar o chefe e tela de resultados.
+- Primeira camada de progressão permanente com Ecos e quatro melhorias.
 
-### 0.3-alpha: grande expansão do combate (integrada pelo PR #5)
-Entregue o escopo da 0.3 e antecipadas partes da 0.4, 0.5 e 0.6 (detalhes em `docs/versoes/0.3-alpha/RELATORIO.md`):
-- **0.3 (completo):** Aura de brasas e Lâmina orbital em espaços próprios, com 5 níveis; level-up oferece armas novas, evoluções e melhorias; troca de opções e bloqueio.
-- **0.4 (antecipado):** os 4 tipos de inimigo (Espreitador, Couraçado, Lançador, Volátil) com comportamentos próprios e entrada gradual; chefe aos 10 minutos (Sentinela do Eco) com 3 ataques avisados e 2 fases.
-- **0.5 (antecipado em parte):** esquiva com recarga por **duplo toque no joystick** (sem botão) e Espaço no computador. Pendente: opções de destro/canhoto e ajuste do joystick.
-- **0.6 (antecipado em parte):** a vitória passou a ser **derrotar o chefe** do encontro dos 10 minutos (não mais sobreviver até os 10 minutos); tela de resultados com estatísticas reais; reinício limpo. Pendente: equilíbrio a partir de testes com pessoas.
-- **Fase 2 (antecipado em parte):** primeira camada de progressão entre partidas (Ecos e 4 melhorias permanentes, salvas no navegador).
+### 0.4-alpha: O Despertar de Eudora (PR #10)
+- Personalização mobile: destro/canhoto, joystick fixo ou flutuante, tamanho e altura; som, tremor e números configuráveis.
+- Som procedural, números de dano, estouros e tremor.
+- Três evoluções de armas, Pacto do Eco, estados de combate, Tecelão, Semeador e elites.
+- Eventos Fenda do Eco, Maré e Calmaria; melhorias no chefe.
 
-### 0.4-alpha: O Despertar de Eudora (integrada pelo PR #10)
-Detalhes em `docs/versoes/0.4-alpha/RELATORIO.md`. Mecânicas novas são propostas experimentais até o proprietário dizer quais ficam.
-- Pausa com configurações mobile: destro/canhoto, joystick fixo ou flutuante, tamanho, altura, som, tremor e números.
-- Som gerado no código, números de dano, estouros e tremor.
-- 3 evoluções de armas, Pacto do eco, estados de combate (queimadura, lentidão, empurrão, escudo).
-- Tecelão, Semeador e elites; eventos (Fenda do Eco, Maré e Calmaria); chefe atordoado e Prisão de ecos.
+### Manutenção pós-0.4-alpha (PR #12)
+- Correção do texto da Atração do eco.
+- Extração do desenho dos inimigos para EnemyRenderer e decisão técnica 0013.
+- Testes e documentação de manutenção sem alterar a versão de gameplay.
 
-## Próximas etapas (fase 1, protótipo)
+### 0.5-alpha: Expansão integrada (PRs #15 e #16, publicada em 03/12/2026)
+- **Personagens:** 12 classes, 36 subclasses e 13 personagens; escolha de classe opcional.
+- **Arsenal:** 60 armas orientadas a dados, 14 comportamentos reutilizáveis e 33 passivas.
+- **Combate:** 12 elementos, 13 estados, 12 reações e defesa com armadura, resistências, escudos, regeneração, roubo de vida, espinhos e barreiras.
+- **Saque:** baús, 16 relíquias e equipamento persistente com cinco raridades, cinco espaços, 26 afixos, quatro conjuntos e 11 únicos.
+- **Mundo:** 30 inimigos, cinco variantes de chefe, cinco biomas com obstáculos, perigos e altares.
+- **Progressão:** 12 missões, três dificuldades, oito maldições, maestria, 30 conquistas, bestiário, coleção e 12 cosméticos.
+- **Menu e save:** Personagens, Missões, Loja, Equipamento, Coleção e Configurações; save v2 com migração.
+
+O primeiro CI pós-merge do PR #15 encontrou falha no smoke test. O PR #16 corrigiu a partida sem classe, os baús indevidos e os laços de mortes em cadeia; o smoke passou a resolver escolhas pendentes e confirmar a retomada da partida. A publicação oficial do jogo foi confirmada no commit `efe8893`.
+
+## Próximas prioridades (fase 1, protótipo)
 
 | Etapa | Objetivo | Situação |
-| --- | --- | --- |
-| 0.4-alpha | Variedade de inimigos e mini-chefe | **implementado na 0.3** (testado nos testes automáticos e em simulação; falta teste com pessoas) |
-| 0.5-alpha | Habilidade ativa | esquiva **implementada na 0.3**; destro/canhoto e ajuste do joystick **implementados na 0.4** (PR #10) |
-| 0.6-alpha | Fim de partida | vitória e resumo **implementados na 0.3**; **pendente:** equilíbrio com testes de pessoas |
-| Etapa 3 "O Despertar de Eudora" (0.4-alpha) | Evolução do núcleo de jogo: evoluções, elites, eventos, chefe, configurações mobile, som | **integrada pelo PR #10** (testes automáticos e simulação; sem teste com pessoas). As mecânicas novas são propostas experimentais até o proprietário dizer quais ficam |
-| Manutenção pós-0.4 | Documentação em dia, texto da Atração do eco, `EnemyManager` com espaço para crescer (`EnemyRenderer`) | **integrada pelo PR #12** |
-| 0.5-alpha, Parte 1: menu inicial | Tela inicial, Personagens, Missões, Loja, Configurações; voltar em todas as telas (inclusive o do celular); configurações e loja compartilhadas; pacote de escolha para a partida | **em revisão no PR #14** (aprovada pelo proprietário) |
-| 0.5-alpha, Parte 2: personagens | Catálogo de personagens (dados), tela de escolha, save com versão nova | aprovada como plano; nomes e quantidade a definir pelo proprietário |
-| 0.5-alpha, Parte 3: missões | Catálogo de missões (configurações da partida), tela de missões com progresso | aprovada como plano; conteúdo a definir |
-| 0.5-alpha, Parte 4: loja e perfil | Desbloqueios na loja, tela de perfil com estatísticas | aprovada como plano |
-| Próxima proposta (a aprovar) | Teste com pessoas e ajustes | 5 a 10 pessoas no celular; ajustar equilíbrio, legibilidade e controles a partir do que elas relatarem |
+|---|---|---|
+| Balanceamento da expansão | Ajustar classes e combinações de bioma; criar modo de simulação dedicado às classes | **Pendente**; valores atuais são provisórios |
+| Apresentação audiovisual | Substituir formas, projéteis e invocações geométricos por arte evoluída | **Pendente** |
+| Recompensa de elites | Avaliar baús ou outra recompensa para elites | **Pendente de decisão** |
+| Validação externa | Testar com 5 a 10 pessoas em celulares físicos | **Adiada pelo proprietário** para depois de mais evolução do jogo |
+| Documentação | Manter Wiki, changelog, README e handoff das IAs coerentes com cada publicação | **Contínua** |
 
-Critério de saída da fase 1: 5 a 10 pessoas jogam no celular e pedem para jogar de novo.
+A validação com pessoas não é pré-requisito para integrar manutenção ou novas etapas enquanto permanecer adiada. Quando for retomada, deve observar ritmo das hordas, dificuldade e legibilidade, valor da Fenda do Eco, naturalidade da esquiva, usabilidade dos controles e desempenho em aparelho real.
 
 ## Depois do protótipo (fase 2, vertical slice)
 
-- Loot que muda regras (itens com efeitos especiais), cidade simples e progressão permanente entre partidas (a primeira camada, só com Ecos e 4 melhorias numéricas, já entrou na 0.3).
-- 1 classe completa, 1 fase com arte e som finais, 1 chefe.
-- Exportação Android (APK) além da web.
+- Loot que muda regras, cidade simples e progressão permanente entre partidas.
+- Uma classe completa, uma fase com arte e som finais e um chefe.
+- Exportação Android (APK) além da versão Web.
 
 ## Pendências registradas
 
-- Testar em celular físico e anotar o FPS com a horda cheia.
-- Ajustar o equilíbrio com pessoas (a 0.3 ajustou com simulações: ver o relatório).
+- Ajustar o equilíbrio com dados das classes; o modo de simulação dedicado ainda não existe.
+- Evoluir a arte provisória dos inimigos, projéteis e invocações.
+- Avaliar recompensas para elites.
 - Decidir o que fazer com orbes muito distantes (sumir, fundir ou puxar de longe).
+- Retomar a validação com pessoas em celulares físicos quando o proprietário decidir.

@@ -1,13 +1,13 @@
 ---
 titulo: Comportamento: Impacto avisado
 resumo: 4 armas que usam o comportamento Impacto avisado.
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 68
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: disponível na versão oficial 0.5-alpha e coberto por testes automáticos (`tests/suites/`). A publicação não representa aprovação de design; as novas mecânicas seguem `PROPOSTO_NAO_APROVADO` até decisão do proprietário. Valores de equilíbrio são provisórios.
 
 Valores base do comportamento: dano 26, raio (m) 1,8, intervalo (s) 2,2, quantidade 2, atraso (s) 0,6, alcance (m) 9.
 

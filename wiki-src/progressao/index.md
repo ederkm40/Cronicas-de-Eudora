@@ -1,23 +1,29 @@
 ---
 titulo: Progressão
-resumo: Experiência, level-up, builds, eventos, resultados e progressão permanente.
+resumo: Builds durante a partida, baús, maestria e progressão permanente.
 ---
-A progressão tem duas camadas:
 
-1. **Durante a partida:** inimigos derrotados deixam orbes; a XP aumenta o nível; o level-up oferece armas, evoluções e melhorias.
-2. **Entre partidas:** o jogador recebe Ecos e pode comprar melhorias permanentes na tela de resultados.
+A progressão tem duas camadas conectadas:
 
-Na 0.4-alpha, o jogador também pode escolher o **Pacto do Eco**, uma melhoria experimental de risco/recompensa: cada nível aumenta dano e experiência, mas também aumenta o dano recebido.
+1. **Durante a partida:** inimigos deixam orbes; a XP aumenta o nível; o level-up oferece armas, evoluções, passivas e melhorias. Em partidas com classe, também há escolha de subclasse no nível 8 e baús com recompensas.
+2. **Entre partidas:** missões concluídas, conquistas e outras atividades concedem Ecos; o jogador desenvolve maestria, desbloqueia conteúdo e guarda equipamentos no perfil.
+
+## Sistemas da versão 0.5-alpha
+
+- [[progressao/passivas-da-expansao|Passivas da expansão]]: 33 passivas para criar builds.
+- [[progressao/maestria|Maestria]]: progressão por classe e desbloqueio de subclasses.
+- [[progressao/conquistas|Conquistas]]: 30 objetivos com recompensas em Ecos.
+- [[progressao/missoes|Missões]]: objetivos e condições de partida.
+- [[progressao/dificuldades-e-maldicoes|Dificuldades e maldições]]: três dificuldades e oito maldições.
+- [[progressao/cosmeticos|Cosméticos]]: 12 itens cosméticos.
+- [[progressao/bestiario-e-colecao|Bestiário e coleção]]: registros de inimigos, relíquias e arsenal.
+- [[itens/baus|Baús]], [[itens/reliquias|relíquias]] e [[itens/equipamento-persistente|equipamento persistente]]: recompensas durante a run e itens guardados no perfil.
+
+## Fluxo resumido
 
 ```
-inimigo derrotado → orbe → coleta → XP → nível → escolha/evolução → combate
-fim da partida → resultados → Ecos → melhoria permanente → próxima partida
+inimigo derrotado → orbe → coleta → XP → nível → oferta → combate
+baú / chefe / missão → recompensa → Ecos ou equipamento → perfil → próxima partida
 ```
 
-As escolhas de build podem ser influenciadas por evoluções de armas e pelo Pacto do Eco. A Fenda do Eco também pode conceder uma escolha extra de level-up quando o jogador permanece tempo suficiente dentro dela, em troca de enfrentar hordas temporariamente mais intensas.
-
-O Pacto e as novas mecânicas de evento são experimentais no eixo de design (PROPOSTO_NAO_APROVADO), embora estejam implementados e testados automaticamente.
-
-{{artigos}}
-
-**Expansão 0.5-alpha (em prévia, {TESTADO}):** [[progressao/passivas-da-expansao|passivas]], [[progressao/maestria|maestria]], [[progressao/conquistas|conquistas]], [[progressao/missoes|missões]], [[progressao/dificuldades-e-maldicoes|dificuldades e maldições]], [[progressao/cosmeticos|cosméticos]] e [[progressao/bestiario-e-colecao|bestiário e coleção]]. Ainda não publicados no site oficial.
+A expansão está publicada e coberta por testes automáticos. As novas mecânicas continuam `PROPOSTO_NAO_APROVADO` no eixo de design até decisão do proprietário; valores de equilíbrio permanecem provisórios.

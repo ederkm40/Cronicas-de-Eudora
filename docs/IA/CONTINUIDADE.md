@@ -2,16 +2,19 @@
 
 ## Último estado validado
 
-- **`main`:** `b660865`: 0.5-alpha, expansão integrada (PR #15, decisões 0015–0017; relatório em `docs/versoes/0.5-alpha-expansao/`). **O CI desse commit falhou no smoke test e não publicou.** O site oficial continua no `7954a67` (0.4-alpha, manutenção pós-0.4 e menu inicial, PR #14).
-- **Em revisão:** PR #16, branch `claude/bold-clarke-aixtws`: correção pós-merge (smoke test que resolve todas as escolhas no fim, partida sem classe sem baús e com a arena original, laços seguros com mortes em cadeia). Quando for integrado e o CI do `main` passar, a 0.5-alpha é publicada. Não fazer merge: o proprietário aprova.
-- **O plano antigo das Partes 2 a 4 do menu** (personagens, missões, loja ampliada) foi absorvido pela expansão: classes e personagens, missões, biomas, dificuldades, maldições, equipamento, cosméticos e coleção já estão no menu.
+- **Jogo oficial:** 0.5-alpha — Expansão integrada, publicada no commit `efe8893` após os PRs [#15](https://github.com/ederkm40/Cronicas-de-Eudora/pull/15) e [#16](https://github.com/ederkm40/Cronicas-de-Eudora/pull/16). O workflow de publicação do jogo passou: [Actions #47162265724](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47162265724).
+- **`main`:** `5b3a5c1` (03/12/2026), atualização editorial parcial pelo PR [#17](https://github.com/ederkm40/Cronicas-de-Eudora/pull/17). Esse PR marcou a página inicial e o changelog como 0.5-alpha, mas deixou metadados globais, artigos de categoria e páginas geradas em estado antigo.
+- **Wiki pública:** na última conferência, `gh-pages` ainda servia a página antiga que dizia 0.4-alpha. O workflow pós-merge #47168132974 ainda estava em Playwright QA; não declarar a Wiki atualizada até verificar o deploy e o conteúdo servido.
+- **README:** o repositório ainda tinha o README da 0.3; a correção está proposta no PR [#18](https://github.com/ederkm40/Cronicas-de-Eudora/pull/18), aberto na última conferência e alterando somente README.md.
+- **Sincronização da Wiki:** atualizar `wiki-src/site.json`, `tools/catalogo/gerar_catalogos.py`, os 45 artigos gerados, páginas de categoria e painel de desenvolvimento. Confirmar a publicação em `gh-pages`.
+- **O plano antigo das Partes 2 a 4 do menu** foi absorvido pela expansão: classes e personagens, missões, biomas, dificuldades, maldições, equipamento, cosméticos e coleção já estão no menu.
 - **Conteúdo novo vai em `data/*.json`.** Depois de mudar dados, rode `python3 tools/catalogo/gerar_catalogos.py` (o CI confere com `--verificar`) e os testes. Um comportamento novo de arma ou de inimigo precisa de código e teste.
-- **Partida sem classe = jogo original.** Não quebre isso: as simulações de equilíbrio e muitos testes antigos dependem disso. Sem classe não há baús e a Planície usa a arena original (`RunExpansion.is_original_arena()`). Para conferir, rode `balance_simulation.gd` nos três modos no `main` antigo e na branch, lado a lado: comparar com uma rodada da própria branch não prova nada (erro cometido no PR #15).
+- **Partida sem classe = jogo original.** Não quebre isso: sem classe não há baús e a Planície usa a arena original (`RunExpansion.is_original_arena()`). Para comparar equilíbrio, use `balance_simulation.gd` nos três modos com o `main` antigo e a branch, lado a lado.
 - **Laços sobre inimigos:** uma morte pode matar outros no mesmo quadro (explosões, reações), e `_remove` troca índices. Confira `i < enemies.count` antes de cada acesso num laço que guardou índices.
 - **Smoke test:** o roteiro termina resolvendo todas as escolhas (level-up e baú) e confere que a partida voltou a correr. Um sistema novo que abra painel ou pause a partida precisa entrar em `_choices_pending()`.
-- **Mecânicas da 0.4 e todo o conteúdo da expansão:** design `PROPOSTO_NAO_APROVADO` até o proprietário dizer o que fica.
+- **Mecânicas da 0.4 e todo o conteúdo novo da expansão:** design `PROPOSTO_NAO_APROVADO` até o proprietário dizer o que fica.
 - **Proteção da `main`:** checks `Testar e exportar` e `Publicar`. Mantenha esses nomes de job.
-- **Branch da sessão:** a `claude/bold-clarke-aixtws` foi reaproveitada depois dos merges dos PRs #14 e #15 (squash). O `main` foi unido por merge (`b7de00f`, `b1f3682`), sem mudar arquivos, porque o `push --force` é bloqueado.
+- **Nunca fazer merge:** o proprietário revisa e integra os Pull Requests.
 
 ## Onde procurar antes de criar algo
 

@@ -10,14 +10,14 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 
 ## 0.5-alpha — Expansão integrada (publicada)
 
-**Data:** 03/12/2026 · **PRs:** [#15](https://github.com/ederkm40/Cronicas-de-Eudora/pull/15) e [#16](https://github.com/ederkm40/Cronicas-de-Eudora/pull/16) · **Publicação:** commit `efe8893`; [workflow #47162265724](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47162265724). Jogo e Wiki oficiais verificados.
+**Data:** 03/12/2026 · **PRs:** [#15](https://github.com/ederkm40/Cronicas-de-Eudora/pull/15) e [#16](https://github.com/ederkm40/Cronicas-de-Eudora/pull/16) · **Publicação:** commit `efe8893`; [workflow #47162265724](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47162265724). Jogo oficial publicado e verificado. Na conferência de 03/12, a Wiki pública ainda servia a versão 0.4-alpha; a sincronização editorial integral ficou registrada como correção documental separada.
 
 - **Conteúdo:** 12 classes, 36 subclasses, 13 personagens, 60 armas, 14 comportamentos, 33 passivas, 12 elementos, 13 estados, 12 reações, defesa completa, baús, 16 relíquias e equipamento persistente.
 - **Mundo e progressão:** 30 inimigos, cinco biomas, cinco chefes por bioma, três dificuldades, oito maldições, 12 missões, maestria, 30 conquistas, bestiário, coleção e 12 cosméticos.
 - **Interface:** menu com Personagens, Missões, Loja, Equipamento, Coleção e Configurações.
 - **Correções do PR #16:** partida sem classe preserva arena e equilíbrio originais; baús só aparecem em partidas com classe; mortes em cadeia não quebram os laços de combate; smoke resolve escolhas pendentes e confirma retomada da partida.
 - **Testes finais:** 171 testes, 5.435 verificações, 0 falhas; smoke sem classe 10/10; 12 classes × 5 biomas 60/60; simulação de 5 minutos; testes da Wiki/site e Playwright em computador e perfis mobile emulados.
-- **Limitações:** equilíbrio das classes provisório; Monge no Santuário tem baixo desempenho e Druida, Necromante e Engenheiro podem morrer cedo em alguns biomas. Sem testes com pessoas ou celulares físicos. Novas mecânicas permanecem `PROPOSTO_NAO_APROVADO` até aprovação de design.
+- **Documentação:** o PR #17 atualizou a capa e o changelog, mas a revisão posterior identificou metadados, artigos gerados e categorias ainda desatualizados. A correção editorial sincroniza essas fontes sem alterar o jogo.\n- **Limitações:** equilíbrio das classes provisório; Monge no Santuário tem baixo desempenho e Druida, Necromante e Engenheiro podem morrer cedo em alguns biomas. Sem testes com pessoas ou celulares físicos. Novas mecânicas permanecem `PROPOSTO_NAO_APROVADO` até aprovação de design.
 
 ---
 

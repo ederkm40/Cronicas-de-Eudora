@@ -1,13 +1,13 @@
 ---
 titulo: Inimigos da expansão
 resumo: 30 inimigos novos com resistências e vulnerabilidades.
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 50
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: disponível na versão oficial 0.5-alpha e coberto por testes automáticos (`tests/suites/`). A publicação não representa aprovação de design; as novas mecânicas seguem `PROPOSTO_NAO_APROVADO` até decisão do proprietário. Valores de equilíbrio são provisórios.
 
 Aparecem nos biomas da expansão, somados aos 8 tipos originais. Vida e velocidade são multiplicadores sobre a base. Resistências reduzem e vulnerabilidades aumentam o dano daquele elemento; imunidades impedem estados. Testes: `test_inimigos_de_dados_no_enemy_types`, `test_inimigos_tem_resistencia_e_vulnerabilidade`, `test_investida_e_invocador`.
 

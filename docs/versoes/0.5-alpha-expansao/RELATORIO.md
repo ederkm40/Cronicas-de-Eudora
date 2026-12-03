@@ -6,7 +6,7 @@
 | **Branch** | `claude/bold-clarke-aixtws` (a partir do `main` `7954a67`, com o PR #14 integrado) |
 | **Pull Request** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/15 |
 | **Prévia** | https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-15/ |
-| **Situação** | Em revisão. Nada desta etapa está na versão oficial: só o proprietário faz o merge |
+| **Situação atualizada em 03/12/2026** | Publicada oficialmente após o PR #16, no commit `efe8893`. A descrição de revisão abaixo registra o estado histórico anterior à correção pós-merge. |
 | **Decisões técnicas** | 0015 (conteúdo em dados), 0016 (motor elemental, ficha e `RunExpansion`), 0017 (save v2) |
 
 ## Objetivo
@@ -124,7 +124,7 @@ Tempo por quadro medido na CPU deste servidor, não num celular.
 
 ## Correção pós-merge: falha do CI no `main` (`b660865`)
 
-Depois do merge do PR #15, o CI do `main` falhou no smoke test ([execução 47147306008](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47147306008/job/144398778381)). O job "Publicar" foi pulado, então **o site oficial continua no `7954a67`** e nada da 0.5-alpha está publicado. Saída real do CI:
+Depois do merge do PR #15, o CI do `main` falhou no smoke test ([execução 47147306008](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47147306008/job/144398778381)). Naquele primeiro CI, o job "Publicar" foi pulado, então a versão ainda não estava publicada. Essa situação histórica foi resolvida pelo PR #16: depois da correção, o workflow do commit `efe8893` publicou oficialmente a 0.5-alpha. Saída real do CI:
 
 ```
 Nível: 4 · XP coletada: 32 · Melhorias escolhidas: 2
@@ -199,4 +199,4 @@ Commits na branch (do mais antigo para o mais novo): `b123b5b` (catálogos, moto
 
 O link do PR, o resultado do CI (Playwright nos 3 perfis) e o link da prévia ficam registrados em `docs/IA/ESTADO_ATUAL.md` depois que o workflow terminar.
 
-**Correção pós-merge:** `2c46b38` (código, testes e Wiki), `b1f3682` (merge do `main` `b660865`, sem mudar arquivos) e o commit desta documentação, num Pull Request novo, porque o PR #15 já foi integrado e o CI só roda em Pull Request.
+**Correção pós-merge:** `2c46b38` (código, testes e Wiki), `b1f3682` (merge do `main` `b660865`, sem mudar arquivos) e o PR #16, que integrou a correção e permitiu a publicação oficial no commit `efe8893`.

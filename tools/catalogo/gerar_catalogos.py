@@ -86,7 +86,7 @@ ATRIBUTOS_ARMA = {
     "bonus_velocidade": "bônus de velocidade",
     "cadencia": "cadência",
 }
-ESTADO_WIKI = "TESTADO"
+ESTADO_WIKI = "PUBLICADO"
 
 
 def ler(nome: str) -> dict:
@@ -203,8 +203,9 @@ def cabecalho(titulo: str, resumo: str, ordem: int, estado: str = ESTADO_WIKI) -
 
 
 NOTA_ESTADO = (
-    "Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). "
-    "Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. "
+    "Estado **{PUBLICADO}**: disponível na versão oficial 0.5-alpha e coberto por testes "
+    "automáticos (`tests/suites/`). A publicação não representa aprovação de design; as "
+    "novas mecânicas seguem `PROPOSTO_NAO_APROVADO` até decisão do proprietário. "
     "Valores de equilíbrio são provisórios.\n\n"
 )
 

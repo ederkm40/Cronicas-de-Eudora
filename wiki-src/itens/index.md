@@ -1,18 +1,19 @@
 ---
 titulo: Itens e equipamentos
-resumo: Estado atual do loot e dos equipamentos.
+resumo: Baús de recompensa, relíquias de partida e equipamento persistente.
 ---
-A versão 0.3-alpha ainda **não possui itens nem equipamentos**.
 
-Já existe uma camada diferente de progressão entre partidas: as quatro [[progressao/melhorias-permanentes|melhorias permanentes]] compradas com [[progressao/ecos|Ecos]]. Elas alteram atributos do jogador, mas não são itens equipáveis.
+A versão 0.5-alpha introduz três camadas de saque:
 
-| Sistema | Estado |
-|---|---|
-| Melhorias passivas durante a partida | {PUBLICADO} |
-| Ecos e melhorias permanentes | {PUBLICADO} |
-| Baús, relíquias e equipamento persistente (expansão 0.5-alpha, ainda não publicada) | {TESTADO} |
-| Itens que mudam as regras das armas (estilo RPG de ação) | {PLANEJADO}, depois do protótipo |
+| Sistema | Conteúdo | Estado |
+|---|---|---|
+| [[itens/baus|Baús]] | Recompensas escolhidas durante a partida, com quatro raridades | {PUBLICADO} |
+| [[itens/reliquias|Relíquias]] | 16 efeitos equipados durante a partida, até três espaços | {PUBLICADO} |
+| [[itens/equipamento-persistente|Equipamento persistente]] | Itens guardados no perfil, com raridades, afixos, conjuntos e únicos | {PUBLICADO} |
+| [[progressao/melhorias-permanentes|Melhorias permanentes]] | Bônus comprados com Ecos | {PUBLICADO} |
 
-A expansão 0.5-alpha (no `main`, ainda não publicada no site oficial) acrescenta [[itens/baus|baús]], [[itens/reliquias|relíquias]] e [[itens/equipamento-persistente|equipamento persistente]].
+O equipamento persistente tem cinco raridades, cinco espaços, 26 afixos, quatro conjuntos e 11 itens únicos. O inventário comporta até 60 itens; equipamentos podem ser equipados ou reciclados por Ecos.
 
-{{artigos}}
+Os baús aparecem nas partidas com classe. A partida sem classe preserva a experiência original e não gera baús. Ao completar o encontro final, a recompensa também pode incluir equipamento.
+
+Os sistemas estão publicados e cobertos por testes automáticos. A publicação não equivale à aprovação de design: as mecânicas novas permanecem `PROPOSTO_NAO_APROVADO` até decisão do proprietário, e o equilíbrio é provisório.

@@ -27,7 +27,7 @@ Não inventar texto para preencher lacunas. Quando o prompt original estiver dis
 | PR #8 | Atualização da Wiki e changelog após PR #7 | Resumo recuperado |
 | Etapa 3 / PR #10 | O Despertar de Eudora, evolução do núcleo de gameplay | Resumo recuperado |
 | PR #12 | Manutenção pós-0.4-alpha | Resumo recuperado |
-| 0.5-alpha — Expansão integrada | Classes, arsenal, elementos, saque, equipamento, mundo e progressão | Resumo recuperado, com trechos literais |
+| 0.5-alpha — Expansão integrada | Classes, arsenal, elementos, saque, equipamento, mundo e progressão | Resumo recuperado, com trechos literais |\n| Correção documental pós-0.5-alpha | Sincronização de versão, catálogos, categorias, painel e continuidade das IAs | Resumo recuperado |
 | Próximas etapas | Novos pedidos de desenvolvimento | A registrar literalmente |
 
 ## 0.1-alpha — Projeto base
