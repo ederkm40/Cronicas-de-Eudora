@@ -18,5 +18,8 @@ Cada arquivo registra uma decisão: contexto, decisão e consequências. **Nunca
 | 0012 | [Gameplay da 0.4: estados em arrays, diretor de eventos, configurações próprias e som gerado no código](0012-nucleo-de-gameplay-04.md) | Aceita (técnica) | 26/11/2026 |
 | 0013 | [O EnemyManager ganha classes auxiliares, começando pelo desenho](0013-enemy-manager-classes-auxiliares.md) | Aceita | 27/11/2026 |
 | 0014 | [Menu inicial como cena própria, escolha passada por RunSetup e um só "voltar"](0014-menu-inicial.md) | Aceita | 27/11/2026 |
+| 0015 | [Conteúdo orientado a dados (ContentDB), validado e documentado a partir dos próprios dados](0015-conteudo-orientado-a-dados.md) | Aceita (técnica) | 03/12/2026 |
+| 0016 | [Motor elemental em arrays, ficha de atributos por fontes e a expansão presa num só nó](0016-motor-elemental-ficha-e-expansao.md) | Aceita (técnica) | 03/12/2026 |
+| 0017 | [Perfil do jogador no save versão 2, com migração e proteção contra versões futuras](0017-perfil-e-save-v2.md) | Aceita | 03/12/2026 |
 
 Modelo para uma nova decisão: copie qualquer arquivo e mantenha as seções *Contexto*, *Decisão* e *Consequências*.

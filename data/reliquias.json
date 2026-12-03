@@ -1,0 +1,203 @@
+{
+	"versao": 1,
+	"descricao": "Relíquias da partida (encontradas em baús). Até 3 espaços.",
+	"espacos_reliquia": 3,
+	"reliquias": [
+		{
+			"id": "coracao_de_brasa",
+			"nome": "Coração de brasa",
+			"raridade": "comum",
+			"descricao": "+10% de dano de Fogo; abates queimam vizinhos.",
+			"atributos": {
+				"dano_fogo": 0.1
+			},
+			"efeitos": [
+				{
+					"tipo": "ao_abater",
+					"chance": 0.2,
+					"elemento": "fogo",
+					"dano": 10,
+					"raio": 1.8
+				}
+			]
+		},
+		{
+			"id": "lagrima_glacial",
+			"nome": "Lágrima glacial",
+			"raridade": "comum",
+			"descricao": "+8% de redução de dano.",
+			"atributos": {
+				"reducao_dano": 0.08
+			},
+			"efeitos": []
+		},
+		{
+			"id": "pena_do_vento",
+			"nome": "Pena do vento",
+			"raridade": "comum",
+			"descricao": "+10% de velocidade.",
+			"atributos": {
+				"velocidade": 0.1
+			},
+			"efeitos": []
+		},
+		{
+			"id": "amuleto_do_viajante",
+			"nome": "Amuleto do viajante",
+			"raridade": "comum",
+			"descricao": "+20% de sorte.",
+			"atributos": {
+				"sorte": 0.2
+			},
+			"efeitos": []
+		},
+		{
+			"id": "calice_rubro",
+			"nome": "Cálice rubro",
+			"raridade": "raro",
+			"descricao": "+3% de roubo de vida.",
+			"atributos": {
+				"roubo_vida": 0.03
+			},
+			"efeitos": []
+		},
+		{
+			"id": "prisma_partido",
+			"nome": "Prisma partido",
+			"raridade": "raro",
+			"descricao": "+25% de potência das reações.",
+			"atributos": {
+				"reacao": 0.25
+			},
+			"efeitos": []
+		},
+		{
+			"id": "olho_da_tempestade",
+			"nome": "Olho da tempestade",
+			"raridade": "raro",
+			"descricao": "Esquivar solta um raio ao redor.",
+			"atributos": {},
+			"efeitos": [
+				{
+					"tipo": "ao_esquivar",
+					"elemento": "raio",
+					"dano": 30,
+					"raio": 3.0
+				}
+			]
+		},
+		{
+			"id": "selo_do_guardiao",
+			"nome": "Selo do guardião",
+			"raridade": "raro",
+			"descricao": "+25 de escudo e +3 de armadura.",
+			"atributos": {
+				"escudo": 25,
+				"armadura": 3
+			},
+			"efeitos": []
+		},
+		{
+			"id": "dente_do_lobo",
+			"nome": "Dente do lobo",
+			"raridade": "raro",
+			"descricao": "+8% de crítico.",
+			"atributos": {
+				"critico": 0.08
+			},
+			"efeitos": []
+		},
+		{
+			"id": "ampulheta_rachada",
+			"nome": "Ampulheta rachada",
+			"raridade": "epico",
+			"descricao": "+15% de cadência e +15% de duração.",
+			"atributos": {
+				"cadencia": 0.15,
+				"duracao": 0.15
+			},
+			"efeitos": []
+		},
+		{
+			"id": "coroa_do_eco",
+			"nome": "Coroa do Eco",
+			"raridade": "epico",
+			"descricao": "+15% de dano; vida baixa dá +30%.",
+			"atributos": {
+				"dano": 0.15
+			},
+			"efeitos": [
+				{
+					"tipo": "vida_baixa",
+					"limite": 0.35,
+					"dano": 0.3
+				}
+			]
+		},
+		{
+			"id": "espelho_sombrio",
+			"nome": "Espelho sombrio",
+			"raridade": "epico",
+			"descricao": "Receber dano solta uma onda de sombra.",
+			"atributos": {},
+			"efeitos": [
+				{
+					"tipo": "ao_receber_dano",
+					"elemento": "sombra",
+					"dano": 40,
+					"raio": 3.0,
+					"recarga": 2.0
+				}
+			]
+		},
+		{
+			"id": "talisma_vital",
+			"nome": "Talismã vital",
+			"raridade": "epico",
+			"descricao": "+20% de vida e regeneração.",
+			"atributos": {
+				"vida_max": 0.2,
+				"regeneracao": 1.0
+			},
+			"efeitos": []
+		},
+		{
+			"id": "estandarte_eterno",
+			"nome": "Estandarte eterno",
+			"raridade": "lendario",
+			"descricao": "+1 projétil e +1 invocação.",
+			"atributos": {
+				"projeteis": 1,
+				"invocacoes": 1
+			},
+			"efeitos": []
+		},
+		{
+			"id": "fragmento_primordial",
+			"nome": "Fragmento primordial",
+			"raridade": "lendario",
+			"descricao": "+20% de dano de todos os elementos e +20% de estado.",
+			"atributos": {
+				"dano": 0.2,
+				"potencia_estado": 0.2
+			},
+			"efeitos": []
+		},
+		{
+			"id": "relogio_da_vigilia",
+			"nome": "Relógio da Vigília",
+			"raridade": "lendario",
+			"descricao": "A cada 25 abates, cura 8 de vida.",
+			"atributos": {
+				"cadencia": 0.1
+			},
+			"efeitos": [
+				{
+					"tipo": "a_cada_abates",
+					"n": 25,
+					"cura": 8
+				}
+			]
+		}
+	]
+}

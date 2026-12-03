@@ -20,8 +20,12 @@ extends RefCounted
 ## substituído no próximo salvamento, depois que a cópia já existe. Campos desconhecidos são
 ## mantidos ao salvar. O salvamento escreve num arquivo temporário e só então troca pelo
 ## definitivo.
+##
+## Versão 2: acrescenta a seção "perfil" (PlayerProfile: desbloqueios, maestria, conquistas,
+## bestiário, inventário e equipamento persistentes). A migração 1 -> 2 só cria a seção vazia;
+## nada da versão 1 é apagado.
 
-const VERSION := 1
+const VERSION := 2
 const DEFAULT_PATH := "user://progresso.json"
 
 const VIGOR := &"vigor_ancestral"
@@ -72,6 +76,7 @@ var total_kills := 0
 var read_only := false  ## true se o arquivo veio de uma versão mais nova do jogo.
 var load_note := ""  ## O que aconteceu ao carregar (para a documentação e os testes).
 var load_issues: Array[String] = []  ## Problemas encontrados no arquivo (vazio = íntegro).
+var profile := PlayerProfile.from_dict({})
 
 var _levels := {}
 var _path := DEFAULT_PATH
@@ -149,6 +154,10 @@ static func migrate(data: Dictionary) -> Dictionary:
 		if not migrated.has("melhorias"):
 			migrated["melhorias"] = {}
 		migrated["versao"] = 1
+	if int(migrated.get("versao", 0)) < 2:
+		if not (migrated.get("perfil") is Dictionary):
+			migrated["perfil"] = {}
+		migrated["versao"] = 2
 	return migrated
 
 
@@ -167,6 +176,9 @@ func _read(data: Dictionary, strict: bool) -> void:
 		var key := String(definition.id)
 		var label := "melhorias." + key
 		_levels[definition.id] = _count(saved, key, label, definition.costs.size(), strict)
+	if data.has("perfil") and not (data.perfil is Dictionary):
+		_note(strict, '"perfil" não é um objeto')
+	profile = PlayerProfile.from_dict(data.get("perfil", {}))
 
 
 ## Número inteiro, de 0 até `limit` (-1 = sem limite além de MAX_COUNT). Ausente = 0.
@@ -226,6 +238,7 @@ func to_dict() -> Dictionary:
 	data["ecos"] = ecos
 	data["melhorias"] = saved
 	data["estatisticas"] = stats
+	data["perfil"] = profile.to_dict()
 	return data
 
 

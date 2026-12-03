@@ -13,8 +13,8 @@ var _drawn := PackedInt32Array()
 
 ## Cria um MultiMesh por tipo. O chefe tem capacidade própria (poucos ao mesmo tempo).
 func setup(max_enemies: int, boss_capacity: int) -> void:
-	_drawn.resize(EnemyTypes.COUNT)
-	for kind in EnemyTypes.COUNT:
+	_drawn.resize(EnemyTypes.count())
+	for kind in EnemyTypes.count():
 		var capacity := boss_capacity if kind == EnemyTypes.CHEFE else max_enemies
 		var multimesh := MultiMesh.new()
 		multimesh.transform_format = MultiMesh.TRANSFORM_3D
@@ -47,7 +47,7 @@ func draw(
 	colors: PackedColorArray
 ) -> void:
 	var counts := PackedInt32Array()
-	counts.resize(EnemyTypes.COUNT)
+	counts.resize(EnemyTypes.count())
 	for i in count:
 		var kind := kinds[i]
 		var b := counts[kind] * FLOATS
@@ -61,14 +61,14 @@ func draw(
 		buffer[b + 5] = size
 		buffer[b + 10] = size
 		buffer[b + 3] = pos.x
-		buffer[b + 7] = pos.y + float(EnemyTypes.STATS[kind].height) * size
+		buffer[b + 7] = pos.y + float(EnemyTypes.info(kind).height) * size
 		buffer[b + 11] = pos.z
 		buffer[b + 12] = color.r
 		buffer[b + 13] = color.g
 		buffer[b + 14] = color.b
 		buffer[b + 15] = 1.0
 		counts[kind] += 1
-	for kind in EnemyTypes.COUNT:
+	for kind in EnemyTypes.count():
 		if counts[kind] == 0 and _drawn[kind] == 0:
 			continue
 		_meshes[kind].buffer = _buffers[kind]
@@ -84,6 +84,13 @@ func drawn_of_kind(kind: int) -> int:
 ## Formas provisórias, uma por tipo, para cada inimigo ser reconhecido de longe.
 static func make_mesh(kind: int) -> Mesh:
 	var mesh: PrimitiveMesh
+	if kind >= EnemyTypes.COUNT:
+		var info := EnemyTypes.info(kind)
+		mesh = shape_mesh(String(info.shape), float(info.radius), float(info.height))
+		var data_material := StandardMaterial3D.new()
+		data_material.vertex_color_use_as_albedo = true
+		mesh.material = data_material
+		return mesh
 	match kind:
 		EnemyTypes.RAPIDO:
 			var capsule := CapsuleMesh.new()
@@ -139,3 +146,36 @@ static func make_mesh(kind: int) -> Mesh:
 	material.vertex_color_use_as_albedo = true
 	mesh.material = material
 	return mesh
+
+
+## Forma dos inimigos de dados ("forma" em res://data/inimigos.json).
+static func shape_mesh(shape: String, radius: float, height: float) -> PrimitiveMesh:
+	match shape:
+		"caixa":
+			var box := BoxMesh.new()
+			box.size = Vector3(radius * 1.9, height * 2.0, radius * 1.9)
+			return box
+		"prisma":
+			var prism := PrismMesh.new()
+			prism.size = Vector3(radius * 2.2, height * 2.0, radius * 2.2)
+			return prism
+		"esfera", "monte":
+			var sphere := SphereMesh.new()
+			sphere.radius = radius
+			sphere.height = height * 2.0 if shape == "esfera" else radius * 1.3
+			sphere.radial_segments = 10
+			sphere.rings = 5
+			return sphere
+		"cilindro":
+			var pillar := CylinderMesh.new()
+			pillar.top_radius = radius * 0.4
+			pillar.bottom_radius = radius
+			pillar.height = height * 2.0
+			pillar.radial_segments = 8
+			return pillar
+	var capsule := CapsuleMesh.new()
+	capsule.radius = radius
+	capsule.height = maxf(height * 2.0, radius * 2.0)
+	capsule.radial_segments = 10
+	capsule.rings = 2
+	return capsule

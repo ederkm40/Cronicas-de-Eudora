@@ -10,7 +10,31 @@ enum { COMUM, RAPIDO, RESISTENTE, ATIRADOR, EXPLOSIVO, CHEFE, TECELAO, SEMEADOR 
 ## Modificadores de elite (ver ELITE_NAMES).
 enum { SEM_ELITE, VELOZ, BLINDADO, GERADOR }
 
-const COUNT := 8
+const COUNT := 8  ## Tipos originais (fixos neste arquivo). Os de res://data vêm depois.
+## Comportamentos novos dos inimigos de dados (os originais usam o próprio tipo como base).
+const INVESTIDA := 100
+const INVOCADOR := 101
+const BASE_IDS := [
+	"errante",
+	"espreitador",
+	"couracado",
+	"lancador",
+	"volatil",
+	"sentinela_do_eco",
+	"tecelao",
+	"semeador"
+]
+const BEHAVIORS := {
+	"perseguir": COMUM,
+	"rapido": RAPIDO,
+	"tanque": RESISTENTE,
+	"distancia": ATIRADOR,
+	"explosivo": EXPLOSIVO,
+	"tecelao": TECELAO,
+	"semeador": SEMEADOR,
+	"investida": INVESTIDA,
+	"invocador": INVOCADOR,
+}
 const STATS := [
 	{
 		"name": "Errante",
@@ -120,17 +144,102 @@ const SCHEDULE := [
 	{"kind": SEMEADOR, "start": 330.0, "ramp": 300.0, "max": 0.09},
 ]
 
+## Todos os tipos: os 8 originais e os de res://data/inimigos.json (montado uma vez).
+static var _all: Array[Dictionary] = []
+static var _base := PackedInt32Array()
+## Tipos extras do bioma da partida (índices) que entram no sorteio. Vazio = só os originais.
+static var biome_kinds := PackedInt32Array()
+
+
+static func _build() -> void:
+	if not _all.is_empty():
+		return
+	for kind in COUNT:
+		var entry: Dictionary = STATS[kind].duplicate()
+		entry["id"] = BASE_IDS[kind]
+		entry["resist"] = {}
+		entry["immune"] = []
+		entry["shape"] = ""
+		entry["role"] = ""
+		_all.append(entry)
+		_base.append(kind)
+	for data: Dictionary in ContentDB.list("inimigos"):
+		var resist := {}
+		for element: String in data.get("resistencias", {}):
+			resist[element] = float(data.resistencias[element])
+		for element: String in data.get("vulnerabilidades", {}):
+			resist[element] = (
+				float(resist.get(element, 0.0)) - float(data.vulnerabilidades[element])
+			)
+		(
+			_all
+			. append(
+				{
+					"id": String(data.id),
+					"name": String(data.nome),
+					"hp": float(data.vida),
+					"speed": float(data.velocidade),
+					"contact_dps": float(data.contato),
+					"armor": float(data.armadura),
+					"xp": int(data.xp),
+					"radius": float(data.raio),
+					"height": float(data.altura),
+					"color": Color.html(String(data.cor)),
+					"resist": resist,
+					"immune": data.get("imunidades", []),
+					"shape": String(data.get("forma", "")),
+					"role": String(data.get("papel", "")),
+				}
+			)
+		)
+		_base.append(int(BEHAVIORS.get(String(data.comportamento), COMUM)))
+
+
+## Atributos de um tipo (originais ou de dados).
+static func info(kind: int) -> Dictionary:
+	_build()
+	return _all[kind]
+
+
+## Quantos tipos existem ao todo.
+static func count() -> int:
+	_build()
+	return _all.size()
+
+
+## Comportamento de movimento/ataque do tipo (um tipo original ou INVESTIDA/INVOCADOR).
+static func base_of(kind: int) -> int:
+	_build()
+	return _base[kind]
+
+
+static func kind_by_id(id: String) -> int:
+	_build()
+	for kind in _all.size():
+		if _all[kind].id == id:
+			return kind
+	return -1
+
+
+## Fração do dano de um elemento que o tipo ignora (negativo = vulnerável).
+static func resistance(kind: int, element: String) -> float:
+	return float(info(kind).resist.get(element, 0.0))
+
+
+static func is_immune(kind: int, state: String) -> bool:
+	return info(kind).immune.has(state)
+
 
 static func stat(kind: int, key: String) -> Variant:
-	return STATS[kind][key]
+	return info(kind)[key]
 
 
 static func display_name(kind: int) -> String:
-	return STATS[kind].name
+	return info(kind).name
 
 
 static func elite_name(kind: int, modifier: int) -> String:
-	return "%s %s" % [STATS[kind].name, ELITE_NAMES[modifier]]
+	return "%s %s" % [info(kind).name, ELITE_NAMES[modifier]]
 
 
 ## Peso de cada tipo no sorteio, no instante `t` da partida. O chefe nunca é sorteado.
@@ -149,12 +258,32 @@ static func spawn_weights(t: float) -> PackedFloat32Array:
 ## Escolhe um tipo para o instante `t`. `roll` é um número de 0 a 1 (vem do sorteio).
 static func pick(t: float, roll: float) -> int:
 	var weights := spawn_weights(t)
+	if not biome_kinds.is_empty():
+		weights = _with_biome(weights, t)
 	var total := 0.0
 	for w in weights:
 		total += w
 	var target := roll * total
-	for kind in COUNT:
+	for kind in weights.size():
 		target -= weights[kind]
 		if target < 0.0:
 			return kind
 	return COMUM
+
+
+## Num bioma, os tipos dele entram aos poucos (um a cada 35 s) e passam a dominar a horda.
+static func _with_biome(weights: PackedFloat32Array, t: float) -> PackedFloat32Array:
+	var all := PackedFloat32Array(weights)
+	all.resize(count())
+	for kind in COUNT:
+		if kind != CHEFE:
+			all[kind] *= 0.5
+	for n in biome_kinds.size():
+		var kind := biome_kinds[n]
+		var start := 15.0 + 35.0 * n
+		if t < start:
+			continue
+		var heavy := base_of(kind) in [RESISTENTE, INVOCADOR, TECELAO]
+		var top := 0.15 if heavy else 0.55
+		all[kind] = top * clampf((t - start) / 180.0, 0.1, 1.0)
+	return all

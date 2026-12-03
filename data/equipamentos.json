@@ -1,0 +1,399 @@
+{
+	"versao": 1,
+	"descricao": "Equipamento persistente (fica no perfil, fora da partida). Gerado por espaço + raridade + afixos; únicos e conjuntos fixos.",
+	"raridades": [
+		{
+			"id": "comum",
+			"nome": "Comum",
+			"cor": "#c8c8c8",
+			"afixos": 0,
+			"peso": 60,
+			"poder": 1.0
+		},
+		{
+			"id": "incomum",
+			"nome": "Incomum",
+			"cor": "#6bdc6b",
+			"afixos": 1,
+			"peso": 25,
+			"poder": 1.15
+		},
+		{
+			"id": "raro",
+			"nome": "Raro",
+			"cor": "#4aa0ff",
+			"afixos": 2,
+			"peso": 10,
+			"poder": 1.3
+		},
+		{
+			"id": "epico",
+			"nome": "Épico",
+			"cor": "#b46bff",
+			"afixos": 3,
+			"peso": 4,
+			"poder": 1.5
+		},
+		{
+			"id": "lendario",
+			"nome": "Lendário",
+			"cor": "#ffb02a",
+			"afixos": 4,
+			"peso": 1,
+			"poder": 1.75
+		}
+	],
+	"espacos": [
+		{
+			"id": "arma",
+			"nome": "Arma",
+			"base": {
+				"dano": 0.06
+			}
+		},
+		{
+			"id": "armadura",
+			"nome": "Armadura",
+			"base": {
+				"armadura": 2
+			}
+		},
+		{
+			"id": "elmo",
+			"nome": "Elmo",
+			"base": {
+				"vida_max": 0.05
+			}
+		},
+		{
+			"id": "amuleto",
+			"nome": "Amuleto",
+			"base": {
+				"potencia_estado": 0.05
+			}
+		},
+		{
+			"id": "anel",
+			"nome": "Anel",
+			"base": {
+				"critico": 0.03
+			}
+		}
+	],
+	"afixos": [
+		{
+			"id": "feroz",
+			"atributo": "dano",
+			"valor": 0.04
+		},
+		{
+			"id": "veloz",
+			"atributo": "cadencia",
+			"valor": 0.03
+		},
+		{
+			"id": "robusto",
+			"atributo": "vida_max",
+			"valor": 0.05
+		},
+		{
+			"id": "blindado",
+			"atributo": "armadura",
+			"valor": 2
+		},
+		{
+			"id": "afortunado",
+			"atributo": "sorte",
+			"valor": 0.06
+		},
+		{
+			"id": "vampirico",
+			"atributo": "roubo_vida",
+			"valor": 0.008
+		},
+		{
+			"id": "vasto",
+			"atributo": "area",
+			"valor": 0.04
+		},
+		{
+			"id": "agil",
+			"atributo": "velocidade",
+			"valor": 0.03
+		},
+		{
+			"id": "preciso",
+			"atributo": "critico",
+			"valor": 0.025
+		},
+		{
+			"id": "letal",
+			"atributo": "dano_critico",
+			"valor": 0.08
+		},
+		{
+			"id": "sabio",
+			"atributo": "xp",
+			"valor": 0.04
+		},
+		{
+			"id": "regenerador",
+			"atributo": "regeneracao",
+			"valor": 0.25
+		},
+		{
+			"id": "estavel",
+			"atributo": "reducao_dano",
+			"valor": 0.02
+		},
+		{
+			"id": "evasivo",
+			"atributo": "esquiva_chance",
+			"valor": 0.015
+		},
+		{
+			"id": "de_fisico",
+			"atributo": "dano_fisico",
+			"valor": 0.06
+		},
+		{
+			"id": "de_fogo",
+			"atributo": "dano_fogo",
+			"valor": 0.06
+		},
+		{
+			"id": "de_agua",
+			"atributo": "dano_agua",
+			"valor": 0.06
+		},
+		{
+			"id": "de_gelo",
+			"atributo": "dano_gelo",
+			"valor": 0.06
+		},
+		{
+			"id": "de_terra",
+			"atributo": "dano_terra",
+			"valor": 0.06
+		},
+		{
+			"id": "de_vento",
+			"atributo": "dano_vento",
+			"valor": 0.06
+		},
+		{
+			"id": "de_raio",
+			"atributo": "dano_raio",
+			"valor": 0.06
+		},
+		{
+			"id": "de_luz",
+			"atributo": "dano_luz",
+			"valor": 0.06
+		},
+		{
+			"id": "de_sombra",
+			"atributo": "dano_sombra",
+			"valor": 0.06
+		},
+		{
+			"id": "de_veneno",
+			"atributo": "dano_veneno",
+			"valor": 0.06
+		},
+		{
+			"id": "de_sangue",
+			"atributo": "dano_sangue",
+			"valor": 0.06
+		},
+		{
+			"id": "de_arcano",
+			"atributo": "dano_arcano",
+			"valor": 0.06
+		}
+	],
+	"conjuntos": [
+		{
+			"id": "vigilia",
+			"nome": "Conjunto da Vigília",
+			"bonus": {
+				"2": {
+					"armadura": 4
+				},
+				"3": {
+					"escudo": 30,
+					"reducao_dano": 0.05
+				}
+			}
+		},
+		{
+			"id": "cinzas",
+			"nome": "Conjunto das Cinzas",
+			"bonus": {
+				"2": {
+					"dano_fogo": 0.15
+				},
+				"3": {
+					"potencia_estado": 0.25
+				}
+			}
+		},
+		{
+			"id": "vendaval",
+			"nome": "Conjunto do Vendaval",
+			"bonus": {
+				"2": {
+					"velocidade": 0.08
+				},
+				"3": {
+					"cadencia": 0.15,
+					"esquiva_chance": 0.05
+				}
+			}
+		},
+		{
+			"id": "lua_rubra",
+			"nome": "Conjunto da Lua Rubra",
+			"bonus": {
+				"2": {
+					"roubo_vida": 0.02
+				},
+				"3": {
+					"dano_sangue": 0.2,
+					"critico": 0.06
+				}
+			}
+		}
+	],
+	"unicos": [
+		{
+			"id": "lamina_do_primeiro_eco",
+			"nome": "Lâmina do Primeiro Eco",
+			"espaco": "arma",
+			"descricao": "Uma arma que ressoa com cada abate.",
+			"atributos": {
+				"dano": 0.15,
+				"cadencia": 0.08
+			},
+			"conjunto": "",
+			"raridade": "lendario"
+		},
+		{
+			"id": "cetro_das_cinzas",
+			"nome": "Cetro das Cinzas",
+			"espaco": "arma",
+			"descricao": "Fogo que não se apaga.",
+			"atributos": {
+				"dano_fogo": 0.2
+			},
+			"conjunto": "cinzas",
+			"raridade": "lendario"
+		},
+		{
+			"id": "couraca_da_vigilia",
+			"nome": "Couraça da Vigília",
+			"espaco": "armadura",
+			"descricao": "Feita para quem nunca recua.",
+			"atributos": {
+				"armadura": 6,
+				"vida_max": 0.1
+			},
+			"conjunto": "vigilia",
+			"raridade": "lendario"
+		},
+		{
+			"id": "manto_do_vendaval",
+			"nome": "Manto do Vendaval",
+			"espaco": "armadura",
+			"descricao": "Leve como o vento.",
+			"atributos": {
+				"velocidade": 0.1,
+				"esquiva_chance": 0.04
+			},
+			"conjunto": "vendaval",
+			"raridade": "lendario"
+		},
+		{
+			"id": "elmo_da_vigilia",
+			"nome": "Elmo da Vigília",
+			"espaco": "elmo",
+			"descricao": "Vigia o horizonte.",
+			"atributos": {
+				"vida_max": 0.12,
+				"armadura": 2
+			},
+			"conjunto": "vigilia",
+			"raridade": "lendario"
+		},
+		{
+			"id": "coroa_de_brasas",
+			"nome": "Coroa de Brasas",
+			"espaco": "elmo",
+			"descricao": "Pensamentos em chamas.",
+			"atributos": {
+				"dano_fogo": 0.12,
+				"area": 0.06
+			},
+			"conjunto": "cinzas",
+			"raridade": "lendario"
+		},
+		{
+			"id": "amuleto_lua_rubra",
+			"nome": "Amuleto da Lua Rubra",
+			"espaco": "amuleto",
+			"descricao": "Pulsa com sangue.",
+			"atributos": {
+				"roubo_vida": 0.02,
+				"dano_sangue": 0.12
+			},
+			"conjunto": "lua_rubra",
+			"raridade": "lendario"
+		},
+		{
+			"id": "anel_do_vendaval",
+			"nome": "Anel do Vendaval",
+			"espaco": "anel",
+			"descricao": "Gira sem parar.",
+			"atributos": {
+				"cadencia": 0.08
+			},
+			"conjunto": "vendaval",
+			"raridade": "lendario"
+		},
+		{
+			"id": "anel_lua_rubra",
+			"nome": "Anel da Lua Rubra",
+			"espaco": "anel",
+			"descricao": "Corta fundo.",
+			"atributos": {
+				"critico": 0.06,
+				"dano_critico": 0.2
+			},
+			"conjunto": "lua_rubra",
+			"raridade": "lendario"
+		},
+		{
+			"id": "escudo_da_vigilia",
+			"nome": "Brasão da Vigília",
+			"espaco": "amuleto",
+			"descricao": "Proteção antiga.",
+			"atributos": {
+				"escudo": 20
+			},
+			"conjunto": "vigilia",
+			"raridade": "lendario"
+		},
+		{
+			"id": "amuleto_das_cinzas",
+			"nome": "Amuleto das Cinzas",
+			"espaco": "amuleto",
+			"descricao": "Calor guardado.",
+			"atributos": {
+				"potencia_estado": 0.12
+			},
+			"conjunto": "cinzas",
+			"raridade": "lendario"
+		}
+	],
+	"inventario_max": 60
+}

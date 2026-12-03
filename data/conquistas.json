@@ -1,0 +1,217 @@
+{
+	"versao": 1,
+	"descricao": "Conquistas permanentes. Cada uma dá 10 Ecos uma vez.",
+	"recompensa_conquista": 10,
+	"conquistas": [
+		{
+			"id": "primeiros_passos",
+			"nome": "Primeiros passos",
+			"descricao": "Termine uma partida.",
+			"tipo": "partidas",
+			"meta": 1
+		},
+		{
+			"id": "veterano",
+			"nome": "Veterano",
+			"descricao": "Termine 25 partidas.",
+			"tipo": "partidas",
+			"meta": 25
+		},
+		{
+			"id": "primeira_vitoria",
+			"nome": "Primeira vitória",
+			"descricao": "Derrote um chefe.",
+			"tipo": "vitorias",
+			"meta": 1
+		},
+		{
+			"id": "campeao",
+			"nome": "Campeão",
+			"descricao": "Derrote 10 chefes.",
+			"tipo": "vitorias",
+			"meta": 10
+		},
+		{
+			"id": "mil_abates",
+			"nome": "Mil abates",
+			"descricao": "Derrote 1.000 inimigos no total.",
+			"tipo": "abates",
+			"meta": 1000
+		},
+		{
+			"id": "dez_mil",
+			"nome": "Maré de ecos",
+			"descricao": "Derrote 10.000 inimigos.",
+			"tipo": "abates",
+			"meta": 10000
+		},
+		{
+			"id": "cem_mil",
+			"nome": "Lenda viva",
+			"descricao": "Derrote 100.000 inimigos.",
+			"tipo": "abates",
+			"meta": 100000
+		},
+		{
+			"id": "rico",
+			"nome": "Acumulador",
+			"descricao": "Junte 500 Ecos.",
+			"tipo": "ecos_total",
+			"meta": 500
+		},
+		{
+			"id": "classe_2",
+			"nome": "Versátil",
+			"descricao": "Jogue com 2 classes.",
+			"tipo": "classes_jogadas",
+			"meta": 2
+		},
+		{
+			"id": "classe_6",
+			"nome": "Polivalente",
+			"descricao": "Jogue com 6 classes.",
+			"tipo": "classes_jogadas",
+			"meta": 6
+		},
+		{
+			"id": "classe_12",
+			"nome": "Mestre de todas",
+			"descricao": "Jogue com as 12 classes.",
+			"tipo": "classes_jogadas",
+			"meta": 12
+		},
+		{
+			"id": "maestria_5",
+			"nome": "Dedicado",
+			"descricao": "Chegue à maestria 5 numa classe.",
+			"tipo": "maestria",
+			"meta": 5
+		},
+		{
+			"id": "evolucao_1",
+			"nome": "Forja do Eco",
+			"descricao": "Evolua uma arma.",
+			"tipo": "evolucoes",
+			"meta": 1
+		},
+		{
+			"id": "evolucao_10",
+			"nome": "Mestre ferreiro",
+			"descricao": "Evolua 10 armas.",
+			"tipo": "evolucoes",
+			"meta": 10
+		},
+		{
+			"id": "reacao_100",
+			"nome": "Alquimia de combate",
+			"descricao": "Provoque 100 reações.",
+			"tipo": "reacoes",
+			"meta": 100
+		},
+		{
+			"id": "reacao_1000",
+			"nome": "Caos elemental",
+			"descricao": "Provoque 1.000 reações.",
+			"tipo": "reacoes",
+			"meta": 1000
+		},
+		{
+			"id": "bau_10",
+			"nome": "Caçador de tesouros",
+			"descricao": "Abra 10 baús.",
+			"tipo": "baus",
+			"meta": 10
+		},
+		{
+			"id": "bau_lendario",
+			"nome": "Tesouro lendário",
+			"descricao": "Abra um baú lendário.",
+			"tipo": "baus_lendarios",
+			"meta": 1
+		},
+		{
+			"id": "bestiario_20",
+			"nome": "Naturalista",
+			"descricao": "Encontre 20 tipos de inimigo.",
+			"tipo": "bestiario",
+			"meta": 20
+		},
+		{
+			"id": "bestiario_38",
+			"nome": "Enciclopedista",
+			"descricao": "Encontre todos os inimigos.",
+			"tipo": "bestiario",
+			"meta": 38
+		},
+		{
+			"id": "reliquias_8",
+			"nome": "Relicário",
+			"descricao": "Encontre 8 relíquias diferentes.",
+			"tipo": "reliquias_vistas",
+			"meta": 8
+		},
+		{
+			"id": "equip_10",
+			"nome": "Arsenal pessoal",
+			"descricao": "Guarde 10 equipamentos.",
+			"tipo": "equipamentos",
+			"meta": 10
+		},
+		{
+			"id": "lendario",
+			"nome": "Peça lendária",
+			"descricao": "Obtenha um equipamento lendário.",
+			"tipo": "equip_lendario",
+			"meta": 1
+		},
+		{
+			"id": "bioma_brejo",
+			"nome": "Lamaçal",
+			"descricao": "Vença no Brejo Sombrio.",
+			"tipo": "vitoria_bioma_brejo",
+			"meta": 1
+		},
+		{
+			"id": "bioma_picos",
+			"nome": "Cume",
+			"descricao": "Vença nos Picos Gélidos.",
+			"tipo": "vitoria_bioma_picos",
+			"meta": 1
+		},
+		{
+			"id": "bioma_caldeira",
+			"nome": "Forjado em fogo",
+			"descricao": "Vença na Caldeira de Cinzas.",
+			"tipo": "vitoria_bioma_caldeira",
+			"meta": 1
+		},
+		{
+			"id": "bioma_santuario",
+			"nome": "Restaurador",
+			"descricao": "Vença no Santuário Partido.",
+			"tipo": "vitoria_bioma_santuario",
+			"meta": 1
+		},
+		{
+			"id": "lenda",
+			"nome": "Lendário",
+			"descricao": "Vença em Lenda.",
+			"tipo": "vitorias_lenda",
+			"meta": 1
+		},
+		{
+			"id": "maldito",
+			"nome": "Amaldiçoado",
+			"descricao": "Vença com 3 maldições.",
+			"tipo": "vitoria_maldicoes",
+			"meta": 3
+		},
+		{
+			"id": "missoes_5",
+			"nome": "Cumpridor",
+			"descricao": "Conclua 5 missões.",
+			"tipo": "missoes",
+			"meta": 5
+		}
+	]
+}

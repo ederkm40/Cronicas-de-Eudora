@@ -18,6 +18,8 @@ const KIND_NEW_WEAPON := "nova_arma"
 const KIND_WEAPON_UP := "evolucao"
 const KIND_PASSIVE := "melhoria"
 const KIND_EVOLUTION := "evolucao_de_arma"
+const KIND_SUBCLASS := "subclasse"
+const SUBCLASS_PREFIX := "subclasse:"
 
 var upgrades: Upgrades
 var arsenal: Arsenal
@@ -25,6 +27,10 @@ var player: Player  ## Opcional: usado para pesar a melhoria de vida quando a vi
 var rerolls_left := BASE_REROLLS
 var banishes_left := BASE_BANISHES
 var level_ups_seen := 0  ## Telas de level-up já abertas na partida.
+## Partida com classe: oferece também as armas e passivas de res://data, com peso maior
+## para as armas afins da classe e os elementos dela. Sem classe, só o conteúdo original.
+var data_pool := false
+var loadout: RunLoadout
 
 var _banished := {}
 
@@ -37,6 +43,8 @@ func _init(p_upgrades: Upgrades, p_arsenal: Arsenal, p_player: Player = null) ->
 
 ## Tipo da oferta: arma nova, evolução de arma ou melhoria passiva.
 func kind_of(id: StringName) -> String:
+	if String(id).begins_with(SUBCLASS_PREFIX):
+		return KIND_SUBCLASS
 	if not WeaponCatalog.evolution(id).is_empty():
 		return KIND_EVOLUTION
 	if WeaponCatalog.is_weapon(id):
@@ -56,7 +64,11 @@ func banished_ids() -> Array[StringName]:
 
 
 func is_valid(id: StringName) -> bool:
+	if kind_of(id) == KIND_SUBCLASS:
+		return loadout != null and loadout.subclass_choices().has(id)
 	if is_banished(id):
+		return false
+	if not data_pool and (WeaponCatalog.is_data_weapon(id) or _is_data_passive(id)):
 		return false
 	if not WeaponCatalog.evolution(id).is_empty():
 		return arsenal.can_evolve(id, upgrades)
@@ -74,10 +86,21 @@ func valid_ids() -> Array[StringName]:
 	for id in Upgrades.all_ids():
 		if is_valid(id):
 			ids.append(id)
-	for e in WeaponCatalog.EVOLUTIONS:
+	if data_pool:
+		for id in WeaponCatalog.data_ids():
+			if is_valid(id):
+				ids.append(id)
+		for id in Upgrades.data_ids():
+			if is_valid(id):
+				ids.append(id)
+	for e in WeaponCatalog.all_evolutions():
 		if is_valid(e.id):
 			ids.append(e.id)
 	return ids
+
+
+static func _is_data_passive(id: StringName) -> bool:
+	return Upgrades.definition(id).get("data", false)
 
 
 ## Peso no sorteio. Armas novas aparecem bastante no começo (para o jogador montar o arsenal),
@@ -88,11 +111,14 @@ func weight_of(id: StringName) -> float:
 		KIND_EVOLUTION:
 			return 5.0  # quase sempre aparece quando fica disponível
 		KIND_NEW_WEAPON:
-			return 2.2 if level_ups_seen < 6 else 1.4
+			var base := 2.2 if level_ups_seen < 6 else 1.4
+			return base * (loadout.affinity(id) if loadout and data_pool else 1.0)
 		KIND_WEAPON_UP:
 			return 1.4
 	if id == Upgrades.VITALITY and player and player.hp < player.max_hp * 0.5:
 		return 2.0
+	if _is_data_passive(id) and loadout:
+		return loadout.passive_affinity(id)
 	return 1.0
 
 
@@ -141,6 +167,8 @@ func _weighted_pick(
 
 ## Opções da próxima tela de level-up.
 func roll_for_level_up(rng: RandomNumberGenerator = null) -> Array[StringName]:
+	if loadout and not loadout.subclass_choices().is_empty():
+		return loadout.subclass_choices()
 	var choices := roll(OFFERS_PER_LEVEL, rng)
 	if not choices.is_empty():
 		level_ups_seen += 1
@@ -148,6 +176,8 @@ func roll_for_level_up(rng: RandomNumberGenerator = null) -> Array[StringName]:
 
 
 func can_reroll() -> bool:
+	if loadout and not loadout.subclass_choices().is_empty():
+		return false
 	return rerolls_left > 0 and valid_ids().size() > 0
 
 
@@ -162,6 +192,8 @@ func reroll(current: Array[StringName], rng: RandomNumberGenerator = null) -> Ar
 
 ## Bloquear só é permitido se sobrar pelo menos outra oferta válida na partida.
 func can_banish(id: StringName) -> bool:
+	if kind_of(id) == KIND_SUBCLASS:
+		return false
 	return banishes_left > 0 and is_valid(id) and valid_ids().size() > 1
 
 
@@ -186,6 +218,8 @@ func banish(
 func apply(id: StringName, p_player: Player, bolt: AutoWeapon) -> bool:
 	if not is_valid(id):
 		return false
+	if kind_of(id) == KIND_SUBCLASS:
+		return loadout.choose_subclass(String(id).substr(SUBCLASS_PREFIX.length()))
 	if kind_of(id) == KIND_EVOLUTION:
 		return arsenal.evolve(id, upgrades)
 	if WeaponCatalog.is_weapon(id):
@@ -196,6 +230,8 @@ func apply(id: StringName, p_player: Player, bolt: AutoWeapon) -> bool:
 ## Título curto do tipo de oferta, para o cartão.
 func tag_of(id: StringName) -> String:
 	match kind_of(id):
+		KIND_SUBCLASS:
+			return "SUBCLASSE · escolha uma"
 		KIND_EVOLUTION:
 			var weapon: StringName = WeaponCatalog.evolution(id).weapon
 			return "EVOLUÇÃO · %s" % WeaponCatalog.definition(weapon).name
@@ -207,6 +243,8 @@ func tag_of(id: StringName) -> String:
 
 
 func name_of(id: StringName) -> String:
+	if kind_of(id) == KIND_SUBCLASS:
+		return String(RunLoadout.subclass_data(_subclass_id(id)).get("nome", ""))
 	if kind_of(id) == KIND_EVOLUTION:
 		return WeaponCatalog.evolution(id).name
 	if WeaponCatalog.is_weapon(id):
@@ -215,6 +253,8 @@ func name_of(id: StringName) -> String:
 
 
 func description_of(id: StringName) -> String:
+	if kind_of(id) == KIND_SUBCLASS:
+		return String(RunLoadout.subclass_data(_subclass_id(id)).get("descricao", ""))
 	if kind_of(id) == KIND_EVOLUTION:
 		return WeaponCatalog.evolution(id).description
 	if WeaponCatalog.is_weapon(id):
@@ -222,7 +262,20 @@ func description_of(id: StringName) -> String:
 	return Upgrades.definition(id).description
 
 
+static func _subclass_id(id: StringName) -> String:
+	return String(id).substr(SUBCLASS_PREFIX.length())
+
+
 func detail_of(id: StringName) -> String:
+	if kind_of(id) == KIND_SUBCLASS:
+		var data := RunLoadout.subclass_data(_subclass_id(id))
+		return (
+			"%s · assinatura: %s"
+			% [
+				data.get("estilo", ""),
+				WeaponCatalog.definition(StringName(data.arma_assinatura)).name
+			]
+		)
 	if kind_of(id) == KIND_EVOLUTION:
 		return "Requisitos cumpridos: " + requirement_text(id)
 	if WeaponCatalog.is_weapon(id):

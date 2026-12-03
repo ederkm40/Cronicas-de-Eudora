@@ -1,0 +1,751 @@
+#!/usr/bin/env python3
+"""Gera as páginas de catálogo da expansão a partir dos dados do jogo (data/*.json).
+
+Só usa a biblioteca padrão. As páginas geradas dizem no topo que vêm deste script, e o CI
+confere que estão em dia com os dados (--verificar). Assim a Wiki e o catálogo técnico nunca
+mostram números diferentes dos que o jogo usa.
+
+Uso:
+  python3 tools/catalogo/gerar_catalogos.py             # escreve as páginas
+  python3 tools/catalogo/gerar_catalogos.py --verificar # sai com 1 se alguma estiver desatualizada
+
+Saídas:
+  wiki-src/<categoria>/<pagina>.md   páginas da Wiki (estado TESTADO: cada item tem teste automático)
+  docs/design/catalogos/40-expansao-dados.md   catálogo técnico completo
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[2]
+DADOS = RAIZ / "data"
+VERSAO = "0.5-alpha"
+AVISO = (
+    "<!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. "
+    "Não edite à mão: mude os dados e rode o script. -->"
+)
+
+ROTULOS = {
+    "dano": "dano",
+    "area": "área",
+    "cadencia": "cadência",
+    "duracao": "duração",
+    "projeteis": "projéteis",
+    "perfuracao": "perfuração",
+    "critico": "chance de crítico",
+    "dano_critico": "dano crítico",
+    "vida_max": "vida máxima",
+    "armadura": "armadura",
+    "reducao_dano": "redução de dano",
+    "regeneracao": "regeneração (vida/s)",
+    "roubo_vida": "roubo de vida",
+    "escudo": "escudo",
+    "esquiva_chance": "chance de esquiva",
+    "velocidade": "velocidade",
+    "sorte": "sorte",
+    "ima": "alcance do ímã",
+    "xp": "experiência",
+    "potencia_estado": "potência dos estados",
+    "reacao": "dano das reações",
+    "invocacoes": "invocações",
+    "espinhos": "espinhos (dano)",
+    "resistencia_elemental": "resistência elemental",
+    "ecos": "Ecos",
+}
+# Atributos somados em pontos (os demais são frações: 0,1 = 10%).
+PONTOS = {"armadura", "regeneracao", "escudo", "espinhos", "invocacoes", "projeteis", "perfuracao"}
+ATRIBUTOS_ARMA = {
+    "dano": "dano",
+    "intervalo": "intervalo (s)",
+    "quantidade": "quantidade",
+    "velocidade": "velocidade",
+    "alcance": "alcance (m)",
+    "perfuracao": "perfuração",
+    "espalhamento": "espalhamento (graus)",
+    "raio_explosao": "raio da explosão (m)",
+    "teleguiado": "teleguiado",
+    "raio": "raio (m)",
+    "duracao": "duração (s)",
+    "giro": "giro (rad/s)",
+    "golpes": "golpes",
+    "angulo": "ângulo (graus)",
+    "largura": "largura (m)",
+    "saltos": "saltos",
+    "atraso": "atraso (s)",
+    "alvo": "alvo",
+    "recarga": "recarga (s)",
+    "recarga_acerto": "recarga por alvo (s)",
+    "escudo": "escudo",
+    "reducao": "redução de dano",
+    "empurrao": "empurrão",
+    "bonus_dano": "bônus de dano",
+    "bonus_velocidade": "bônus de velocidade",
+    "cadencia": "cadência",
+}
+ESTADO_WIKI = "TESTADO"
+
+
+def ler(nome: str) -> dict:
+    return json.loads((DADOS / f"{nome}.json").read_text(encoding="utf-8"))
+
+
+def num(valor: float, casas: int = 2) -> str:
+    if isinstance(valor, bool):
+        return "sim" if valor else "não"
+    if float(valor).is_integer():
+        return str(int(valor))
+    texto = f"{valor:.{casas}f}".rstrip("0").rstrip(".")
+    return texto.replace(".", ",")
+
+
+def pct(valor: float) -> str:
+    sinal = "+" if valor > 0 else ""
+    return f"{sinal}{num(valor * 100, 1)}%"
+
+
+class Contexto:
+    def __init__(self) -> None:
+        el = ler("elementos")
+        self.elementos = {e["id"]: e for e in el["elementos"]}
+        self.estados = {e["id"]: e for e in el["estados"]}
+        self.reacoes = el["reacoes"]
+        armas = ler("armas")
+        self.comportamentos = armas["comportamentos"]
+        self.armas = armas["armas"]
+        self.arma = {a["id"]: a for a in self.armas}
+        self.passivas = ler("passivas")["passivas"]
+        self.passiva = {p["id"]: p for p in self.passivas}
+        self.classes = ler("classes")["classes"]
+        self.personagens = ler("personagens")["personagens"]
+        rel = ler("reliquias")
+        self.reliquias, self.espacos_reliquia = rel["reliquias"], rel["espacos_reliquia"]
+        self.equip = ler("equipamentos")
+        ini = ler("inimigos")
+        self.inimigos = ini["inimigos"]
+        self.inimigo = {i["id"]: i for i in self.inimigos}
+        self.chefes = ler("chefes")
+        self.chefe = {c["id"]: c for c in self.chefes["chefes"]}
+        self.biomas = ler("biomas")["biomas"]
+        self.dific = ler("dificuldades")
+        self.missoes = ler("missoes")["missoes"]
+        conq = ler("conquistas")
+        self.conquistas, self.recompensa_conquista = conq["conquistas"], conq["recompensa_conquista"]
+        self.cosmeticos = ler("cosmeticos")["cosmeticos"]
+
+    def elemento(self, eid: str) -> str:
+        return self.elementos.get(eid, {}).get("nome", eid or "—")
+
+    def atributo(self, chave: str) -> str:
+        if chave.startswith("dano_") and chave[5:] in self.elementos:
+            return f"dano de {self.elemento(chave[5:])}"
+        return ROTULOS.get(chave, chave)
+
+    def atributos(self, valores: dict) -> str:
+        if not valores:
+            return "—"
+        partes = []
+        for chave, valor in valores.items():
+            texto = f"+{num(valor)}" if chave in PONTOS else pct(valor)
+            if chave in PONTOS and valor < 0:
+                texto = num(valor)
+            partes.append(f"{texto} de {self.atributo(chave)}")
+        return "; ".join(partes)
+
+    def nome_arma(self, aid: str) -> str:
+        a = self.arma.get(aid)
+        return a["nome"] if a else aid
+
+    def nome_requisito(self, rid: str) -> str:
+        if rid in self.passiva:
+            return self.passiva[rid]["nome"]
+        return {
+            "poder_arcano": "Poder arcano",
+            "cadencia": "Cadência",
+            "nucleo_vital": "Núcleo vital",
+            "passos_ligeiros": "Passos ligeiros",
+            "projetil_adicional": "Projétil adicional",
+            "campo_de_ruptura": "Campo de ruptura",
+            "pacto_do_eco": "Pacto do eco",
+        }.get(rid, rid)
+
+    def efeito(self, ef: dict) -> str:
+        tipo = ef.get("tipo", "")
+        chance = f"{num(ef.get('chance', 1) * 100)}% de chance" if "chance" in ef else ""
+        elem = self.elemento(ef.get("elemento", "")) if ef.get("elemento") else ""
+        if tipo == "ao_abater":
+            return f"Ao abater: {chance}, explosão de {elem} de {num(ef.get('dano', 0))} em {num(ef.get('raio', 0))} m."
+        if tipo == "ao_acertar":
+            estado = self.estados.get(ef.get("estado", ""), {}).get("nome", ef.get("estado", ""))
+            return f"Ao acertar: {chance} de aplicar {estado}."
+        if tipo == "ao_esquivar":
+            return f"Ao esquivar: {self.atributos(ef.get('atributos', {})) if ef.get('atributos') else 'efeito'} por {num(ef.get('duracao', 0))} s; escudo +{num(ef.get('escudo', 0))}."
+        if tipo == "ao_receber_dano":
+            return f"Ao receber dano: {chance}, onda de {elem} de {num(ef.get('dano', 0))} em {num(ef.get('raio', 0))} m."
+        if tipo == "vida_baixa":
+            return f"Com vida abaixo de {num(ef.get('limite', 0) * 100)}%: {pct(ef.get('dano', 0))} de dano."
+        if tipo == "executar":
+            return f"Executa inimigos comuns abaixo de {num(ef.get('limite', 0) * 100)}% de vida."
+        if tipo == "potencia_estado":
+            estado = self.estados.get(ef.get("estado", ""), {}).get("nome", ef.get("estado", ""))
+            return f"{estado} {num(ef.get('mult', 1))}× mais forte."
+        return json.dumps(ef, ensure_ascii=False)
+
+
+def cabecalho(titulo: str, resumo: str, ordem: int, estado: str = ESTADO_WIKI) -> str:
+    return (
+        f"---\ntitulo: {titulo}\nresumo: {resumo}\nestado: {estado}\nversao: {VERSAO}\n"
+        f"ordem: {ordem}\n---\n{AVISO}\n\n"
+    )
+
+
+NOTA_ESTADO = (
+    "Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). "
+    "Ainda **não está na versão oficial**: aparece nas prévias de Pull Request até o proprietário "
+    "aprovar o merge. Valores de equilíbrio são provisórios.\n\n"
+)
+
+
+def tabela(cab: list[str], linhas: list[list[str]]) -> str:
+    out = ["| " + " | ".join(cab) + " |", "|" + "|".join("---" for _ in cab) + "|"]
+    for linha in linhas:
+        out.append("| " + " | ".join(str(c).replace("|", "\\|") for c in linha) + " |")
+    return "\n".join(out) + "\n"
+
+
+# ------------------------------------------------------------------ páginas
+
+
+def pagina_classes(c: Contexto) -> dict[str, str]:
+    out = {}
+    linhas = []
+    for k in c.classes:
+        des = k["desbloqueio"]
+        custo = "livre" if des.get("tipo") == "livre" else f"{des.get('custo', '?')} Ecos"
+        linhas.append(
+            [
+                f"[[personagens/classe-{k['id'].replace('_', '-')}|{k['nome']}]]",
+                k["papel"],
+                ", ".join(c.elemento(e) for e in k["elementos"]),
+                c.nome_arma(k["arma_inicial"]),
+                custo,
+            ]
+        )
+    corpo = cabecalho("Classes", "As 12 classes e 36 subclasses jogáveis.", 20)
+    corpo += NOTA_ESTADO
+    corpo += (
+        "A classe é escolhida no menu (**Personagens**). Sem classe, a partida é a original, "
+        "com o Raio arcano. Com classe, a partida começa com a arma da classe, a ficha recebe os "
+        "atributos e a passiva da classe, e o level-up passa a oferecer as 60 armas e 33 passivas "
+        "do arsenal de dados, com mais chance para as afins à classe. No **nível "
+        "8** aparece a escolha da subclasse: ela dá uma arma de assinatura (num espaço extra), "
+        "atributos e efeitos. A 2ª e a 3ª subclasse pedem maestria 2 e 4 na classe.\n\n"
+        "Nenhuma arma ou elemento fica preso à classe: as afinidades só mudam a probabilidade das ofertas.\n\n"
+    )
+    corpo += tabela(["Classe", "Papel", "Elementos", "Arma inicial", "Desbloqueio"], linhas)
+    out["personagens/classes.md"] = corpo
+    for i, k in enumerate(c.classes):
+        des = k["desbloqueio"]
+        custo = "livre desde o início" if des.get("tipo") == "livre" else f"{des.get('custo', '?')} Ecos no menu"
+        t = cabecalho(f"Classe: {k['nome']}", f"{k['papel']}. {k['estilo']}", 30 + i)
+        t += NOTA_ESTADO
+        t += f"{k['descricao']}\n\n"
+        t += tabela(
+            ["Campo", "Valor"],
+            [
+                ["Papel", k["papel"]],
+                ["Estilo", k["estilo"]],
+                ["Elementos", ", ".join(c.elemento(e) for e in k["elementos"])],
+                ["Atributos", c.atributos(k["atributos"])],
+                ["Arma inicial", c.nome_arma(k["arma_inicial"])],
+                ["Armas afins", ", ".join(c.nome_arma(a) for a in k["armas_afins"])],
+                ["Passiva", f"**{k['passiva']['nome']}**: {k['passiva']['descricao']}"],
+                ["Desbloqueio", custo],
+            ],
+        )
+        if k.get("efeitos"):
+            t += "\n**Efeitos da classe:**\n\n" + "".join(f"- {c.efeito(e)}\n" for e in k["efeitos"])
+        if k.get("sinergias"):
+            t += "\n**Sinergias:**\n\n" + "".join(f"- {s}\n" for s in k["sinergias"])
+        t += "\n## Subclasses\n\n"
+        for s in k["subclasses"]:
+            m = s.get("desbloqueio", {}).get("maestria", 0)
+            t += f"### {s['nome']}\n\n{s['descricao']}\n\n"
+            t += f"- Estilo: {s['estilo']}\n"
+            t += f"- Elementos: {', '.join(c.elemento(e) for e in s['elementos'])}\n"
+            t += f"- Atributos: {c.atributos(s['atributos'])}\n"
+            t += f"- Arma de assinatura: {c.nome_arma(s['arma_assinatura'])}\n"
+            desbloqueio = "livre" if m == 0 else f"maestria {m} em {k['nome']}"
+            t += f"- Desbloqueio: {desbloqueio}\n"
+            for e in s.get("efeitos", []):
+                t += f"- Efeito: {c.efeito(e)}\n"
+            for sin in s.get("sinergias", []):
+                t += f"- Sinergia: {sin}\n"
+            t += "\n"
+        nota = k.get("balanceamento", {}).get("nota")
+        if nota:
+            t += f"## Nota de equilíbrio\n\n{nota} (vida relativa planejada: {num(k['balanceamento'].get('vida_relativa', 1))}×).\n"
+        out[f"personagens/classe-{k['id'].replace('_', '-')}.md"] = t
+    linhas = []
+    for p in c.personagens:
+        linhas.append(
+            [
+                p["nome"],
+                next((k["nome"] for k in c.classes if k["id"] == p.get("classe")), "sem classe"),
+                c.atributos(p.get("atributos", {})),
+                p["descricao"],
+            ]
+        )
+    t = cabecalho("Personagens da expansão", "Os 13 personagens e a classe natural de cada um.", 25)
+    t += NOTA_ESTADO
+    t += (
+        "Escolher uma classe no menu também escolhe o personagem dela. Os atributos do personagem "
+        "somam aos da classe.\n\n"
+    )
+    t += tabela(["Personagem", "Classe natural", "Atributos", "Descrição"], linhas)
+    out["personagens/personagens-da-expansao.md"] = t
+    return out
+
+
+def atributos_arma(c: Contexto, arma: dict) -> str:
+    base = next(b["base"] for b in c.comportamentos if b["id"] == arma["comportamento"])
+    valores = dict(base)
+    valores.update(arma["base"])
+    return ", ".join(f"{ATRIBUTOS_ARMA.get(k, k)} {num(v)}" for k, v in valores.items() if v)
+
+
+def paginas_armas(c: Contexto) -> dict[str, str]:
+    out = {}
+    t = cabecalho("Arsenal da expansão", "60 armas orientadas a dados, em 14 comportamentos.", 50)
+    t += NOTA_ESTADO
+    t += (
+        "Cada arma usa um **comportamento** reutilizável (o código) e uma linha de dados "
+        "(`data/armas.json`). No nível N, cada atributo vale `base × (1 + crescimento × (N − 1))`, "
+        "mais os **marcos** (somas) dos níveis 3 e 5. Nível máximo: 5. Com o nível 5 e a passiva "
+        "pedida, a arma pode **evoluir**. As armas só aparecem em partidas com classe.\n\n"
+        "Todas as 60 armas causam dano numa partida real (teste `test_todas_as_armas_causam_dano`).\n\n"
+    )
+    linhas = []
+    for b in c.comportamentos:
+        armas = [a for a in c.armas if a["comportamento"] == b["id"]]
+        linhas.append(
+            [
+                f"[[armas/comportamento-{b['id']}|{b['nome']}]]",
+                str(len(armas)),
+                ", ".join(a["nome"] for a in armas),
+            ]
+        )
+    t += tabela(["Comportamento", "Armas", "Lista"], linhas)
+    out["armas/arsenal-da-expansao.md"] = t
+    for i, b in enumerate(c.comportamentos):
+        armas = [a for a in c.armas if a["comportamento"] == b["id"]]
+        t = cabecalho(
+            f"Comportamento: {b['nome']}",
+            f"{len(armas)} armas que usam o comportamento {b['nome']}.",
+            60 + i,
+        )
+        t += NOTA_ESTADO
+        t += "Valores base do comportamento: " + ", ".join(
+            f"{ATRIBUTOS_ARMA.get(k, k)} {num(v)}" for k, v in b["base"].items()
+        ) + ".\n\n"
+        for a in armas:
+            evo = a["evolucao"]
+            req = ", ".join(f"{c.nome_requisito(k)} nível {v}" for k, v in evo["requer"].items())
+            t += f"## {a['nome']}\n\n{a['descricao']}\n\n"
+            t += f"- Elemento: {c.elemento(a['elemento'])}"
+            if a.get("estado_extra"):
+                extra = a["estado_extra"]
+                nome = c.estados.get(extra["estado"], {}).get("nome", extra["estado"])
+                t += f" · {num(extra.get('chance', 1) * 100)}% de chance de aplicar {nome}"
+            t += "\n"
+            t += f"- Nível 1: {atributos_arma(c, a)}\n"
+            t += "- Crescimento por nível: " + ", ".join(
+                f"{ATRIBUTOS_ARMA.get(k, k)} {pct(v)}" for k, v in a["crescimento"].items()
+            ) + "\n"
+            for nivel, soma in sorted(a["marcos"].items()):
+                t += f"- Marco do nível {nivel}: " + ", ".join(
+                    f"{ATRIBUTOS_ARMA.get(k, k)} +{num(v)}" for k, v in soma.items()
+                ) + "\n"
+            mult = ", ".join(f"{ATRIBUTOS_ARMA.get(k, k)} ×{num(v)}" for k, v in evo.get("mult", {}).items())
+            soma = ", ".join(f"{ATRIBUTOS_ARMA.get(k, k)} +{num(v)}" for k, v in evo.get("soma", {}).items())
+            t += f"- **Evolução: {evo['nome']}** (nível 5 + {req}): {evo['descricao']}"
+            extras = "; ".join(x for x in (mult, soma) if x)
+            t += f" ({extras})\n\n" if extras else "\n\n"
+            t += f"Etiquetas: {', '.join(a.get('etiquetas', []))}.\n\n"
+        out[f"armas/comportamento-{b['id']}.md"] = t
+    return out
+
+
+def paginas_combate(c: Contexto) -> dict[str, str]:
+    out = {}
+    t = cabecalho("Elementos", "Os 11 elementos e o Físico, com o estado que cada um aplica.", 40)
+    t += NOTA_ESTADO
+    t += (
+        "Todo golpe tem um elemento. O dano passa pela **resistência** ou **vulnerabilidade** do "
+        "inimigo àquele elemento, depois pelo estado e pelas [[combate/reacoes|reações]]. "
+        "O Físico é reduzido pela armadura do inimigo. Testes: `tests/suites/elementos.gd` "
+        "(cada elemento aplica o seu estado; cada reação dispara).\n\n"
+    )
+    t += tabela(
+        ["Elemento", "Estado aplicado", "Descrição"],
+        [
+            [e["nome"], c.estados.get(e["estado"], {}).get("nome", "—"), e["descricao"]]
+            for e in c.elementos.values()
+        ],
+    )
+    t += "\n## Estados\n\n"
+    linhas = []
+    for s in c.estados.values():
+        linhas.append(
+            [
+                s["nome"],
+                c.elemento(s["elemento"]) if s["elemento"] else "reações e efeitos",
+                f"{num(s['duracao'])} s",
+                str(s["max_acumulos"]),
+                s["descricao"],
+            ]
+        )
+    t += tabela(["Estado", "Origem", "Duração", "Acúmulos", "Efeito"], linhas)
+    t += (
+        "\nOs chefes não congelam (o terceiro acúmulo de Resfriado só desacelera). "
+        "A potência dos estados cresce com o atributo *potência dos estados*.\n"
+    )
+    out["combate/elementos.md"] = t
+    t = cabecalho("Reações elementais", "As 12 combinações de estado e elemento.", 41)
+    t += NOTA_ESTADO
+    t += (
+        "Uma reação acontece quando um golpe de um elemento atinge um inimigo que já tem certo "
+        "estado. O estado é consumido. O dano das reações cresce com o atributo *dano das "
+        "reações*. O resultado aparece na tela de resultados (\"Reações elementais\").\n\n"
+    )
+    t += tabela(
+        ["Reação", "Estado no alvo", "Elemento do golpe", "Efeito"],
+        [
+            [r["nome"], c.estados[r["estado"]]["nome"], c.elemento(r["elemento"]), r["descricao"]]
+            for r in c.reacoes
+        ],
+    )
+    out["combate/reacoes.md"] = t
+    t = cabecalho("Defesa do jogador", "Armadura, escudo, esquiva, regeneração, roubo de vida e resistências.", 42)
+    t += NOTA_ESTADO
+    t += (
+        "Antes de tirar vida, o dano passa por esta ordem (`Player._mitigate`):\n\n"
+        "1. **Chance de esquiva**: evita o golpe inteiro (limite de 60%).\n"
+        "2. **Redução de dano**: porcentagem (limite de 75%).\n"
+        "3. **Armadura**: o dano é multiplicado por `30 / (30 + armadura)`; 30 de armadura = metade.\n"
+        "4. **Resistência elemental**: vale para tudo que não é contato (limite de 60%).\n"
+        "5. **Escudo**: absorve o que sobrou; recarrega depois de alguns segundos sem levar golpe.\n\n"
+        "Também existem **regeneração** (vida por segundo), **roubo de vida** (fração do dano causado "
+        "que volta como vida), **espinhos** (dano em quem encosta) e **barreiras** (armas do "
+        "comportamento Barreira, que dão escudo e redução de dano). Testes: "
+        "`test_defesa_armadura_reducao_e_esquiva`, `test_espinhos_ferem_quem_encosta`, "
+        "`test_barreira_da_escudo_ao_jogador`, `test_critico_e_roubo_de_vida`.\n"
+    )
+    out["combate/defesa.md"] = t
+    return out
+
+
+def paginas_progressao(c: Contexto) -> dict[str, str]:
+    out = {}
+    t = cabecalho("Passivas da expansão", "33 passivas de partida, incluindo uma afinidade por elemento.", 40)
+    t += NOTA_ESTADO
+    t += (
+        "Aparecem no level-up das partidas com classe, junto das 7 melhorias originais. As afinidades "
+        "elementais têm mais chance quando o elemento é da classe ou da subclasse.\n\n"
+    )
+    t += tabela(
+        ["Passiva", "Por nível", "Máximo", "Descrição"],
+        [[p["nome"], c.atributos(p["por_nivel"]), str(p["max"]), p["descricao"]] for p in c.passivas],
+    )
+    out["progressao/passivas-da-expansao.md"] = t
+    t = cabecalho("Maestria", "Nível por classe que libera subclasses.", 41)
+    t += NOTA_ESTADO
+    t += (
+        "Cada partida com classe dá pontos de maestria àquela classe: 1 a cada 10 s de partida, "
+        "1 a cada 50 abates e 30 pela vitória. Cada 100 pontos sobem um nível, até o 10. "
+        "Maestria 2 libera a 2ª subclasse e maestria 4, a 3ª. A tela **Coleção** mostra a maestria "
+        "de cada classe. Teste: `test_subclasse_bloqueada_pela_maestria`, `test_fim_de_partida_atualiza_perfil`.\n"
+    )
+    out["progressao/maestria.md"] = t
+    t = cabecalho("Conquistas", f"{len(c.conquistas)} conquistas permanentes.", 42)
+    t += NOTA_ESTADO
+    t += f"Cada conquista dá **{c.recompensa_conquista} Ecos**, uma única vez. Teste: `test_conquistas_dao_ecos_uma_vez`.\n\n"
+    t += tabela(
+        ["Conquista", "Objetivo", "Tipo", "Meta"],
+        [[a["nome"], a["descricao"], a["tipo"], num(a["meta"])] for a in c.conquistas],
+    )
+    out["progressao/conquistas.md"] = t
+    t = cabecalho("Missões", f"{len(c.missoes)} objetivos de partida.", 43)
+    t += NOTA_ESTADO
+    t += (
+        "A missão é escolhida no menu (**Missões**). Concluí-la dá Ecos extras ao fim da partida. "
+        "Teste: `test_missoes_concluem`.\n\n"
+    )
+    t += tabela(
+        ["Missão", "Objetivo", "Recompensa"],
+        [[m["nome"], m["descricao"], f"{m['recompensa']} Ecos"] for m in c.missoes],
+    )
+    out["progressao/missoes.md"] = t
+    d = c.dific
+    t = cabecalho("Dificuldades e maldições", "3 dificuldades e 8 maldições que mudam a partida.", 44)
+    t += NOTA_ESTADO
+    t += (
+        "Escolhidas no menu (**Missões**). A dificuldade Lenda pede uma vitória. Maldições somam "
+        "riscos e aumentam a recompensa em Ecos. Teste: `test_dificuldade_e_maldicoes`.\n\n"
+    )
+    t += tabela(
+        ["Dificuldade", "Vida dos inimigos", "Dano dos inimigos", "Quantidade", "Recompensa", "Descrição"],
+        [
+            [x["nome"], f"{num(x['vida_inimigos'])}×", f"{num(x['dano_inimigos'])}×", f"{num(x['quantidade'])}×", f"{num(x['recompensa'])}×", x["descricao"]]
+            for x in d["dificuldades"]
+        ],
+    )
+    t += "\n" + tabela(
+        ["Maldição", "Efeito", "Recompensa extra"],
+        [[m["nome"], m["descricao"], pct(m.get("recompensa", 0))] for m in d["maldicoes"]],
+    )
+    out["progressao/dificuldades-e-maldicoes.md"] = t
+    t = cabecalho("Cosméticos", f"{len(c.cosmeticos)} cores de personagem compradas com Ecos.", 45)
+    t += NOTA_ESTADO
+    t += "Só visuais. Comprados e vestidos na tela **Equipamento**. Teste: `test_cosmetico_compra_e_veste`.\n\n"
+    t += tabela(["Cosmético", "Cor", "Custo"], [[x["nome"], f"`{x.get('cor', '')}`", f"{x['custo']} Ecos"] for x in c.cosmeticos])
+    out["progressao/cosmeticos.md"] = t
+    t = cabecalho("Bestiário e coleção", "Registro permanente de abates, relíquias e armas vistas.", 46)
+    t += NOTA_ESTADO
+    t += (
+        "A tela **Coleção** do menu mostra conquistas, maestria por classe, o bestiário (abates por "
+        "tipo de inimigo, somados entre partidas), as relíquias já encontradas e o arsenal. "
+        "Tudo fica no perfil do save (versão 2). Teste: `test_colecao_mostra_conquistas_e_bestiario`.\n"
+    )
+    out["progressao/bestiario-e-colecao.md"] = t
+    return out
+
+
+def paginas_itens(c: Contexto) -> dict[str, str]:
+    out = {}
+    eq = c.equip
+    t = cabecalho("Baús", "Baús de quatro raridades que oferecem relíquias, armas, equipamentos e mais.", 10)
+    t += NOTA_ESTADO
+    t += (
+        "Nas partidas com classe, um baú aparece no chão a cada 75 s (maldição Escassez aumenta o "
+        "intervalo); 12% deles são **secretos** (longe e lendários). Completar uma Fenda do Eco deixa "
+        "um baú raro ou melhor; o chefe deixa um baú **lendário** e um equipamento. O baú abre ao encostar "
+        "e pausa a partida com até 3 opções: relíquia, arma, equipamento persistente, passiva, cura ou Ecos.\n\n"
+        "Raridade sorteada com pesos 62 / 26 / 9,5 / 2,5 (comum, raro, épico, lendário); a **sorte** "
+        "multiplica o peso de cada raridade acima da comum por (1 + sorte)^posição. Testes: "
+        "`tests/suites/saque_e_equipamento.gd`.\n"
+    )
+    out["itens/baus.md"] = t
+    t = cabecalho("Relíquias", f"{len(c.reliquias)} relíquias de partida.", 20)
+    t += NOTA_ESTADO
+    t += f"Encontradas em baús. Cabem **{c.espacos_reliquia}** por partida. Teste: `test_reliquia_soma_atributos_e_tem_limite`.\n\n"
+    t += tabela(
+        ["Relíquia", "Raridade", "Atributos", "Efeitos", "Descrição"],
+        [
+            [r["nome"], r["raridade"], c.atributos(r.get("atributos", {})), " ".join(c.efeito(e) for e in r.get("efeitos", [])) or "—", r["descricao"]]
+            for r in c.reliquias
+        ],
+    )
+    out["itens/reliquias.md"] = t
+    t = cabecalho("Equipamento persistente", "Itens que ficam no perfil: raridades, afixos, conjuntos e únicos.", 30)
+    t += NOTA_ESTADO
+    t += (
+        "O equipamento fica no **perfil**, separado do inventário da partida. Itens achados em baús "
+        "e no chefe entram no inventário ao fim da partida (até "
+        f"{eq['inventario_max']} itens). Na tela **Equipamento** do menu, toque para equipar; itens "
+        "não equipados podem ser **reciclados** em Ecos. O que está equipado soma na ficha da próxima "
+        "partida com classe. Testes: `test_equipamento_gerado_tem_afixos`, `test_conjunto_da_bonus_por_pecas`, "
+        "`test_inventario_equipar_e_reciclar`, `test_equipamento_entra_na_ficha_da_partida`.\n\n"
+        "## Raridades\n\n"
+    )
+    t += tabela(
+        ["Raridade", "Afixos", "Peso", "Poder"],
+        [[r["nome"], str(r["afixos"]), num(r["peso"]), f"{num(r['poder'])}×"] for r in eq["raridades"]],
+    )
+    t += "\n## Espaços\n\n" + tabela(
+        ["Espaço", "Atributo base"], [[s["nome"], c.atributos(s["base"])] for s in eq["espacos"]]
+    )
+    t += "\n## Afixos\n\n" + tabela(
+        ["Afixo", "Atributo", "Valor por item comum"],
+        [[a["id"], c.atributo(a["atributo"]), num(a["valor"])] for a in eq["afixos"]],
+    )
+    t += "\n## Conjuntos\n\n" + tabela(
+        ["Conjunto", "Bônus"],
+        [[s["nome"], "; ".join(f"{n} peças: {c.atributos(b)}" for n, b in s["bonus"].items())] for s in eq["conjuntos"]],
+    )
+    t += "\n## Únicos\n\n" + tabela(
+        ["Item", "Espaço", "Atributos", "Conjunto", "Descrição"],
+        [[u["nome"], u["espaco"], c.atributos(u["atributos"]), u.get("conjunto") or "—", u["descricao"]] for u in eq["unicos"]],
+    )
+    out["itens/equipamento-persistente.md"] = t
+    return out
+
+
+def paginas_mundo(c: Contexto) -> dict[str, str]:
+    out = {}
+    t = cabecalho("Inimigos da expansão", f"{len(c.inimigos)} inimigos novos com resistências e vulnerabilidades.", 50)
+    t += NOTA_ESTADO
+    t += (
+        "Aparecem nos biomas da expansão, somados aos 8 tipos originais. Vida e velocidade são "
+        "multiplicadores sobre a base. Resistências reduzem e vulnerabilidades aumentam o dano daquele "
+        "elemento; imunidades impedem estados. Testes: `test_inimigos_de_dados_no_enemy_types`, "
+        "`test_inimigos_tem_resistencia_e_vulnerabilidade`, `test_investida_e_invocador`.\n\n"
+    )
+
+    def mapa(d: dict) -> str:
+        return ", ".join(f"{c.elemento(k)} {pct(v)}" for k, v in d.items()) or "—"
+
+    t += tabela(
+        ["Inimigo", "Comportamento", "Papel", "Vida", "Veloc.", "Contato", "Resistências", "Vulnerabilidades", "Biomas"],
+        [
+            [i["nome"], i["comportamento"], i["papel"], f"{num(i['vida'])}×", num(i["velocidade"]), num(i["contato"]), mapa(i["resistencias"]), mapa(i["vulnerabilidades"]), ", ".join(i["biomas"])]
+            for i in c.inimigos
+        ],
+    )
+    out["inimigos/inimigos-da-expansao.md"] = t
+    t = cabecalho("Chefes por bioma", "As 5 variantes do chefe, uma por bioma.", 20)
+    t += NOTA_ESTADO
+    nomes = {"investida": "Investida", "erupcao": "Erupção", "rajada": "Rajada", "prisao": "Prisão"}
+    t += (
+        "Cada bioma troca o chefe do fim da partida por uma variante: o mesmo controlador modular "
+        "(`BossController`), com outro nome, cor, vida, ordem de ataques, resistências e "
+        "vulnerabilidades. Abaixo de 50% de vida, todos entram na fase 2 (mais rápidos). "
+        "Teste: `test_todos_os_biomas_montam_a_partida`.\n\n"
+    )
+    t += tabela(
+        ["Chefe", "Bioma", "Vida", "Ataques (ordem)", "Resistências", "Vulnerabilidades"],
+        [
+            [x["nome"], x["bioma"], f"{num(x['vida'])}×", " → ".join(nomes.get(a, a) for a in x["ataques"]), mapa(x["resistencias"]), mapa(x["vulnerabilidades"])]
+            for x in c.chefes["chefes"]
+        ],
+    )
+    out["chefes/chefes-por-bioma.md"] = t
+    t = cabecalho("Biomas", "Os 5 biomas: chão, inimigos, perigos, obstáculos e chefe.", 10)
+    t += NOTA_ESTADO
+    t += (
+        "Escolhidos no menu (**Missões**). Cada bioma muda a cor do chão, soma inimigos próprios ao "
+        "sorteio, espalha obstáculos, perigos e altares, e troca o chefe. Os biomas são liberados "
+        "por vitórias. Testes: `test_todos_os_biomas_montam_a_partida`, `test_obstaculos_empurram_e_altar_cura`.\n\n"
+    )
+    linhas = []
+    for b in c.biomas:
+        des = b["desbloqueio"]
+        if des.get("tipo") == "livre":
+            desb = "livre"
+        else:
+            desb = f"{des.get('vitorias', '?')} vitória(s)" + (f" no {des['bioma']}" if des.get("bioma") else "")
+        linhas.append(
+            [b["nome"], ", ".join(c.inimigo[i]["nome"] for i in b["inimigos"]) or "só os originais", b.get("perigo") or "—", b.get("obstaculo", "—"), c.chefe[b["chefe"]]["nome"], desb]
+        )
+    t += tabela(["Bioma", "Inimigos próprios", "Perigo", "Obstáculo", "Chefe", "Desbloqueio"], linhas)
+    t += (
+        "\n## Obstáculos, perigos e altares\n\n"
+        "O mundo é dividido em blocos de 16 m gerados com semente ao redor do jogador. Nada nasce a "
+        "menos de 4 m do ponto de partida.\n\n"
+        "- **Obstáculo**: bloqueia e empurra o jogador.\n"
+        "- **Perigo**: lama e gelo deixam o jogador 30% mais lento; fogo e sombra causam 5 de dano por segundo.\n"
+        "- **Altar**: ao encostar, cura 30% da vida (uma vez).\n"
+    )
+    out["mapas/biomas.md"] = t
+    return out
+
+
+def catalogo_tecnico(c: Contexto) -> str:
+    t = "# Catálogo 40 — Conteúdo da expansão (dados)\n\n" + AVISO + "\n\n"
+    t += (
+        "Fonte: `data/*.json`, lidos por `ContentDB` e validados por `ContentValidator` "
+        "(teste `test_catalogos_carregam_sem_problemas`). Estado: `IMPLEMENTADO` e `TESTADO` "
+        "(testes automáticos); `PROPOSTO_NAO_APROVADO` no eixo de design até o proprietário aprovar. "
+        "Páginas detalhadas na Wiki (categorias Personagens, Armas, Combate, Itens, Inimigos, Chefes, "
+        "Mapas e Progressão).\n\n## Quantidades\n\n"
+    )
+    t += tabela(
+        ["Tabela", "Quantidade"],
+        [
+            ["Elementos (com o Físico)", str(len(c.elementos))],
+            ["Estados", str(len(c.estados))],
+            ["Reações", str(len(c.reacoes))],
+            ["Classes", str(len(c.classes))],
+            ["Subclasses", str(sum(len(k["subclasses"]) for k in c.classes))],
+            ["Personagens", str(len(c.personagens))],
+            ["Comportamentos de arma", str(len(c.comportamentos))],
+            ["Armas de dados (cada uma com evolução)", str(len(c.armas))],
+            ["Passivas de dados", str(len(c.passivas))],
+            ["Relíquias", str(len(c.reliquias))],
+            ["Raridades de equipamento", str(len(c.equip["raridades"]))],
+            ["Espaços de equipamento", str(len(c.equip["espacos"]))],
+            ["Afixos", str(len(c.equip["afixos"]))],
+            ["Conjuntos", str(len(c.equip["conjuntos"]))],
+            ["Únicos", str(len(c.equip["unicos"]))],
+            ["Inimigos de dados", str(len(c.inimigos))],
+            ["Chefes (variantes)", str(len(c.chefes["chefes"]))],
+            ["Biomas", str(len(c.biomas))],
+            ["Dificuldades", str(len(c.dific["dificuldades"]))],
+            ["Maldições", str(len(c.dific["maldicoes"]))],
+            ["Missões", str(len(c.missoes))],
+            ["Conquistas", str(len(c.conquistas))],
+            ["Cosméticos", str(len(c.cosmeticos))],
+        ],
+    )
+    t += "\n## Armas (id → comportamento, elemento, evolução)\n\n"
+    t += tabela(
+        ["id", "Nome", "Comportamento", "Elemento", "Evolução", "Requisito"],
+        [
+            [f"`{a['id']}`", a["nome"], a["comportamento"], a["elemento"], a["evolucao"]["nome"], ", ".join(f"{k} {v}" for k, v in a["evolucao"]["requer"].items())]
+            for a in c.armas
+        ],
+    )
+    t += "\n## Classes e subclasses (id)\n\n"
+    t += tabela(
+        ["Classe", "Arma inicial", "Subclasses (arma de assinatura, maestria)"],
+        [
+            [f"`{k['id']}`", f"`{k['arma_inicial']}`", "; ".join(f"`{s['id']}` (`{s['arma_assinatura']}`, {s['desbloqueio'].get('maestria', 0)})" for s in k["subclasses"])]
+            for k in c.classes
+        ],
+    )
+    t += "\n## Inimigos (id → comportamento, biomas)\n\n"
+    t += tabela(
+        ["id", "Comportamento", "Biomas", "Imunidades"],
+        [[f"`{i['id']}`", i["comportamento"], ", ".join(i["biomas"]), ", ".join(i["imunidades"]) or "—"] for i in c.inimigos],
+    )
+    return t
+
+
+def gerar() -> dict[Path, str]:
+    c = Contexto()
+    paginas: dict[str, str] = {}
+    for parte in (pagina_classes, paginas_armas, paginas_combate, paginas_progressao, paginas_itens, paginas_mundo):
+        paginas.update(parte(c))
+    saida = {RAIZ / "wiki-src" / k: v for k, v in paginas.items()}
+    saida[RAIZ / "docs" / "design" / "catalogos" / "40-expansao-dados.md"] = catalogo_tecnico(c)
+    return saida
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--verificar", action="store_true", help="só confere, sem escrever")
+    args = parser.parse_args()
+    arquivos = gerar()
+    desatualizados = []
+    for caminho, texto in sorted(arquivos.items()):
+        atual = caminho.read_text(encoding="utf-8") if caminho.exists() else None
+        if atual == texto:
+            continue
+        desatualizados.append(caminho.relative_to(RAIZ))
+        if not args.verificar:
+            caminho.parent.mkdir(parents=True, exist_ok=True)
+            caminho.write_text(texto, encoding="utf-8")
+    if args.verificar and desatualizados:
+        print("Catálogos desatualizados (rode tools/catalogo/gerar_catalogos.py):")
+        for d in desatualizados:
+            print(f"  {d}")
+        return 1
+    print(f"Catálogos: {len(arquivos)} arquivos, {len(desatualizados)} {'desatualizados' if args.verificar else 'atualizados'}.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -95,37 +95,93 @@ const LABELS := {
 	"speed": "Giro",
 }
 
+## Armas de res://data/armas.json, no mesmo formato das originais (montado uma vez).
+## Têm "data": true; quem executa é o SkillRuntime.
+static var _data_weapons := {}
+static var _data_evolutions := {}
+static var _data_order: Array[StringName] = []
+
+
+static func _build_data() -> void:
+	if not _data_order.is_empty():
+		return
+	for w: Dictionary in ContentDB.list("armas"):
+		var id := StringName(w.id)
+		_data_order.append(id)
+		_data_weapons[id] = {
+			"id": id,
+			"name": String(w.nome),
+			"kind": String(w.comportamento),
+			"element": String(w.elemento),
+			"description": String(w.descricao),
+			"max_level": 5,
+			"levels": [],
+			"data": true,
+		}
+		var evo: Dictionary = w.evolucao
+		var requires := {}
+		for key: String in evo.requer:
+			requires[StringName(key)] = int(evo.requer[key])
+		_data_evolutions[StringName(evo.id)] = {
+			"id": StringName(evo.id),
+			"weapon": id,
+			"name": String(evo.nome),
+			"description": String(evo.descricao),
+			"weapon_level": 5,
+			"requires": requires,
+			"data": true,
+		}
+
 
 static func definition(id: StringName) -> Dictionary:
 	for d in DEFINITIONS:
 		if d.id == id:
 			return d
-	return {}
+	_build_data()
+	return _data_weapons.get(id, {})
 
 
 static func evolution(id: StringName) -> Dictionary:
 	for e in EVOLUTIONS:
 		if e.id == id:
 			return e
-	return {}
+	_build_data()
+	return _data_evolutions.get(id, {})
 
 
 static func evolution_of_weapon(weapon_id: StringName) -> Dictionary:
-	for e in EVOLUTIONS:
+	for e in all_evolutions():
 		if e.weapon == weapon_id:
 			return e
 	return {}
+
+
+## Evoluções originais e de dados.
+static func all_evolutions() -> Array:
+	_build_data()
+	return EVOLUTIONS + _data_evolutions.values()
 
 
 static func is_weapon(id: StringName) -> bool:
 	return not definition(id).is_empty()
 
 
+static func is_data_weapon(id: StringName) -> bool:
+	return definition(id).get("data", false)
+
+
+## As 3 armas originais (a partida sem classe só oferece estas).
 static func all_ids() -> Array[StringName]:
 	var ids: Array[StringName] = []
 	for d in DEFINITIONS:
 		ids.append(d.id)
 	return ids
+
+
+## As armas de res://data/armas.json.
+static func data_ids() -> Array[StringName]:
+	_build_data()
+	return _data_order.duplicate()
 
 
 static func max_level(id: StringName) -> int:
@@ -143,6 +199,8 @@ static func stats(id: StringName, level: int) -> Dictionary:
 ## Texto do cartão: o que muda do nível `from_level` para o seguinte.
 ## Nível 0 = a arma ainda não foi adquirida.
 static func describe_change(id: StringName, from_level: int) -> String:
+	if is_data_weapon(id):
+		return WeaponStats.describe_change(String(id), from_level)
 	var next := stats(id, from_level + 1)
 	if next.is_empty():
 		return ""

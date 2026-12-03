@@ -2,12 +2,14 @@
 
 ## Último estado validado
 
-- **`main`:** `baea23d`: 0.4-alpha (PR #10) e a manutenção pós-0.4 (PR #12, `EnemyRenderer`, decisão 0013). Jogo e Wiki oficiais publicados a partir dele.
-- **Em revisão:** PR #14 (branch `claude/bold-clarke-aixtws`): 0.5-alpha, Parte 1 do menu inicial (decisão 0014). Não fazer merge: o proprietário aprova.
-- **Plano aprovado da 0.5-alpha "menu inicial":** Parte 1, esqueleto (PR #14); Parte 2, catálogo e seleção de personagens (save com versão nova); Parte 3, catálogo e seleção de missões; Parte 4, loja ampliada (desbloqueios) e perfil com estatísticas. Proposta inicial: nomes provisórios, 3 personagens com as armas que já existem, 4 missões feitas com os sistemas atuais, loja nos dois lugares. **Nomes e quantidades ainda dependem do proprietário.**
-- **Mecânicas da 0.4:** `IMPLEMENTADO (PR #10)` no Documento Mestre; o design continua `PROPOSTO_NAO_APROVADO (experimental)` até o proprietário dizer quais ficam.
+- **`main`:** `7954a67`: 0.4-alpha, manutenção pós-0.4 e menu inicial (PR #14). Jogo e Wiki oficiais publicados a partir dele.
+- **Em revisão:** branch `claude/bold-clarke-aixtws`: 0.5-alpha, **expansão integrada** (decisões 0015–0017; relatório em `docs/versoes/0.5-alpha-expansao/`). Não fazer merge: o proprietário aprova.
+- **O plano antigo das Partes 2 a 4 do menu** (personagens, missões, loja ampliada) foi absorvido pela expansão: classes e personagens, missões, biomas, dificuldades, maldições, equipamento, cosméticos e coleção já estão no menu.
+- **Conteúdo novo vai em `data/*.json`.** Depois de mudar dados, rode `python3 tools/catalogo/gerar_catalogos.py` (o CI confere com `--verificar`) e os testes. Um comportamento novo de arma ou de inimigo precisa de código e teste.
+- **Partida sem classe = jogo original.** Não quebre isso: as simulações de equilíbrio e muitos testes antigos dependem disso.
+- **Mecânicas da 0.4 e todo o conteúdo da expansão:** design `PROPOSTO_NAO_APROVADO` até o proprietário dizer o que fica.
 - **Proteção da `main`:** checks `Testar e exportar` e `Publicar`. Mantenha esses nomes de job.
-- **Branch da sessão:** a `claude/bold-clarke-aixtws` foi reaproveitada depois do merge do PR #12 (squash). Os commits antigos foram unidos por merge, sem mudar arquivos, porque o `push --force` é bloqueado.
+- **Branch da sessão:** a `claude/bold-clarke-aixtws` foi reaproveitada depois do merge do PR #14 (squash). Os commits antigos foram unidos por merge (`b7de00f`), sem mudar arquivos, porque o `push --force` é bloqueado.
 
 ## Onde procurar antes de criar algo
 
@@ -15,7 +17,8 @@
 2. **`docs/TECNICO.md`**: como o que existe funciona, com os números.
 3. **`docs/ROADMAP.md`**: o que está aprovado para entregar.
 4. **`docs/design/DOCUMENTO_MESTRE_SISTEMAS.md`** e **`docs/design/catalogos/`**: design de todos os sistemas, com estados independentes de design (`PROPOSTO_NAO_APROVADO`, `APROVADO`, `REJEITADO`, `SUBSTITUÍDO`), implementação e validação. **Não autoriza implementar.** Consulte antes de propor um sistema, para não duplicar. Ao implementar algo, atualize os estados e os números a partir do código.
-5. **`docs/decisoes/`**: decisões técnicas (0001–0014).
+5. **`docs/decisoes/`**: decisões técnicas (0001–0017).
+6. **`data/*.json`** e **`docs/design/catalogos/40-expansao-dados.md`** (gerado): todo o conteúdo da expansão.
 
 ## Decisões importantes (detalhes em `docs/decisoes/`)
 
@@ -25,14 +28,18 @@
 12. Gameplay da 0.4: estados em arrays do `EnemyManager`, um ponto de entrada para o dano (`_hurt`), evoluções como dados, `EventDirector` separado, configurações em arquivo próprio, som gerado no código.
 13. O `EnemyManager` ganha classes auxiliares: o desenho fica no `EnemyRenderer` (arrays passados só para leitura, uma chamada por quadro); auxiliares nunca leem membros com `_` de outra classe.
 14. Menu inicial em cena própria (`menu.tscn`, cena inicial); a escolha vai para a partida por `RunSetup.current` (`static`); `SettingsPanel`, `ShopPanel` e `UiStyle` compartilhados; `BackNavigation` junta Esc, voltar do Android e voltar do navegador.
+15. Conteúdo em dados (`ContentDB`, `ContentValidator`), Wiki e catálogo gerados dos dados.
+16. Estados em arrays (`EnemyStatus`), dano elemental por `ElementalCombat.strike`, ficha por fontes (`StatSheet`), armas por comportamento (`SkillRuntime`), expansão num nó (`RunExpansion`); baú nunca abre junto do level-up.
+17. Save v2 com `perfil` (`PlayerProfile`), migração da v1, versão futura somente leitura.
 
 ## Pendências
 
 - Decisão do proprietário sobre cada mecânica experimental da 0.4.
 - Teste com pessoas em celulares físicos (equilíbrio, chefe — o piloto venceu 3/3 na 0.4 —, fenda, botão de pausa, joystick fixo, som) e FPS com a horda cheia.
-- `EnemyManager`: 18 de 20 métodos públicos, 772 de 1.000 linhas. Um sistema de inimigos grande deve vir numa classe auxiliar (decisão 0013).
+- Expansão: ajustar o equilíbrio das classes depois de jogar; acrescentar modo com classe ao `balance_simulation.gd`; arte dos inimigos novos; elites deixarem baú (se o proprietário quiser).
+- `EnemyManager`: 19 de 20 métodos públicos, 848 de 1.000 linhas. Um sistema de inimigos grande deve vir numa classe auxiliar (decisão 0013).
 - Orbes distantes ficam no chão: falta o proprietário decidir (sumir, fundir ou puxar de longe).
-- Menu: personagens e missões (Partes 2 e 3) dependem do proprietário definir nomes e quantidades.
+- Nomes e quantidades da expansão dependem da aprovação do proprietário.
 - Pesquisa nas fontes de referência do Documento Mestre (seção 38): ainda não consultadas.
 - Wiki e changelog (ChatGPT): dados em `ENTREGA_PARA_CHATGPT.md`.
 

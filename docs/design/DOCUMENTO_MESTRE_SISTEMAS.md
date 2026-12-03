@@ -4,14 +4,16 @@
 
 | | |
 |---|---|
-| **Versão do documento** | 0.1.3 (menu inicial, 0.5-alpha Parte 1) |
+| **Versão do documento** | 0.2.0 (expansão integrada, 0.5-alpha) |
 | **Data de início** | 26/11/2026 |
-| **Data desta revisão** | 27/11/2026 |
+| **Data desta revisão** | 03/12/2026 |
 | **Status geral** | `EM_ELABORAÇÃO` |
 | **Versão do jogo inventariada** | 0.4-alpha (`main` em `7a7daf2`, com o PR #10 integrado em `f51db23`), mais a manutenção pós-0.4 |
 | **Catálogos** | [`catalogos/README.md`](catalogos/README.md) · modelo de entrada em [`catalogos/MODELO_ENTRADA.md`](catalogos/MODELO_ENTRADA.md) |
 
 > **Etapa 3, "O Despertar de Eudora" (0.4-alpha, PR #10, integrada à `main` em `f51db23`).** Os elementos dessa etapa estão `IMPLEMENTADO (PR #10)`. As mecânicas novas continuam **propostas experimentais** (`PROPOSTO_NAO_APROVADO (experimental)`): o merge integrou o código, mas cada mecânica concreta só vira `APROVADO` quando o proprietário disser que fica. A personalização mobile já era `APROVADO` (seção 7.2). Nada está `VALIDADO`: não houve teste com pessoas nem em celular físico.
+
+> **Expansão integrada (0.5-alpha, em revisão, decisões 0015–0017).** Pedida pelo proprietário. Implementa, em dados (`data/*.json`), boa parte do que este documento descrevia como proposta: classes e subclasses (seção 4), atributos e defesa (5–6), arsenal com comportamentos e evoluções (8, 12), passivas, relíquias e equipamento persistente com afixos, conjuntos e únicos (10–11), elementos, estados e reações (6), inimigos com resistências e chefes por bioma (13–14), biomas, obstáculos e altares (15, 24), missões, dificuldades e maldições (16, 25), conquistas, maestria, bestiário, coleção e cosméticos (18, 20, 26), save v2 (30). Situação de cada item: `IMPLEMENTADO (expansão 0.5-alpha)` e testado automaticamente; design **`PROPOSTO_NAO_APROVADO`** até o proprietário aprovar; nada `VALIDADO` (sem teste com pessoas). Os números atuais estão no catálogo gerado [`catalogos/40-expansao-dados.md`](catalogos/40-expansao-dados.md); quando houver diferença com as seções abaixo, **vale o catálogo gerado** (ele vem dos dados que o jogo usa).
 
 > **Leia antes de usar.** Este documento organiza o design e o planejamento. Ele **não autoriza** implementar nada (seção 37). A lista de entregas aprovadas é o [`docs/ROADMAP.md`](../ROADMAP.md). O funcionamento real do jogo está no código e em [`docs/TECNICO.md`](../TECNICO.md). Quando este documento e o código discordarem, **o código vale** e este documento deve ser corrigido.
 

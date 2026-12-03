@@ -56,6 +56,21 @@ func _new_game(spawning: bool = false, keep_save: bool = false) -> void:
 	await process_frame
 
 
+## Abre uma partida com classe (e bioma), como se viesse do menu.
+func _new_class_game(class_id: String, biome: String = "planicie", spawning: bool = false) -> void:
+	var run := RunSetup.new()
+	run.class_id = StringName(class_id)
+	run.biome_id = StringName(biome)
+	RunSetup.current = run
+	await _new_game(spawning)
+	RunSetup.current = null
+
+
+## Ponto fixo à frente do jogador, a `distance` metros.
+func _ahead(distance: float) -> Vector3:
+	return game.player.global_position + Vector3(distance, 0.0, 0.0)
+
+
 func _frames(amount: int) -> void:
 	for i in amount:
 		await process_frame

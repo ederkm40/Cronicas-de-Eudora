@@ -40,3 +40,7 @@
 | 30 | Testes e balanceamento | testes, simulações, números medidos | todos | **Criado** | [30-testes-e-balanceamento.md](30-testes-e-balanceamento.md) |
 
 Regra: não criar entradas fictícias para preencher um catálogo planejado. A primeira entrada de um catálogo planejado nasce como `PROPOSTO_NAO_APROVADO` e só depois de uma regra de categoria aprovada.
+
+## Catálogo gerado
+
+- [`40-expansao-dados.md`](40-expansao-dados.md): conteúdo da expansão 0.5-alpha (quantidades, armas, classes, inimigos), gerado de `data/*.json` por `tools/catalogo/gerar_catalogos.py`. Não edite à mão.

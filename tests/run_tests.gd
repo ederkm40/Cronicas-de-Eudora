@@ -12,6 +12,13 @@ const SUITES := [
 	"res://tests/suites/save_e_joystick.gd",
 	"res://tests/suites/despertar.gd",
 	"res://tests/suites/menu.gd",
+	"res://tests/suites/catalogo.gd",
+	"res://tests/suites/elementos.gd",
+	"res://tests/suites/armas_de_dados.gd",
+	"res://tests/suites/classes.gd",
+	"res://tests/suites/saque_e_equipamento.gd",
+	"res://tests/suites/perfil_e_mundo.gd",
+	"res://tests/suites/interface_expansao.gd",
 ]
 const TEST_SAVE := "user://teste_progresso.json"
 const TEST_SETTINGS := "user://teste_configuracoes.json"

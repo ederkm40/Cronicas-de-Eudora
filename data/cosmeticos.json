@@ -1,0 +1,90 @@
+{
+	"versao": 1,
+	"descricao": "Cosméticos comprados com Ecos. Só visual.",
+	"cosmeticos": [
+		{
+			"id": "cor_padrao",
+			"nome": "Manto azul",
+			"tipo": "cor",
+			"cor": "#4f8cff",
+			"custo": 0
+		},
+		{
+			"id": "cor_rubi",
+			"nome": "Manto rubi",
+			"tipo": "cor",
+			"cor": "#e0304a",
+			"custo": 40
+		},
+		{
+			"id": "cor_esmeralda",
+			"nome": "Manto esmeralda",
+			"tipo": "cor",
+			"cor": "#3ac07a",
+			"custo": 40
+		},
+		{
+			"id": "cor_ouro",
+			"nome": "Manto dourado",
+			"tipo": "cor",
+			"cor": "#ffc02a",
+			"custo": 80
+		},
+		{
+			"id": "cor_sombra",
+			"nome": "Manto sombrio",
+			"tipo": "cor",
+			"cor": "#5a3a8a",
+			"custo": 60
+		},
+		{
+			"id": "cor_gelo",
+			"nome": "Manto glacial",
+			"tipo": "cor",
+			"cor": "#9ee6ff",
+			"custo": 60
+		},
+		{
+			"id": "cor_brasa",
+			"nome": "Manto em brasa",
+			"tipo": "cor",
+			"cor": "#ff7a2a",
+			"custo": 60
+		},
+		{
+			"id": "cor_alvo",
+			"nome": "Manto alvo",
+			"tipo": "cor",
+			"cor": "#f0f0f0",
+			"custo": 50
+		},
+		{
+			"id": "rastro_faiscas",
+			"nome": "Rastro de faíscas",
+			"tipo": "rastro",
+			"cor": "#ffe74a",
+			"custo": 90
+		},
+		{
+			"id": "rastro_petalas",
+			"nome": "Rastro de pétalas",
+			"tipo": "rastro",
+			"cor": "#ff9ad6",
+			"custo": 90
+		},
+		{
+			"id": "rastro_sombras",
+			"nome": "Rastro de sombras",
+			"tipo": "rastro",
+			"cor": "#9a6bff",
+			"custo": 90
+		},
+		{
+			"id": "rastro_brasas",
+			"nome": "Rastro de brasas",
+			"tipo": "rastro",
+			"cor": "#ff7a2a",
+			"custo": 90
+		}
+	]
+}

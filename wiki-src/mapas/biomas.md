@@ -1,0 +1,28 @@
+---
+titulo: Biomas
+resumo: Os 5 biomas: chão, inimigos, perigos, obstáculos e chefe.
+estado: TESTADO
+versao: 0.5-alpha
+ordem: 10
+---
+<!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
+
+Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está na versão oficial**: aparece nas prévias de Pull Request até o proprietário aprovar o merge. Valores de equilíbrio são provisórios.
+
+Escolhidos no menu (**Missões**). Cada bioma muda a cor do chão, soma inimigos próprios ao sorteio, espalha obstáculos, perigos e altares, e troca o chefe. Os biomas são liberados por vitórias. Testes: `test_todos_os_biomas_montam_a_partida`, `test_obstaculos_empurram_e_altar_cura`.
+
+| Bioma | Inimigos próprios | Perigo | Obstáculo | Chefe | Desbloqueio |
+|---|---|---|---|---|---|
+| Planície do Eco | só os originais | — | pedra | Sentinela do Eco | livre |
+| Brejo Sombrio | Lodoso, Sanguessuga, Bruxa do pântano, Sapo inchado, Raiz errante, Xamã lodoso, Besouro couraçado, Vespa gigante | lama | arvore | Matriarca do lodo | ? vitória(s) no planicie |
+| Picos Gélidos | Lobo de gelo, Golem de neve, Arqueiro glacial, Aparição da nevasca, Carneiro das rochas, Cristal vivo, Espírito tempestuoso | gelo | cristal | Rei da geada | ? vitória(s) no brejo |
+| Caldeira de Cinzas | Diabrete de cinza, Magmático, Salamandra, Piromante caído, Brasa viva, Forjador, Espírito tempestuoso | fogo | rocha | Colosso de magma | ? vitória(s) no picos |
+| Santuário Partido | Eco corrompido, Sentinela quebrada, Vigia sem rosto, Sombra veloz, Arauto do vazio, Cavaleiro oco, Tecelão rúnico | sombra | pilar | Guardião partido | ? vitória(s) no caldeira |
+
+## Obstáculos, perigos e altares
+
+O mundo é dividido em blocos de 16 m gerados com semente ao redor do jogador. Nada nasce a menos de 4 m do ponto de partida.
+
+- **Obstáculo**: bloqueia e empurra o jogador.
+- **Perigo**: lama e gelo deixam o jogador 30% mais lento; fogo e sombra causam 5 de dano por segundo.
+- **Altar**: ao encostar, cura 30% da vida (uma vez).

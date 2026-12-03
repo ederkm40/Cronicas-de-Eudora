@@ -8,6 +8,29 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 
 ---
 
+## 0.5-alpha — Expansão integrada (em revisão, não publicada)
+
+**Data:** 03/12/2026 · **Branch:** `claude/bold-clarke-aixtws` · **Situação:** Pull Request em revisão; nada abaixo está na versão oficial. *Entrada técnica do Claude Code; o ChatGPT pode reescrever editorialmente.*
+
+| Categoria | Descrição | Efeito no jogo | Arquivos / sistemas | Testes |
+|---|---|---|---|---|
+| Jogabilidade | 12 classes, 36 subclasses (nível 8, maestria), 13 personagens | Escolha de classe no menu; sem classe a partida é a original | `data/classes.json`, `data/personagens.json`, `scripts/run/run_loadout.gd` | todas as classes e subclasses, uma a uma |
+| Jogabilidade | 60 armas de dados em 14 comportamentos, com evoluções; 33 passivas | Level-up com conteúdo novo nas partidas com classe | `data/armas.json`, `data/passivas.json`, `scripts/combat/` | todas as armas causam dano |
+| Jogabilidade | 12 elementos, 13 estados, 12 reações; resistências, vulnerabilidades e imunidades | Combate elemental | `data/elementos.json`, `enemy_status.gd`, `elemental_combat.gd` | cada estado e cada reação |
+| Jogabilidade | Defesa: esquiva por chance, redução, armadura, resistência elemental, escudo, regeneração, roubo de vida, espinhos, barreiras | Builds defensivas | `player.gd`, `stat_sheet.gd` | testes de defesa |
+| Jogabilidade | Baús (4 raridades), 16 relíquias, equipamento persistente (raridades, afixos, conjuntos, únicos) | Saque durante a partida e inventário no perfil | `data/reliquias.json`, `data/equipamentos.json`, `scripts/run/`, `scripts/profile/` | suíte `saque_e_equipamento` |
+| Jogabilidade | 30 inimigos, 5 chefes por bioma, 5 biomas com obstáculos, perigos e altares; 3 dificuldades, 8 maldições, 12 missões | Variedade de partidas | `data/inimigos.json`, `data/chefes.json`, `data/biomas.json`, `data/dificuldades.json`, `data/missoes.json` | todos os biomas |
+| Jogabilidade | Progressão permanente: 30 conquistas, maestria, bestiário, coleção, 12 cosméticos | Metas entre partidas | `data/conquistas.json`, `data/cosmeticos.json`, `run_rewards.gd` | suíte `perfil_e_mundo` |
+| Interface | Menu em grade 2×3 com Equipamento e Coleção; Personagens escolhe a classe; Missões escolhe missão, bioma, dificuldade e maldições | Tudo com um toque; HUD de combate sem elementos novos | `scripts/ui/`, `main_menu.gd` | suíte `interface_expansao` |
+| Correção | Paladino começava sem dano; baú e level-up podiam abrir juntos; Estilhaço não disparava | — | `data/classes.json`, `main.gd`, `run_expansion.gd`, `elemental_combat.gd` | testes novos |
+| Infraestrutura | Save versão 2 com perfil, migração e proteção contra versões futuras | Dados dos jogadores preservados | `meta_progress.gd`, `player_profile.gd`; decisão 0017 | migração v1→v2 |
+| Documentação | Wiki e catálogo técnico gerados dos dados, conferidos no CI | 45 páginas novas na Wiki (TESTADO) | `tools/catalogo/` | `--verificar` no CI |
+| Testes | 168 testes, 5.391 verificações (eram 86); smoke e simulação longa com classe | — | `tests/` | — |
+
+Relatório técnico: `docs/versoes/0.5-alpha-expansao/RELATORIO.md`.
+
+---
+
 ## Manutenção pós-0.4-alpha (PR #12)
 
 **Data:** 27/11/2026 · **Merge:** PR #12 · **Versão do jogo:** permanece 0.4-alpha. Esta manutenção não alterou equilíbrio, conteúdo, progressão ou economia.

@@ -14,3 +14,7 @@ A versão 0.4-alpha mantém um chefe: a [[chefes/sentinela-do-eco|Sentinela do E
 O piloto automático venceu as três simulações de chefe da 0.4, entre 165,7 e 263,5 segundos. Isso é um alerta de possível facilidade excessiva, não uma conclusão de balanceamento humano.
 
 As mecânicas novas do chefe estão publicadas como experimentais e continuam PROPOSTO_NAO_APROVADO no eixo de design até decisão do proprietário. Não houve teste com pessoas.
+
+**Expansão 0.5-alpha (em prévia, {TESTADO}):** cada bioma tem uma variante do chefe ([[chefes/chefes-por-bioma|chefes por bioma]]). Ainda não está na versão oficial.
+
+{{artigos}}

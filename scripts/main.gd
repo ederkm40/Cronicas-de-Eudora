@@ -49,6 +49,7 @@ var feel: GameFeel
 var pause_menu: PauseMenu
 var setup: RunSetup  ## Personagem e missão escolhidos no menu (RunSetup.take()).
 var back_navigation: BackNavigation
+var expansion: RunExpansion  ## Classe, armas de dados, baús, bioma, perfil (scripts/run).
 var xp_per_enemy := 1  ## Multiplicador da XP de cada inimigo (cada tipo tem a sua).
 var ecos_earned := 0
 
@@ -148,7 +149,7 @@ func _ready() -> void:
 	upgrades.blades = blades
 	upgrades.meta_damage_multiplier = meta.damage_multiplier()
 	upgrades.meta_hp_multiplier = meta.hp_multiplier()
-	arsenal = Arsenal.new()
+	arsenal = Arsenal.new(RunExpansion.starting_weapon(setup))
 	offers = LevelUpOffers.new(upgrades, arsenal, player)
 	offers.rerolls_left += meta.extra_rerolls()
 	orbs.collected.connect(_on_xp_collected)
@@ -177,6 +178,11 @@ func _ready() -> void:
 	pause_menu.settings_changed.connect(_apply_settings)
 	pause_menu.quit_requested.connect(quit_run)
 	hud.pause_requested.connect(open_pause)
+	expansion = RunExpansion.new()
+	expansion.name = "Expansao"
+	add_child(expansion)
+	expansion.build(self, ui)
+	expansion.paint_ground(_ground)
 	back_navigation = BackNavigation.new()
 	back_navigation.handle_escape = false  # o Esc já abre e fecha a pausa (abaixo)
 	add_child(back_navigation)
@@ -277,7 +283,12 @@ func _process(delta: float) -> void:
 		_elapsed += delta
 		_update_encounter()
 		# Abre a escolha no começo do quadro, antes de inimigos e projéteis se moverem.
-		if progression.pending_level_ups > 0 and player.alive and not level_up_panel.is_open():
+		if (
+			progression.pending_level_ups > 0
+			and player.alive
+			and not level_up_panel.is_open()
+			and not expansion.chest_panel.is_open()
+		):
 			_open_level_up()
 	var p := player.global_position
 	_ground.global_position = Vector3(snappedf(p.x, GRID_CELL), 0.0, snappedf(p.z, GRID_CELL))
@@ -357,6 +368,7 @@ func _on_rift_completed(_where: Vector3) -> void:
 	player.heal(player.max_hp * 0.2)
 	hud.show_banner("Fenda fechada: escolha extra!", 2.5)
 	sounds.play(&"fenda")
+	expansion.on_rift_completed(_where)
 
 
 func _on_elite_killed(where: Vector3, kind: int, modifier: int) -> void:
@@ -417,14 +429,16 @@ func _on_boss_died(where: Vector3) -> void:
 	stats.bosses_defeated += 1
 	stats.boss_defeated_at = _elapsed
 	effects.burst(where, 0.5, 6.0, 1.0, Color(1.0, 0.85, 0.4, 0.95))
+	expansion.on_boss_died(where)
 	_finish(true)
 
 
 # ---------------------------------------------------------------- abates e level-up
 
 
-func _on_enemy_killed(where: Vector3, _kind: int, xp: int) -> void:
+func _on_enemy_killed(where: Vector3, kind: int, xp: int) -> void:
 	_kills += 1
+	expansion.on_enemy_killed(where, kind)
 	if xp > 0:
 		orbs.spawn(where, xp * xp_per_enemy)
 
@@ -497,6 +511,8 @@ func _sync_weapons() -> void:
 	weapon.chain_enabled = arsenal.is_evolved(WeaponCatalog.BOLT)
 	aura.evolved = arsenal.is_evolved(WeaponCatalog.AURA)
 	blades.evolved = arsenal.is_evolved(WeaponCatalog.BLADE)
+	if expansion:
+		expansion.sync_weapons()
 	upgrades.refresh(player, weapon)
 	var names: Array[String] = []
 	for id in arsenal.owned_ids():
@@ -532,6 +548,7 @@ func _finish(won: bool) -> void:
 		get_tree().paused = true  # congela a horda atrás da tela de vitória
 		sounds.play(&"vitoria")
 	ecos_earned = meta.record_run(_elapsed, _kills, stats.bosses_defeated, won)
+	expansion.finish(won, _elapsed, _kills)
 	meta.save()
 	results.show_results(result_data(), meta)
 
@@ -581,6 +598,7 @@ func result_data() -> Dictionary:
 		"elites": stats.elites_killed,
 		"rifts": stats.rifts_completed,
 		"evolutions": stats.evolutions,
+		"extras": expansion.extra_lines() if expansion else [],
 	}
 
 
