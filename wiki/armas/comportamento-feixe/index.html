@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comportamento: Feixe · Crônicas de Eudora Wiki</title>
+<meta name="description" content="3 armas que usam o comportamento Feixe.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../" aria-current=page>Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../" aria-current=page>Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Armas</a></nav>
+<article>
+<h1>Comportamento: Feixe</h1>
+<p class="selos"><span class="selo selo-testado">Testado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#raio-de-luz">Raio de luz</a></li><li><a href="#feixe-arcano">Feixe arcano</a></li><li><a href="#jato-de-agua">Jato de água</a></li></ol></details>
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-testado">Testado</span></strong>: implementado e coberto por testes automáticos (<code>tests/suites/</code>). Ainda <strong>não está na versão oficial</strong>: aparece nas prévias de Pull Request até o proprietário aprovar o merge. Valores de equilíbrio são provisórios.</p>
+<p>Valores base do comportamento: dano 14, alcance (m) 9, largura (m) 0,9, intervalo (s) 1,6, quantidade 1.</p>
+<h2 id="raio-de-luz">Raio de luz</h2>
+<p>Feixe de luz que atravessa a fila.</p>
+<ul><li>Elemento: Luz</li><li>Nível 1: dano 15, alcance (m) 9, largura (m) 0,9, intervalo (s) 1,6, quantidade 1</li><li>Crescimento por nível: dano +22%, intervalo (s) -5%</li><li>Marco do nível 4: quantidade +1</li><li><strong>Evolução: Lança do amanhecer</strong> (nível 5 + Ritmo nível 1): Feixes largos e frequentes. (dano ×1,5, largura (m) ×1,6; quantidade +1)</li></ul>
+<p>Etiquetas: feixe, luz.</p>
+<h2 id="feixe-arcano">Feixe arcano</h2>
+<p>Feixe que marca quem atravessa.</p>
+<ul><li>Elemento: Arcano</li><li>Nível 1: dano 12, alcance (m) 9, largura (m) 0,9, intervalo (s) 1,3, quantidade 1</li><li>Crescimento por nível: dano +22%</li><li>Marco do nível 3: quantidade +1</li><li><strong>Evolução: Prisma do Eco</strong> (nível 5 + Afinidade: Arcano nível 1): Três feixes em leque. (dano ×1,4; quantidade +2)</li></ul>
+<p>Etiquetas: feixe, arcano, magia.</p>
+<h2 id="jato-de-agua">Jato de água</h2>
+<p>Jato que encharca a fila.</p>
+<ul><li>Elemento: Água</li><li>Nível 1: dano 9, alcance (m) 9, largura (m) 1,1, intervalo (s) 1, quantidade 1</li><li>Crescimento por nível: dano +22%</li><li>Marco do nível 3: quantidade +1</li><li><strong>Evolução: Torrente</strong> (nível 5 + Catálise nível 1): Jatos largos e constantes. (dano ×1,4, largura (m) ×1,5, intervalo (s) ×0,8; quantidade +1)</li></ul>
+<p>Etiquetas: feixe, agua, controle.</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.3-alpha “Grande expansão do combate” · Wiki Oficial · commit b660865</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/main/wiki-src/armas/comportamento-feixe.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>

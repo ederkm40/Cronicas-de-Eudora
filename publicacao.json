@@ -1,7 +1,14 @@
 {
   "oficial": {
-    "commit": "7954a675d5ab8589d6cfe31235766bfe62519a9e",
-    "publicado_em": "2026-11-27T17:09:49Z"
+    "commit": "b6608652807e4d648215b00c4252f7b429d24cd2",
+    "publicado_em": "2026-12-03T17:13:52Z"
   },
-  "previas": {}
+  "previas": {
+    "16": {
+      "branch": "claude/bold-clarke-aixtws",
+      "commit": "398e307210c4b62021883cb0bdc0856aec21bf56",
+      "publicado_em": "2026-12-03T17:13:52Z",
+      "titulo": "Correção pós-merge da 0.5-alpha: smoke test, partida sem classe original e mortes em cadeia"
+    }
+  }
 }

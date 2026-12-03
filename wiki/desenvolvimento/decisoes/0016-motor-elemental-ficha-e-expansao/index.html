@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0016: Motor elemental em arrays, ficha de atributos por fontes e a expansão presa num só nó · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, armas automáticas e progressão roguelite.">
+<link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/wiki.css">
+</head>
+<body data-raiz="../../../">
+
+<header class="topo">
+  <a class="marca" href="../../../"><img src="../../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../../personagens/">Personagens</a></li><li><a href="../../../armas/">Armas</a></li><li><a href="../../../melhorias/">Melhorias</a></li><li><a href="../../../inimigos/">Inimigos</a></li><li><a href="../../../chefes/">Chefes</a></li><li><a href="../../../itens/">Itens e equipamentos</a></li><li><a href="../../../mapas/">Mapas e ambientes</a></li><li><a href="../../../combate/">Sistemas de combate</a></li><li><a href="../../../progressao/">Progressão</a></li><li><a href="../../../controles/">Controles</a></li><li><a href="../../../estrategias/">Estratégias</a></li><li><a href="../../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../" aria-current=page>Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../../personagens/">Personagens</a></li><li><a href="../../../armas/">Armas</a></li><li><a href="../../../melhorias/">Melhorias</a></li><li><a href="../../../inimigos/">Inimigos</a></li><li><a href="../../../chefes/">Chefes</a></li><li><a href="../../../itens/">Itens e equipamentos</a></li><li><a href="../../../mapas/">Mapas e ambientes</a></li><li><a href="../../../combate/">Sistemas de combate</a></li><li><a href="../../../progressao/">Progressão</a></li><li><a href="../../../controles/">Controles</a></li><li><a href="../../../estrategias/">Estratégias</a></li><li><a href="../../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../" aria-current=page>Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../../">Wiki</a> › <a href="../../">Painel de desenvolvimento</a> › <a href="../">Decisões técnicas</a></nav>
+<article>
+<h1>0016: Motor elemental em arrays, ficha de atributos por fontes e a expansão presa num só nó</h1>
+
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#contexto">Contexto</a></li><li><a href="#decisao">Decisão</a></li><li><a href="#consequencias">Consequências</a></li></ol></details>
+<div class="tabela"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Situação</strong></td><td>Aceita (técnica)</td></tr><tr><td><strong>Data</strong></td><td>03/12/2026</td></tr></tbody></table></div>
+<h2 id="contexto">Contexto</h2>
+<p>A expansão traz estados elementais em centenas de inimigos ao mesmo tempo, reações entre estados, atributos vindos de muitas fontes (classe, subclasse, personagem, passivas, relíquias, equipamento, maldições) e dezenas de armas. O <code>EnemyManager</code> já tinha 18 dos 20 métodos públicos permitidos (decisão 0013), e o <code>main.gd</code> não podia crescer sem controle.</p>
+<h2 id="decisao">Decisão</h2>
+<ol><li><strong><code>EnemyStatus</code></strong>: estados em arrays compactos (<code>acúmulos</code> e <code>tempo</code> por inimigo × estado), como os estados da 0.4 (decisão 0012). Sem objetos por inimigo. O <code>EnemyManager</code> só chama <code>apply</code>, <code>tick</code>, <code>speed_factor</code>, <code>damage_taken</code> e afins.</li><li><strong><code>ElementalCombat</code></strong>: um ponto de entrada (<code>strike</code>) para o dano elemental. Ele aplica a resistência e a vulnerabilidade, confere as reações (multiplicar, aplicar, explodir, espalhar, detonar), aplica o estado e o salto do Eletrizado. O dano final passa pelo mesmo <code>_hurt</code> de sempre.</li><li><strong><code>StatSheet</code></strong>: atributos somados por <strong>fontes nomeadas</strong> (<code>classe</code>, <code>subclasse</code>, <code>personagem</code>, <code>passivas</code>, <code>reliquias</code>, <code>equipamento</code>, <code>modificadores</code>...). Trocar uma fonte recalcula a ficha; uma fonte igual à anterior não dispara nada, o que evita laços de recálculo.</li><li><strong><code>SkillRuntime</code> + <code>SkillEntities</code></strong>: 14 comportamentos de arma. Os golpes instantâneos (aura, nova, corte, feixe, cadeia) não criam nós; projéteis, órbitas, zonas, invocações, torres e armadilhas usam um único MultiMesh de esferas (até 600).</li><li><strong><code>RunExpansion</code></strong>: um nó filho da partida liga tudo (classe e subclasse em <code>RunLoadout</code>, armas de dados, baús, bioma, obstáculos, dificuldade, maldições, cosmético e fim de partida). O <code>main.gd</code> ganhou só ganchos de uma linha (montar, pintar o chão, sincronizar armas, abate, fenda, chefe e fim).</li><li><strong>Painéis de escolha nunca se sobrepõem.</strong> O level-up vem antes do baú; o baú espera, e a partida só continua quando os dois foram resolvidos. O teste <code>test_bau_e_level_up_juntos_um_de_cada_vez</code> cobre isso.</li></ol>
+<h2 id="consequencias">Consequências</h2>
+<ul><li><code>EnemyManager</code> continua dentro dos limites do <code>gdlint</code>; os sistemas novos são classes próprias com testes próprios.</li><li>Na simulação de 300 s com classe, o custo por quadro ficou igual ou menor que o da partida original no mesmo computador (relatório da versão).</li><li>O chefe de bioma muda o dicionário estático de <code>EnemyTypes.info(CHEFE)</code> a cada partida. Toda partida nova reaplica o bioma, inclusive a planície.</li></ul>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.3-alpha “Grande expansão do combate” · Wiki Oficial · commit b660865</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/main/docs/decisoes/0016-motor-elemental-ficha-e-expansao.md" rel="noopener">Ver o documento de origem</a></p>
+</footer>
+<script src="../../../assets/busca.js" defer></script>
+</body>
+</html>

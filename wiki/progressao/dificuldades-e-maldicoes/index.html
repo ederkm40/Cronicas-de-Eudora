@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dificuldades e maldições · Crônicas de Eudora Wiki</title>
+<meta name="description" content="3 dificuldades e 8 maldições que mudam a partida.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../" aria-current=page>Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../" aria-current=page>Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Progressão</a></nav>
+<article>
+<h1>Dificuldades e maldições</h1>
+<p class="selos"><span class="selo selo-testado">Testado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-testado">Testado</span></strong>: implementado e coberto por testes automáticos (<code>tests/suites/</code>). Ainda <strong>não está na versão oficial</strong>: aparece nas prévias de Pull Request até o proprietário aprovar o merge. Valores de equilíbrio são provisórios.</p>
+<p>Escolhidas no menu (<strong>Missões</strong>). A dificuldade Lenda pede uma vitória. Maldições somam riscos e aumentam a recompensa em Ecos. Teste: <code>test_dificuldade_e_maldicoes</code>.</p>
+<div class="tabela"><table><thead><tr><th>Dificuldade</th><th>Vida dos inimigos</th><th>Dano dos inimigos</th><th>Quantidade</th><th>Recompensa</th><th>Descrição</th></tr></thead><tbody><tr><td>Aprendiz</td><td>0,75×</td><td>0,7×</td><td>0,85×</td><td>0,8×</td><td>Inimigos mais fracos.</td></tr><tr><td>Viajante</td><td>1×</td><td>1×</td><td>1×</td><td>1×</td><td>A experiência padrão.</td></tr><tr><td>Lenda</td><td>1,5×</td><td>1,4×</td><td>1,2×</td><td>1,6×</td><td>Para quem venceu o chefe.</td></tr></tbody></table></div>
+<div class="tabela"><table><thead><tr><th>Maldição</th><th>Efeito</th><th>Recompensa extra</th></tr></thead><tbody><tr><td>Horda</td><td>+25% de inimigos.</td><td>+15%</td></tr><tr><td>Fúria</td><td>Inimigos 20% mais rápidos.</td><td>+15%</td></tr><tr><td>Fragilidade</td><td>-25% de vida máxima.</td><td>+20%</td></tr><tr><td>Couraça inimiga</td><td>Inimigos com +40% de vida.</td><td>+20%</td></tr><tr><td>Cegueira</td><td>-30% no raio do ímã.</td><td>+10%</td></tr><tr><td>Escassez</td><td>Menos baús.</td><td>+15%</td></tr><tr><td>Elites</td><td>O dobro de elites.</td><td>+20%</td></tr><tr><td>Golpes duros</td><td>Inimigos causam +30% de dano.</td><td>+20%</td></tr></tbody></table></div>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.3-alpha “Grande expansão do combate” · Wiki Oficial · commit b660865</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/main/wiki-src/progressao/dificuldades-e-maldicoes.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>

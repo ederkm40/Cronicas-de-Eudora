@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classe: Druida · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Natureza e formas. Controla o terreno e invoca a natureza.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #16, branch <code>claude/bold-clarke-aixtws</code>, commit <code>398e307</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Personagens</a></nav>
+<article>
+<h1>Classe: Druida</h1>
+<p class="selos"><span class="selo selo-testado">Testado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-testado">Testado</span></strong>: implementado e coberto por testes automáticos (<code>tests/suites/</code>). Ainda <strong>não está publicado no site oficial</strong>: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.</p>
+<p>Guardião dos bosques que ainda ecoam vida.</p>
+<div class="tabela"><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>Papel</td><td>Natureza e formas</td></tr><tr><td>Estilo</td><td>Controla o terreno e invoca a natureza.</td></tr><tr><td>Elementos</td><td>Terra, Água, Vento, Veneno</td></tr><tr><td>Atributos</td><td>+0,4 de regeneração (vida/s); +8% de área; +10% de dano de Terra</td></tr><tr><td>Arma inicial</td><td>Enxame de vespas</td></tr><tr><td>Armas afins</td><td>Enxame de vespas, Redemoinho, Pilar de terra, Poça venenosa, Forma bestial, Maré crescente</td></tr><tr><td>Passiva</td><td><strong>Raízes</strong>: Regenera 0,4 de vida por segundo.</td></tr><tr><td>Desbloqueio</td><td>70 Ecos no menu</td></tr></tbody></table></div>
+<p><strong>Efeitos da classe:</strong></p>
+<ul><li>{"tipo": "a_cada_abates", "n": 40, "cura": 6}</li></ul>
+<p><strong>Sinergias:</strong></p>
+<ul><li>Lama (Terra + Água).</li><li>Tempestade de areia.</li></ul>
+<h2 id="subclasses">Subclasses</h2>
+<h3 id="guardiao-da-natureza">Guardião da Natureza</h3>
+<p>A natureza protege: regeneração e espinhos.</p>
+<ul><li>Estilo: Raízes e defesa</li><li>Elementos: Terra</li><li>Atributos: +0,8 de regeneração (vida/s); +0,3 de espinhos (dano)</li><li>Arma de assinatura: Pilar de terra</li><li>Desbloqueio: livre</li><li>Sinergia: Égide.</li></ul>
+<h3 id="metamorfo">Metamorfo</h3>
+<p>Transformações mais longas e fortes.</p>
+<ul><li>Estilo: Formas</li><li>Elementos: Físico, Sangue</li><li>Atributos: +25% de duração; +10% de dano</li><li>Arma de assinatura: Forma bestial</li><li>Desbloqueio: maestria 2 em Druida</li><li>Sinergia: Vigor.</li></ul>
+<h3 id="xama-primal">Xamã Primal</h3>
+<p>Vento e água em tempestade.</p>
+<ul><li>Estilo: Tempestade</li><li>Elementos: Vento, Água, Raio</li><li>Atributos: +20% de dano de Vento; +20% de dano de Água</li><li>Arma de assinatura: Redemoinho</li><li>Desbloqueio: maestria 4 em Druida</li><li>Efeito: Ao acertar: 10% de chance de aplicar Encharcado.</li><li>Sinergia: Eletrocução.</li></ul>
+<h2 id="nota-de-equilibrio">Nota de equilíbrio</h2>
+<p>Controle de grupo forte. (vida relativa planejada: 1×).</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.3-alpha “Grande expansão do combate” · Wiki Prévia · commit 398e307</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/claude/bold-clarke-aixtws/wiki-src/personagens/classe-druida.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>
