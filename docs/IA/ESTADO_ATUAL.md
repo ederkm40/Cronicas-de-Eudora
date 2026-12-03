@@ -14,7 +14,7 @@
 ## PR desta etapa
 
 - PR: https://github.com/ederkm40/Cronicas-de-Eudora/pull/15
-- Prévia: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-15/ (confirmar no comentário do workflow)
+- Prévia: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-15/ (verificada no ar pelo workflow no commit `27c48c4`; CI verde: Playwright QA 33 aprovados e 3 pulados, produção 11 aprovados e 1 pulado)
 
 ## Em revisão: expansão integrada (0.5-alpha)
 

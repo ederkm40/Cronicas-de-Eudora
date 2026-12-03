@@ -106,6 +106,15 @@ Tempo por quadro medido na CPU deste servidor, não num celular.
 - Os 5 biomas montam a partida (chão, inimigos no sorteio, chefe e ataques).
 - Baús (pesos, sorte, 3 opções, abrir ao encostar, chefe deixa lendário), relíquias (limite de 3), equipamento (afixos, conjuntos, equipar, reciclar, ficha), save v2 (migração, versão futura, perfil inválido), conquistas, missões, dificuldade e maldições, obstáculos e altar, investida e invocador, interface do menu.
 
+### CI do PR #15 (commit `27c48c4`)
+
+| Etapa | Resultado |
+|---|---|
+| `Testar e exportar` | sucesso: gdlint, `gdformat --check` nos 49 arquivos alterados, 168 testes / 5.391 verificações / 0 falhas, os dois smoke tests (sem classe e com Mago no Brejo), simulação longa, catálogos em dia (46 arquivos) |
+| Playwright, build Web QA | 33 aprovados, 3 pulados (perfis computador, celular em pé e celular deitado; WebGL 2 em Mesa/llvmpipe) |
+| Playwright, build de produção | 11 aprovados, 1 pulado |
+| `Publicar` | sucesso; prévia **verificada no ar** (jogo e Wiki respondem com o commit `27c48c4`) |
+
 ## Problemas encontrados e corrigidos nesta etapa
 
 1. **Paladino sem dano no começo.** A arma inicial era a Égide sagrada (barreira), que sozinha não matou nenhum inimigo em 60 s. A arma inicial passou a ser o Raio de luz; a Égide continua entre as afins. Novo teste: `test_arma_inicial_de_toda_classe_mata` (reprova a configuração antiga).
