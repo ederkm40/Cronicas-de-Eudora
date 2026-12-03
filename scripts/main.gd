@@ -378,6 +378,7 @@ func _on_elite_killed(where: Vector3, kind: int, modifier: int) -> void:
 	effects.burst(where, 0.5, 3.0, 0.6, Color(1.0, 0.85, 0.3, 0.95))
 	hud.show_banner("%s derrotado!" % EnemyTypes.elite_name(kind, modifier).capitalize(), 2.0)
 	camera_rig.shake(0.2, 0.3)
+	expansion.on_elite_killed(where, modifier)
 
 
 func _on_boss_vulnerable(vulnerable: bool) -> void:

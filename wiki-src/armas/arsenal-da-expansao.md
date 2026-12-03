@@ -1,13 +1,13 @@
 ---
 titulo: Arsenal da expansão
 resumo: 60 armas orientadas a dados, em 14 comportamentos.
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 50
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (`tests/suites/`). Valores de equilíbrio são provisórios.
 
 Cada arma usa um **comportamento** reutilizável (o código) e uma linha de dados (`data/armas.json`). No nível N, cada atributo vale `base × (1 + crescimento × (N − 1))`, mais os **marcos** (somas) dos níveis 3 e 5. Nível máximo: 5. Com o nível 5 e a passiva pedida, a arma pode **evoluir**. As armas só aparecem em partidas com classe.
 

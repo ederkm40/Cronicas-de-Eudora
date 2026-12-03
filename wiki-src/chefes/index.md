@@ -15,6 +15,6 @@ O piloto automático venceu as três simulações de chefe da 0.4, entre 165,7 e
 
 As mecânicas novas do chefe estão publicadas como experimentais e continuam PROPOSTO_NAO_APROVADO no eixo de design até decisão do proprietário. Não houve teste com pessoas.
 
-**Expansão 0.5-alpha (em prévia, {TESTADO}):** cada bioma tem uma variante do chefe ([[chefes/chefes-por-bioma|chefes por bioma]]). Ainda não publicado no site oficial.
+**Expansão 0.5-alpha ({PUBLICADO}):** cada bioma tem uma variante do chefe ([[chefes/chefes-por-bioma|chefes por bioma]]).
 
 {{artigos}}

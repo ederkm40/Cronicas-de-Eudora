@@ -17,7 +17,9 @@ var settings: GameSettings:
 		settings = value
 		if _panel:
 			_panel.settings = value
+var build_text := Callable()  ## Resumo da build (classe, habilidade, sinergias); vazio = some.
 var _panel: SettingsPanel
+var _build: Label
 var _resume: Button
 var _quit: Button
 var _confirming := false
@@ -41,6 +43,11 @@ func _ready() -> void:
 	title.text = "Pausado"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(title)
+	_build = UiStyle.label(22)
+	_build.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_build.add_theme_color_override("font_color", Color(0.85, 0.8, 1.0))
+	_build.visible = false
+	column.add_child(_build)
 	_panel = SettingsPanel.new()
 	column.add_child(_panel)
 	_panel.settings = settings
@@ -59,6 +66,8 @@ func is_open() -> bool:
 
 func open() -> void:
 	_panel.refresh()
+	_build.text = String(build_text.call()) if build_text.is_valid() else ""
+	_build.visible = _build.text != ""
 	_set_confirming(false)
 	visible = true
 
@@ -72,6 +81,10 @@ func close() -> void:
 
 func option_button(key: String) -> Button:
 	return _panel.option_button(key)
+
+
+func build_label() -> Label:
+	return _build
 
 
 func resume_button() -> Button:

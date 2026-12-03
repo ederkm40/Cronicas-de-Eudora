@@ -357,7 +357,7 @@ main.tscn --resultados: "Voltar ao menu"--> menu.tscn
 - Godot: `tests/suites/menu.gd` (13 testes). O smoke test começa pelo menu e toca em JOGAR.
 - Playwright: `menu.spec.js` (3 testes: telas e voltar do navegador; configuração e compra valendo na partida, encerrar e voltar ao menu; voltar do navegador na partida). `abrirPartida` passa pelo menu e toca em JOGAR.
 
-## 0.5-alpha: expansão integrada (em revisão)
+## 0.5-alpha: expansão integrada (publicada)
 
 Relatório: `docs/versoes/0.5-alpha-expansao/RELATORIO.md`. Decisões 0015 (dados), 0016 (motor elemental, ficha, `RunExpansion`) e 0017 (save v2). Tabelas completas: `docs/design/catalogos/40-expansao-dados.md` (gerado).
 
@@ -434,6 +434,97 @@ Grade 2×3 (botões de 96): Personagens (`ClassPanel`), Missões (`RunOptionsPan
 - `long_simulation.gd -- --classe=<id> [--bioma=<id>]`.
 - `tools/catalogo/gerar_catalogos.py`: gera 45 páginas da Wiki e o catálogo 40 a partir dos dados; `--verificar` no CI.
 
+## 0.6-alpha: identidade das classes, combate avançado e builds (em revisão)
+
+- Relatório: `docs/versoes/0.6-alpha/RELATORIO.md`.
+- Decisão técnica: 0018.
+- Tabelas geradas: `docs/design/catalogos/40-expansao-dados.md`.
+
+### Mecânica de classe (`ClassMechanics`, filho do `RunExpansion`)
+
+```
+data/classes.json  classe.mecanica = {recurso, maximo, ganho{fonte: valor}, disparo, recarga, habilidade}
+                   subclasse.especializacao.mecanica: as chaves de "ganho" e "habilidade" substituem as da classe
+ClassMechanics     charge, rank (níveis 1/6/12/18/24), cooldown, casts, gained_by_source
+  ganchos          on_enemy_killed (elite: +50% do máximo), on_reaction, on_struck, on_damaged, on_dodged
+  movimento        acima de 0,4 m/s conta "movendo"; abaixo, "parado" (por segundo, só com o jogo correndo)
+  disparo          cheio + recarga zerada → automático; com disparo "esquiva", na próxima esquiva, no
+                   ponto de chegada (depois de dodge_duration)
+  fila             habilidade e efeitos saem no quadro seguinte (_queued): os ganchos chegam no meio de
+                   um golpe, e uma morte ali trocaria os índices em uso (bug visto na 0.6)
+SkillRuntime       set_ability(id, def, posto) → entrada {"ability": true} fora da lista de armas;
+                   cast(w): aura/nova/corte/feixe/cadeia instantâneos; barreira → escudo + empurrão;
+                   transformação → começa; invocação → SkillEntities.summon (temporária, com "time");
+                   demais → fire
+```
+
+- Ids no `RunStats`: `hab:<classe>` para a habilidade e `efeito:N` para os efeitos com gatilho.
+- Recarga padrão de 10 s (`mecanica.recarga`).
+- Antes dos ajustes do lote 1, a habilidade disparava até 54 vezes em 10 min. Por isso os ganhos foram reduzidos: abate ×0,35, acerto ×0,5 e reação ×0,6.
+
+### Efeitos novos (`RunLoadout.effects_list`)
+
+| Tipo | Campos | Quem trata |
+|---|---|---|
+| `habilidade` | `gatilho` (`ao_abater`, `ao_reagir`, `ao_esquivar`, `ao_receber_dano`, `habilidade_de_classe`), `chance`, `recarga`, `habilidade` (formato de arma) | `ClassMechanics._run_effects` |
+| `postura` | `modo` (`parado`/`movendo`), `atributos` | `RunLoadout._tick_stance` (fonte `postura` da ficha) |
+| `ganho_de_carga` | `fonte`, `valor` | `ClassMechanics.rebuild` |
+
+Explosões de gatilho do 0.5 (`ao_abater`, `ao_receber_dano`):
+- dano × (1 + `BURST_GROWTH_PER_LEVEL` × (nível − 1)), com `BURST_GROWTH_PER_LEVEL` = 0,05 (era 0,08);
+- a trava `_in_burst` impede que abates causados por uma explosão disparem outra (antes: cascata, com 48 mil abates em 10 min).
+
+### Builds (`RunBuild`, `BuildSynergies`, `data/builds.json`)
+
+- `RunBuild` (no `RunLoadout`) guarda armas (com evolução), essências (até 3) e sinergias ativas.
+- `refresh()` só roda com classe. Ele roda ao mudar armas (`RunExpansion.sync_weapons`), subclasse, relíquia ou essência.
+- Sinergia ativa:
+  - soma `atributos` na fonte `sinergias`;
+  - soma `efeitos` à lista;
+  - emite `synergy_activated` (aviso na tela).
+- Requisitos: `classe`, `subclasse`, `elementos` {elemento: n}, `comportamentos` {comportamento: n}, `elementos_distintos`, `evolucoes`, `reliquias`, `essencias`.
+- `LevelUpOffers.synergy_hint` acrescenta " · ativa: X" ao cartão da arma.
+
+### Baú de elite (`ChestOffers._prepare_elite`)
+
+- Com classe, `main._on_elite_killed` → `RunExpansion.on_elite_killed`: +50% do recurso e um baú com fonte `elite_<veloz|blindado|gerador>`.
+- Opções:
+  1. essência do tipo, ou `carga` ("Eco da elite": dispara a habilidade) se não há essência possível;
+  2. +1 numa arma possuída;
+  3. equipamento.
+- Raridade: `raro`, ou `epico` com `reward_multiplier` ≥ 1,3.
+- Baús do tempo com classe: `CLASS_CHEST_INTERVAL` = 120 s (era 75 s).
+
+### Interface
+
+- **HUD:** medidor do recurso ao lado da esquiva (`Hud.set_class_meter`), escondido sem classe. Avisos de posto, de recurso cheio e de sinergia.
+- **Pausa:** resumo da build em 3 linhas (`PauseMenu.build_text`).
+- **Cartões:**
+  - subclasse: especialização e assinatura;
+  - arma: sinergia que ativaria;
+  - essência: atributos.
+- **Resultados:** usos da habilidade, sinergias e essências.
+
+### Simulação de equilíbrio com classe
+
+```
+godot --headless --path . --fixed-fps 60 --script res://tests/balance_simulation.gd -- \
+  --modo=classes --classes=todas|mago,... --subclasses=todas|uma --biomas=planicie,... \
+  --sementes=1,2 --segundos=600
+python3 tools/balanco/resumo_classes.py saida*.txt
+```
+
+- Cada partida imprime uma linha `DADOS_CLASSE {json}` com:
+  - classe, subclasse, bioma, semente e resultado;
+  - tempo, nível, XP, abates e DPS;
+  - dano por fonte (armas, habilidade, efeitos, invocações);
+  - usos da habilidade, posto e reações;
+  - baús (de elite), relíquias, essências e sinergias;
+  - dano recebido (por fonte), vida máxima e esquivas.
+- O piloto escolhe: a subclasse pedida, depois evoluções, armas que já tem, armas afins e passivas. Nos baús prefere essência > relíquia > arma > equipamento.
+- No modo `classes` (o modo `partida`, referência sem classe, não mudou), o piloto busca orbes até 30 m, com peso 2,5. Com o piloto original, as habilidades abatiam longe e o XP ficava no chão: o Mago chegou ao nível 5 com 2.248 abates.
+- Partida presa na pausa: registra o estado dos painéis e segue para a próxima.
+
 ## Limitações conhecidas
 
 - **Sem teste em celular físico.** Os testes de navegador emulam toque e tela de Pixel 7 num Chromium de computador.
@@ -441,5 +532,5 @@ Grade 2×3 (botões de 96): Personagens (`ClassPanel`), Missões (`RunOptionsPan
 - **Tela deitada:** na 0.4 a câmera passa a mostrar 11 m na vertical (antes, uma faixa fina); as interfaces continuam numa coluna central. Não testado em aparelho.
 - **Destro/canhoto e ajuste do joystick:** implementados na 0.4 (PR #10); não testados em celular físico.
 - **Orbes distantes** ficam no chão até o jogador passar perto.
-- **Expansão (0.5-alpha):** equilíbrio das classes provisório (sobem de nível bem mais rápido que a partida original); `balance_simulation.gd` ainda sem modo com classe; inimigos de dados com formas simples.
+- **Expansão (0.5–0.6-alpha):** equilíbrio das classes provisório, medido só pelo piloto automático (modo `classes`). Com classe, a horda é destruída muito mais depressa que na partida original. Inimigos de dados têm formas simples.
 - **Som provisório (procedural) e sem arte final.** O som da 0.4 não foi ouvido por uma pessoa nesta etapa.

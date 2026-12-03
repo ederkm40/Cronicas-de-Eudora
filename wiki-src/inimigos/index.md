@@ -28,6 +28,6 @@ O [[chefes/sentinela-do-eco|Sentinela do Eco]] é um chefe separado, não um ini
 
 Os novos tipos e modificadores de elite da 0.4 são mecânicas experimentais no eixo de design (PROPOSTO_NAO_APROVADO), embora já estejam integrados e testados automaticamente.
 
-**Expansão 0.5-alpha (em prévia, {TESTADO}):** 30 [[inimigos/inimigos-da-expansao|inimigos novos]] com resistências e vulnerabilidades elementais. Ainda não publicados no site oficial.
+**Expansão 0.5-alpha ({PUBLICADO}):** 30 [[inimigos/inimigos-da-expansao|inimigos novos]] com resistências e vulnerabilidades elementais.
 
 {{artigos}}

@@ -11,6 +11,12 @@ extends SceneTree
 ##                   ofertas; termina na vitória, na derrota ou em --segundos (padrão 900)
 ##   --modo=chefe    começa no encontro final com uma build típica de 10 minutos e mede
 ##                   o tempo para derrotar o chefe e o dano recebido
+##   --modo=classes  (0.6-alpha) partidas com classe e subclasse pelo mesmo piloto, várias
+##                   sementes e biomas; uma linha "DADOS_CLASSE {json}" por partida e um resumo
+##                   por classe e por subclasse no fim. Opções: --classes=todas|mago,clerigo
+##                   --subclasses=todas|uma (uma = rodízio pela semente) --biomas=planicie,picos
+##                   --sementes=1,2,3 --segundos=600 (padrão). tools/balanco/resumo_classes.py
+##                   junta as saídas de vários processos.
 ## Outras opções: --semente=N, --escolha=prioridade|aleatoria, --sem-esquiva
 ## Sai com código 1 só se algo quebrar (partida presa, erro de lógica), não por balanceamento.
 
@@ -66,6 +72,7 @@ const PRIORITY := [
 
 var game: Node
 var _mode := "partida"
+var _max_pending := 0  ## Maior fila de níveis de uma vez na partida (orbes fundidos).
 var _seed := 1
 var _choice := "prioridade"
 var _use_dodge := true
@@ -78,6 +85,10 @@ var _stuck := 0
 var _failures: Array[String] = []
 var _results: Array[String] = []
 var _started := false
+var _runs: Array[Dictionary] = []  ## Modo classes: [{classe, subclasse, bioma, semente}].
+var _run := 0
+var _class_rows: Array[Dictionary] = []
+var _opts := {}
 
 
 func _initialize() -> void:
@@ -93,6 +104,18 @@ func _initialize() -> void:
 			_limit = float(value)
 		elif arg == "--sem-esquiva":
 			_use_dodge = false
+		elif arg.begins_with("--classes="):
+			_opts["classes"] = value
+		elif arg.begins_with("--subclasses="):
+			_opts["subclasses"] = value
+		elif arg.begins_with("--biomas="):
+			_opts["biomas"] = value
+		elif arg.begins_with("--sementes="):
+			_opts["sementes"] = value
+	if _mode == "classes":
+		if not "--segundos=" in " ".join(OS.get_cmdline_user_args()):
+			_limit = 600.0
+		_runs = ClassBalance.plan(_opts)
 	MetaProgress.path = "user://teste_balanceamento.json"
 	GameSettings.path = "user://teste_config_simulacao.json"
 	if FileAccess.file_exists(MetaProgress.path):
@@ -104,6 +127,19 @@ func _initialize() -> void:
 
 
 func _start() -> void:
+	if _mode == "classes":
+		var r: Dictionary = _runs[_run]
+		var setup := RunSetup.new()
+		setup.class_id = StringName(r.classe)
+		setup.character_id = StringName(r.classe)
+		setup.biome_id = StringName(r.bioma)
+		RunSetup.current = setup
+		seed(int(r.semente))
+		_rng.seed = int(r.semente)
+		_hp_history.clear()
+		if FileAccess.file_exists(MetaProgress.path):
+			DirAccess.remove_absolute(MetaProgress.path)
+	paused = false  # a partida anterior pode ter terminado com o jogo pausado
 	game = (load("res://scenes/main.tscn") as PackedScene).instantiate()
 	root.add_child(game)
 	current_scene = game
@@ -120,7 +156,7 @@ func _process(delta: float) -> bool:
 	match _mode:
 		"dps":
 			return _step_dps(delta)
-		"chefe", "partida":
+		"chefe", "partida", "classes":
 			return _step_match(delta)
 	return true
 
@@ -138,6 +174,10 @@ func _setup() -> void:
 			for id: StringName in entry[1]:
 				for i in int(entry[1][id]):
 					game.apply_offer(id)
+		"classes":
+			# Libera as três subclasses (a maestria não é o que se mede aqui).
+			var profile: PlayerProfile = game.expansion.loadout.profile
+			profile.add_mastery(String(_runs[_run].classe), 10 * PlayerProfile.MASTERY_PER_LEVEL)
 		"chefe":
 			for id: StringName in BOSS_BUILD:
 				for i in int(BOSS_BUILD[id]):
@@ -183,12 +223,20 @@ func _step_dps(delta: float) -> bool:
 
 func _step_match(delta: float) -> bool:
 	_auto_pick()
+	if _mode == "classes":
+		if ClassBalance.auto_pick_chest(game):
+			_stuck = 0
 	if game.is_over():
 		return _report_match()
 	if paused:
 		_stuck += 1
 		if _stuck > 600:
-			_failures.append("partida presa na pausa")
+			_failures.append("partida presa na pausa (%s)" % _pause_state())
+			if _mode == "classes":
+				# Registra a falha e segue para a próxima partida do plano.
+				printerr("PRESA: %s" % JSON.stringify(_runs[_run]))
+				_stuck = 0
+				return _report_class_run()
 			return _finish()
 		return false
 	_stuck = 0
@@ -199,6 +247,29 @@ func _step_match(delta: float) -> bool:
 	if game.elapsed() >= _limit:
 		return _report_match()
 	return false
+
+
+## O que está aberto quando a partida fica presa na pausa (para depurar).
+func _pause_state() -> String:
+	var chest: LevelUpPanel = game.expansion.chest_panel
+	return (
+		(
+			"level-up aberto %s travado %s (%s, processa %s) opções %s pendentes %d; "
+			+ "baú aberto %s travado %s; baús esperando %d; pausa %s"
+		)
+		% [
+			game.level_up_panel.is_open(),
+			game.level_up_panel.is_locked(),
+			game.level_up_panel.get("_unlock_timer"),
+			game.level_up_panel.can_process(),
+			game.level_up_panel.choice_ids(),
+			game.progression.pending_level_ups,
+			chest != null and chest.is_open(),
+			chest != null and chest.is_locked(),
+			game.expansion.pending_chests(),
+			game.pause_menu.visible,
+		]
+	)
 
 
 ## Piloto: foge dos inimigos próximos, sai das áreas de aviso, vai atrás dos orbes e esquiva
@@ -232,14 +303,19 @@ func _pilot() -> void:
 	var danger := _danger_escape(p)
 	var orb := Vector3.ZERO
 	var best := 100.0
+	# Com classe, as habilidades abatem longe e os orbes ficam fora dos 9 m do piloto original:
+	# no modo classes ele busca orbes até 30 m e dá mais peso a eles (o modo partida, referência
+	# sem classe, não muda).
+	var reach := 30.0 if _mode == "classes" else 9.0
 	for i in game.orbs.count:
 		var o: Vector3 = game.orbs.position_of(i)
 		var dist := Vector2(o.x - p.x, o.z - p.z).length()
-		if dist < best and dist < 9.0:
+		if dist < best and dist < reach:
 			best = dist
 			orb = Vector3(o.x - p.x, 0.0, o.z - p.z).normalized()
 	var drift := Vector3(cos(_time * 0.35), 0.0, sin(_time * 0.35))
-	var direction := away * 4.0 + danger * 6.0 + orb * 0.8 + drift * 0.35
+	var orb_weight := 2.5 if _mode == "classes" else 0.8
+	var direction := away * 4.0 + danger * 6.0 + orb * orb_weight + drift * 0.35
 	direction.y = 0.0
 	var right: Vector3 = game.camera_rig.ground_right()
 	var forward: Vector3 = game.camera_rig.ground_forward()
@@ -286,6 +362,13 @@ func _auto_pick() -> void:
 	if not panel.is_open() or panel.is_locked():
 		return
 	var ids := panel.choice_ids()
+	_max_pending = maxi(_max_pending, game.progression.pending_level_ups)
+	if _mode == "classes":
+		panel.choose(ClassBalance.pick(game, ids, String(_runs[_run].subclasse), _rng))
+		# Um orbe fundido pode dar dezenas de níveis seguidos: cada escolha feita conta como
+		# progresso, e só fica "presa" a pausa sem nenhuma escolha por 10 s.
+		_stuck = 0
+		return
 	var pick := _rng.randi_range(0, ids.size() - 1)
 	if _choice == "prioridade":
 		var best := 999
@@ -298,6 +381,8 @@ func _auto_pick() -> void:
 
 
 func _report_match() -> bool:
+	if _mode == "classes":
+		return _report_class_run()
 	var stats: RunStats = game.stats
 	var t: float = game.elapsed()
 	var lines: Array[String] = []
@@ -377,6 +462,23 @@ func _report_match() -> bool:
 		print(line)
 	_results.append_array(lines)
 	return _finish()
+
+
+func _report_class_run() -> bool:
+	var row := ClassBalance.row(game, _runs[_run], _limit)
+	row["maior_fila_de_niveis"] = _max_pending
+	_max_pending = 0
+	_class_rows.append(row)
+	print("DADOS_CLASSE " + JSON.stringify(row))
+	_run += 1
+	if _run >= _runs.size():
+		for line in ClassBalance.summary(_class_rows):
+			print(line)
+		return _finish()
+	game.queue_free()
+	game = null
+	_start()
+	return false
 
 
 func _finish() -> bool:

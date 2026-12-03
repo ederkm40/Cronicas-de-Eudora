@@ -6,12 +6,21 @@ extends Node
 ## vida baixa, a cada N abates, ao acertar, executar).
 ##
 ## A subclasse é escolhida no nível SUBCLASS_LEVEL, na própria tela de level-up.
+##
+## 0.6-alpha: essências de elite e sinergias (RunBuild) entram como fontes da ficha e
+## efeitos; "postura" dá atributos parado ou em movimento; os efeitos do tipo "habilidade"
+## e "ganho_de_carga" são executados pelo ClassMechanics (sinal `effects_changed`).
 
 signal relic_added(id: String)
 signal subclass_chosen(id: String)
+signal effects_changed
 
 const SUBCLASS_LEVEL := 8
 const THORNS_TICK := 0.5
+const MOVE_EPSILON := 0.4  ## m/s: abaixo disto o jogador está parado (postura).
+## Ganho por nível das explosões "ao abater/ao receber dano" (0.6: era 0,08; na horda densa
+## a explosão crescia em bola de neve e chegou a 39% do dano do Mago na simulação).
+const BURST_GROWTH_PER_LEVEL := 0.05
 
 var sheet := StatSheet.new()
 var player: Player
@@ -28,10 +37,15 @@ var relic_slots := 3
 var effects_list: Array[Dictionary] = []
 var kills := 0
 var triggered := {}  ## Gatilhos disparados por tipo (estatística e testes).
+var build := RunBuild.new()
+var stance := ""  ## "parado" ou "movendo" (atributos de postura ativos).
 
 var _cooldowns := {}
 var _thorns_timer := 0.0
 var _low_hp_active := false
+var _last_position := Vector3.ZERO
+var _in_burst := false  ## Abates causados por uma explosão de gatilho não disparam outra.
+var _speed := 0.0
 
 
 static func class_data(id: String) -> Dictionary:
@@ -70,6 +84,9 @@ func setup(
 	sheet.set_source("classe", class_attrs)
 	sheet.set_source("permanente", permanent)
 	sheet.set_source("equipamento", equipment)
+	build.loadout = self
+	if not build.changed.is_connected(_on_build_changed):
+		build.changed.connect(_on_build_changed)
 	_rebuild_effects()
 
 
@@ -108,6 +125,7 @@ func choose_subclass(id: String) -> bool:
 	subclass_id = id
 	sheet.set_source("subclasse", data.get("atributos", {}))
 	_rebuild_effects()
+	build.refresh()
 	if arsenal:
 		var signature := StringName(data.arma_assinatura)
 		if not arsenal.owns(signature):
@@ -158,6 +176,7 @@ func add_relic(id: String) -> bool:
 			totals[key] = float(totals.get(key, 0.0)) + float(attrs[key])
 	sheet.set_source("reliquias", totals)
 	_rebuild_effects()
+	build.refresh()
 	if profile:
 		profile.unlock("reliquias_vistas", id)
 	relic_added.emit(id)
@@ -167,13 +186,23 @@ func add_relic(id: String) -> bool:
 # ---------------------------------------------------------------- efeitos
 
 
+func _on_build_changed() -> void:
+	sheet.set_source("essencias", build.essence_attributes())
+	sheet.set_source("sinergias", BuildSynergies.attributes(build.synergies))
+	_rebuild_effects()
+
+
 func _rebuild_effects() -> void:
 	effects_list.clear()
 	effects_list.append_array(class_data(class_id).get("efeitos", []))
 	effects_list.append_array(subclass_data(subclass_id).get("efeitos", []))
 	for relic_id in relics:
 		effects_list.append_array(ContentDB.entry("reliquias", relic_id).get("efeitos", []))
+	effects_list.append_array(build.effects())
+	stance = ""
+	sheet.clear_source("postura")
 	apply_to_combat()
+	effects_changed.emit()
 
 
 ## Passa a ficha para o jogador, o motor elemental e as armas.
@@ -209,6 +238,8 @@ func apply_to_combat() -> void:
 
 func on_enemy_killed(where: Vector3) -> void:
 	kills += 1
+	if _in_burst:
+		return  # sem cascata: cada explosão "ao abater" só nasce de um abate de verdade
 	for e in effects_list:
 		match String(e.tipo):
 			"ao_abater":
@@ -243,6 +274,7 @@ func _process(delta: float) -> void:
 	if player == null or not player.alive:
 		return
 	_tick_low_hp()
+	_tick_stance(delta)
 	var thorns := sheet.value("espinhos")
 	if thorns > 0.0 and enemies:
 		_thorns_timer -= delta
@@ -251,6 +283,29 @@ func _process(delta: float) -> void:
 			if player.time_since_hit < THORNS_TICK:
 				for i in enemies.indices_in_radius(player.global_position, 1.6):
 					enemies.damage(i, thorns * 2.0 * THORNS_TICK * 2.0, &"espinhos")
+
+
+## Postura: atributos que valem parado ou em movimento (joystick solto ou em uso).
+func _tick_stance(delta: float) -> void:
+	if delta <= 0.0:
+		return
+	var flat := player.global_position - _last_position
+	flat.y = 0.0
+	_speed = lerpf(_speed, flat.length() / delta, 0.3)
+	_last_position = player.global_position
+	var now := "movendo" if _speed > MOVE_EPSILON else "parado"
+	if now == stance:
+		return
+	stance = now
+	var totals := {}
+	for e in effects_list:
+		if e.tipo == "postura" and String(e.modo) == now:
+			for key: String in e.atributos:
+				totals[key] = float(totals.get(key, 0.0)) + float(e.atributos[key])
+	if totals.is_empty():
+		sheet.clear_source("postura")
+	else:
+		sheet.set_source("postura", totals)
 
 
 func _tick_low_hp() -> void:
@@ -277,10 +332,13 @@ func _burst(e: Dictionary, where: Vector3) -> void:
 		float(e.get("dano", 10.0)) * sheet.damage_multiplier(ContentDB.element_id(element))
 	)
 	if progression:
-		amount *= 1.0 + 0.08 * (progression.level - 1)
+		amount *= 1.0 + BURST_GROWTH_PER_LEVEL * (progression.level - 1)
 	var radius := float(e.get("raio", 2.0)) * (1.0 + sheet.value("area"))
+	_in_burst = true
 	for i in enemies.indices_in_radius(where, radius):
-		enemies.hit_element(i, amount, element, &"gatilho")
+		if i < enemies.count:  # um golpe pode matar vários: a lista pode ter encolhido
+			enemies.hit_element(i, amount, element, &"gatilho")
+	_in_burst = false
 	if enemies.effects:
 		var color := ContentDB.element_color(element)
 		color.a = 0.75

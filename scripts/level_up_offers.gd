@@ -269,18 +269,32 @@ static func _subclass_id(id: StringName) -> String:
 func detail_of(id: StringName) -> String:
 	if kind_of(id) == KIND_SUBCLASS:
 		var data := RunLoadout.subclass_data(_subclass_id(id))
+		var spec: Dictionary = data.get("especializacao", {})
 		return (
-			"%s · assinatura: %s"
+			"%s: %s Assinatura: %s."
 			% [
-				data.get("estilo", ""),
+				spec.get("nome", data.get("estilo", "")),
+				spec.get("descricao", ""),
 				WeaponCatalog.definition(StringName(data.arma_assinatura)).name
 			]
 		)
 	if kind_of(id) == KIND_EVOLUTION:
 		return "Requisitos cumpridos: " + requirement_text(id)
 	if WeaponCatalog.is_weapon(id):
-		return WeaponCatalog.describe_change(id, arsenal.level(id))
+		return WeaponCatalog.describe_change(id, arsenal.level(id)) + synergy_hint(id)
 	return upgrades.describe_next(id)
+
+
+## " · ativa: Inferno" quando a arma nova completa uma sinergia (só com classe).
+func synergy_hint(id: StringName) -> String:
+	if loadout == null or not loadout.has_class() or arsenal.owns(id):
+		return ""
+	if not WeaponCatalog.is_data_weapon(id):
+		return ""
+	var names: Array[String] = []
+	for s in BuildSynergies.would_activate(String(id), loadout.build.state()):
+		names.append(String(BuildSynergies.data(s).nome))
+	return (" · ativa: " + ", ".join(names)) if not names.is_empty() else ""
 
 
 ## "Aura de brasas Nv. 5 + Cadência 2", por exemplo.

@@ -1,13 +1,13 @@
 ---
 titulo: Equipamento persistente
 resumo: Itens que ficam no perfil: raridades, afixos, conjuntos e únicos.
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 30
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (`tests/suites/`). Valores de equilíbrio são provisórios.
 
 O equipamento fica no **perfil**, separado do inventário da partida. Itens achados em baús e no chefe entram no inventário ao fim da partida (até 60 itens). Na tela **Equipamento** do menu, toque para equipar; itens não equipados podem ser **reciclados** em Ecos. O que está equipado soma na ficha da próxima partida com classe. Testes: `test_equipamento_gerado_tem_afixos`, `test_conjunto_da_bonus_por_pecas`, `test_inventario_equipar_e_reciclar`, `test_equipamento_entra_na_ficha_da_partida`.
 

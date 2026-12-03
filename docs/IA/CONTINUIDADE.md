@@ -2,8 +2,11 @@
 
 ## Último estado validado
 
-- **`main`:** `b660865`: 0.5-alpha, expansão integrada (PR #15, decisões 0015–0017; relatório em `docs/versoes/0.5-alpha-expansao/`). **O CI desse commit falhou no smoke test e não publicou.** O site oficial continua no `7954a67` (0.4-alpha, manutenção pós-0.4 e menu inicial, PR #14).
-- **Em revisão:** PR #16, branch `claude/bold-clarke-aixtws`: correção pós-merge (smoke test que resolve todas as escolhas no fim, partida sem classe sem baús e com a arena original, laços seguros com mortes em cadeia). Quando for integrado e o CI do `main` passar, a 0.5-alpha é publicada. Não fazer merge: o proprietário aprova.
+- **`main`:** `52ecb6e`: 0.5-alpha publicada (PRs #15 a #18). Site e Wiki oficiais na 0.5-alpha.
+- **Em revisão:** 0.6-alpha na branch `claude/bold-clarke-aixtws`: identidade das classes (recurso + habilidade, especializações), sinergias, essências e baú de elite, modo `classes` da simulação (decisão 0018, relatório `docs/versoes/0.6-alpha/`). Não fazer merge: o proprietário aprova.
+- **Mecânica de classe = dados.** Uma habilidade nova é uma entrada no formato de arma em `mecanica.habilidade` ou num efeito `habilidade` com `gatilho`; não crie um script por habilidade. Uma fonte de ganho ou um gatilho novo precisa de código em `ClassMechanics` e de entrada nas listas do `ContentValidator`.
+- **Ganchos de combate não podem matar no meio do golpe.** `ClassMechanics` põe a habilidade numa fila e solta no quadro seguinte. Faça o mesmo com qualquer efeito novo disparado por sinal de abate, reação ou acerto.
+- **Equilíbrio com classe:** `balance_simulation.gd --modo=classes` + `tools/balanco/resumo_classes.py`. Compare lotes com o mesmo plano (classes, subclasses, sementes) e lembre que 2 sementes variam muito.
 - **O plano antigo das Partes 2 a 4 do menu** (personagens, missões, loja ampliada) foi absorvido pela expansão: classes e personagens, missões, biomas, dificuldades, maldições, equipamento, cosméticos e coleção já estão no menu.
 - **Conteúdo novo vai em `data/*.json`.** Depois de mudar dados, rode `python3 tools/catalogo/gerar_catalogos.py` (o CI confere com `--verificar`) e os testes. Um comportamento novo de arma ou de inimigo precisa de código e teste.
 - **Partida sem classe = jogo original.** Não quebre isso: as simulações de equilíbrio e muitos testes antigos dependem disso. Sem classe não há baús e a Planície usa a arena original (`RunExpansion.is_original_arena()`). Para conferir, rode `balance_simulation.gd` nos três modos no `main` antigo e na branch, lado a lado: comparar com uma rodada da própria branch não prova nada (erro cometido no PR #15).
@@ -19,7 +22,7 @@
 2. **`docs/TECNICO.md`**: como o que existe funciona, com os números.
 3. **`docs/ROADMAP.md`**: o que está aprovado para entregar.
 4. **`docs/design/DOCUMENTO_MESTRE_SISTEMAS.md`** e **`docs/design/catalogos/`**: design de todos os sistemas, com estados independentes de design (`PROPOSTO_NAO_APROVADO`, `APROVADO`, `REJEITADO`, `SUBSTITUÍDO`), implementação e validação. **Não autoriza implementar.** Consulte antes de propor um sistema, para não duplicar. Ao implementar algo, atualize os estados e os números a partir do código.
-5. **`docs/decisoes/`**: decisões técnicas (0001–0017).
+5. **`docs/decisoes/`**: decisões técnicas (0001–0018).
 6. **`data/*.json`** e **`docs/design/catalogos/40-expansao-dados.md`** (gerado): todo o conteúdo da expansão.
 
 ## Decisões importantes (detalhes em `docs/decisoes/`)
@@ -33,14 +36,15 @@
 15. Conteúdo em dados (`ContentDB`, `ContentValidator`), Wiki e catálogo gerados dos dados.
 16. Estados em arrays (`EnemyStatus`), dano elemental por `ElementalCombat.strike`, ficha por fontes (`StatSheet`), armas por comportamento (`SkillRuntime`), expansão num nó (`RunExpansion`); baú nunca abre junto do level-up.
 17. Save v2 com `perfil` (`PlayerProfile`), migração da v1, versão futura somente leitura.
+18. Habilidade de classe como arma virtual (`SkillRuntime.set_ability/cast`), `ClassMechanics`, especialização em dados, efeitos com gatilho, sinergias em `data/builds.json`, baú de elite só com classe.
 
 ## Pendências
 
 - Decisão do proprietário sobre cada mecânica experimental da 0.4.
 - Teste com pessoas em celulares físicos (equilíbrio, chefe — o piloto venceu 3/3 na 0.4 —, fenda, botão de pausa, joystick fixo, som) e FPS com a horda cheia.
-- Expansão: ajustar o equilíbrio das classes depois de jogar; acrescentar modo com classe ao `balance_simulation.gd`; arte dos inimigos novos; elites deixarem baú (se o proprietário quiser).
+- Classes: aprovar ou mudar mecânicas, especializações, sinergias, essências e baú de elite (design `PROPOSTO_NAO_APROVADO`); equilibrar o arsenal da 0.5 (armas de área contra a horda) com mais sementes e teste com pessoas; arte das habilidades e dos inimigos novos.
 - `EnemyManager`: 19 de 20 métodos públicos, 848 de 1.000 linhas. Um sistema de inimigos grande deve vir numa classe auxiliar (decisão 0013).
-- Orbes distantes ficam no chão: falta o proprietário decidir (sumir, fundir ou puxar de longe).
+- Orbes distantes ficam no chão e, com classe, o orbe fundido pode dar dezenas de níveis de uma vez (até 41 numa simulação): falta o proprietário decidir (sumir, fundir, puxar de longe ou limitar níveis por coleta).
 - Nomes e quantidades da expansão dependem da aprovação do proprietário.
 - Pesquisa nas fontes de referência do Documento Mestre (seção 38): ainda não consultadas.
 - Wiki e changelog (ChatGPT): dados em `ENTREGA_PARA_CHATGPT.md`.

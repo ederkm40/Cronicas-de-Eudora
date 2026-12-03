@@ -24,6 +24,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 DADOS = RAIZ / "data"
 VERSAO = "0.5-alpha"
+VERSAO_NOVA = "0.6-alpha"
 AVISO = (
     "<!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. "
     "Não edite à mão: mude os dados e rode o script. -->"
@@ -86,7 +87,7 @@ ATRIBUTOS_ARMA = {
     "bonus_velocidade": "bônus de velocidade",
     "cadencia": "cadência",
 }
-ESTADO_WIKI = "TESTADO"
+ESTADO_WIKI = "PUBLICADO"
 
 
 def ler(nome: str) -> dict:
@@ -135,6 +136,9 @@ class Contexto:
         conq = ler("conquistas")
         self.conquistas, self.recompensa_conquista = conq["conquistas"], conq["recompensa_conquista"]
         self.cosmeticos = ler("cosmeticos")["cosmeticos"]
+        builds = ler("builds")
+        self.sinergias, self.essencias = builds["sinergias"], builds["essencias"]
+        self.essencias_max = 3
 
     def elemento(self, eid: str) -> str:
         return self.elementos.get(eid, {}).get("nome", eid or "—")
@@ -172,6 +176,28 @@ class Contexto:
             "pacto_do_eco": "Pacto do eco",
         }.get(rid, rid)
 
+    def habilidade(self, h: dict) -> str:
+        base = h.get("base", {})
+        comp = next((x["nome"] for x in self.comportamentos if x["id"] == h.get("comportamento")), h.get("comportamento", "?"))
+        partes = [f"**{h.get('nome', '?')}**", f"{comp} de {self.elemento(h.get('elemento', ''))}"]
+        valores = ", ".join(f"{ATRIBUTOS_ARMA.get(k, k)} {num(v)}" for k, v in base.items() if v and k != "alvo")
+        if valores:
+            partes.append(valores)
+        estado = h.get("estado_extra", {})
+        if estado.get("estado"):
+            nome = self.estados.get(estado["estado"], {}).get("nome", estado["estado"])
+            partes.append(f"aplica {nome} ({num(estado.get('chance', 1) * 100)}%)")
+        return " — ".join(partes) + "."
+
+    def mecanica(self, m: dict) -> str:
+        ganhos = "; ".join(f"{FONTES.get(k, k)} +{num(v)}" for k, v in m.get("ganho", {}).items())
+        disparo = "na próxima esquiva" if m.get("disparo") == "esquiva" else "sozinha"
+        t = f"- Recurso: **{m.get('recurso', '?')}** (máximo {num(m.get('maximo', 0))})\n"
+        t += f"- Ganho: {ganhos or '—'}\n"
+        t += f"- Cheio, dispara {disparo}; recarga mínima de {num(m.get('recarga', 10))} s entre usos\n"
+        t += f"- Habilidade: {self.habilidade(m.get('habilidade', {}))}\n"
+        return t
+
     def efeito(self, ef: dict) -> str:
         tipo = ef.get("tipo", "")
         chance = f"{num(ef.get('chance', 1) * 100)}% de chance" if "chance" in ef else ""
@@ -189,24 +215,60 @@ class Contexto:
             return f"Com vida abaixo de {num(ef.get('limite', 0) * 100)}%: {pct(ef.get('dano', 0))} de dano."
         if tipo == "executar":
             return f"Executa inimigos comuns abaixo de {num(ef.get('limite', 0) * 100)}% de vida."
+        if tipo == "habilidade":
+            h = ef.get("habilidade", {})
+            gat = GATILHOS.get(ef.get("gatilho", ""), ef.get("gatilho", ""))
+            extra = f" ({chance})" if chance else ""
+            if ef.get("recarga"):
+                extra += f", no máximo a cada {num(ef['recarga'])} s"
+            return f"{gat.capitalize()}{extra}: {self.habilidade(h)}"
+        if tipo == "postura":
+            modo = "parado" if ef.get("modo") == "parado" else "em movimento"
+            return f"Postura {modo}: {self.atributos(ef.get('atributos', {}))}."
+        if tipo == "ganho_de_carga":
+            fonte = FONTES.get(ef.get("fonte", ""), ef.get("fonte", ""))
+            return f"Recurso da classe: +{num(ef.get('valor', 0))} por {fonte}."
         if tipo == "potencia_estado":
             estado = self.estados.get(ef.get("estado", ""), {}).get("nome", ef.get("estado", ""))
             return f"{estado} {num(ef.get('mult', 1))}× mais forte."
         return json.dumps(ef, ensure_ascii=False)
 
 
-def cabecalho(titulo: str, resumo: str, ordem: int, estado: str = ESTADO_WIKI) -> str:
+def cabecalho(
+    titulo: str, resumo: str, ordem: int, estado: str = ESTADO_WIKI, versao: str = VERSAO
+) -> str:
     return (
-        f"---\ntitulo: {titulo}\nresumo: {resumo}\nestado: {estado}\nversao: {VERSAO}\n"
+        f"---\ntitulo: {titulo}\nresumo: {resumo}\nestado: {estado}\nversao: {versao}\n"
         f"ordem: {ordem}\n---\n{AVISO}\n\n"
     )
 
 
 NOTA_ESTADO = (
-    "Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). "
-    "Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. "
-    "Valores de equilíbrio são provisórios.\n\n"
+    "Estado **{PUBLICADO}**: está no jogo oficial desde a 0.5-alpha e é coberto por testes "
+    "automáticos (`tests/suites/`). Valores de equilíbrio são provisórios.\n\n"
 )
+NOTA_NOVA = (
+    "Estado **{TESTADO}**: novidade da **0.6-alpha**, implementada e coberta por testes "
+    "automáticos. Ainda **não está publicada no site oficial**: aparece só na prévia do Pull "
+    "Request. Valores de equilíbrio são provisórios.\n\n"
+)
+GATILHOS = {
+    "ao_abater": "ao abater",
+    "ao_reagir": "ao causar uma reação",
+    "ao_esquivar": "ao esquivar",
+    "ao_receber_dano": "ao receber dano",
+    "habilidade_de_classe": "junto com a habilidade da classe",
+}
+FONTES = {
+    "abate": "abate",
+    "reacao": "reação elemental",
+    "esquiva": "esquiva",
+    "dano_recebido": "dano recebido (por ponto)",
+    "acerto": "acerto",
+    "movendo": "por segundo andando",
+    "parado": "por segundo parado",
+    "tempo": "por segundo",
+}
 
 
 def tabela(cab: list[str], linhas: list[list[str]]) -> str:
@@ -244,6 +306,10 @@ def pagina_classes(c: Contexto) -> dict[str, str]:
         "8** aparece a escolha da subclasse: ela dá uma arma de assinatura (num espaço extra), "
         "atributos e efeitos. A 2ª e a 3ª subclasse pedem maestria 2 e 4 na classe.\n\n"
         "Nenhuma arma ou elemento fica preso à classe: as afinidades só mudam a probabilidade das ofertas.\n\n"
+        "**Na 0.6-alpha ({TESTADO}, só na prévia):** cada classe ganha um recurso próprio e uma "
+        "habilidade que dispara sozinha quando o recurso enche, e cada subclasse ganha uma "
+        "especialização que muda essa habilidade. Veja [[personagens/mecanicas-das-classes|Mecânicas "
+        "das classes]].\n\n"
     )
     corpo += tabela(["Classe", "Papel", "Elementos", "Arma inicial", "Desbloqueio"], linhas)
     out["personagens/classes.md"] = corpo
@@ -266,6 +332,16 @@ def pagina_classes(c: Contexto) -> dict[str, str]:
                 ["Desbloqueio", custo],
             ],
         )
+        if k.get("mecanica"):
+            t += (
+                f"\n## Mecânica da classe: {k['mecanica']['nome']}\n\n"
+                "Novidade da 0.6-alpha, {TESTADO} e só na prévia do Pull Request.\n\n"
+                f"{k['mecanica'].get('descricao', '')}\n\n" + c.mecanica(k["mecanica"])
+            )
+            t += (
+                "- Posto da habilidade: sobe nos níveis 1, 6, 12, 18 e 24 da partida\n"
+                "- Abater um elite enche metade do recurso\n"
+            )
         if k.get("efeitos"):
             t += "\n**Efeitos da classe:**\n\n" + "".join(f"- {c.efeito(e)}\n" for e in k["efeitos"])
         if k.get("sinergias"):
@@ -282,6 +358,15 @@ def pagina_classes(c: Contexto) -> dict[str, str]:
             t += f"- Desbloqueio: {desbloqueio}\n"
             for e in s.get("efeitos", []):
                 t += f"- Efeito: {c.efeito(e)}\n"
+            esp = s.get("especializacao")
+            if esp:
+                t += f"- Especialização ({{TESTADO}}, 0.6-alpha): **{esp['nome']}**. {esp['descricao']}\n"
+                hab = esp.get("mecanica", {}).get("habilidade")
+                if hab:
+                    t += f"  - Habilidade: {c.habilidade(hab)}\n"
+                ganho = esp.get("mecanica", {}).get("ganho")
+                if ganho:
+                    t += "  - Ganho do recurso: " + "; ".join(f"{FONTES.get(g, g)} +{num(v)}" for g, v in ganho.items()) + "\n"
             for sin in s.get("sinergias", []):
                 t += f"- Sinergia: {sin}\n"
             t += "\n"
@@ -307,7 +392,48 @@ def pagina_classes(c: Contexto) -> dict[str, str]:
     )
     t += tabela(["Personagem", "Classe natural", "Atributos", "Descrição"], linhas)
     out["personagens/personagens-da-expansao.md"] = t
+    out["personagens/mecanicas-das-classes.md"] = pagina_mecanicas(c)
     return out
+
+
+def pagina_mecanicas(c: Contexto) -> str:
+    t = cabecalho(
+        "Mecânicas das classes",
+        "Recurso, habilidade e especializações das 12 classes (0.6-alpha).",
+        22,
+        "TESTADO",
+        VERSAO_NOVA,
+    )
+    t += NOTA_NOVA
+    t += (
+        "Com classe, a partida ganha um **recurso** próprio (o medidor ao lado da esquiva). Ele enche "
+        "com o que a classe faz de melhor: abates, reações elementais, esquivas, dano recebido, acertos, "
+        "andar ou ficar parado. Cheio, a **habilidade da classe** dispara sozinha, sem botão (o Cavaleiro "
+        "e outras classes de investida guardam a carga para a próxima esquiva). Entre dois usos há uma "
+        "recarga mínima de 10 s. A habilidade fica mais forte nos níveis 1, 6, 12, 18 e 24 (posto 1 a 5), "
+        "e abater um elite enche metade do recurso.\n\n"
+        "A **subclasse** escolhida no nível 8 traz uma **especialização**: troca a habilidade, muda o "
+        "ganho do recurso ou acrescenta efeitos com gatilho (ao abater, ao reagir, ao esquivar, ao "
+        "receber dano) e posturas (bônus parado ou em movimento). As habilidades usam os mesmos "
+        "comportamentos das armas: nova, zona, cadeia, barreira, invocação temporária, transformação "
+        "e outros. Sem classe, nada disso existe: a partida é a original.\n\n"
+        "Testes: `tests/suites/identidade_das_classes.gd`.\n\n"
+    )
+    linhas = []
+    for k in c.classes:
+        m = k.get("mecanica", {})
+        linhas.append(
+            [
+                f"[[personagens/classe-{k['id'].replace('_', '-')}|{k['nome']}]]",
+                m.get("recurso", "—"),
+                ", ".join(FONTES.get(g, g) for g in m.get("ganho", {})),
+                m.get("habilidade", {}).get("nome", "—"),
+                "esquiva" if m.get("disparo") == "esquiva" else "automático",
+                "; ".join(s.get("especializacao", {}).get("nome", "—") for s in k["subclasses"]),
+            ]
+        )
+    t += tabela(["Classe", "Recurso", "Enche com", "Habilidade", "Disparo", "Especializações"], linhas)
+    return t
 
 
 def atributos_arma(c: Contexto, arma: dict) -> str:
@@ -521,7 +647,108 @@ def paginas_progressao(c: Contexto) -> dict[str, str]:
         "Tudo fica no perfil do save (versão 2). Teste: `test_colecao_mostra_conquistas_e_bestiario`.\n"
     )
     out["progressao/bestiario-e-colecao.md"] = t
+    out["progressao/sinergias.md"] = pagina_sinergias(c)
     return out
+
+
+def requisitos_sinergia(c: Contexto, r: dict) -> str:
+    partes = []
+    nomes = {k["id"]: k["nome"] for k in c.classes}
+    subs = {s["id"]: s["nome"] for k in c.classes for s in k["subclasses"]}
+    comps = {x["id"]: x["nome"] for x in c.comportamentos}
+    if r.get("classe"):
+        partes.append("classe " + " ou ".join(nomes.get(x, x) for x in r["classe"]))
+    if r.get("subclasse"):
+        partes.append("subclasse " + " ou ".join(subs.get(x, x) for x in r["subclasse"]))
+    for e, n in r.get("elementos", {}).items():
+        partes.append(f"{n} arma{'s' if n > 1 else ''} de {c.elemento(e)}")
+    for b, n in r.get("comportamentos", {}).items():
+        partes.append(f"{n}× {comps.get(b, b)}")
+    rotulos = {
+        "elementos_distintos": "elementos diferentes nas armas",
+        "evolucoes": "arma(s) evoluída(s)",
+        "reliquias": "relíquias",
+        "essencias": "essências de elite",
+    }
+    for chave, rot in rotulos.items():
+        if r.get(chave):
+            partes.append(f"{r[chave]} {rot}")
+    return "; ".join(partes)
+
+
+def pagina_sinergias(c: Contexto) -> str:
+    t = cabecalho(
+        "Sinergias de build",
+        f"As {len(c.sinergias)} sinergias entre classe, subclasse, armas, elementos e itens (0.6-alpha).",
+        45,
+        "TESTADO",
+        VERSAO_NOVA,
+    )
+    t += NOTA_NOVA
+    t += (
+        "Nas partidas **com classe**, a composição da build ativa **sinergias**: bônus que aparecem "
+        "sozinhos quando os requisitos são cumpridos e somem se deixarem de ser (por exemplo, ao trocar "
+        "uma arma). Os requisitos combinam classe, subclasse, elementos e comportamentos das armas, "
+        "evoluções, relíquias e [[itens/essencias-de-elite|essências de elite]]. Ao ativar, a tela mostra "
+        "um aviso; o cartão de uma arma no level-up diz qual sinergia ela ativaria (\"ativa: Inferno\"); "
+        "a pausa lista as sinergias ativas. Sem classe, não há sinergias. Testes: "
+        "`tests/suites/builds_e_recompensas.gd`.\n\n"
+    )
+    t += tabela(
+        ["Sinergia", "Requisitos", "Bônus", "Descrição"],
+        [
+            [
+                x["nome"],
+                requisitos_sinergia(c, x["requisitos"]),
+                " ".join(
+                    [c.atributos(x.get("atributos", {}))] + [c.efeito(e) for e in x.get("efeitos", [])]
+                ),
+                x["descricao"],
+            ]
+            for x in c.sinergias
+        ],
+    )
+    return t
+
+
+def pagina_essencias(c: Contexto) -> str:
+    t = cabecalho(
+        "Baú de elite e essências",
+        "A recompensa dos elites nas partidas com classe (0.6-alpha).",
+        15,
+        "TESTADO",
+        VERSAO_NOVA,
+    )
+    t += NOTA_NOVA
+    t += (
+        "Nas partidas **com classe**, todo elite abatido deixa um **baú de elite** no lugar onde morreu "
+        "(sem classe, o elite dá só a recompensa original: orbes e cura). O baú abre ao encostar e oferece "
+        "**três escolhas de natureza diferente**, para a decisão ter peso:\n\n"
+        "1. uma **essência** do tipo do elite (ou, se as essências desse tipo já foram pegas ou os "
+        f"{c.essencias_max} espaços estão cheios, o **Eco da elite**: dispara na hora a habilidade da classe);\n"
+        "2. **+1 nível** numa arma que o jogador já tem;\n"
+        "3. um **equipamento persistente**.\n\n"
+        "A raridade do baú segue o risco: **raro** nas dificuldades comuns e **épico** quando o "
+        "multiplicador de recompensa da dificuldade é 1,3 ou mais. Abater o elite também enche metade do "
+        "recurso da classe.\n\n"
+        f"Cabem **{c.essencias_max} essências** por partida, cada uma só uma vez. Três essências ativam a "
+        "sinergia **Caçador de elites** ([[progressao/sinergias|sinergias]]). Testes: "
+        "`tests/suites/builds_e_recompensas.gd`.\n\n"
+    )
+    t += tabela(
+        ["Essência", "Elite", "Atributos", "Efeitos", "Descrição"],
+        [
+            [
+                e["nome"],
+                e["elite"],
+                c.atributos(e.get("atributos", {})),
+                " ".join(c.efeito(x) for x in e.get("efeitos", [])) or "—",
+                e["descricao"],
+            ]
+            for e in c.essencias
+        ],
+    )
+    return t
 
 
 def paginas_itens(c: Contexto) -> dict[str, str]:
@@ -537,9 +764,15 @@ def paginas_itens(c: Contexto) -> dict[str, str]:
         "e pausa a partida com até 3 opções: relíquia, arma, equipamento persistente, passiva, cura ou Ecos.\n\n"
         "Raridade sorteada com pesos 62 / 26 / 9,5 / 2,5 (comum, raro, épico, lendário); a **sorte** "
         "multiplica o peso de cada raridade acima da comum por (1 + sorte)^posição. Testes: "
-        "`tests/suites/saque_e_equipamento.gd`.\n"
+        "`tests/suites/saque_e_equipamento.gd`.\n\n"
+        "## Mudanças da 0.6-alpha ({TESTADO}, só na prévia)\n\n"
+        "- Os baús do tempo ficam mais espaçados: **a cada 120 s** (eram 75 s), para conter a inflação "
+        "de poder agora que as classes têm habilidade própria.\n"
+        "- Cada **elite** abatido deixa um [[itens/essencias-de-elite|baú de elite]], com escolhas "
+        "ligadas ao tipo do elite e raridade pelo risco da dificuldade.\n"
     )
     out["itens/baus.md"] = t
+    out["itens/essencias-de-elite.md"] = pagina_essencias(c)
     t = cabecalho("Relíquias", f"{len(c.reliquias)} relíquias de partida.", 20)
     t += NOTA_ESTADO
     t += f"Encontradas em baús. Cabem **{c.espacos_reliquia}** por partida. Teste: `test_reliquia_soma_atributos_e_tem_limite`.\n\n"
@@ -691,6 +924,26 @@ def catalogo_tecnico(c: Contexto) -> str:
             ["Missões", str(len(c.missoes))],
             ["Conquistas", str(len(c.conquistas))],
             ["Cosméticos", str(len(c.cosmeticos))],
+            ["Mecânicas de classe (0.6-alpha)", str(sum(1 for k in c.classes if k.get("mecanica")))],
+            ["Especializações de subclasse (0.6-alpha)", str(sum(1 for k in c.classes for s in k["subclasses"] if s.get("especializacao")))],
+            ["Sinergias de build (0.6-alpha)", str(len(c.sinergias))],
+            ["Essências de elite (0.6-alpha)", str(len(c.essencias))],
+        ],
+    )
+    t += "\n## Mecânicas das classes (0.6-alpha)\n\n"
+    t += tabela(
+        ["Classe", "Recurso", "Máximo", "Ganho", "Habilidade", "Disparo"],
+        [
+            [
+                f"`{k['id']}`",
+                k["mecanica"]["recurso"],
+                num(k["mecanica"]["maximo"]),
+                ", ".join(f"{g} {num(v)}" for g, v in k["mecanica"]["ganho"].items()),
+                f"{k['mecanica']['habilidade']['nome']} (`{k['mecanica']['habilidade']['comportamento']}`)",
+                k["mecanica"].get("disparo", "auto"),
+            ]
+            for k in c.classes
+            if k.get("mecanica")
         ],
     )
     t += "\n## Armas (id → comportamento, elemento, evolução)\n\n"

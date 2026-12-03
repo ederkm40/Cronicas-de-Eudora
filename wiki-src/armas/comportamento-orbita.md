@@ -1,13 +1,13 @@
 ---
 titulo: Comportamento: Órbita
 resumo: 4 armas que usam o comportamento Órbita.
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 62
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (`tests/suites/`). Valores de equilíbrio são provisórios.
 
 Valores base do comportamento: dano 10, quantidade 2, raio (m) 2, giro (rad/s) 3, recarga por alvo (s) 0,5.
 

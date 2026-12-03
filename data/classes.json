@@ -1,5 +1,5 @@
 {
-	"versao": 1,
+	"versao": 2,
 	"descricao": "12 classes e 36 subclasses. A classe é escolhida no menu; a subclasse, durante a partida (nível 8). Nenhuma arma ou elemento fica preso à classe: as afinidades só deixam certas ofertas mais prováveis e dão bônus. Efeitos especiais: scripts/combat/run_hooks.gd. Atributos: scripts/combat/stat_sheet.gd.",
 	"classes": [
 		{
@@ -83,6 +83,35 @@
 					],
 					"desbloqueio": {
 						"maestria": 0
+					},
+					"especializacao": {
+						"nome": "Chuva de cinzas",
+						"descricao": "A Ruptura vira uma chuva de meteoros que incendeia os alvos.",
+						"mecanica": {
+							"ganho": {
+								"abate": 0.35
+							},
+							"habilidade": {
+								"nome": "Chuva de cinzas",
+								"comportamento": "impacto",
+								"elemento": "fogo",
+								"base": {
+									"dano": 36,
+									"raio": 2.4,
+									"quantidade": 5,
+									"atraso": 0.45,
+									"alcance": 9
+								},
+								"crescimento": {
+									"dano": 0.32,
+									"quantidade": 0.15
+								},
+								"estado_extra": {
+									"chance": 1.0,
+									"estado": "queimadura"
+								}
+							}
+						}
 					}
 				},
 				{
@@ -104,6 +133,24 @@
 							"tipo": "potencia_estado",
 							"estado": "resfriado",
 							"mult": 1.5
+						},
+						{
+							"tipo": "habilidade",
+							"gatilho": "habilidade_de_classe",
+							"habilidade": {
+								"nome": "Barreira glacial",
+								"comportamento": "barreira",
+								"elemento": "gelo",
+								"base": {
+									"escudo": 30,
+									"raio": 3.0,
+									"dano": 0,
+									"empurrao": 4
+								},
+								"crescimento": {
+									"escudo": 0.25
+								}
+							}
 						}
 					],
 					"sinergias": [
@@ -111,6 +158,29 @@
 					],
 					"desbloqueio": {
 						"maestria": 2
+					},
+					"especializacao": {
+						"nome": "Inverno eterno",
+						"descricao": "A Ruptura congela tudo ao redor e ergue uma barreira de gelo.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Nova glacial",
+								"comportamento": "nova",
+								"elemento": "gelo",
+								"base": {
+									"dano": 30,
+									"raio": 5.5
+								},
+								"crescimento": {
+									"dano": 0.3,
+									"raio": 0.06
+								},
+								"estado_extra": {
+									"chance": 1.0,
+									"estado": "resfriado"
+								}
+							}
+						}
 					}
 				},
 				{
@@ -132,6 +202,25 @@
 							"tipo": "ao_acertar",
 							"chance": 0.1,
 							"estado": "eletrizado"
+						},
+						{
+							"tipo": "habilidade",
+							"gatilho": "ao_reagir",
+							"chance": 0.3,
+							"recarga": 0.6,
+							"habilidade": {
+								"nome": "Faísca",
+								"comportamento": "cadeia",
+								"elemento": "raio",
+								"base": {
+									"dano": 16,
+									"saltos": 3,
+									"alcance": 6
+								},
+								"crescimento": {
+									"dano": 0.2
+								}
+							}
 						}
 					],
 					"sinergias": [
@@ -139,6 +228,33 @@
 					],
 					"desbloqueio": {
 						"maestria": 4
+					},
+					"especializacao": {
+						"nome": "Tempestade viva",
+						"descricao": "A Ruptura vira um raio que salta por até 8 inimigos; reações soltam faíscas extras.",
+						"mecanica": {
+							"ganho": {
+								"acerto": 0.03
+							},
+							"habilidade": {
+								"nome": "Tempestade viva",
+								"comportamento": "cadeia",
+								"elemento": "raio",
+								"base": {
+									"dano": 40,
+									"saltos": 8,
+									"alcance": 9
+								},
+								"crescimento": {
+									"dano": 0.3,
+									"saltos": 0.15
+								},
+								"estado_extra": {
+									"chance": 1.0,
+									"estado": "eletrizado"
+								}
+							}
+						}
 					}
 				}
 			],
@@ -150,7 +266,35 @@
 					"dano": 14,
 					"raio": 2.0
 				}
-			]
+			],
+			"mecanica": {
+				"nome": "Sobrecarga elemental",
+				"recurso": "Sobrecarga",
+				"descricao": "Reações elementais e abates enchem a Sobrecarga. Cheia, ela explode sozinha numa Ruptura arcana ao redor.",
+				"maximo": 24,
+				"ganho": {
+					"reacao": 1.2,
+					"abate": 0.175
+				},
+				"habilidade": {
+					"nome": "Ruptura arcana",
+					"comportamento": "nova",
+					"elemento": "arcano",
+					"base": {
+						"dano": 42,
+						"raio": 4.5
+					},
+					"crescimento": {
+						"dano": 0.35,
+						"raio": 0.06
+					},
+					"estado_extra": {
+						"chance": 1.0,
+						"estado": "marca_arcana"
+					}
+				},
+				"recarga": 10
+			}
 		},
 		{
 			"id": "clerigo",
@@ -225,6 +369,24 @@
 							"dano": 20,
 							"raio": 2.6,
 							"recarga": 2.0
+						},
+						{
+							"tipo": "habilidade",
+							"gatilho": "habilidade_de_classe",
+							"habilidade": {
+								"nome": "Círculo sagrado",
+								"comportamento": "zona",
+								"elemento": "luz",
+								"base": {
+									"dano": 12,
+									"raio": 3.0,
+									"duracao": 6,
+									"alvo": 0
+								},
+								"crescimento": {
+									"dano": 0.3
+								}
+							}
 						}
 					],
 					"sinergias": [
@@ -232,6 +394,29 @@
 					],
 					"desbloqueio": {
 						"maestria": 0
+					},
+					"especializacao": {
+						"nome": "Santuário",
+						"descricao": "A Bênção cura o dobro e deixa um círculo sagrado que fere quem entra.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Bênção maior",
+								"comportamento": "barreira",
+								"elemento": "luz",
+								"base": {
+									"escudo": 45,
+									"raio": 3.5,
+									"dano": 18,
+									"empurrao": 7,
+									"cura": 32
+								},
+								"crescimento": {
+									"dano": 0.25,
+									"escudo": 0.25,
+									"cura": 0.2
+								}
+							}
+						}
 					}
 				},
 				{
@@ -260,6 +445,29 @@
 					],
 					"desbloqueio": {
 						"maestria": 2
+					},
+					"especializacao": {
+						"nome": "Exorcismo",
+						"descricao": "A Fé enche também com reações e vira três feixes de luz que atravessam a horda.",
+						"mecanica": {
+							"ganho": {
+								"reacao": 0.9
+							},
+							"habilidade": {
+								"nome": "Exorcismo",
+								"comportamento": "feixe",
+								"elemento": "luz",
+								"base": {
+									"dano": 60,
+									"quantidade": 3,
+									"alcance": 11,
+									"largura": 1.2
+								},
+								"crescimento": {
+									"dano": 0.35
+								}
+							}
+						}
 					}
 				},
 				{
@@ -277,15 +485,77 @@
 						"critico": 0.05
 					},
 					"arma_assinatura": "feixe_arcano",
-					"efeitos": [],
+					"efeitos": [
+						{
+							"tipo": "postura",
+							"modo": "parado",
+							"atributos": {
+								"critico": 0.1,
+								"xp": 0.1
+							}
+						}
+					],
 					"sinergias": [
 						"Baús melhores com sorte."
 					],
 					"desbloqueio": {
 						"maestria": 4
+					},
+					"especializacao": {
+						"nome": "Presságio",
+						"descricao": "Parado, o Oráculo enxerga mais longe: crítico e experiência maiores. A Bênção vira raios de destino.",
+						"mecanica": {
+							"ganho": {
+								"parado": 1.0
+							},
+							"habilidade": {
+								"nome": "Presságio",
+								"comportamento": "impacto",
+								"elemento": "arcano",
+								"base": {
+									"dano": 45,
+									"raio": 2.2,
+									"quantidade": 4,
+									"atraso": 0.5,
+									"alcance": 10
+								},
+								"crescimento": {
+									"dano": 0.32,
+									"quantidade": 0.15
+								}
+							}
+						}
 					}
 				}
-			]
+			],
+			"mecanica": {
+				"nome": "Fé",
+				"recurso": "Fé",
+				"descricao": "Abates e golpes recebidos enchem a Fé. Cheia, ela vira uma Bênção: escudo, cura e um pulso de luz que afasta a horda.",
+				"maximo": 24,
+				"ganho": {
+					"abate": 0.21,
+					"dano_recebido": 0.25
+				},
+				"habilidade": {
+					"nome": "Bênção",
+					"comportamento": "barreira",
+					"elemento": "luz",
+					"base": {
+						"escudo": 30,
+						"raio": 3.5,
+						"dano": 35,
+						"empurrao": 7,
+						"cura": 15
+					},
+					"crescimento": {
+						"dano": 0.3,
+						"escudo": 0.2,
+						"cura": 0.15
+					}
+				},
+				"recarga": 10
+			}
 		},
 		{
 			"id": "assassino",
@@ -362,6 +632,32 @@
 							"elemento": "sombra",
 							"dano": 30,
 							"raio": 3.0
+						},
+						{
+							"tipo": "habilidade",
+							"gatilho": "ao_esquivar",
+							"recarga": 0.5,
+							"habilidade": {
+								"nome": "Rastro de sombras",
+								"comportamento": "zona",
+								"elemento": "sombra",
+								"base": {
+									"dano": 10,
+									"raio": 2.0,
+									"duracao": 3,
+									"alvo": 0
+								},
+								"crescimento": {
+									"dano": 0.3
+								}
+							}
+						},
+						{
+							"tipo": "postura",
+							"modo": "movendo",
+							"atributos": {
+								"esquiva_chance": 0.05
+							}
 						}
 					],
 					"sinergias": [
@@ -369,6 +665,13 @@
 					],
 					"desbloqueio": {
 						"maestria": 0
+					},
+					"especializacao": {
+						"nome": "Dança das lâminas",
+						"descricao": "Cada esquiva deixa um rastro de sombras que fere; em movimento, esquiva melhor.",
+						"mecanica": {
+							"maximo": 6
+						}
 					}
 				},
 				{
@@ -401,6 +704,31 @@
 					],
 					"desbloqueio": {
 						"maestria": 2
+					},
+					"especializacao": {
+						"nome": "Nuvem tóxica",
+						"descricao": "O Golpe das sombras vira uma nuvem de veneno que fica no chão.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Nuvem tóxica",
+								"comportamento": "zona",
+								"elemento": "veneno",
+								"base": {
+									"dano": 20,
+									"raio": 3.2,
+									"duracao": 6,
+									"alvo": 0
+								},
+								"crescimento": {
+									"dano": 0.32,
+									"raio": 0.05
+								},
+								"estado_extra": {
+									"chance": 1.0,
+									"estado": "envenenado"
+								}
+							}
+						}
 					}
 				},
 				{
@@ -427,9 +755,54 @@
 					],
 					"desbloqueio": {
 						"maestria": 4
+					},
+					"especializacao": {
+						"nome": "Sentença",
+						"descricao": "O golpe vira um corte em volta de dano enorme, que executa os feridos.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Sentença",
+								"comportamento": "corte",
+								"elemento": "fisico",
+								"base": {
+									"dano": 120,
+									"alcance": 3.4,
+									"angulo": 360,
+									"golpes": 1
+								},
+								"crescimento": {
+									"dano": 0.4
+								}
+							}
+						}
 					}
 				}
-			]
+			],
+			"mecanica": {
+				"nome": "Combo",
+				"recurso": "Combo",
+				"descricao": "Esquivas e abates enchem o Combo. Com ele cheio, a próxima esquiva vira um Golpe das sombras em volta do ponto de chegada.",
+				"maximo": 8,
+				"ganho": {
+					"esquiva": 2,
+					"abate": 0.14
+				},
+				"disparo": "esquiva",
+				"habilidade": {
+					"nome": "Golpe das sombras",
+					"comportamento": "nova",
+					"elemento": "sombra",
+					"base": {
+						"dano": 60,
+						"raio": 3.0
+					},
+					"crescimento": {
+						"dano": 0.35,
+						"raio": 0.05
+					}
+				},
+				"recarga": 10
+			}
 		},
 		{
 			"id": "arqueiro",
@@ -450,7 +823,8 @@
 			"atributos": {
 				"critico": 0.05,
 				"perfuracao": 1,
-				"velocidade": 0.05
+				"velocidade": 0.05,
+				"vida_max": 0.1
 			},
 			"arma_inicial": "arco_longo",
 			"armas_afins": [
@@ -474,7 +848,7 @@
 				"tipo": "livre"
 			},
 			"balanceamento": {
-				"vida_relativa": 0.95,
+				"vida_relativa": 1.05,
 				"nota": "Perfuração grátis; limite de projéteis por arma evita excesso."
 			},
 			"subclasses": [
@@ -491,12 +865,30 @@
 						"cadencia": 0.12
 					},
 					"arma_assinatura": "leque_de_laminas",
-					"efeitos": [],
+					"efeitos": [
+						{
+							"tipo": "postura",
+							"modo": "movendo",
+							"atributos": {
+								"cadencia": 0.1
+							}
+						}
+					],
 					"sinergias": [
 						"Vento + Queimadura: Incêndio."
 					],
 					"desbloqueio": {
 						"maestria": 0
+					},
+					"especializacao": {
+						"nome": "Tiro em movimento",
+						"descricao": "O Patrulheiro mira correndo: o Foco enche em movimento e a cadência sobe enquanto anda.",
+						"mecanica": {
+							"ganho": {
+								"parado": 0,
+								"movendo": 1.6
+							}
+						}
 					}
 				},
 				{
@@ -513,12 +905,43 @@
 						"dano_fisico": 0.15
 					},
 					"arma_assinatura": "besta_pesada",
-					"efeitos": [],
+					"efeitos": [
+						{
+							"tipo": "postura",
+							"modo": "parado",
+							"atributos": {
+								"critico": 0.15,
+								"dano_critico": 0.3
+							}
+						}
+					],
 					"sinergias": [
 						"Estilhaço em alvos congelados."
 					],
 					"desbloqueio": {
 						"maestria": 2
+					},
+					"especializacao": {
+						"nome": "Tiro certeiro",
+						"descricao": "Parado, crítico muito maior. A Saraivada vira três tiros pesados que atravessam tudo.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Tiro certeiro",
+								"comportamento": "projetil",
+								"elemento": "fisico",
+								"base": {
+									"dano": 95,
+									"quantidade": 3,
+									"espalhamento": 14,
+									"perfuracao": 10,
+									"alcance": 16,
+									"velocidade": 24
+								},
+								"crescimento": {
+									"dano": 0.4
+								}
+							}
+						}
 					}
 				},
 				{
@@ -535,12 +958,59 @@
 						"dano_fisico": 0.1
 					},
 					"arma_assinatura": "lobos_espirituais",
-					"efeitos": [],
+					"efeitos": [
+						{
+							"tipo": "habilidade",
+							"gatilho": "ao_abater",
+							"chance": 0.04,
+							"recarga": 2.0,
+							"habilidade": {
+								"nome": "Lobo errante",
+								"comportamento": "invocacao",
+								"elemento": "fisico",
+								"base": {
+									"dano": 14,
+									"quantidade": 1,
+									"duracao": 8,
+									"intervalo": 0.7,
+									"velocidade": 7
+								},
+								"crescimento": {
+									"dano": 0.3
+								}
+							}
+						}
+					],
 					"sinergias": [
 						"Comando aumenta a matilha."
 					],
 					"desbloqueio": {
 						"maestria": 4
+					},
+					"especializacao": {
+						"nome": "Matilha",
+						"descricao": "O Foco chama uma matilha de lobos espirituais; abates às vezes chamam mais um.",
+						"mecanica": {
+							"ganho": {
+								"abate": 0.21
+							},
+							"habilidade": {
+								"nome": "Matilha",
+								"comportamento": "invocacao",
+								"elemento": "fisico",
+								"base": {
+									"dano": 16,
+									"quantidade": 3,
+									"duracao": 12,
+									"intervalo": 0.7,
+									"velocidade": 7
+								},
+								"crescimento": {
+									"dano": 0.3,
+									"quantidade": 0.15
+								}
+							}
+						}
 					}
 				}
 			],
@@ -550,7 +1020,36 @@
 					"chance": 0.08,
 					"estado": "vulneravel"
 				}
-			]
+			],
+			"mecanica": {
+				"nome": "Foco",
+				"recurso": "Foco",
+				"descricao": "Parado, o Arqueiro mira, e cada esquiva também conta: o Foco enche. Cheio, ele solta uma Saraivada de flechas perfurantes no inimigo mais próximo.",
+				"maximo": 10,
+				"ganho": {
+					"parado": 2.0,
+					"abate": 0.105,
+					"esquiva": 1.0
+				},
+				"habilidade": {
+					"nome": "Saraivada",
+					"comportamento": "projetil",
+					"elemento": "fisico",
+					"base": {
+						"dano": 34,
+						"quantidade": 7,
+						"espalhamento": 60,
+						"perfuracao": 3,
+						"alcance": 13,
+						"velocidade": 18
+					},
+					"crescimento": {
+						"dano": 0.3,
+						"quantidade": 0.12
+					}
+				},
+				"recarga": 10
+			}
 		},
 		{
 			"id": "guerreiro",
@@ -622,6 +1121,29 @@
 					],
 					"desbloqueio": {
 						"maestria": 0
+					},
+					"especializacao": {
+						"nome": "Frenesi",
+						"descricao": "A Fúria vira um frenesi de 6 s: muito mais dano e velocidade, ferindo tudo em volta.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Frenesi",
+								"comportamento": "transformacao",
+								"elemento": "fisico",
+								"base": {
+									"duracao": 6,
+									"bonus_dano": 0.5,
+									"bonus_velocidade": 0.2,
+									"reducao": 0.1,
+									"dano": 20,
+									"raio": 2.6
+								},
+								"crescimento": {
+									"dano": 0.3,
+									"bonus_dano": 0.08
+								}
+							}
+						}
 					}
 				},
 				{
@@ -644,6 +1166,30 @@
 					],
 					"desbloqueio": {
 						"maestria": 2
+					},
+					"especializacao": {
+						"nome": "Muralha",
+						"descricao": "A Fúria vira uma barreira de pedra que absorve dano e empurra a horda para longe.",
+						"mecanica": {
+							"ganho": {
+								"dano_recebido": 0.5
+							},
+							"habilidade": {
+								"nome": "Muralha",
+								"comportamento": "barreira",
+								"elemento": "terra",
+								"base": {
+									"escudo": 60,
+									"raio": 3.2,
+									"dano": 30,
+									"empurrao": 10
+								},
+								"crescimento": {
+									"escudo": 0.3,
+									"dano": 0.3
+								}
+							}
+						}
 					}
 				},
 				{
@@ -671,6 +1217,28 @@
 					],
 					"desbloqueio": {
 						"maestria": 4
+					},
+					"especializacao": {
+						"nome": "Runa explosiva",
+						"descricao": "O giro marca os alvos com runas arcanas que detonam com os golpes seguintes.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Runa explosiva",
+								"comportamento": "nova",
+								"elemento": "arcano",
+								"base": {
+									"dano": 48,
+									"raio": 3.8
+								},
+								"crescimento": {
+									"dano": 0.35
+								},
+								"estado_extra": {
+									"chance": 1.0,
+									"estado": "marca_arcana"
+								}
+							}
+						}
 					}
 				}
 			],
@@ -680,7 +1248,34 @@
 					"limite": 0.3,
 					"dano": 0.15
 				}
-			]
+			],
+			"mecanica": {
+				"nome": "Fúria de batalha",
+				"recurso": "Fúria",
+				"descricao": "Golpes dados, golpes recebidos e abates enchem a Fúria. Cheia, o Guerreiro gira a arma num Golpe giratório.",
+				"maximo": 20,
+				"ganho": {
+					"acerto": 0.025,
+					"dano_recebido": 0.3,
+					"abate": 0.175
+				},
+				"habilidade": {
+					"nome": "Golpe giratório",
+					"comportamento": "corte",
+					"elemento": "fisico",
+					"base": {
+						"dano": 58,
+						"alcance": 3.2,
+						"angulo": 360,
+						"golpes": 2
+					},
+					"crescimento": {
+						"dano": 0.35,
+						"alcance": 0.04
+					}
+				},
+				"recarga": 10
+			}
 		},
 		{
 			"id": "necromante",
@@ -752,12 +1347,56 @@
 						"invocacoes": 2
 					},
 					"arma_assinatura": "ossos_giratorios",
-					"efeitos": [],
+					"efeitos": [
+						{
+							"tipo": "habilidade",
+							"gatilho": "ao_abater",
+							"chance": 0.05,
+							"recarga": 1.5,
+							"habilidade": {
+								"nome": "Esqueleto",
+								"comportamento": "invocacao",
+								"elemento": "sombra",
+								"base": {
+									"dano": 11,
+									"quantidade": 1,
+									"duracao": 8,
+									"intervalo": 0.8,
+									"velocidade": 6.5
+								},
+								"crescimento": {
+									"dano": 0.3
+								}
+							}
+						}
+					],
 					"sinergias": [
 						"Comando."
 					],
 					"desbloqueio": {
 						"maestria": 0
+					},
+					"especializacao": {
+						"nome": "Legião",
+						"descricao": "O exército é maior e dura mais; abates às vezes erguem um esqueleto extra.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Legião",
+								"comportamento": "invocacao",
+								"elemento": "sombra",
+								"base": {
+									"dano": 13,
+									"quantidade": 5,
+									"duracao": 13,
+									"intervalo": 0.8,
+									"velocidade": 6.5
+								},
+								"crescimento": {
+									"dano": 0.3,
+									"quantidade": 0.15
+								}
+							}
+						}
 					}
 				},
 				{
@@ -786,6 +1425,29 @@
 					],
 					"desbloqueio": {
 						"maestria": 2
+					},
+					"especializacao": {
+						"nome": "Ceifa",
+						"descricao": "As almas viram uma corrente que salta pela horda e devolve vida ao Ceifador.",
+						"mecanica": {
+							"maximo": 10,
+							"habilidade": {
+								"nome": "Ceifa",
+								"comportamento": "cadeia",
+								"elemento": "sombra",
+								"base": {
+									"dano": 45,
+									"saltos": 6,
+									"alcance": 8,
+									"cura": 12
+								},
+								"crescimento": {
+									"dano": 0.32,
+									"saltos": 0.15,
+									"cura": 0.15
+								}
+							}
+						}
 					}
 				},
 				{
@@ -808,6 +1470,24 @@
 							"tipo": "ao_acertar",
 							"chance": 0.1,
 							"estado": "amaldicoado"
+						},
+						{
+							"tipo": "habilidade",
+							"gatilho": "habilidade_de_classe",
+							"habilidade": {
+								"nome": "Filactério",
+								"comportamento": "barreira",
+								"elemento": "sombra",
+								"base": {
+									"escudo": 30,
+									"raio": 2.0,
+									"dano": 0,
+									"empurrao": 2
+								},
+								"crescimento": {
+									"escudo": 0.25
+								}
+							}
 						}
 					],
 					"sinergias": [
@@ -815,9 +1495,57 @@
 					],
 					"desbloqueio": {
 						"maestria": 4
+					},
+					"especializacao": {
+						"nome": "Filactério",
+						"descricao": "As almas explodem numa nova de gelo e sombra que congela; o Lich ganha escudo a cada uma.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Nova da tumba",
+								"comportamento": "nova",
+								"elemento": "gelo",
+								"base": {
+									"dano": 40,
+									"raio": 5.0
+								},
+								"crescimento": {
+									"dano": 0.33
+								},
+								"estado_extra": {
+									"chance": 1.0,
+									"estado": "resfriado"
+								}
+							}
+						}
 					}
 				}
-			]
+			],
+			"mecanica": {
+				"nome": "Colheita de almas",
+				"recurso": "Almas",
+				"descricao": "Cada abate colhe uma alma. Com 12, o Necromante ergue um exército de mortos que luta por alguns segundos.",
+				"maximo": 12,
+				"ganho": {
+					"abate": 0.245
+				},
+				"habilidade": {
+					"nome": "Exército dos mortos",
+					"comportamento": "invocacao",
+					"elemento": "sombra",
+					"base": {
+						"dano": 13,
+						"quantidade": 3,
+						"duracao": 10,
+						"intervalo": 0.8,
+						"velocidade": 6.5
+					},
+					"crescimento": {
+						"dano": 0.3,
+						"quantidade": 0.15
+					}
+				},
+				"recarga": 10
+			}
 		},
 		{
 			"id": "paladino",
@@ -901,6 +1629,32 @@
 					],
 					"desbloqueio": {
 						"maestria": 0
+					},
+					"especializacao": {
+						"nome": "Julgamento",
+						"descricao": "O Juramento vira colunas de fogo sagrado sobre os inimigos.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Julgamento",
+								"comportamento": "impacto",
+								"elemento": "fogo",
+								"base": {
+									"dano": 48,
+									"raio": 2.2,
+									"quantidade": 4,
+									"atraso": 0.5,
+									"alcance": 9
+								},
+								"crescimento": {
+									"dano": 0.33,
+									"quantidade": 0.15
+								},
+								"estado_extra": {
+									"chance": 0.6,
+									"estado": "queimadura"
+								}
+							}
+						}
 					}
 				},
 				{
@@ -923,6 +1677,30 @@
 					],
 					"desbloqueio": {
 						"maestria": 2
+					},
+					"especializacao": {
+						"nome": "Bastião",
+						"descricao": "O Juramento vira um escudo enorme que repele a horda.",
+						"mecanica": {
+							"ganho": {
+								"dano_recebido": 0.6
+							},
+							"habilidade": {
+								"nome": "Bastião",
+								"comportamento": "barreira",
+								"elemento": "luz",
+								"base": {
+									"escudo": 75,
+									"raio": 3.4,
+									"dano": 25,
+									"empurrao": 10
+								},
+								"crescimento": {
+									"escudo": 0.3,
+									"dano": 0.3
+								}
+							}
+						}
 					}
 				},
 				{
@@ -951,9 +1729,55 @@
 					],
 					"desbloqueio": {
 						"maestria": 4
+					},
+					"especializacao": {
+						"nome": "Carga do cruzado",
+						"descricao": "Com o Juramento cumprido, a próxima esquiva vira uma carga que fere tudo no ponto de chegada.",
+						"mecanica": {
+							"disparo": "esquiva",
+							"maximo": 16,
+							"habilidade": {
+								"nome": "Carga do cruzado",
+								"comportamento": "nova",
+								"elemento": "luz",
+								"base": {
+									"dano": 80,
+									"raio": 3.2
+								},
+								"crescimento": {
+									"dano": 0.36
+								}
+							}
+						}
 					}
 				}
-			]
+			],
+			"mecanica": {
+				"nome": "Juramento",
+				"recurso": "Juramento",
+				"descricao": "Golpes recebidos e abates fortalecem o Juramento. Cumprido, o chão sob o Paladino vira Consagração, que fere a horda.",
+				"maximo": 24,
+				"ganho": {
+					"dano_recebido": 0.4,
+					"abate": 0.14
+				},
+				"habilidade": {
+					"nome": "Consagração",
+					"comportamento": "zona",
+					"elemento": "luz",
+					"base": {
+						"dano": 14,
+						"raio": 3.4,
+						"duracao": 6,
+						"alvo": 0
+					},
+					"crescimento": {
+						"dano": 0.32,
+						"raio": 0.05
+					}
+				},
+				"recarga": 10
+			}
 		},
 		{
 			"id": "engenheiro",
@@ -974,7 +1798,9 @@
 			"atributos": {
 				"duracao": 0.15,
 				"area": 0.05,
-				"dano_raio": 0.1
+				"dano_raio": 0.1,
+				"vida_max": 0.1,
+				"armadura": 2
 			},
 			"arma_inicial": "torre_balistica",
 			"armas_afins": [
@@ -999,7 +1825,7 @@
 				"custo": 80
 			},
 			"balanceamento": {
-				"vida_relativa": 1.0,
+				"vida_relativa": 1.1,
 				"nota": "Torres com teto de 3 por arma."
 			},
 			"subclasses": [
@@ -1022,6 +1848,32 @@
 					],
 					"desbloqueio": {
 						"maestria": 0
+					},
+					"especializacao": {
+						"nome": "Criotorre",
+						"descricao": "A torre atira gelo e dura mais.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Criotorre",
+								"comportamento": "torre",
+								"elemento": "gelo",
+								"base": {
+									"dano": 13,
+									"quantidade": 2,
+									"duracao": 16,
+									"cadencia": 0.5,
+									"alcance": 8
+								},
+								"crescimento": {
+									"dano": 0.3,
+									"duracao": 0.1
+								},
+								"estado_extra": {
+									"chance": 0.5,
+									"estado": "resfriado"
+								}
+							}
+						}
 					}
 				},
 				{
@@ -1045,6 +1897,27 @@
 							"elemento": "veneno",
 							"dano": 14,
 							"raio": 2.2
+						},
+						{
+							"tipo": "habilidade",
+							"gatilho": "ao_reagir",
+							"chance": 0.2,
+							"recarga": 1.0,
+							"habilidade": {
+								"nome": "Nuvem alquímica",
+								"comportamento": "zona",
+								"elemento": "veneno",
+								"base": {
+									"dano": 8,
+									"raio": 2.2,
+									"duracao": 3,
+									"alvo": 1,
+									"alcance": 6
+								},
+								"crescimento": {
+									"dano": 0.3
+								}
+							}
 						}
 					],
 					"sinergias": [
@@ -1052,6 +1925,31 @@
 					],
 					"desbloqueio": {
 						"maestria": 2
+					},
+					"especializacao": {
+						"nome": "Campo minado",
+						"descricao": "A sucata vira minas de veneno; reações espalham nuvens tóxicas.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Campo minado",
+								"comportamento": "armadilha",
+								"elemento": "veneno",
+								"base": {
+									"dano": 40,
+									"raio": 2.4,
+									"quantidade": 6,
+									"duracao": 14
+								},
+								"crescimento": {
+									"dano": 0.33,
+									"quantidade": 0.15
+								},
+								"estado_extra": {
+									"chance": 1.0,
+									"estado": "envenenado"
+								}
+							}
+						}
 					}
 				},
 				{
@@ -1074,6 +1972,31 @@
 					],
 					"desbloqueio": {
 						"maestria": 4
+					},
+					"especializacao": {
+						"nome": "Bobina de Tesla",
+						"descricao": "A torre lança raios que saltam entre os inimigos.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Bobina de Tesla",
+								"comportamento": "torre",
+								"elemento": "raio",
+								"base": {
+									"dano": 18,
+									"quantidade": 2,
+									"duracao": 12,
+									"cadencia": 0.6,
+									"alcance": 9
+								},
+								"crescimento": {
+									"dano": 0.32
+								},
+								"estado_extra": {
+									"chance": 0.5,
+									"estado": "eletrizado"
+								}
+							}
+						}
 					}
 				}
 			],
@@ -1084,8 +2007,53 @@
 					"dano": 25,
 					"raio": 2.5,
 					"recarga": 4.0
+				},
+				{
+					"tipo": "habilidade",
+					"gatilho": "habilidade_de_classe",
+					"habilidade": {
+						"nome": "Placas de sucata",
+						"comportamento": "barreira",
+						"elemento": "fisico",
+						"base": {
+							"escudo": 30,
+							"raio": 2.5,
+							"dano": 0,
+							"empurrao": 5
+						},
+						"crescimento": {
+							"escudo": 0.25
+						}
+					}
 				}
-			]
+			],
+			"mecanica": {
+				"nome": "Sucata",
+				"recurso": "Sucata",
+				"descricao": "Abates e golpes recebidos deixam sucata. Com 12 peças, o Engenheiro monta uma torre de emergência a seu lado e se cobre com placas de sucata (escudo).",
+				"maximo": 12,
+				"ganho": {
+					"abate": 0.21,
+					"dano_recebido": 0.5
+				},
+				"habilidade": {
+					"nome": "Torre de emergência",
+					"comportamento": "torre",
+					"elemento": "fisico",
+					"base": {
+						"dano": 18,
+						"quantidade": 2,
+						"duracao": 12,
+						"cadencia": 0.5,
+						"alcance": 8
+					},
+					"crescimento": {
+						"dano": 0.3,
+						"duracao": 0.1
+					}
+				},
+				"recarga": 10
+			}
 		},
 		{
 			"id": "monge",
@@ -1160,6 +2128,28 @@
 					],
 					"desbloqueio": {
 						"maestria": 0
+					},
+					"especializacao": {
+						"nome": "Punho da maré",
+						"descricao": "A Rajada encharca os alvos, preparando eletrocuções e congelamentos.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Punho da maré",
+								"comportamento": "nova",
+								"elemento": "agua",
+								"base": {
+									"dano": 46,
+									"raio": 4.0
+								},
+								"crescimento": {
+									"dano": 0.35
+								},
+								"estado_extra": {
+									"chance": 1.0,
+									"estado": "encharcado"
+								}
+							}
+						}
 					}
 				},
 				{
@@ -1181,6 +2171,33 @@
 					],
 					"desbloqueio": {
 						"maestria": 2
+					},
+					"especializacao": {
+						"nome": "Equilíbrio interior",
+						"descricao": "O Chi se solta sozinho: escudo, cura e um empurrão de vento.",
+						"mecanica": {
+							"disparo": "auto",
+							"ganho": {
+								"tempo": 0.4
+							},
+							"habilidade": {
+								"nome": "Equilíbrio interior",
+								"comportamento": "barreira",
+								"elemento": "vento",
+								"base": {
+									"escudo": 40,
+									"raio": 3.6,
+									"dano": 30,
+									"empurrao": 9,
+									"cura": 18
+								},
+								"crescimento": {
+									"dano": 0.3,
+									"escudo": 0.25,
+									"cura": 0.15
+								}
+							}
+						}
 					}
 				},
 				{
@@ -1203,6 +2220,30 @@
 							"elemento": "luz",
 							"dano": 22,
 							"raio": 2.8
+						},
+						{
+							"tipo": "habilidade",
+							"gatilho": "ao_esquivar",
+							"recarga": 0.4,
+							"habilidade": {
+								"nome": "Pulso espiritual",
+								"comportamento": "nova",
+								"elemento": "luz",
+								"base": {
+									"dano": 22,
+									"raio": 2.6
+								},
+								"crescimento": {
+									"dano": 0.3
+								}
+							}
+						},
+						{
+							"tipo": "postura",
+							"modo": "movendo",
+							"atributos": {
+								"esquiva_chance": 0.04
+							}
 						}
 					],
 					"sinergias": [
@@ -1210,6 +2251,13 @@
 					],
 					"desbloqueio": {
 						"maestria": 4
+					},
+					"especializacao": {
+						"nome": "Passo espiritual",
+						"descricao": "Cada esquiva solta um pulso de luz; em movimento, o Andarilho esquiva melhor.",
+						"mecanica": {
+							"maximo": 10
+						}
 					}
 				}
 			],
@@ -1220,7 +2268,32 @@
 					"dano": 20,
 					"raio": 2.5
 				}
-			]
+			],
+			"mecanica": {
+				"nome": "Chi",
+				"recurso": "Chi",
+				"descricao": "Esquivas e o movimento acumulam Chi. Cheio, a próxima esquiva termina numa Rajada de golpes em volta.",
+				"maximo": 8,
+				"ganho": {
+					"esquiva": 2,
+					"movendo": 0.5
+				},
+				"disparo": "esquiva",
+				"habilidade": {
+					"nome": "Rajada de golpes",
+					"comportamento": "nova",
+					"elemento": "vento",
+					"base": {
+						"dano": 80,
+						"raio": 3.6
+					},
+					"crescimento": {
+						"dano": 0.36,
+						"raio": 0.05
+					}
+				},
+				"recarga": 10
+			}
 		},
 		{
 			"id": "barbaro",
@@ -1294,6 +2367,32 @@
 					],
 					"desbloqueio": {
 						"maestria": 0
+					},
+					"especializacao": {
+						"nome": "Fúria sem fim",
+						"descricao": "A Fúria dura mais, e golpes recebidos enchem a Sede mais rápido.",
+						"mecanica": {
+							"ganho": {
+								"dano_recebido": 0.5
+							},
+							"habilidade": {
+								"nome": "Fúria sem fim",
+								"comportamento": "transformacao",
+								"elemento": "fisico",
+								"base": {
+									"duracao": 9,
+									"bonus_dano": 0.45,
+									"bonus_velocidade": 0.15,
+									"reducao": 0.2,
+									"dano": 24,
+									"raio": 2.8
+								},
+								"crescimento": {
+									"dano": 0.3,
+									"bonus_dano": 0.06
+								}
+							}
+						}
 					}
 				},
 				{
@@ -1322,6 +2421,26 @@
 					],
 					"desbloqueio": {
 						"maestria": 2
+					},
+					"especializacao": {
+						"nome": "Garras",
+						"descricao": "A Sede vira uma sequência de três cortes em volta.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Garras",
+								"comportamento": "corte",
+								"elemento": "fisico",
+								"base": {
+									"dano": 40,
+									"alcance": 3.0,
+									"angulo": 360,
+									"golpes": 3
+								},
+								"crescimento": {
+									"dano": 0.35
+								}
+							}
+						}
 					}
 				},
 				{
@@ -1350,6 +2469,28 @@
 					],
 					"desbloqueio": {
 						"maestria": 4
+					},
+					"especializacao": {
+						"nome": "Terremoto",
+						"descricao": "A Sede vira um impacto enorme de terra no meio da horda.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Terremoto",
+								"comportamento": "impacto",
+								"elemento": "terra",
+								"base": {
+									"dano": 130,
+									"raio": 4.6,
+									"quantidade": 1,
+									"atraso": 0.6,
+									"alcance": 7
+								},
+								"crescimento": {
+									"dano": 0.38,
+									"raio": 0.05
+								}
+							}
+						}
 					}
 				}
 			],
@@ -1359,7 +2500,35 @@
 					"limite": 0.4,
 					"dano": 0.2
 				}
-			]
+			],
+			"mecanica": {
+				"nome": "Sede de sangue",
+				"recurso": "Sede",
+				"descricao": "Abates e golpes recebidos enchem a Sede. Cheia, o Bárbaro entra em Fúria: mais dano e menos dano recebido, ferindo em volta.",
+				"maximo": 20,
+				"ganho": {
+					"abate": 0.21,
+					"dano_recebido": 0.3
+				},
+				"habilidade": {
+					"nome": "Fúria",
+					"comportamento": "transformacao",
+					"elemento": "fisico",
+					"base": {
+						"duracao": 6,
+						"bonus_dano": 0.4,
+						"bonus_velocidade": 0.1,
+						"reducao": 0.2,
+						"dano": 22,
+						"raio": 2.6
+					},
+					"crescimento": {
+						"dano": 0.3,
+						"bonus_dano": 0.06
+					}
+				},
+				"recarga": 10
+			}
 		},
 		{
 			"id": "cavaleiro",
@@ -1427,6 +2596,27 @@
 					],
 					"desbloqueio": {
 						"maestria": 0
+					},
+					"especializacao": {
+						"nome": "Muro de escudos",
+						"descricao": "A Investida termina com um escudo que empurra a horda.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Muro de escudos",
+								"comportamento": "barreira",
+								"elemento": "fisico",
+								"base": {
+									"escudo": 45,
+									"raio": 3.4,
+									"dano": 50,
+									"empurrao": 10
+								},
+								"crescimento": {
+									"dano": 0.33,
+									"escudo": 0.25
+								}
+							}
+						}
 					}
 				},
 				{
@@ -1447,6 +2637,23 @@
 							"tipo": "ao_acertar",
 							"chance": 0.1,
 							"estado": "amaldicoado"
+						},
+						{
+							"tipo": "habilidade",
+							"gatilho": "ao_receber_dano",
+							"recarga": 4.0,
+							"habilidade": {
+								"nome": "Onda espectral",
+								"comportamento": "nova",
+								"elemento": "sombra",
+								"base": {
+									"dano": 24,
+									"raio": 3.0
+								},
+								"crescimento": {
+									"dano": 0.3
+								}
+							}
 						}
 					],
 					"sinergias": [
@@ -1454,6 +2661,24 @@
 					],
 					"desbloqueio": {
 						"maestria": 2
+					},
+					"especializacao": {
+						"nome": "Carga espectral",
+						"descricao": "A Investida é de sombra e maior; golpes recebidos soltam uma onda espectral.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Carga espectral",
+								"comportamento": "nova",
+								"elemento": "sombra",
+								"base": {
+									"dano": 60,
+									"raio": 4.2
+								},
+								"crescimento": {
+									"dano": 0.35
+								}
+							}
+						}
 					}
 				},
 				{
@@ -1475,6 +2700,33 @@
 					],
 					"desbloqueio": {
 						"maestria": 4
+					},
+					"especializacao": {
+						"nome": "Ninhada",
+						"descricao": "O Ímpeto chama dragonetes de fogo que lutam ao lado do Cavaleiro.",
+						"mecanica": {
+							"disparo": "auto",
+							"habilidade": {
+								"nome": "Ninhada",
+								"comportamento": "invocacao",
+								"elemento": "fogo",
+								"base": {
+									"dano": 18,
+									"quantidade": 2,
+									"duracao": 12,
+									"intervalo": 0.7,
+									"velocidade": 7
+								},
+								"crescimento": {
+									"dano": 0.3,
+									"quantidade": 0.15
+								},
+								"estado_extra": {
+									"chance": 0.5,
+									"estado": "queimadura"
+								}
+							}
+						}
 					}
 				}
 			],
@@ -1486,7 +2738,32 @@
 					"raio": 2.2,
 					"recarga": 3.0
 				}
-			]
+			],
+			"mecanica": {
+				"nome": "Ímpeto",
+				"recurso": "Ímpeto",
+				"descricao": "Andar acumula Ímpeto. Cheio, a próxima esquiva vira uma Investida que derruba tudo no ponto de chegada.",
+				"maximo": 10,
+				"ganho": {
+					"movendo": 1.0,
+					"abate": 0.07
+				},
+				"disparo": "esquiva",
+				"habilidade": {
+					"nome": "Investida",
+					"comportamento": "nova",
+					"elemento": "fisico",
+					"base": {
+						"dano": 80,
+						"raio": 3.2
+					},
+					"crescimento": {
+						"dano": 0.36,
+						"raio": 0.05
+					}
+				},
+				"recarga": 10
+			}
 		},
 		{
 			"id": "druida",
@@ -1556,6 +2833,29 @@
 					],
 					"desbloqueio": {
 						"maestria": 0
+					},
+					"especializacao": {
+						"nome": "Casca de árvore",
+						"descricao": "O Ciclo vira uma casca que absorve dano e cura.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Casca de árvore",
+								"comportamento": "barreira",
+								"elemento": "terra",
+								"base": {
+									"escudo": 50,
+									"raio": 3.0,
+									"dano": 20,
+									"empurrao": 6,
+									"cura": 20
+								},
+								"crescimento": {
+									"escudo": 0.3,
+									"cura": 0.15,
+									"dano": 0.3
+								}
+							}
+						}
 					}
 				},
 				{
@@ -1578,6 +2878,29 @@
 					],
 					"desbloqueio": {
 						"maestria": 2
+					},
+					"especializacao": {
+						"nome": "Forma do urso",
+						"descricao": "O Ciclo transforma o Metamorfo num urso: dano, velocidade e proteção por 8 s.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Forma do urso",
+								"comportamento": "transformacao",
+								"elemento": "fisico",
+								"base": {
+									"duracao": 8,
+									"bonus_dano": 0.4,
+									"bonus_velocidade": 0.15,
+									"reducao": 0.2,
+									"dano": 20,
+									"raio": 2.6
+								},
+								"crescimento": {
+									"dano": 0.3,
+									"bonus_dano": 0.05
+								}
+							}
+						}
 					}
 				},
 				{
@@ -1600,6 +2923,24 @@
 							"tipo": "ao_acertar",
 							"chance": 0.1,
 							"estado": "encharcado"
+						},
+						{
+							"tipo": "habilidade",
+							"gatilho": "ao_reagir",
+							"chance": 0.25,
+							"recarga": 0.8,
+							"habilidade": {
+								"nome": "Rajada",
+								"comportamento": "nova",
+								"elemento": "vento",
+								"base": {
+									"dano": 20,
+									"raio": 2.4
+								},
+								"crescimento": {
+									"dano": 0.3
+								}
+							}
 						}
 					],
 					"sinergias": [
@@ -1607,6 +2948,27 @@
 					],
 					"desbloqueio": {
 						"maestria": 4
+					},
+					"especializacao": {
+						"nome": "Olho do furacão",
+						"descricao": "O Ciclo vira um furacão que puxa a horda; reações soltam rajadas de vento.",
+						"mecanica": {
+							"habilidade": {
+								"nome": "Olho do furacão",
+								"comportamento": "zona",
+								"elemento": "vento",
+								"base": {
+									"dano": 12,
+									"raio": 4.2,
+									"duracao": 6,
+									"alvo": 1,
+									"alcance": 9
+								},
+								"crescimento": {
+									"dano": 0.32
+								}
+							}
+						}
 					}
 				}
 			],
@@ -1616,7 +2978,34 @@
 					"n": 40,
 					"cura": 6
 				}
-			]
+			],
+			"mecanica": {
+				"nome": "Ciclo natural",
+				"recurso": "Ciclo",
+				"descricao": "O tempo e os abates fazem o Ciclo girar. Completo, a terra se abre sob o inimigo mais próximo e fere por alguns segundos.",
+				"maximo": 18,
+				"ganho": {
+					"abate": 0.175,
+					"tempo": 0.35
+				},
+				"habilidade": {
+					"nome": "Fúria da terra",
+					"comportamento": "zona",
+					"elemento": "terra",
+					"base": {
+						"dano": 11,
+						"raio": 3.4,
+						"duracao": 6,
+						"alvo": 1,
+						"alcance": 9
+					},
+					"crescimento": {
+						"dano": 0.32,
+						"raio": 0.05
+					}
+				},
+				"recarga": 10
+			}
 		}
 	]
 }

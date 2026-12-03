@@ -21,5 +21,6 @@ Cada arquivo registra uma decisão: contexto, decisão e consequências. **Nunca
 | 0015 | [Conteúdo orientado a dados (ContentDB), validado e documentado a partir dos próprios dados](0015-conteudo-orientado-a-dados.md) | Aceita (técnica) | 03/12/2026 |
 | 0016 | [Motor elemental em arrays, ficha de atributos por fontes e a expansão presa num só nó](0016-motor-elemental-ficha-e-expansao.md) | Aceita (técnica) | 03/12/2026 |
 | 0017 | [Perfil do jogador no save versão 2, com migração e proteção contra versões futuras](0017-perfil-e-save-v2.md) | Aceita | 03/12/2026 |
+| 0018 | [Habilidade de classe como "arma virtual", sinergias em dados e baú de elite](0018-mecanicas-de-classe-sinergias-e-bau-de-elite.md) | Aceita (técnica) | 03/12/2026 |
 
 Modelo para uma nova decisão: copie qualquer arquivo e mantenha as seções *Contexto*, *Decisão* e *Consequências*.

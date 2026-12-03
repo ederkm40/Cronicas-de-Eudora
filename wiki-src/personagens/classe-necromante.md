@@ -1,13 +1,13 @@
 ---
 titulo: Classe: Necromante
 resumo: Invocações e drenagem. Comanda mortos e drena vida.
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 35
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (`tests/suites/`). Valores de equilíbrio são provisórios.
 
 Escuta os ecos dos que caíram e os traz de volta para lutar.
 
@@ -21,6 +21,19 @@ Escuta os ecos dos que caíram e os traz de volta para lutar.
 | Armas afins | Legião de ossos, Corrente de almas, Grimório das sombras, Ossos giratórios, Dardos de sombra, Nova de sangue |
 | Passiva | **Colheita**: Abates têm 6% de chance de explodir em sombra. |
 | Desbloqueio | 80 Ecos no menu |
+
+## Mecânica da classe: Colheita de almas
+
+Novidade da 0.6-alpha, {TESTADO} e só na prévia do Pull Request.
+
+Cada abate colhe uma alma. Com 12, o Necromante ergue um exército de mortos que luta por alguns segundos.
+
+- Recurso: **Almas** (máximo 12)
+- Ganho: abate +0,24
+- Cheio, dispara sozinha; recarga mínima de 10 s entre usos
+- Habilidade: **Exército dos mortos** — Invocação de Sombra — dano 13, quantidade 3, duração (s) 10, intervalo (s) 0,8, velocidade 6,5.
+- Posto da habilidade: sobe nos níveis 1, 6, 12, 18 e 24 da partida
+- Abater um elite enche metade do recurso
 
 **Efeitos da classe:**
 
@@ -42,6 +55,9 @@ Mais esqueletos, mais fortes.
 - Atributos: +2 de invocações
 - Arma de assinatura: Ossos giratórios
 - Desbloqueio: livre
+- Efeito: Ao abater (5% de chance), no máximo a cada 1,5 s: **Esqueleto** — Invocação de Sombra — dano 11, quantidade 1, duração (s) 8, intervalo (s) 0,8, velocidade 6,5.
+- Especialização ({TESTADO}, 0.6-alpha): **Legião**. O exército é maior e dura mais; abates às vezes erguem um esqueleto extra.
+  - Habilidade: **Legião** — Invocação de Sombra — dano 13, quantidade 5, duração (s) 13, intervalo (s) 0,8, velocidade 6,5.
 - Sinergia: Comando.
 
 ### Ceifador de Almas
@@ -54,6 +70,8 @@ Cada abate alimenta você.
 - Arma de assinatura: Corrente de almas
 - Desbloqueio: maestria 2 em Necromante
 - Efeito: {"tipo": "a_cada_abates", "n": 15, "cura": 4}
+- Especialização ({TESTADO}, 0.6-alpha): **Ceifa**. As almas viram uma corrente que salta pela horda e devolve vida ao Ceifador.
+  - Habilidade: **Ceifa** — Cadeia de Sombra — dano 45, saltos 6, alcance (m) 8, cura 12.
 - Sinergia: Hemorragia.
 
 ### Lich
@@ -66,6 +84,9 @@ Sombra e gelo: o que congela, apodrece.
 - Arma de assinatura: Aura de gelo
 - Desbloqueio: maestria 4 em Necromante
 - Efeito: Ao acertar: 10% de chance de aplicar Amaldiçoado.
+- Efeito: Junto com a habilidade da classe: **Filactério** — Barreira de Sombra — escudo 30, raio (m) 2, empurrão 2.
+- Especialização ({TESTADO}, 0.6-alpha): **Filactério**. As almas explodem numa nova de gelo e sombra que congela; o Lich ganha escudo a cada uma.
+  - Habilidade: **Nova da tumba** — Nova (explosão ao redor) de Gelo — dano 40, raio (m) 5 — aplica Resfriado (100%).
 - Sinergia: Estilhaço.
 
 ## Nota de equilíbrio

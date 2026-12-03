@@ -58,7 +58,12 @@ func test_escolher_subclasse_da_arma_e_atributos() -> void:
 	var loadout: RunLoadout = game.expansion.loadout
 	_check(loadout.subclass_id == "piromante", "subclasse registrada")
 	_check(game.arsenal.owns(&"chuva_de_fogo"), "ganhou a arma de assinatura")
-	_check(_near(loadout.sheet.value("dano_fogo"), 0.1 + 0.25), "+25% de fogo da subclasse")
+	# Cajado de brasas + Chuva de fogo = duas armas de fogo: a sinergia Inferno (+15%) ativa.
+	_check(loadout.build.synergies.has("inferno"), "duas armas de fogo ativam o Inferno")
+	_check(
+		_near(loadout.sheet.value("dano_fogo"), 0.1 + 0.25 + 0.15),
+		"+25% de fogo da subclasse (e +15% do Inferno)"
+	)
 	_check(game.offers.loadout.subclass_choices().is_empty(), "não oferece de novo")
 	_check(not loadout.choose_subclass("criomante"), "não troca de subclasse")
 

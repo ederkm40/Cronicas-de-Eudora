@@ -4,6 +4,10 @@ extends LevelUpOffers
 ## Raridades: comum, raro, épico e lendário; tipos: comum (no chão), evento (fenda), chefe e
 ## secreto. Cada baú mostra até 3 opções entre relíquia, arma (nova ou +1 nível), passiva,
 ## cura, Ecos e equipamento persistente (guardado no perfil no fim da partida).
+##
+## Baú de elite (0.6-alpha, fonte "elite_<tipo>"): três escolhas de natureza diferente, não
+## só números maiores: uma essência do tipo do elite (ou, sem espaço, o Eco da elite, que
+## enche o recurso da classe), uma arma que já tem +1 nível e um equipamento persistente.
 
 const PREFIX := "bau:"
 const RARITIES := ["comum", "raro", "epico", "lendario"]
@@ -18,6 +22,9 @@ var opened := 0
 var legendary_opened := 0
 var rng := RandomNumberGenerator.new()
 var luck := 0.0
+var mechanics: ClassMechanics
+var reward_multiplier := 1.0  ## Dificuldade e maldições: mais risco, baú de elite melhor.
+var elite_opened := 0
 
 
 func _init(p_upgrades: Upgrades, p_arsenal: Arsenal, p_player: Player = null) -> void:
@@ -42,6 +49,11 @@ func roll_rarity(min_index: int = 0) -> String:
 	return "lendario"
 
 
+## Raridade do baú de elite: raro; épico com recompensa de 1,3 ou mais (Lenda, maldições).
+func elite_rarity() -> String:
+	return "epico" if reward_multiplier >= 1.3 else "raro"
+
+
 ## Prepara as opções do baú. Devolve os ids das opções.
 func prepare(p_rarity: String, p_source: String) -> Array[StringName]:
 	rarity = p_rarity
@@ -51,6 +63,9 @@ func prepare(p_rarity: String, p_source: String) -> Array[StringName]:
 	if rarity == "lendario":
 		legendary_opened += 1
 	var tier := RARITIES.find(rarity)
+	if source.begins_with("elite_"):
+		elite_opened += 1
+		return _prepare_elite(tier, source.substr(6))
 	var ids: Array[StringName] = []
 	var relic := _pick_relic(tier)
 	if relic != "":
@@ -72,6 +87,26 @@ func prepare(p_rarity: String, p_source: String) -> Array[StringName]:
 		ids.append(_add("cura", 30.0 + 20.0 * tier))
 	if ids.size() < 3:
 		ids.append(_add("ecos", 5 + 10 * tier))
+	return ids.slice(0, 3)
+
+
+func _prepare_elite(tier: int, elite: String) -> Array[StringName]:
+	var ids: Array[StringName] = []
+	var pool: Array[String] = loadout.build.essence_pool(elite) if loadout else []
+	if not pool.is_empty():
+		ids.append(_add("essencia", pool[rng.randi() % pool.size()]))
+	elif mechanics and mechanics.is_active():
+		ids.append(_add("carga", 1.0))
+	var owned := valid_ids().filter(
+		func(id: StringName) -> bool: return kind_of(id) == KIND_WEAPON_UP
+	)
+	if owned.is_empty():
+		owned = valid_ids().filter(func(id: StringName) -> bool: return WeaponCatalog.is_weapon(id))
+	if not owned.is_empty():
+		ids.append(_add("arma", String(owned[rng.randi() % owned.size()])))
+	ids.append(_add("equipamento", Equipment.roll_item(rng, luck, tier)))
+	if ids.size() < 3:
+		ids.append(_add("cura", 40.0 + 20.0 * tier))
 	return ids.slice(0, 3)
 
 
@@ -122,22 +157,28 @@ func apply(id: StringName, p_player: Player, bolt: AutoWeapon) -> bool:
 	if o.is_empty():
 		return super(id, p_player, bolt)
 	var value: Variant = o.valor
+	var ok := true
 	match String(o.tipo):
 		"reliquia":
-			return loadout.add_relic(String(value))
+			ok = loadout.add_relic(String(value))
 		"arma":
-			return arsenal.advance(StringName(value))
+			ok = arsenal.advance(StringName(value))
 		"passiva":
-			return upgrades.apply(StringName(value), p_player, bolt)
+			ok = upgrades.apply(StringName(value), p_player, bolt)
 		"cura":
 			p_player.heal(float(value))
 		"ecos":
 			ecos_found += int(value)
 		"equipamento":
 			items_found.append(value)
+		"essencia":
+			ok = loadout.build.add_essence(String(value))
+		"carga":
+			if mechanics:
+				mechanics.add_fraction(float(value))
 		_:
-			return false
-	return true
+			ok = false
+	return ok
 
 
 func tag_of(id: StringName) -> String:
@@ -145,21 +186,24 @@ func tag_of(id: StringName) -> String:
 	if o.is_empty():
 		return super(id)
 	var head := "BAÚ %s" % String(RARITY_NAMES.get(rarity, "")).to_upper()
+	if source.begins_with("elite_"):
+		head = "BAÚ DE ELITE"
+	var suffix := ""
 	match String(o.tipo):
+		"essencia":
+			var used := loadout.build.essences.size() + 1
+			suffix = " · ESSÊNCIA %d/%d" % [used, RunBuild.ESSENCE_SLOTS]
+		"carga":
+			suffix = " · ECO DA ELITE"
 		"reliquia":
-			return head + " · RELÍQUIA"
+			suffix = " · RELÍQUIA"
 		"arma":
-			var weapon_id := StringName(o.valor)
-			return head + (" · ARMA Nv. %d" % (arsenal.level(weapon_id) + 1))
+			suffix = " · ARMA Nv. %d" % (arsenal.level(StringName(o.valor)) + 1)
 		"equipamento":
-			return (
-				head
-				+ " · EQUIPAMENTO "
-				+ String(Equipment.rarity(o.valor.raridade).nome).to_upper()
-			)
+			suffix = " · EQUIPAMENTO " + String(Equipment.rarity(o.valor.raridade).nome).to_upper()
 		"passiva":
-			return head + " · PASSIVA"
-	return head
+			suffix = " · PASSIVA"
+	return head + suffix
 
 
 func name_of(id: StringName) -> String:
@@ -190,6 +234,12 @@ func _texts(o: Dictionary) -> Array:
 			texts = [value.nome, "Fica no seu inventário depois da partida."]
 		"cura":
 			texts = ["Poção do Eco", "Recupera %d de vida." % int(value)]
+		"essencia":
+			var essence := ContentDB.entry("essencias", String(value))
+			texts = [essence.nome, essence.descricao]
+		"carga":
+			var ability := mechanics.ability_name() if mechanics else ""
+			texts = ["Eco da elite", "Enche o recurso da classe agora: %s." % ability]
 		"ecos":
 			texts = ["Bolsa de Ecos", "+%d Ecos no fim da partida." % int(value)]
 	return texts
@@ -201,11 +251,18 @@ func detail_of(id: StringName) -> String:
 		return super(id)
 	match String(o.tipo):
 		"arma":
-			return WeaponCatalog.describe_change(
-				StringName(o.valor), arsenal.level(StringName(o.valor))
+			return (
+				WeaponCatalog.describe_change(
+					StringName(o.valor), arsenal.level(StringName(o.valor))
+				)
+				+ synergy_hint(StringName(o.valor))
 			)
 		"passiva":
 			return upgrades.describe_next(StringName(o.valor))
 		"equipamento":
 			return Equipment.describe(o.valor)
+		"essencia":
+			return Equipment.describe_attributes(
+				ContentDB.entry("essencias", String(o.valor)).get("atributos", {})
+			)
 	return ""

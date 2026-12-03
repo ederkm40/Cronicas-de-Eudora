@@ -1,13 +1,13 @@
 ---
 titulo: Comportamento: Feixe
 resumo: 3 armas que usam o comportamento Feixe.
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 66
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (`tests/suites/`). Valores de equilíbrio são provisórios.
 
 Valores base do comportamento: dano 14, alcance (m) 9, largura (m) 0,9, intervalo (s) 1,6, quantidade 1.
 

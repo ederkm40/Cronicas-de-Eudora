@@ -10,6 +10,8 @@ const MAX_COLUMN_WIDTH := 720
 var _status: Label
 var _hp_bar: ProgressBar
 var _xp_bar: ProgressBar
+var _class_bar: ProgressBar
+var _class_label: Label
 var _level_label: Label
 var _weapons: Label
 var _boss_box: VBoxContainer
@@ -116,6 +118,20 @@ func _ready() -> void:
 	dodge_row.alignment = BoxContainer.ALIGNMENT_END
 	dodge_row.add_theme_constant_override("separation", 10)
 	column.add_child(dodge_row)
+	# Recurso da classe (0.6): à esquerda da esquiva, no rodapé; só aparece com classe.
+	_class_label = _make_label(22)
+	_class_label.visible = false
+	dodge_row.add_child(_class_label)
+	_class_bar = _make_bar(Color(0.7, 0.5, 1.0), 10)
+	_class_bar.custom_minimum_size = Vector2(150, 10)
+	_class_bar.max_value = 1.0
+	_class_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_class_bar.visible = false
+	dodge_row.add_child(_class_bar)
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(18, 0)
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dodge_row.add_child(gap)
 	_dodge_label = _make_label(22)
 	dodge_row.add_child(_dodge_label)
 	_dodge_bar = _make_bar(Color(0.5, 1.0, 1.0), 10)
@@ -247,6 +263,24 @@ func show_banner(text: String, seconds: float = 3.0) -> void:
 
 func banner_text() -> String:
 	return _banner.text
+
+
+## Medidor do recurso da classe (Sobrecarga, Fé, Combo...). Sem classe, fica escondido.
+func set_class_meter(shown: bool, ratio: float, text: String, color: Color) -> void:
+	_class_bar.visible = shown
+	_class_label.visible = shown
+	if not shown:
+		return
+	_class_bar.value = ratio
+	_class_label.text = text
+	_class_label.modulate = Color(1, 1, 1, 1.0 if ratio >= 1.0 else 0.75)
+	var fill := _class_bar.get_theme_stylebox("fill") as StyleBoxFlat
+	if fill:
+		fill.bg_color = color
+
+
+func class_meter_ratio() -> float:
+	return _class_bar.value if _class_bar.visible else -1.0
 
 
 ## 1 = esquiva pronta.

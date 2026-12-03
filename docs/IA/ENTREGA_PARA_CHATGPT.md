@@ -1,82 +1,86 @@
 # Entrega para o ChatGPT
 
-*Pacote de fatos técnicos da última entrega do Claude Code, para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md`. Não é um artigo: são dados. Os pacotes anteriores (0.4-alpha, manutenção pós-0.4, menu Parte 1) estão no histórico do git e nos relatórios em `docs/versoes/`.*
-
-## Atualização: publicação oficial da 0.5-alpha (PR #16)
-
-| | |
-|---|---|
-| **Situação** | PR #15 e PR #16 integrados à `main`; commit `efe8893` publicado. Jogo e Wiki oficiais responderam HTTP 200 e exibiram o commit correto. |
-| **Execução** | https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47162265724 |
-| **PRs** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/15 · https://github.com/ederkm40/Cronicas-de-Eudora/pull/16 |
-
-**Validação final:** 171 testes, 5.435 verificações, 0 falhas; smoke sem classe 10/10; 12 classes × 5 biomas 60/60; simulação de 5 minutos; testes da Wiki/site e Playwright em computador e perfis mobile emulados. A publicação oficial foi verificada no commit `efe8893`.
-
-**Correções:** partidas sem classe preservam a arena e o equilíbrio originais; baús aparecem apenas em partidas com classe; mortes em cadeia não quebram os laços de combate; smoke resolve escolhas pendentes e confirma que a partida retoma.
-
-**Limitações:** equilíbrio provisório. Monge no Santuário mata pouco; Druida, Necromante e Engenheiro podem morrer cedo nos Picos e na Caldeira. Sem testes com pessoas ou celulares físicos. As novas mecânicas continuam `PROPOSTO_NAO_APROVADO` até aprovação do proprietário.
+*Pacote de fatos técnicos da última entrega do Claude Code. Serve para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md`. Não é um artigo: são dados. Os pacotes anteriores estão no histórico do git e nos relatórios em `docs/versoes/`; o da publicação da 0.5-alpha é o commit `52ecb6e`.*
 
 ## Identificação
 
 | | |
 |---|---|
-| **Etapa** | 0.5-alpha: expansão integrada (classes, arsenal de dados, elementos, saque, equipamento, mundo e progressão permanente) |
-| **Versão oficial** | continua a do `main` até o merge. Nada desta etapa é PUBLICADO |
-| **Branch** | `claude/bold-clarke-aixtws` (a partir do `main` `7954a67`) |
-| **Pull Request** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/15 |
-| **Prévia** | https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-15/ |
-| **Relatório** | `docs/versoes/0.5-alpha-expansao/RELATORIO.md` |
-| **Decisões** | 0015, 0016, 0017 |
+| **Etapa** | 0.6-alpha: identidade das classes, combate avançado e progressão de builds |
+| **Versão oficial** | 0.5-alpha (publicada, `main` `52ecb6e`). Nada da 0.6 é PUBLICADO até o merge e o deploy |
+| **Branch** | `claude/bold-clarke-aixtws` (a partir do `main` `52ecb6e`) |
+| **Pull Request / prévia** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/21 · https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-21/ (verificada no ar, commit `0923179`) |
+| **Relatório** | `docs/versoes/0.6-alpha/RELATORIO.md` (com tabelas de equilíbrio na mesma pasta) |
+| **Decisão** | 0018 |
+| **Prompt** | registrado literalmente em `wiki-src/desenvolvimento/prompts.md` |
 
-## O que o Claude Code já fez na Wiki (excepcionalmente, a pedido do proprietário)
+## O que mudou no jogo (só nas partidas com classe)
 
-O proprietário pediu a Wiki oficial com estados. Para não copiar mais de 1.000 números à mão, as páginas de conteúdo são **geradas dos dados** por `tools/catalogo/gerar_catalogos.py`. Cada uma diz no topo, num comentário HTML, que não deve ser editada à mão. O CI reprova se ficarem desatualizadas.
+1. **Recurso e habilidade de classe.**
+   - Cada uma das 12 classes tem um recurso que enche com o estilo dela.
+   - Cheio, a habilidade dispara sozinha, ou na próxima esquiva para Assassino, Monge e Cavaleiro.
+   - Recarga mínima de 10 s.
+   - A habilidade sobe de posto nos níveis 1, 6, 12, 18 e 24.
+   - Um elite abatido enche metade do recurso.
+   - O medidor fica ao lado da esquiva.
+   - A tabela das 12 classes (recurso, ganho, habilidade, disparo) está no relatório e na página gerada `personagens/mecanicas-das-classes`.
+2. **Especialização das 36 subclasses.** Cada uma troca a habilidade, muda o ganho do recurso, ou acrescenta efeitos com gatilho (ao abater, ao reagir, ao esquivar, ao receber dano, junto com a habilidade) e posturas (parado ou em movimento).
+3. **Sinergias (22) e essências de elite (6)** (`data/builds.json`).
+   - A sinergia aparece pela composição da build.
+   - O cartão da arma avisa ("ativa: Inferno").
+   - Até 3 essências por partida; três delas ativam o Caçador de elites.
+4. **Baú de elite.**
+   - Todo elite deixa um baú com 3 escolhas: essência (ou Eco da elite), +1 numa arma possuída e equipamento.
+   - Raridade: raro, ou épico nas dificuldades de recompensa ≥ 1,3.
+5. **Baús do tempo com classe a cada 120 s** (eram 75 s).
+6. **Ajustes de equilíbrio com justificativa:** tabela no relatório. Engenheiro, Arqueiro, Monge, Clérigo, Cavaleiro, Assassino e Druida mudaram. As explosões "ao abater" crescem 5% por nível (eram 8%).
+7. **Correções:**
+   - uma explosão em cadeia não dispara outras;
+   - a habilidade não age mais no meio de outro golpe (erro "Out of bounds").
 
-- **Páginas geradas (45), todas `estado: TESTADO`, `versao: 0.5-alpha`:**
-  - `personagens/classes`, `personagens/classe-<id>` (12) e `personagens/personagens-da-expansao`;
-  - `armas/arsenal-da-expansao` e `armas/comportamento-<id>` (14);
-  - `combate/elementos`, `combate/reacoes` e `combate/defesa`;
-  - `progressao/passivas-da-expansao`, `maestria`, `conquistas`, `missoes`, `dificuldades-e-maldicoes`, `cosmeticos` e `bestiario-e-colecao`;
-  - `itens/baus`, `itens/reliquias` e `itens/equipamento-persistente`;
-  - `inimigos/inimigos-da-expansao`, `chefes/chefes-por-bioma` e `mapas/biomas`.
-- **Páginas de categoria editadas à mão:** um parágrafo "Expansão 0.5-alpha (em prévia, {TESTADO})" no fim de `personagens`, `armas`, `combate`, `inimigos`, `chefes`, `mapas` e `progressao`; em `itens/index.md`, uma linha nova na tabela.
-- **Por que TESTADO e não PUBLICADO:** tudo tem teste automático, mas nada está na versão oficial. **Depois do merge**, troque para PUBLICADO mudando `ESTADO_WIKI` em `tools/catalogo/gerar_catalogos.py`, rodando o script e atualizando as notas das categorias.
-- **Pendente para o ChatGPT:** texto editorial (guias, estratégias, glossário com os termos novos: classe, subclasse, maestria, elemento, estado, reação, relíquia, afixo, conjunto, único, bioma, maldição), changelog editorial e o registro do prompt no histórico (a entrada já criada é um resumo recuperado).
+**Sem classe:** nada mudou. Isso foi conferido com as três simulações de referência idênticas ao `main`:
+- dps: Coroa de cinzas 311/s;
+- partida: derrota aos 10:38, nível 20, 2.008 abates;
+- chefe: derrotado em 263,5 s.
 
-## Fatos para o changelog
+## Wiki (o Claude Code já atualizou o que é gerado dos dados)
 
-- **Jogabilidade:**
-  - 12 classes com 3 subclasses cada (36), 13 personagens;
-  - 60 armas de dados em 14 comportamentos, cada uma com evolução; 33 passivas;
-  - 12 elementos com 13 estados e 12 reações;
-  - defesa completa (esquiva por chance, redução, armadura, resistência elemental, escudo, regeneração, roubo de vida, espinhos, barreiras);
-  - baús de 4 raridades; 16 relíquias; equipamento persistente (5 raridades, 5 espaços, 26 afixos, 4 conjuntos, 11 únicos);
-  - 30 inimigos novos; 5 chefes por bioma; 5 biomas com obstáculos, perigos e altares;
-  - 3 dificuldades, 8 maldições, 12 missões, 30 conquistas, maestria, bestiário e 12 cosméticos.
-- **Sem classe, a partida é exatamente a original** (sem baús; arena original na Planície; mesmos números nas simulações de equilíbrio, conferidos na correção pós-merge).
-- **Interface:** o menu ganhou Equipamento e Coleção, numa grade 2×3. Personagens agora escolhe a classe; Missões escolhe missão, bioma, dificuldade e maldições. A tela de combate não ganhou elementos fixos; baú e subclasse usam os cartões do level-up.
-- **Save:** versão 2 com a seção "perfil". Quem já jogava mantém Ecos e melhorias. Arquivo de versão futura nunca é salvo.
-- **Correções:** o Paladino começava sem dano (arma inicial agora é o Raio de luz); baú e level-up não abrem mais juntos; a reação Estilhaço passou a funcionar.
-- **Testes:** 168 testes, 5.391 verificações, 0 falhas (eram 86); smoke test com classe no CI; simulação longa com classe.
+- **Gerador `tools/catalogo/gerar_catalogos.py`:**
+  - as páginas da 0.5 passaram a `estado: PUBLICADO` (a 0.5 está publicada), e a nota no topo diz que está no jogo oficial;
+  - as seções e páginas da 0.6 dizem `{TESTADO}`, "só na prévia".
+- **Páginas novas (geradas, `estado: TESTADO`, `versao: 0.6-alpha`):** `personagens/mecanicas-das-classes`, `progressao/sinergias`, `itens/essencias-de-elite`.
+- **Páginas de classe (12):** seção "Mecânica da classe" e a especialização de cada subclasse.
+- **`itens/baus`:** seção "Mudanças da 0.6-alpha" (120 s, baú de elite).
+- **Índices de categoria (escritos à mão):** a 0.5 passou a `{PUBLICADO}`, e há linhas novas para a 0.6 (Personagens, Progressão, Itens).
+- **`desenvolvimento/testes`:** estado da 0.5 corrigido para PUBLICADO. **Falta a seção da 0.6** (dados abaixo).
+- **`desenvolvimento/prompts`:** prompt literal da 0.6.
 
-## Números úteis
+**Para o ChatGPT:**
+- seção da 0.6 em `desenvolvimento/testes`;
+- entrada do changelog (o Claude Code deixou uma entrada curta "em revisão");
+- depois do merge e do deploy, trocar os `{TESTADO}` da 0.6 por `{PUBLICADO}`. As páginas geradas mudam pelo gerador: `ESTADO_WIKI`, `NOTA_NOVA` e `VERSAO_NOVA` no topo do script.
 
-| Item | Valor |
+## Testes (locais, nesta sessão)
+
+| Verificação | Resultado |
 |---|---|
-| Subclasse | no nível 8; 2ª e 3ª pedem maestria 2 e 4 |
-| Espaços de arma | 4 sem classe; 6 com classe; +1 pela arma de assinatura |
-| Arma de dados | nível máximo 5; evolução = nível 5 + passiva pedida |
-| Baú | a cada 75 s; 12% secretos; pesos 62/26/9,5/2,5; até 3 opções |
-| Relíquias | até 3 por partida |
-| Maestria | 1 ponto/10 s, 1/50 abates, 30 pela vitória; 100 por nível; máx. 10 |
-| Conquista | 10 Ecos, uma vez |
-| Inventário | até 60 itens; reciclar dá Ecos |
-| Defesa | esquiva ≤ 60%, redução ≤ 75%, armadura 30 = metade do dano, resistência elemental ≤ 60% |
-| Perigos | lama e gelo: ×0,7 de velocidade; fogo e sombra: 5 de dano/s; altar: cura 30% |
+| `run_tests.gd` | 199 testes, 5.700 verificações, 0 falhas |
+| Suítes novas | `identidade_das_classes` (14 testes: as 12 classes e as 36 subclasses, uma a uma), `builds_e_recompensas` (14) |
+| Smoke | sem classe OK; `--classe=mago --bioma=brejo` OK |
+| Simulação longa 300 s | sem classe OK; `--classe=druida` OK |
+| Equilíbrio sem classe | idêntico ao `main` (dps, partida, chefe) |
+| Modo `classes` | cerca de 260 partidas de até 10 min (antes, depois, confirmação e biomas) |
+| `gdlint` / `gdformat` | OK |
+| Wiki / site / catálogos | OK (136 páginas; 49 arquivos gerados, 0 desatualizados) |
+| Playwright (CI) | QA 33 aprovados e 3 pulados; produção 11 aprovados e 1 pulado; três perfis |
 
-## Limitações a citar
+## Limitações (para a Wiki não prometer demais)
 
-- Equilíbrio provisório. Classes com invocação sobem de nível muito mais rápido que a partida original.
-- Não testado em celular físico nem por pessoas.
-- Formas e cores provisórias para os inimigos novos; projéteis e invocações são esferas.
-- Todo o design novo é `PROPOSTO_NAO_APROVADO` até o proprietário aprovar.
+- **Equilíbrio** medido só com piloto automático e 2 sementes:
+  - variação grande;
+  - Mago, Assassino e Engenheiro morrem cedo nos biomas difíceis;
+  - Druida, Mago, Assassino e Necromante muito acima em dano, por causa das armas de área da 0.5.
+- **Orbe fundido** (limite de 400): pode dar dezenas de níveis de uma vez com classe (até 41 numa simulação). Decisão do proprietário pendente.
+- **Sem teste em celular físico** nem com pessoas.
+- **Sem arte própria** das habilidades.
+- **Design `PROPOSTO_NAO_APROVADO`:** mecânicas, especializações, sinergias, essências, baú de elite e números.

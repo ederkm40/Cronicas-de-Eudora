@@ -129,11 +129,17 @@ static func salvage_value(item: Dictionary) -> int:
 
 
 static func describe(item: Dictionary) -> String:
+	return describe_attributes(stats_of(item))
+
+
+## "dano +10%, armadura +3" para qualquer dicionário de atributos.
+static func describe_attributes(stats: Dictionary) -> String:
 	var parts: Array[String] = []
-	var stats := stats_of(item)
 	for key: String in stats:
 		var v := float(stats[key])
-		var flat := key in ["armadura", "escudo", "espinhos", "regeneracao"]
+		var flat := (
+			key in ["armadura", "escudo", "espinhos", "regeneracao", "projeteis", "invocacoes"]
+		)
 		parts.append(
 			(
 				"%s +%s"

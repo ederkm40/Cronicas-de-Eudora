@@ -54,7 +54,7 @@ func sync(weapons: Array[Dictionary]) -> void:
 		by_id[w.id] = w
 	var kept: Array[Dictionary] = []
 	for s in summons:
-		if by_id.has(s.weapon):
+		if by_id.has(s.weapon) or s.has("time"):
 			kept.append(s)
 	summons = kept
 	for w in weapons:
@@ -63,7 +63,7 @@ func sync(weapons: Array[Dictionary]) -> void:
 		var want := maxi(1, int(w.s.get("quantidade", 1)))
 		var have := 0
 		for s in summons:
-			if s.weapon == w.id:
+			if s.weapon == w.id and not s.has("time"):
 				have += 1
 		var origin := runtime.player.global_position if runtime.player else Vector3.ZERO
 		while have < want:
@@ -82,10 +82,24 @@ func sync(weapons: Array[Dictionary]) -> void:
 
 
 func _weapon(id: StringName) -> Dictionary:
-	for w in runtime.weapons:
-		if w.id == id:
-			return w
-	return {}
+	return runtime.find(id)
+
+
+## Companheiros temporários (habilidades de classe e efeitos): somem depois de `duration` s.
+func summon(w: Dictionary, amount: int, duration: float) -> void:
+	var origin := runtime.player.global_position
+	for n in amount:
+		var angle := TAU * n / maxi(1, amount) + randf() * 0.5
+		var pos := origin + Vector3(cos(angle), 0.0, sin(angle)) * 1.2
+		summons.append({"weapon": w.id, "pos": pos, "cd": 0.0, "time": duration})
+
+
+func temporary_summons() -> int:
+	var n := 0
+	for s in summons:
+		if s.has("time"):
+			n += 1
+	return n
 
 
 ## Disparo das armas com temporizador. Retorna false se não havia alvo (tenta de novo logo).
@@ -318,8 +332,16 @@ func _tick_impacts(delta: float) -> void:
 func _tick_summons(delta: float) -> void:
 	var enemies := runtime.enemies
 	var home := runtime.player.global_position
-	for s in summons:
+	var k := summons.size() - 1
+	while k >= 0:
+		var s := summons[k]
+		k -= 1
 		var w := _weapon(s.weapon)
+		if s.has("time"):
+			s.time -= delta
+			if s.time <= 0.0 or w.is_empty():
+				summons.remove_at(k + 1)
+				continue
 		if w.is_empty():
 			continue
 		s.cd -= delta

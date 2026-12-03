@@ -1,13 +1,13 @@
 ---
 titulo: Missões
 resumo: 12 objetivos de partida.
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 43
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: implementado e coberto por testes automáticos (`tests/suites/`). Ainda **não está publicado no site oficial**: aparece nas prévias de Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (`tests/suites/`). Valores de equilíbrio são provisórios.
 
 A missão é escolhida no menu (**Missões**). Concluí-la dá Ecos extras ao fim da partida. Teste: `test_missoes_concluem`.
 
