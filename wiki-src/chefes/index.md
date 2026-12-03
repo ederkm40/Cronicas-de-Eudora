@@ -11,3 +11,5 @@ A versão 0.5-alpha possui **cinco variantes de chefe**, uma associada a cada bi
 Na partida sem classe, a Sentinela do Eco e a arena original continuam como antes. Nas partidas com classe, o bioma escolhido em **Missões** determina o ambiente e a variante de chefe.
 
 As variantes estão publicadas e cobertas por testes automáticos. Isso não significa aprovação final de design; as mecânicas novas seguem `PROPOSTO_NAO_APROVADO` e o equilíbrio permanece provisório.
+
+{{artigos}}

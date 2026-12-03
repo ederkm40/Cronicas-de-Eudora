@@ -11,3 +11,5 @@ A expansão 0.5-alpha introduz **cinco biomas**, escolhidos na tela **Missões**
 Na partida sem classe, a Planície mantém a arena original, sem obstáculos, perigos ou altares novos. Os outros cenários usam geração procedural conforme as regras da expansão.
 
 Os biomas estão publicados e cobertos por testes automáticos. Arte e equilíbrio ainda são provisórios; publicação não significa aprovação de design das novas mecânicas.
+
+{{artigos}}

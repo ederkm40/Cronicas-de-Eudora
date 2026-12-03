@@ -17,3 +17,5 @@ O equipamento persistente tem cinco raridades, cinco espaços, 26 afixos, quatro
 Os baús aparecem nas partidas com classe. A partida sem classe preserva a experiência original e não gera baús. Ao completar o encontro final, a recompensa também pode incluir equipamento.
 
 Os sistemas estão publicados e cobertos por testes automáticos. A publicação não equivale à aprovação de design: as mecânicas novas permanecem `PROPOSTO_NAO_APROVADO` até decisão do proprietário, e o equilíbrio é provisório.
+
+{{artigos}}

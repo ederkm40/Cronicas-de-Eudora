@@ -27,3 +27,5 @@ baú / chefe / missão → recompensa → Ecos ou equipamento → perfil → pr�
 ```
 
 A expansão está publicada e coberta por testes automáticos. As novas mecânicas continuam `PROPOSTO_NAO_APROVADO` no eixo de design até decisão do proprietário; valores de equilíbrio permanecem provisórios.
+
+{{artigos}}
