@@ -4,7 +4,7 @@ RPG de ação isométrico para navegador e celular, com partidas de hordas, comb
 
 | | |
 |---|---|
-| **Jogar (versão oficial; 0.6-alpha)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
+| **Jogar (versão oficial; 0.7-alpha)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
 | **Wiki oficial** | https://ederkm40.github.io/Cronicas-de-Eudora/wiki/ |
 | **Prévias em teste** | https://ederkm40.github.io/Cronicas-de-Eudora/previews/ |
 
@@ -12,9 +12,9 @@ A versão oficial acompanha o branch `main` e é publicada pelo GitHub Actions a
 
 ## Estado atual
 
-A versão oficial publicada é **0.6-alpha — Identidade das classes, combate avançado e progressão de builds**. A **0.7-alpha — Vertical slice e HUD mobile responsivo** foi integrada à `main` pelo PR #23. A validação pós-merge da 0.7 está em execução; sua publicação oficial depende da conclusão bem-sucedida dos testes e da confirmação do deploy.
+A versão oficial publicada é **0.7-alpha — Vertical slice e HUD mobile responsivo**. Ela foi integrada à `main` pelo PR #23 e publicada após a validação pós-merge bem-sucedida (workflow [#47254078083](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47254078083)). O PR #25 sincronizou o README e os metadados da Wiki; a republicação documental está sendo validada pelo workflow [#47258389454](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47258389454).
 
-### 0.7-alpha integrada, publicação em validação
+### 0.7-alpha publicada
 
 - HUD adaptável para celular em retrato e paisagem, tablet e desktop, com arsenal compacto e painel de detalhes da build.
 - Opções de acessibilidade: escala da interface, alto contraste, redução de efeitos, avisos prolongados e depuração opcional.
@@ -22,7 +22,7 @@ A versão oficial publicada é **0.6-alpha — Identidade das classes, combate a
 - Brejo Sombrio, evento Lírios do eco, perigos anunciados, baú regional e relíquia própria.
 - Sinergia Convergência, Grimório ressonante e progressão regional com save versão 3.
 
-A validação pós-merge da 0.7 está em andamento. A versão só será considerada oficialmente publicada após a conclusão dos testes e a confirmação da build implantada.
+A publicação da 0.7 foi confirmada pelo workflow #47254078083. A validação humana em celulares físicos continua pendente e não foi tratada como requisito para publicação.
 
 ### Conteúdo da versão 0.6-alpha
 
