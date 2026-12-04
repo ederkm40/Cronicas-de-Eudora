@@ -253,7 +253,7 @@ NOTA_ESTADO = (
 )
 NOTA_NOVA = (
     "Estado **{PUBLICADO}**: novidade da **0.6-alpha**, implementada e coberta por testes "
-    "automáticos. Publicada no jogo oficial. Valores de equilíbrio são provisórios.\\n\\n"
+    "automáticos. Publicada no jogo oficial. Valores de equilíbrio são provisórios.\n\n"
 )
 GATILHOS = {
     "ao_abater": "ao abater",
