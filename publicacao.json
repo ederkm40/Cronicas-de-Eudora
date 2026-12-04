@@ -3,5 +3,12 @@
     "commit": "0aeaebf342af2854b6df56187516d9dad36715db",
     "publicado_em": "2026-12-04T02:24:51Z"
   },
-  "previas": {}
+  "previas": {
+    "24": {
+      "branch": "docs/wiki-changelog-0.7-alpha",
+      "commit": "d86db91b15b56d05c976a07e897e5639c8dcb4d5",
+      "publicado_em": "2026-12-04T02:33:51Z",
+      "titulo": "Wiki e changelog: atualizar 0.7-alpha e HUD mobile"
+    }
+  }
 }
