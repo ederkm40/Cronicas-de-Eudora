@@ -1,7 +1,14 @@
 {
   "oficial": {
-    "commit": "5f6655f60e4c551bf559280aca10d921e67eeb74",
-    "publicado_em": "2026-12-04T16:28:59Z"
+    "commit": "16fd806c56b03cb7213c4b96a8f372151a4b8b44",
+    "publicado_em": "2026-12-04T17:01:21Z"
   },
-  "previas": {}
+  "previas": {
+    "33": {
+      "branch": "docs/corrigir-status-oficial-0.9",
+      "commit": "737c55a34556339038d5a891233266b26bb900af",
+      "publicado_em": "2026-12-04T17:01:21Z",
+      "titulo": "docs: corrigir referências à versão oficial 0.9-alpha"
+    }
+  }
 }
