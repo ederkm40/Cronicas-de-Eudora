@@ -1,8 +1,8 @@
 {
   "branch": "main",
   "canal": "oficial",
-  "commit": "21185645539787a8f98f9cad6eabc347a3576d9d",
+  "commit": "5f6655f60e4c551bf559280aca10d921e67eeb74",
   "paginas": 150,
   "pr": "",
-  "versao_oficial": "0.8-alpha"
+  "versao_oficial": "0.9-alpha"
 }
