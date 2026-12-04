@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elementos · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Os 11 elementos e o Físico, com o estado que cada um aplica.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #25, branch <code>docs/readme-site-version-0-6-0-7</code>, commit <code>fed4625</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../" aria-current=page>Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../" aria-current=page>Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Sistemas de combate</a></nav>
+<article>
+<h1>Elementos</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (<code>tests/suites/</code>). Valores de equilíbrio são provisórios.</p>
+<p>Todo golpe tem um elemento. O dano passa pela <strong>resistência</strong> ou <strong>vulnerabilidade</strong> do inimigo àquele elemento, depois pelo estado e pelas <a href="../reacoes/">reações</a>. O Físico é reduzido pela armadura do inimigo. Testes: <code>tests/suites/elementos.gd</code> (cada elemento aplica o seu estado; cada reação dispara).</p>
+<div class="tabela"><table><thead><tr><th>Elemento</th><th>Estado aplicado</th><th>Descrição</th></tr></thead><tbody><tr><td>Físico</td><td>—</td><td>Dano de lâminas, flechas e impactos. Reduzido pela armadura do inimigo.</td></tr><tr><td>Fogo</td><td>Queimadura</td><td>Queima o alvo por alguns segundos.</td></tr><tr><td>Água</td><td>Encharcado</td><td>Encharca: o alvo recebe mais dano de Raio e Gelo (reações).</td></tr><tr><td>Gelo</td><td>Resfriado</td><td>Desacelera; três acúmulos congelam o alvo.</td></tr><tr><td>Terra</td><td>Abalado</td><td>Abala a defesa: o alvo perde armadura.</td></tr><tr><td>Vento</td><td>Desequilibrado</td><td>Empurra e deixa o alvo exposto a mais dano.</td></tr><tr><td>Raio</td><td>Eletrizado</td><td>Eletriza: parte de cada golpe salta para um inimigo próximo.</td></tr><tr><td>Luz</td><td>Ofuscado</td><td>Ofusca: o alvo causa menos dano. Ignora a proteção do Tecelão (purificação).</td></tr><tr><td>Sombra</td><td>Amaldiçoado</td><td>Amaldiçoa: o alvo recebe mais dano de todas as fontes.</td></tr><tr><td>Veneno</td><td>Envenenado</td><td>Veneno que acumula em camadas.</td></tr><tr><td>Sangue</td><td>Sangramento</td><td>Sangramento: dano contínuo, e parte dele cura você.</td></tr><tr><td>Arcano</td><td>Marca arcana</td><td>Marca arcana: no quinto acúmulo, a marca detona.</td></tr></tbody></table></div>
+<h2 id="estados">Estados</h2>
+<div class="tabela"><table><thead><tr><th>Estado</th><th>Origem</th><th>Duração</th><th>Acúmulos</th><th>Efeito</th></tr></thead><tbody><tr><td>Queimadura</td><td>Fogo</td><td>3 s</td><td>1</td><td>Dano por segundo igual a 35% do golpe que aplicou, por 3 s.</td></tr><tr><td>Encharcado</td><td>Água</td><td>4 s</td><td>1</td><td>15% mais lento. Base das reações Eletrocução, Vapor, Lama e Tempestade gélida.</td></tr><tr><td>Resfriado</td><td>Gelo</td><td>2,5 s</td><td>3</td><td>15% mais lento por acúmulo; no terceiro, congela por 1,4 s (para totalmente).</td></tr><tr><td>Abalado</td><td>Terra</td><td>4 s</td><td>3</td><td>Perde 12 pontos percentuais de armadura por acúmulo (redução de defesa).</td></tr><tr><td>Desequilibrado</td><td>Vento</td><td>2,5 s</td><td>1</td><td>Empurrado e exposto: recebe 12% mais dano.</td></tr><tr><td>Eletrizado</td><td>Raio</td><td>3 s</td><td>1</td><td>Corrente elétrica: 30% de cada golpe recebido salta para o inimigo mais próximo.</td></tr><tr><td>Ofuscado</td><td>Luz</td><td>3 s</td><td>1</td><td>Causa 35% menos dano de contato.</td></tr><tr><td>Amaldiçoado</td><td>Sombra</td><td>4 s</td><td>3</td><td>Maldição: recebe 8% mais dano por acúmulo (vulnerabilidade).</td></tr><tr><td>Envenenado</td><td>Veneno</td><td>4 s</td><td>6</td><td>Cada acúmulo causa 12% do golpe por segundo, até 6 acúmulos.</td></tr><tr><td>Sangramento</td><td>Sangue</td><td>3 s</td><td>3</td><td>15% do golpe por segundo por acúmulo; 20% desse dano cura você.</td></tr><tr><td>Marca arcana</td><td>Arcano</td><td>5 s</td><td>5</td><td>No quinto acúmulo detona: 150% do golpe em área de 2,2 m.</td></tr><tr><td>Atordoado</td><td>reações e efeitos</td><td>1 s</td><td>1</td><td>Não se move. Aplicado por reações e por algumas armas pesadas.</td></tr><tr><td>Vulnerável</td><td>reações e efeitos</td><td>3 s</td><td>1</td><td>Recebe 20% mais dano. Aplicado por reações e por relíquias.</td></tr></tbody></table></div>
+<p>Os chefes não congelam (o terceiro acúmulo de Resfriado só desacelera). A potência dos estados cresce com o atributo <em>potência dos estados</em>.</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.6-alpha “Identidade das classes, combate avançado e builds” · Wiki Prévia · commit fed4625</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/readme-site-version-0-6-0-7/wiki-src/combate/elementos.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>
