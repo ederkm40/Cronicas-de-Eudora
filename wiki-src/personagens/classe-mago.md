@@ -67,7 +67,7 @@ Domina o fogo: queimaduras mais fortes, e abates em chamas explodem.
 - Arma de assinatura: Chuva de fogo
 - Desbloqueio: livre
 - Efeito: Ao abater: 15% de chance, explosão de Fogo de 18 em 2,2 m.
-- Especialização ({TESTADO}, 0.6-alpha): **Chuva de cinzas**. A Ruptura vira uma chuva de meteoros que incendeia os alvos; a ressonância fica presa no Fogo e as brasas duram o dobro.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Chuva de cinzas**. A Ruptura vira uma chuva de meteoros que incendeia os alvos; a ressonância fica presa no Fogo e as brasas duram o dobro.
   - Habilidade: **Chuva de cinzas** — Impacto avisado de Fogo — dano 36, raio (m) 2,4, quantidade 5, atraso (s) 0,45, alcance (m) 9 — aplica Queimadura (100%).
   - Ganho do recurso: abate +0,35
 - Sinergia: Vento espalha a queimadura (Incêndio).
@@ -83,7 +83,7 @@ Congela hordas e estilhaça os alvos presos.
 - Desbloqueio: maestria 2 em Mago
 - Efeito: Resfriado 1,5× mais forte.
 - Efeito: Junto com a habilidade da classe: **Barreira glacial** — Barreira de Gelo — escudo 30, raio (m) 3, empurrão 4.
-- Especialização ({TESTADO}, 0.6-alpha): **Inverno eterno**. A Ruptura congela tudo ao redor e ergue uma barreira de gelo, mas só sai na próxima esquiva, no ponto de chegada: esquive para dentro da horda.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Inverno eterno**. A Ruptura congela tudo ao redor e ergue uma barreira de gelo, mas só sai na próxima esquiva, no ponto de chegada: esquive para dentro da horda.
   - Habilidade: **Nova glacial** — Nova (explosão ao redor) de Gelo — dano 30, raio (m) 5,5 — aplica Resfriado (100%).
 - Sinergia: Golpes físicos em congelados: Estilhaço.
 
@@ -98,7 +98,7 @@ Raios em cadeia que saltam pela horda.
 - Desbloqueio: maestria 4 em Mago
 - Efeito: Ao acertar: 10% de chance de aplicar Eletrizado.
 - Efeito: Ao causar uma reação (30% de chance), no máximo a cada 0,6 s: **Faísca** — Cadeia de Raio — dano 16, saltos 3, alcance (m) 6.
-- Especialização ({TESTADO}, 0.6-alpha): **Tempestade viva**. A Ruptura vira um raio que salta por até 8 inimigos e recarrega em 6 s em vez de 10: golpes enchem a Sobrecarga, então muitas armas rápidas giram o ciclo.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Tempestade viva**. A Ruptura vira um raio que salta por até 8 inimigos e recarrega em 6 s em vez de 10: golpes enchem a Sobrecarga, então muitas armas rápidas giram o ciclo.
   - Habilidade: **Tempestade viva** — Cadeia de Raio — dano 40, saltos 8, alcance (m) 9 — aplica Eletrizado (100%).
   - Ganho do recurso: acerto +0,03
 - Sinergia: Água + Raio: Eletrocução.
