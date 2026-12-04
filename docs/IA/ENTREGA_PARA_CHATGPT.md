@@ -8,9 +8,9 @@
 |---|---|
 | **Etapa** | 0.10-alpha: auditoria visual e provas de conceito de ambiente e áudio |
 | **Versão oficial** | continua **0.9-alpha** (o `wiki-src/site.json` **não** muda nesta etapa) |
-| **Estado da 0.10** | `EM_DESENVOLVIMENTO`: PR aberto, sem merge |
-| **Branch** | `claude/auditoria-visual-0.10-1796406491`, a partir do `main` `16fd806` |
-| **Pull Request** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/35 |
+| **Estado da 0.10** | Integrada na `main` pelo PR #35, commit `c2151ad`; ainda não publicada. A versão oficial continua 0.9-alpha |
+| **Branch** | `main`, após integração do PR #35 |
+| **Pull Request** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/35 (integrado) |
 | **Relatório** | `docs/versoes/0.10-alpha/RELATORIO.md` (e `ESTUDO_VISUAL.md`, `PROTONSCATTER.md`, `AUDIO.md`) |
 | **Decisão** | 0022 |
 | **Design** | Decoração, halo e identidade visual: `PROPOSTO_NAO_APROVADO`. Vereditos dos addons: `PENDENTE_DE_APROVACAO` |
@@ -96,3 +96,13 @@ Ficam em `prototipos/`, uma pasta que não entra no jogo publicado.
 - **Ferramentas:** Wiki, site e catálogos OK.
 - **Protótipos:** exportados para a Web e rodados no Chromium (3 perfis, emulação) sem erros no console.
 - **Não testado:** aparelho físico e Android.
+
+
+## Manutenção posterior à integração do PR #35
+
+- **Workflow pós-merge:** [#47435430254](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47435430254) falhou no smoke test de expansão com Mago no Brejo.
+- **O que passou:** 303 testes, 7.605 verificações, zero falhas; smoke sem classe aprovado.
+- **Falha isolada:** a verificação `Esc deveria abrir a pausa com as configurações`. O roteiro emitia pressionar e soltar Esc no mesmo ciclo de `_process`, sem manter a tecla por um quadro completo.
+- **Correção proposta nesta manutenção:** separar pressionar e soltar Esc em quadros distintos no smoke test. A aprovação depende do novo workflow.
+- **Wiki:** `wiki-src/index.md` estava desatualizado em 0.7-alpha enquanto o changelog e o rodapé já estavam em 0.9-alpha. A página inicial foi sincronizada com a 0.9-alpha e a 0.10-alpha aparece como integrada, mas ainda não publicada.
+- **Estado de publicação:** nenhum deploy da 0.10-alpha será considerado concluído até CI completo aprovado e verificação do site oficial.
