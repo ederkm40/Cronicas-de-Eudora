@@ -859,6 +859,12 @@ func apply_effects(
 		_knock[index] += Vector3(knock.x, 0.0, knock.z) * weight
 
 
+## Cura um inimigo (sem passar da vida máxima). Usado pelo Ritual do chefe da Necrópole.
+func heal(index: int, amount: float) -> void:
+	if index >= 0 and index < count:
+		_hp[index] = minf(_max_hp[index], _hp[index] + amount)
+
+
 ## Estados do inimigo agora, em bits: STATUS_BURN, STATUS_SLOW, STATUS_SHIELD, STATUS_ELITE.
 func status_of(index: int) -> int:
 	var flags := 0

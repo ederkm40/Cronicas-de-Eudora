@@ -19,6 +19,7 @@ const MIN_GAP := {
 	&"bolha": 0.1,
 	&"gelo_quebra": 0.1,
 	&"magma": 0.1,
+	&"mao_da_cripta": 0.1,
 }
 const VOLUME_DB := {
 	&"golpe": -16.0,
@@ -41,6 +42,8 @@ const VOLUME_DB := {
 	&"gelo_quebra": -13.0,
 	&"magma": -12.0,
 	&"fase": -6.0,
+	&"sino": -9.0,
+	&"mao_da_cripta": -12.0,
 }
 
 ## Duração de cada som (s). A forma da onda vem da função `_wave_<nome>`.
@@ -65,6 +68,8 @@ const LENGTHS := {
 	&"gelo_quebra": 0.2,
 	&"magma": 0.32,
 	&"fase": 0.9,
+	&"sino": 0.9,
+	&"mao_da_cripta": 0.28,
 }
 ## Som ambiente contínuo de cada região (0.7-alpha), em laço. Gerado só quando a região usa.
 const AMBIENCE_SECONDS := 4.0
@@ -249,6 +254,26 @@ func _wave_magma(t: float, n: float) -> float:
 func _wave_fase(t: float, _n: float) -> float:
 	var tone := _sine(t, 55.0 + 30.0 * t) + _sine(t, 110.0 + 60.0 * t) * 0.5
 	return tone * 0.5 * _decay(t, 0.9)
+
+
+## 0.9-alpha (Necrópole): sino fúnebre (parciais desafinados, como um sino de bronze) e o
+## baque das mãos que saem da cripta.
+func _wave_sino(t: float, _n: float) -> float:
+	var bell := _sine(t, 392.0) + _sine(t, 470.4) * 0.5 + _sine(t, 784.0) * 0.4
+	bell += _sine(t, 1043.0) * 0.25 * _decay(t, 0.3)
+	return bell * 0.22 * _decay(t, 0.9)
+
+
+func _wave_mao_da_cripta(t: float, n: float) -> float:
+	var thud := _sine(t, lerpf(120.0, 60.0, t / 0.28)) * 0.6
+	return (thud + n * 0.35 * _decay(t, 0.12)) * _decay(t, 0.28)
+
+
+## Necrópole: coro grave (duas notas em quinta que respiram) e vento fino entre as lápides.
+func _ambience_necropole(t: float, n: float) -> float:
+	var breath := 0.5 + 0.5 * sin(TAU * t / AMBIENCE_SECONDS)
+	var choir := (_sine(t, 73.42) + _sine(t, 110.0) * 0.6) * breath
+	return choir * 0.3 + n * 0.07 * (1.0 - breath * 0.5)
 
 
 ## Picos: vento alto e assobiado, que sobe e desce em 4 s.

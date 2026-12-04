@@ -62,6 +62,7 @@ func build(p_game: Node, ui: CanvasLayer) -> void:
 	loadout.equipment_effects = Equipment.equipped_effects(profile.equipped_items())
 	loadout.setup(String(setup.character_id), String(setup.class_id), {}, equipment)
 	skills.sheet = loadout.sheet
+	game.boss.minions = skills.army
 	mechanics = ClassMechanics.new()
 	mechanics.name = "MecanicaDaClasse"
 	mechanics.loadout = loadout
@@ -496,6 +497,8 @@ func finish(won: bool, elapsed: float, kills: int) -> void:
 		"ecos": game.ecos_earned,
 		"region_events": region.completed if region else 0,
 		"region_relic": String(biome.get("reliquia_regional", "")),
+		"minions": int(skills.army.stats.invocados),
+		"tides": int(skills.army.stats.mares),
 	}
 	last_report = RunRewards.apply(meta, summary)
 

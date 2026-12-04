@@ -17,6 +17,12 @@ extends Node3D
 ## com 2 e com os mesmos números. O ataque novo é a Onda de choque: o chefe brilha, e um anel
 ## sai dele e se espalha pelo chão; quem estiver na borda quando ela passa leva dano (dá
 ## para atravessar com a esquiva, que deixa invulnerável).
+##
+## 0.9-alpha: Ritual (Necrópole). O chefe para e canaliza por alguns segundos, vulnerável (+50%
+## de dano), chamando servos e drenando os lacaios do jogador por perto. Se levar dano suficiente
+## (`ritual_break` da vida máxima) durante o canal, o ritual quebra e ele fica atordoado. Se
+## terminar, cura um pouco e solta uma explosão avisada em volta. Pune exército parado e recompensa
+## quem concentra dano na hora certa.
 signal phase_changed(phase: int)
 signal vulnerability_changed(vulnerable: bool)
 signal attack_warned  ## Um ataque perigoso começou a ser avisado (som de alerta).
@@ -33,6 +39,7 @@ enum State {
 	PREPARAR_PRISAO,
 	PREPARAR_ONDA,
 	ONDA,
+	RITUAL,
 }
 
 const ATTACK_IDS := {
@@ -41,6 +48,7 @@ const ATTACK_IDS := {
 	"rajada": State.PREPARAR_RAJADA,
 	"prisao": State.PREPARAR_PRISAO,
 	"onda": State.PREPARAR_ONDA,
+	"ritual": State.RITUAL,
 }
 const ATTACKS := [
 	State.PREPARAR_INVESTIDA,
@@ -80,6 +88,14 @@ const DANGER := Color(1.0, 0.2, 0.25, 0.45)
 @export var wave_max_radius := 12.0
 @export var wave_width := 1.2  ## Espessura da borda que fere.
 @export var wave_damage := 24.0
+@export_group("Ritual (Necrópole, 0.9-alpha)")
+@export var ritual_time := 3.5
+@export var ritual_break := 0.08  ## Fração da vida máxima que quebra o ritual.
+@export var ritual_heal := 0.05
+@export var ritual_radius := 4.5
+@export var ritual_damage := 30.0
+@export var ritual_servants := 3
+@export var ritual_drain := 18.0  ## Dano por segundo nos lacaios a até 7 m.
 
 ## Ordem dos ataques (as variantes de chefe por bioma trocam; ver res://data/chefes.json).
 var attack_order: Array = ATTACKS.duplicate()
@@ -92,6 +108,7 @@ var phase := 1
 var attack_counts := {}  ## Nome do ataque -> vezes que foi usado (testes e telemetria).
 var phases: Array = []  ## "fases" do chefe (vazio = as 2 fases originais).
 var wave_hits := 0  ## Vezes que a Onda de choque acertou o jogador (testes).
+var minions: MinionArmy  ## Lacaios do jogador (o Ritual os drena). Pode ser nulo.
 
 var _time := 0.0
 var _cycle := 0
@@ -106,6 +123,7 @@ var _crown: MeshInstance3D
 var _wave_center := Vector3.ZERO
 var _wave_radius := 0.0
 var _wave_hit := false
+var _ritual_hp := 0.0
 
 
 func _ready() -> void:
@@ -218,6 +236,8 @@ func _process(delta: float) -> void:
 				_enter(State.ONDA)
 		State.ONDA:
 			_update_wave(delta)
+		State.RITUAL:
+			_update_ritual(index, pos, delta)
 	if state == State.PREPARAR_ERUPCAO and _eruptions.is_empty():
 		_plan_eruptions(target, player_velocity)
 	if state == State.PREPARAR_PRISAO and _eruptions.is_empty():
@@ -265,6 +285,20 @@ func _enter(next: State) -> void:
 				_telegraphs.append(
 					effects.warn_disc(pos, 2.5, _windup(wave_windup), Color(1.0, 0.9, 0.3, 0.5))
 				)
+		State.RITUAL:
+			attack_warned.emit()
+			_ritual_hp = enemies.hp_of(index)
+			_set_vulnerable(true)
+			_count_attack("ritual")
+			if effects:
+				_telegraphs.append(
+					effects.warn_disc(pos, ritual_radius, ritual_time, Color(0.5, 1.0, 0.7, 0.4))
+				)
+			for k in ritual_servants:
+				var angle := TAU * float(k) / maxf(1.0, float(ritual_servants))
+				var kind := EnemyTypes.COMUM
+				var hp := enemies.base_hp * enemies.time_hp_multiplier()
+				enemies.spawn_at(pos + Vector3(cos(angle), 0.0, sin(angle)) * 2.5, hp, kind)
 		State.ONDA:
 			_wave_center = pos
 			_wave_radius = 0.5
@@ -405,6 +439,33 @@ func _update_wave(delta: float) -> void:
 		player.take_damage(wave_damage, EnemyTypes.display_name(EnemyTypes.CHEFE))
 	if _wave_radius >= wave_max_radius:
 		_enter(State.RECUPERAR)
+
+
+## Canal do Ritual: drena lacaios; quebra com dano suficiente; senão cura e explode.
+func _update_ritual(index: int, pos: Vector3, delta: float) -> void:
+	_tint(Color(0.5, 1.0, 0.7), 0.4 + 0.4 * sin(_time * 10.0))
+	if minions:
+		minions.damage_area(pos, 7.0, ritual_drain * delta)
+	if _ritual_hp - enemies.hp_of(index) >= enemies.max_hp_of(index) * ritual_break:
+		_count_attack("ritual_quebrado")
+		if effects:
+			effects.burst(pos, 0.4, 3.0, 0.4, Color(1.0, 1.0, 1.0, 0.8))
+			for id in _telegraphs:
+				effects.cancel(id)
+		_telegraphs.clear()
+		_enter(State.ATORDOADO)  # continua vulnerável durante o atordoamento
+		return
+	if _time < _windup(ritual_time):
+		return
+	_set_vulnerable(false)
+	var heal := enemies.max_hp_of(index) * ritual_heal
+	enemies.heal(index, heal)
+	if effects:
+		effects.burst(pos, 0.5, ritual_radius, 0.35, Color(0.5, 1.0, 0.7, 0.9))
+	var p := player.global_position
+	if Vector2(p.x - pos.x, p.z - pos.z).length() <= ritual_radius:
+		player.take_damage(ritual_damage, EnemyTypes.display_name(EnemyTypes.CHEFE))
+	_enter(State.RECUPERAR)
 
 
 ## Fração da vida em que a fase `n` começa ("limite" nos dados, ou o padrão).

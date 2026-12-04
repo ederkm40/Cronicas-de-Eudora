@@ -10,7 +10,10 @@
 		"tecelao",
 		"semeador",
 		"investida",
-		"invocador"
+		"invocador",
+		"cacador",
+		"drenador",
+		"falange"
 	],
 	"inimigos": [
 		{
@@ -787,6 +790,165 @@
 			"biomas": [
 				"picos",
 				"caldeira"
+			]
+		},
+		{
+			"id": "cacador_de_ossos",
+			"nome": "Caçador de ossos",
+			"comportamento": "cacador",
+			"vida": 1.6,
+			"velocidade": 3.6,
+			"contato": 9,
+			"armadura": 0.1,
+			"xp": 3,
+			"raio": 0.36,
+			"altura": 0.45,
+			"cor": "#b8a888",
+			"forma": "quadrupede",
+			"papel": "caça lacaios",
+			"resistencias": {
+				"fisico": 0.2
+			},
+			"vulnerabilidades": {
+				"fogo": 0.3,
+				"luz": 0.2
+			},
+			"imunidades": [],
+			"biomas": [
+				"necropole"
+			]
+		},
+		{
+			"id": "drenador_de_almas",
+			"nome": "Drenador de almas",
+			"comportamento": "drenador",
+			"vida": 1.8,
+			"velocidade": 2.4,
+			"contato": 4,
+			"armadura": 0.0,
+			"xp": 4,
+			"raio": 0.34,
+			"altura": 0.8,
+			"cor": "#5ad0a0",
+			"forma": "espectral",
+			"papel": "drena recursos",
+			"resistencias": {
+				"sombra": 0.6,
+				"fisico": 0.3
+			},
+			"vulnerabilidades": {
+				"luz": 0.5
+			},
+			"imunidades": [
+				"resfriado"
+			],
+			"biomas": [
+				"necropole"
+			]
+		},
+		{
+			"id": "falange_de_lapides",
+			"nome": "Falange de lápides",
+			"comportamento": "falange",
+			"vida": 2.4,
+			"velocidade": 1.9,
+			"contato": 10,
+			"armadura": 0.35,
+			"xp": 3,
+			"raio": 0.4,
+			"altura": 0.65,
+			"cor": "#7a7a86",
+			"forma": "escudo",
+			"papel": "grupo",
+			"resistencias": {
+				"fisico": 0.35
+			},
+			"vulnerabilidades": {
+				"terra": 0.3,
+				"raio": 0.2
+			},
+			"imunidades": [],
+			"biomas": [
+				"necropole"
+			]
+		},
+		{
+			"id": "carniceiro_tumular",
+			"nome": "Carniceiro tumular",
+			"comportamento": "tanque",
+			"vida": 3.2,
+			"velocidade": 1.7,
+			"contato": 13,
+			"armadura": 0.25,
+			"xp": 4,
+			"raio": 0.46,
+			"altura": 0.6,
+			"cor": "#6a4a3a",
+			"forma": "monte",
+			"papel": "tanque",
+			"resistencias": {
+				"veneno": 0.5
+			},
+			"vulnerabilidades": {
+				"fogo": 0.3
+			},
+			"imunidades": [
+				"envenenado"
+			],
+			"biomas": [
+				"necropole"
+			]
+		},
+		{
+			"id": "vela_errante",
+			"nome": "Vela errante",
+			"comportamento": "explosivo",
+			"vida": 0.7,
+			"velocidade": 3.4,
+			"contato": 6,
+			"armadura": 0.0,
+			"xp": 2,
+			"raio": 0.26,
+			"altura": 0.55,
+			"cor": "#f0e0a0",
+			"forma": "cilindro",
+			"papel": "explosivo",
+			"resistencias": {
+				"fogo": 0.5
+			},
+			"vulnerabilidades": {
+				"agua": 0.5
+			},
+			"imunidades": [
+				"queimadura"
+			],
+			"biomas": [
+				"necropole"
+			]
+		},
+		{
+			"id": "coveiro_profano",
+			"nome": "Coveiro profano",
+			"comportamento": "invocador",
+			"vida": 2.2,
+			"velocidade": 1.8,
+			"contato": 5,
+			"armadura": 0.0,
+			"xp": 4,
+			"raio": 0.34,
+			"altura": 0.75,
+			"cor": "#4a3a5a",
+			"forma": "prisma",
+			"papel": "invocador",
+			"resistencias": {
+				"sombra": 0.4
+			},
+			"vulnerabilidades": {
+				"luz": 0.4
+			},
+			"imunidades": [],
+			"biomas": [
+				"necropole"
 			]
 		}
 	]

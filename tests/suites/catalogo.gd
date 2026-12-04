@@ -29,29 +29,29 @@ func test_quantidades_do_conteudo() -> void:
 		"estados": 13,
 		"reacoes": 12,
 		"classes": 12,
-		"armas": 60,
-		"comportamentos": 14,
-		"passivas": 33,
-		"reliquias": 20,
-		"inimigos": 30,
-		"chefes": 5,
-		"biomas": 5,
+		"armas": 76,
+		"comportamentos": 18,
+		"passivas": 37,
+		"reliquias": 29,
+		"inimigos": 36,
+		"chefes": 6,
+		"biomas": 6,
 		"dificuldades": 3,
 		"maldicoes": 8,
-		"missoes": 12,
-		"conquistas": 30,
+		"missoes": 15,
+		"conquistas": 33,
 		"cosmeticos": 12,
 		"personagens": 13,
 		"raridades": 5,
 		"espacos": 5,
-		"conjuntos": 4,
+		"conjuntos": 5,
 	}
 	for table: String in expected:
 		var size := ContentDB.list(table).size()
 		_check(
 			size == int(expected[table]), "%s: %d (esperado %d)" % [table, size, expected[table]]
 		)
-	_check(EnemyTypes.count() == 38, "38 tipos de inimigo no total")
+	_check(EnemyTypes.count() == 44, "44 tipos de inimigo no total")
 
 
 func test_doze_classes_com_tres_subclasses() -> void:
@@ -105,20 +105,20 @@ func test_crescimento_marcos_e_evolucao() -> void:
 
 
 func test_armas_de_dados_no_catalogo() -> void:
-	_check(WeaponCatalog.data_ids().size() == 60, "60 armas de dados")
+	_check(WeaponCatalog.data_ids().size() == 76, "76 armas de dados")
 	_check(WeaponCatalog.is_data_weapon(&"espada_runica"), "Espada rúnica é de dados")
 	_check(not WeaponCatalog.is_data_weapon(WeaponCatalog.BOLT), "Raio arcano é original")
 	_check(WeaponCatalog.max_level(&"mina_de_fogo") == 5, "nível máximo 5")
 	var evo := WeaponCatalog.evolution_of_weapon(&"cajado_de_brasas")
 	_check(evo.get("id", &"") == &"cajado_do_sol_negro", "evolução do Cajado de brasas")
 	_check(evo.requires.has(&"afinidade_fogo"), "pede Afinidade: Fogo")
-	_check(WeaponCatalog.all_evolutions().size() == 63, "63 evoluções (3 originais + 60)")
+	_check(WeaponCatalog.all_evolutions().size() == 79, "79 evoluções (3 originais + 76)")
 	_check(WeaponCatalog.all_ids().size() == 3, "partida sem classe continua com as 3 originais")
 
 
 func test_passivas_de_dados_no_upgrades() -> void:
 	var upgrades := Upgrades.new()
-	_check(Upgrades.data_ids().size() == 33, "33 passivas de dados")
+	_check(Upgrades.data_ids().size() == 37, "37 passivas de dados")
 	_check(Upgrades.all_ids().size() == 7, "as 7 melhorias originais continuam")
 	var sheet := StatSheet.new()
 	upgrades.sheet = sheet

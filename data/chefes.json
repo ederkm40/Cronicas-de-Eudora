@@ -181,6 +181,46 @@
 					"reforcos": 4
 				}
 			]
+		},
+		{
+			"id": "rei_sem_tumulo",
+			"nome": "Rei sem túmulo",
+			"bioma": "necropole",
+			"vida": 1.25,
+			"cor": "#3a6a5a",
+			"ataques": [
+				"ritual",
+				"rajada",
+				"prisao",
+				"investida",
+				"ritual",
+				"erupcao"
+			],
+			"elemento": "sombra",
+			"resistencias": {
+				"sombra": 0.6,
+				"gelo": 0.3
+			},
+			"vulnerabilidades": {
+				"luz": 0.45,
+				"fogo": 0.2
+			},
+			"fases": [
+				{
+					"limite": 1.0,
+					"tempo": 1.0
+				},
+				{
+					"limite": 0.5,
+					"tempo": 0.75
+				},
+				{
+					"limite": 0.25,
+					"tempo": 0.65,
+					"ataque": "onda",
+					"reforcos": 4
+				}
+			]
 		}
 	]
 }

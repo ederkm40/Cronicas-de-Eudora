@@ -97,6 +97,30 @@
 			"tipo": "vencer_bioma_santuario",
 			"meta": 1,
 			"recompensa": 80
+		},
+		{
+			"id": "general_dos_mortos",
+			"nome": "General dos mortos",
+			"descricao": "Invoque 40 lacaios numa partida.",
+			"tipo": "lacaios",
+			"meta": 40,
+			"recompensa": 40
+		},
+		{
+			"id": "mare_de_almas",
+			"nome": "Maré de almas",
+			"descricao": "Provoque 2 Marés de almas numa partida.",
+			"tipo": "mares",
+			"meta": 2,
+			"recompensa": 40
+		},
+		{
+			"id": "silencio_na_necropole",
+			"nome": "Silêncio na Necrópole",
+			"descricao": "Vença na Necrópole Silente.",
+			"tipo": "vencer_bioma_necropole",
+			"meta": 1,
+			"recompensa": 80
 		}
 	]
 }

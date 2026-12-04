@@ -398,7 +398,8 @@
 				"julgamento",
 				"egide_sagrada",
 				"espirito_de_luz",
-				"mare_crescente"
+				"mare_crescente",
+				"lanterna_de_almas"
 			],
 			"passiva": {
 				"nome": "Graça",
@@ -660,7 +661,8 @@
 				"dardos_de_sombra",
 				"leque_de_laminas",
 				"armadilha_de_espinhos",
-				"poca_venenosa"
+				"poca_venenosa",
+				"foice_sombria"
 			],
 			"passiva": {
 				"nome": "Passo fantasma",
@@ -908,7 +910,8 @@
 				"arco_venenoso",
 				"leque_de_laminas",
 				"lobos_espirituais",
-				"torre_balistica"
+				"torre_balistica",
+				"aljava_ossea"
 			],
 			"passiva": {
 				"nome": "Olho de falcão",
@@ -1052,7 +1055,8 @@
 								},
 								"crescimento": {
 									"dano": 0.3
-								}
+								},
+								"lacaio": "lobo_espiritual"
 							}
 						}
 					],
@@ -1083,7 +1087,8 @@
 								"crescimento": {
 									"dano": 0.3,
 									"quantidade": 0.15
-								}
+								},
+								"lacaio": "lobo_espiritual"
 							}
 						}
 					}
@@ -1380,7 +1385,16 @@
 				"grimorio_das_sombras",
 				"ossos_giratorios",
 				"dardos_de_sombra",
-				"nova_de_sangue"
+				"nova_de_sangue",
+				"cripta_de_ossos",
+				"foice_do_ceifador",
+				"ruptura_de_restos",
+				"sino_dos_mortos",
+				"adaga_ritual",
+				"foice_sombria",
+				"pedra_tumular",
+				"estandarte_dos_mortos",
+				"lamento_espectral"
 			],
 			"passiva": {
 				"nome": "Colheita",
@@ -1413,7 +1427,7 @@
 					"id": "senhor_dos_ossos",
 					"nome": "Senhor dos Ossos",
 					"estilo": "Exército",
-					"descricao": "Mais esqueletos, mais fortes.",
+					"descricao": "Mais esqueletos, mais fortes: um exército permanente.",
 					"elementos": [
 						"fisico",
 						"sombra"
@@ -1421,7 +1435,7 @@
 					"atributos": {
 						"invocacoes": 2
 					},
-					"arma_assinatura": "ossos_giratorios",
+					"arma_assinatura": "cripta_de_ossos",
 					"efeitos": [
 						{
 							"tipo": "habilidade",
@@ -1441,7 +1455,8 @@
 								},
 								"crescimento": {
 									"dano": 0.3
-								}
+								},
+								"lacaio": "esqueleto_guerreiro"
 							}
 						}
 					],
@@ -1469,7 +1484,8 @@
 								"crescimento": {
 									"dano": 0.3,
 									"quantidade": 0.15
-								}
+								},
+								"lacaio": "esqueleto_guerreiro"
 							}
 						}
 					}
@@ -1485,7 +1501,8 @@
 					],
 					"atributos": {
 						"roubo_vida": 0.03,
-						"dano_sombra": 0.2
+						"dano_sombra": 0.2,
+						"fragmentos": 0.3
 					},
 					"arma_assinatura": "corrente_de_almas",
 					"efeitos": [
@@ -1493,6 +1510,11 @@
 							"tipo": "a_cada_abates",
 							"n": 15,
 							"cura": 4
+						},
+						{
+							"tipo": "lacaios",
+							"regra": "almas_por_dano",
+							"por": 350
 						}
 					],
 					"sinergias": [
@@ -1563,6 +1585,11 @@
 									"escudo": 0.25
 								}
 							}
+						},
+						{
+							"tipo": "lacaios",
+							"regra": "elemento",
+							"elemento": "gelo"
 						}
 					],
 					"sinergias": [
@@ -1617,7 +1644,8 @@
 					"crescimento": {
 						"dano": 0.3,
 						"quantidade": 0.15
-					}
+					},
+					"lacaio": "esqueleto_guerreiro"
 				},
 				"recarga": 10
 			}
@@ -1649,7 +1677,8 @@
 				"aura_sagrada",
 				"julgamento",
 				"espada_runica",
-				"martelo_sismico"
+				"martelo_sismico",
+				"estandarte_dos_mortos"
 			],
 			"passiva": {
 				"nome": "Juramento",
@@ -1884,7 +1913,8 @@
 				"caldeirao_alquimico",
 				"torre_de_gelo",
 				"mina_de_fogo",
-				"runa_explosiva"
+				"runa_explosiva",
+				"automato_de_cobre"
 			],
 			"passiva": {
 				"nome": "Engenhosidade",
@@ -2633,7 +2663,8 @@
 				"espada_runica",
 				"dragonete",
 				"forma_dragontina",
-				"corrente_de_almas"
+				"corrente_de_almas",
+				"lamento_espectral"
 			],
 			"passiva": {
 				"nome": "Galope",
@@ -2869,7 +2900,8 @@
 				"pilar_de_terra",
 				"poca_venenosa",
 				"forma_bestial",
-				"mare_crescente"
+				"mare_crescente",
+				"jaula_do_carnical"
 			],
 			"passiva": {
 				"nome": "Raízes",

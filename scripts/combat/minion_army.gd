@@ -246,6 +246,7 @@ func _spawn(w: Dictionary, arch: Dictionary, temp: bool, duration: float, fx: bo
 		"tint": Color(0, 0, 0, 0),
 		"size": 1.0,
 		"trail": 0.0,
+		"src": w,
 	}
 	_rescale(m, w)
 	m.hp = m.max_hp
@@ -580,6 +581,8 @@ func _tick_minion(k: int, delta: float, buffs: Array) -> void:
 	if w.is_empty() and not m.temp:
 		minions.remove_at(k)
 		return
+	if w.is_empty():
+		w = m.src  # Temporário de um efeito (não fica na lista de armas): usa a ficha da origem.
 	if m.flash > 0.0:
 		m.flash -= delta
 	var power := 1.0

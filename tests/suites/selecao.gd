@@ -122,6 +122,7 @@ func test_resumo_segue_cada_missao() -> void:
 	var unlock := func(m: MetaProgress) -> void:
 		m.victories = 1
 		m.profile.unlock("biomas", "santuario")
+		m.profile.unlock("biomas", "necropole")
 	var menu := await _open_menu(unlock)
 	menu.nav_button(MainMenu.MISSIONS).pressed.emit()
 	var card := menu.mission_summary()
@@ -140,7 +141,7 @@ func test_resumo_segue_cada_missao() -> void:
 		if int(m.recompensa) > 0:
 			_check(text.contains("+%d Ecos" % int(m.recompensa)), "%s: Ecos" % id)
 		_check(not text.contains("%d"), "%s: sem formato cru" % id)
-	_check(card.text().contains("Derrotar o chefe em Santuário Partido."), "objetivo do bioma")
+	_check(card.text().contains("Derrotar o chefe em Necrópole Silente."), "objetivo do bioma")
 
 
 func test_missao_bloqueada_nao_e_escolhida() -> void:

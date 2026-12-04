@@ -212,6 +212,27 @@
 			"descricao": "Conclua 5 missões.",
 			"tipo": "missoes",
 			"meta": 5
+		},
+		{
+			"id": "legiao_eterna",
+			"nome": "Legião eterna",
+			"descricao": "Invoque 500 lacaios no total.",
+			"tipo": "lacaios",
+			"meta": 500
+		},
+		{
+			"id": "sineiro",
+			"nome": "Sineiro",
+			"descricao": "Complete o evento Sinos fúnebres.",
+			"tipo": "regiao_necropole",
+			"meta": 1
+		},
+		{
+			"id": "bioma_necropole",
+			"nome": "Descanso eterno",
+			"descricao": "Vença na Necrópole Silente.",
+			"tipo": "vitoria_bioma_necropole",
+			"meta": 1
 		}
 	]
 }
