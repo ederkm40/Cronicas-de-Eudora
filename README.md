@@ -37,7 +37,7 @@ A base de conteúdo introduzida na 0.5-alpha continua disponível:
 - **33 passivas** para compor diferentes builds.
 - **12 elementos**, **13 estados** e **12 reações elementais**, além de resistências, vulnerabilidades e imunidades.
 - Sistemas defensivos com esquiva, redução de dano, armadura, resistência elemental, escudos, regeneração, roubo de vida, espinhos e barreiras.
-- **30 inimigos** e cinco biomas, com chefes, obstáculos, perigos e altares.
+- **30 inimigos** e seis biomas, com chefes, obstáculos, perigos e altares.
 
 ### Saque, mundo e progressão
 
