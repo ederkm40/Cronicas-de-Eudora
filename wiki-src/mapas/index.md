@@ -1,9 +1,11 @@
 ---
 titulo: Mapas e ambientes
-resumo: Onde as partidas acontecem.
+resumo: Cinco biomas com perigos, obstáculos, altares e chefes.
 ---
-Hoje existe um único ambiente de testes. Fases com arte e ambientação próprias são planejadas para depois do protótipo {PLANEJADO}.
+
+A versão 0.5-alpha disponibiliza **cinco biomas**, escolhidos na tela Missões. Cada bioma altera o conjunto de inimigos, obstáculos, perigos, altares e chefe. Na partida sem classe, a Planície preserva a arena original, sem os obstáculos, perigos e altares da expansão.
+
+- [[mapas/biomas|Biomas]]: catálogo dos cinco ambientes.
+- [[chefes/chefes-por-bioma|Chefes por bioma]]: variantes associadas aos ambientes.
 
 {{artigos}}
-
-**Expansão 0.5-alpha ({PUBLICADO}):** 5 [[mapas/biomas|biomas]] com obstáculos, perigos e altares.

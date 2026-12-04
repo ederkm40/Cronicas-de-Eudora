@@ -2,8 +2,8 @@
 
 ## Último estado validado
 
-- **`main`:** `52ecb6e`: 0.5-alpha publicada (PRs #15 a #18). Site e Wiki oficiais na 0.5-alpha.
-- **Em revisão:** 0.6-alpha na branch `claude/bold-clarke-aixtws`: identidade das classes (recurso + habilidade, especializações), sinergias, essências e baú de elite, modo `classes` da simulação (decisão 0018, relatório `docs/versoes/0.6-alpha/`). Não fazer merge: o proprietário aprova.
+- **`main`:** `2565e41`: PR #21 integrado. A versão oficial publicada ainda é 0.5-alpha até terminar o workflow pós-merge; a 0.6-alpha está integrada, mas ainda não confirmada como publicada.
+- **Integrada, publicação pendente:** 0.6-alpha, PR #21: identidade das classes (recurso + habilidade, especializações), sinergias, essências e baú de elite, modo `classes` da simulação (decisão 0018, relatório `docs/versoes/0.6-alpha/`). Não fazer merge: o proprietário aprova.
 - **Mecânica de classe = dados.** Uma habilidade nova é uma entrada no formato de arma em `mecanica.habilidade` ou num efeito `habilidade` com `gatilho`; não crie um script por habilidade. Uma fonte de ganho ou um gatilho novo precisa de código em `ClassMechanics` e de entrada nas listas do `ContentValidator`.
 - **Ganchos de combate não podem matar no meio do golpe.** `ClassMechanics` põe a habilidade numa fila e solta no quadro seguinte. Faça o mesmo com qualquer efeito novo disparado por sinal de abate, reação ou acerto.
 - **Equilíbrio com classe:** `balance_simulation.gd --modo=classes` + `tools/balanco/resumo_classes.py`. Compare lotes com o mesmo plano (classes, subclasses, sementes) e lembre que 2 sementes variam muito.

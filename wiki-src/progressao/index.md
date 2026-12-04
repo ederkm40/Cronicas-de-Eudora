@@ -7,7 +7,7 @@ A progressão tem duas camadas:
 1. **Durante a partida:** inimigos derrotados deixam orbes; a XP aumenta o nível; o level-up oferece armas, evoluções e melhorias.
 2. **Entre partidas:** o jogador recebe Ecos e pode comprar melhorias permanentes na tela de resultados.
 
-Na 0.4-alpha, o jogador também pode escolher o **Pacto do Eco**, uma melhoria experimental de risco/recompensa: cada nível aumenta dano e experiência, mas também aumenta o dano recebido.
+Na 0.5-alpha, partidas com classe também têm baús, relíquias, equipamento persistente, missões, dificuldades, maldições e maestria. A 0.6-alpha acrescenta 22 sinergias e essências de elite, aguardando publicação. O jogador também pode escolher o **Pacto do Eco**, uma melhoria experimental de risco/recompensa: cada nível aumenta dano e experiência, mas também aumenta o dano recebido.
 
 ```
 inimigo derrotado → orbe → coleta → XP → nível → escolha/evolução → combate
