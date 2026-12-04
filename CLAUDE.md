@@ -11,6 +11,10 @@ Você desenvolve o jogo. Concentre o contexto em código, testes e builds. **Nã
 1. Leia `docs/IA/ESTADO_ATUAL.md` e `docs/IA/CONTINUIDADE.md`.
 2. Confira o `main` real (`git log origin/main`) e os Pull Requests abertos. A documentação pode estar atrasada em relação ao código.
 3. Crie a branch da etapa a partir do `main` atualizado. Nunca trabalhe direto no `main` e nunca faça merge.
+4. Etapa de gameplay? Antes de planejar, leia `docs/design/REFERENCIAS_DE_INSPIRACAO.md` e o estudo comparativo mais recente, e consulte as fontes. Na sessão na nuvem:
+   - a API MediaWiki do Vampire Survivors, o d4guides, o poedb e o poe2db funcionaram em 12/2026;
+   - `poewiki.net` e `poe2wiki.net` respondem 403 (proteção contra robôs). Registre a limitação e não contorne.
+   - Para descobrir a versão atual de cada jogo, comece pela página de versões de cada fonte.
 
 ## Regras de código
 

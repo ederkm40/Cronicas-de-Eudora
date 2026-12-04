@@ -1,19 +1,43 @@
 # Estado atual do projeto
 
-*Atualizado em 04/12/2026 pelo PR #28 (0.8-alpha em revisão). A versão oficial continua 0.7-alpha.*
+*Atualizado em 04/12/2026 pelo PR #30 (0.9-alpha em desenvolvimento). A versão oficial é a 0.8-alpha.*
 
 | | |
 |---|---|
-| **Versão oficial** | **0.7-alpha** (PR #23, commit `0aeaebf`; deploy confirmado pelo workflow [#47254078083](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47254078083)) |
-| **Commit de documentação na `main`** | `fd6062e` (PR #25); workflow documental #47258389454 em validação |
+| **Versão oficial** | **0.8-alpha** (PR [#28](https://github.com/ederkm40/Cronicas-de-Eudora/pull/28), commit `a427fdd`; deploy confirmado pelo workflow [#47321123103](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47321123103)) |
+| **Commit de documentação na `main`** | `02a4a70` (PR #29) |
 | **Publicado** | jogo e Wiki oficiais (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). Build de produção **sem** a ponte de testes (decisão 0011) |
 | **Proteção da `main`** | checks obrigatórios: `Testar e exportar` e `Publicar` |
-| **Em revisão** | **0.8-alpha**, PR [#28](https://github.com/ederkm40/Cronicas-de-Eudora/pull/28) (branch `claude/bold-clarke-aixtws`), prévia `/previews/pr-28/`. **Não publicada:** sem merge nem deploy. |
+| **Em desenvolvimento** | **0.9-alpha — A Arte dos Mortos** (`EM_DESENVOLVIMENTO`), PR [#30](https://github.com/ederkm40/Cronicas-de-Eudora/pull/30) (branch `claude/bold-clarke-aixtws`), prévia `/previews/pr-30/`. **Não publicada:** sem merge nem deploy. |
 | **Fase** | 1, protótipo |
 
-## Em revisão: 0.8-alpha (PR #28, não publicada)
+## Referências de inspiração (diretriz permanente desde a 0.9)
 
-Tudo `implementado e testado` (testes automáticos). Design novo `PROPOSTO_NAO_APROVADO`. Sem classe, a partida continua idêntica ao `main` (simulações de referência). Relatório: `docs/versoes/0.8-alpha/RELATORIO.md`. Decisão 0020.
+Antes de planejar uma etapa de gameplay, leia `docs/design/REFERENCIAS_DE_INSPIRACAO.md` e `docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md`. São cinco referências: Vampire Survivors, Diablo IV, Path of Exile, Path of Exile 2 e Sobreviventes de Eldora (interna).
+
+## Em desenvolvimento: 0.9-alpha (PR #30, não publicada)
+
+Tudo `implementado e testado` (testes automáticos). Design novo `PROPOSTO_NAO_APROVADO`. Sem classe, a partida continua idêntica à 0.8 (dps 311/s; derrota aos 10:38 com nível 20 e 2.008 abates; chefe em 263,5 s). Relatório: `docs/versoes/0.9-alpha/RELATORIO.md`. Decisão 0021. Save sem mudança (versão 3).
+
+| Sistema | Arquivos | Situação |
+|---|---|---|
+| Exército de lacaios: 13 tipos com vida, papel, alvo e silhueta; teto de 36; fila de reerguer | `combat/minion_army.gd`, `combat/minion_behaviors.gd`, `combat/minion_renderer.gd`, `data/invocacoes.json` | testado (`lacaios`) |
+| Fragmentos de alma e Maré de almas; restos de inimigos | `combat/minion_army.gd`, `run/run_expansion.gd` | testado (`lacaios`, smoke) |
+| 4 comportamentos de arma (`lacaio`, `restos`, `reanimar`, `sacrificio`) e 16 armas com evolução | `combat/skill_runtime.gd`, `combat/skill_entities.gd`, `data/armas.json` | testado (`lacaios`, `armas_de_dados`) |
+| Efeito `lacaios` com 9 regras (relíquias, únicos, sinergias, subclasses); únicos com efeitos na partida | `combat/minion_army.gd`, `run/run_loadout.gd`, `profile/equipment.gd`, `data/reliquias.json`, `data/builds.json`, `data/equipamentos.json` | testado |
+| Atributos `dano_lacaio`, `vida_lacaio`, `velocidade_lacaio`, `fragmentos`; 4 passivas; conjunto do Ossário e 2 afixos | `data/passivas.json`, `data/equipamentos.json` | testado |
+| Afinidades de lacaio em 8 classes; Senhor dos ossos, Ceifador, Lich e Mestre das feras ajustados | `data/classes.json` | testado (`matriz_de_classes`: 36 subclasses) |
+| Inimigos: Caçador, Drenador, Falange (comportamentos novos) e mais 3 | `enemy_manager.gd`, `enemy_types.gd`, `enemy_renderer.gd`, `data/inimigos.json` | testado (`necropole`, smoke) |
+| Rei sem túmulo com o estado Ritual | `boss_controller.gd`, `data/chefes.json` | testado (`necropole`) |
+| Necrópole Silente: lápides, covas, Sinos fúnebres, som, relíquia regional; liberada ao vencer no Brejo | `data/biomas.json`, `run/world_obstacles.gd`, `sound_bank.gd` | testado (`necropole`, `selecao`, smoke); som não ouvido por pessoa |
+| Missões e conquistas de lacaios; contador `lacaios` no perfil | `profile/run_rewards.gd`, `ui/selection_info.gd`, `data/missoes.json`, `data/conquistas.json` | testado |
+| HUD: medidor do exército e linhas nos resultados | `run/run_expansion.gd` | testado (smoke); Playwright no CI |
+| Validador: lacaios, regras, efeitos de únicos e relíquias | `content/content_validator.gd` | testado |
+| Catálogos e Wiki gerados: página Lacaios e 4 comportamentos | `tools/catalogo/gerar_catalogos.py` | `--verificar` ok |
+
+## Publicado: 0.8-alpha (PR #28)
+
+Integrada no commit `a427fdd` e publicada pelo workflow [#47321123103](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47321123103). Tudo `implementado e testado` (testes automáticos). Design novo `PROPOSTO_NAO_APROVADO`. Sem classe, a partida continua idêntica ao `main` (simulações de referência). Relatório: `docs/versoes/0.8-alpha/RELATORIO.md`. Decisão 0020.
 
 | Sistema | Arquivos | Situação |
 |---|---|---|

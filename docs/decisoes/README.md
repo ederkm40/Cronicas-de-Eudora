@@ -24,5 +24,6 @@ Cada arquivo registra uma decisão: contexto, decisão e consequências. **Nunca
 | 0018 | [Habilidade de classe como "arma virtual", sinergias em dados e baú de elite](0018-mecanicas-de-classe-sinergias-e-bau-de-elite.md) | Aceita (técnica) | 03/12/2026 |
 | 0019 | [HUD responsivo por modo de tela, configurações v2 e vertical slice em dados](0019-hud-responsivo-e-vertical-slice.md) | Aceita (técnica) | 04/12/2026 |
 | 0020 | [Seleção com fonte única, telas do menu por largura, fases e regiões em dados](0020-selecao-com-fonte-unica-e-regioes-em-dados.md) | Aceita (técnica) | 04/12/2026 |
+| 0021 | [Lacaios como um exército próprio, fora do EnemyManager, com regras em dados](0021-lacaios-como-exercito-proprio.md) | Aceita (técnica) | 04/12/2026 |
 
 Modelo para uma nova decisão: copie qualquer arquivo e mantenha as seções *Contexto*, *Decisão* e *Consequências*.

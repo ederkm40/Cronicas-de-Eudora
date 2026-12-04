@@ -44,3 +44,16 @@ Regra: não criar entradas fictícias para preencher um catálogo planejado. A p
 ## Catálogo gerado
 
 - [`40-expansao-dados.md`](40-expansao-dados.md): conteúdo da expansão 0.5-alpha (quantidades, armas, classes, inimigos), gerado de `data/*.json` por `tools/catalogo/gerar_catalogos.py`. Não edite à mão.
+- Desde a 0.9-alpha, o mesmo gerador cobre:
+  - os **lacaios** (`data/invocacoes.json`): a página da Wiki `combate/lacaios.md`, com tipos, fragmentos, restos e regras;
+  - os comportamentos `lacaio`, `restos`, `reanimar` e `sacrificio`.
+
+  As quantidades do arquivo 40 já incluem o conteúdo da 0.9, que só existe na prévia até a publicação.
+
+## Referências e oportunidades
+
+As ideias vindas das referências de inspiração não ganharam um catálogo paralelo. Elas ficam:
+- na [matriz de oportunidades do estudo comparativo da 0.9](../../versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md#7-matriz-de-oportunidades);
+- no [Documento Mestre](../DOCUMENTO_MESTRE_SISTEMAS.md), seções 9.1, 13.3 e 38.1.
+
+As regras de consulta estão em [REFERENCIAS_DE_INSPIRACAO.md](../REFERENCIAS_DE_INSPIRACAO.md).

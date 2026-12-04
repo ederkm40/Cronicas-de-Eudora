@@ -76,6 +76,40 @@ Os testes mobile usam emulação de navegador. **Ainda não houve validação em
 
 Detalhes, evidências e números: [relatório técnico da 0.5-alpha](docs/versoes/0.5-alpha-expansao/RELATORIO.md).
 
+## 0.9-alpha em desenvolvimento: A Arte dos Mortos
+
+A próxima versão está **em desenvolvimento** (`EM_DESENVOLVIMENTO`), só na prévia do Pull Request. A versão oficial continua sendo a 0.8-alpha. Destaques da candidata:
+
+- **Necromancia de verdade:**
+  - 13 tipos de lacaio com vida, papel, alvo preferido e silhueta próprios;
+  - fragmentos de alma e a Maré de almas;
+  - restos de inimigos para detonar, reanimar ou alimentar o Carniçal;
+  - sacrifício;
+  - reerguer limitado, sem laço infinito.
+- **16 armas novas** em 4 comportamentos novos, 4 passivas, 9 relíquias com regras de lacaio e 6 sinergias de necromancia.
+- **Equipamento:** um conjunto do Ossário e 2 afixos novos.
+- **Classes:** afinidades de lacaio em 8 classes (sem transformar todas em necromantes).
+- **Mundo:**
+  - bioma **Necrópole Silente**, com lápides, covas e o evento Sinos fúnebres;
+  - 6 inimigos novos e 3 comportamentos novos de inimigo: um que caça lacaios, um que drena a vida do jogador e uma falange que fica mais forte em grupo;
+  - o chefe **Rei sem túmulo**, com o Ritual que pode ser quebrado.
+
+Relatório: [docs/versoes/0.9-alpha/RELATORIO.md](docs/versoes/0.9-alpha/RELATORIO.md). Tudo continua `PROPOSTO_NAO_APROVADO` até a avaliação do proprietário.
+
+## Referências de inspiração
+
+Crônicas de Eudora **não** se inspira só em jogos de hordas. Cinco referências fazem parte da filosofia de desenvolvimento e devem ser consultadas antes de cada etapa de gameplay:
+
+| Referência | O que estudamos | Fonte |
+|---|---|---|
+| **Vampire Survivors** | Interações entre armas, passivas e relíquias; evoluções; ritmo de hordas; coleções | [vampire.survivors.wiki](https://vampire.survivors.wiki/) |
+| **Diablo IV** | Identidade de classe com várias builds; o Necromante (lacaios, cadáveres, sacrifício); itens que mudam habilidades | [d4guides.gg](https://d4guides.gg/en/database), [PureDiablo](https://www.purediablo.com/diablo4/Diablo_4_Wiki) |
+| **Path of Exile** | Modularidade: suportes, modificadores e únicos que quebram regras | [poewiki.net](https://www.poewiki.net/), [poedb.tw](https://poedb.tw/us/) |
+| **Path of Exile 2** | Lacaios persistentes e temporários, companheiros, morte e revive como estratégia | [poe2wiki.net](https://www.poe2wiki.net/), [poe2db.tw](https://poe2db.tw/us/Minions) |
+| **Sobreviventes de Eldora** | Referência interna do proprietário: tetos, travas contra recursão, chefes em dados, economia | Materiais internos (sem Wiki pública) |
+
+Nada é copiado: nomes, textos, arte, personagens e números ficam fora do jogo. Princípios, links e a regra de consulta estão em [docs/design/REFERENCIAS_DE_INSPIRACAO.md](docs/design/REFERENCIAS_DE_INSPIRACAO.md). A pesquisa quantitativa de 12/2026 está em [ESTUDO_COMPARATIVO_REFERENCIAS.md](docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md).
+
 ## Documento Mestre de Sistemas
 
 A referência central de design (sistemas, conteúdos, dependências, estados de design, implementação e validação) fica em [Documento Mestre de Sistemas](docs/design/DOCUMENTO_MESTRE_SISTEMAS.md), com os catálogos em [docs/design/catalogos](docs/design/catalogos/README.md). O Documento Mestre não autoriza implementação por si só; as entregas aprovadas e prioridades ficam em [docs/ROADMAP.md](docs/ROADMAP.md).
@@ -89,6 +123,7 @@ A referência central de design (sistemas, conteúdos, dependências, estados de
 | Claude Code | [CLAUDE.md](CLAUDE.md) |
 | Como o jogo funciona | [docs/TECNICO.md](docs/TECNICO.md) |
 | O que vem a seguir | [docs/ROADMAP.md](docs/ROADMAP.md) |
+| Jogos de referência | [docs/design/REFERENCIAS_DE_INSPIRACAO.md](docs/design/REFERENCIAS_DE_INSPIRACAO.md) |
 | Histórico de versões | [docs/CHANGELOG.md](docs/CHANGELOG.md), [docs/versoes/](docs/versoes/) e [docs/decisoes/](docs/decisoes/) |
 
 ## Como o projeto é feito

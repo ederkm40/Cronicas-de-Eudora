@@ -396,6 +396,47 @@ A especialização da subclasse troca a habilidade ou o ganho, ou acrescenta efe
 
 Não existem habilidades ativas por botão, supremas nem mana. O restante abaixo continua `PROPOSTO_NAO_APROVADO` · `NÃO_IMPLEMENTADO`.
 
+### 9.1. Invocações e necromancia (0.9-alpha, prévia; `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` · `TESTADO`)
+
+A 0.9-alpha ("A Arte dos Mortos") transformou as invocações em um sistema completo. A decisão técnica é a 0021; as referências que o informaram estão no [estudo comparativo](../versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md).
+
+- **Lacaios com corpo:**
+  - 13 tipos em `data/invocacoes.json`;
+  - cada um com vida, armadura, alvo preferido, comportamento e silhueta própria;
+  - todos guiados por `MinionArmy`, `MinionBehaviors` e `MinionRenderer` (MultiMesh);
+  - teto global de 36.
+- **Permanentes e temporários:**
+  - armas de comportamento `lacaio` mantêm lacaios permanentes;
+  - habilidades e regras criam lacaios temporários.
+- **Reerguer:**
+  - o lacaio permanente que cai entra numa fila e volta sozinho;
+  - ou volta na hora, gastando fragmentos.
+- **Fragmentos de alma:**
+  - recurso da partida, separado das Almas da classe Necromante;
+  - vêm de abates, de abates dos lacaios, de elites e de chefes;
+  - cheios, disparam a **Maré de almas**.
+- **Restos:**
+  - inimigos derrotados deixam restos quando a build usa lacaios ou restos;
+  - os restos servem para detonar (`restos`), reanimar (`reanimar`) e alimentar o Carniçal;
+  - **lacaios nunca deixam restos**, o que impede laço infinito.
+- **Sacrifício** (`sacrificio`): o lacaio permanente mais ferido vira uma explosão. Sem lacaio, a explosão gasta fragmentos.
+- **Regras** (efeito `lacaios`): 9 regras, aplicadas por relíquias, únicos, sinergias e subclasses:
+  - elemento;
+  - explodir ao morrer;
+  - poucos e fortes;
+  - fragmentos por dano;
+  - raio que salta;
+  - rastro venenoso;
+  - guarda compartilhada;
+  - maldição fortalece;
+  - restos reerguem.
+- **Fora da necromancia:**
+  - Mestre das feras (Arqueiro) invoca lobos espirituais;
+  - o Engenheiro tem o Autômato de cobre;
+  - um teste confere que nem toda classe virou necromante.
+
+Testes: `tests/suites/lacaios.gd`, `necropole.gd` e `matriz_de_classes.gd`. Smoke do Necromante na Necrópole. Simulação longa de 300 s com o Necromante. **Sem teste com pessoas.**
+
 **Tipos a estudar:** ativas · automáticas · passivas · supremas · auras · invocações · maldições · marcas · armadilhas · mobilidade · defesa · controle de grupo · poderes elementais.
 
 **Modificadores modulares a estudar:** aumentar dano · adicionar projéteis · alterar área · converter elemento · acrescentar ricochete · aplicar estados · criar efeitos secundários · mudar duração · modificar recarga · ativar efeitos condicionais.
@@ -510,6 +551,18 @@ Comportamentos existentes: perseguição (todos), interceptação (Espreitador),
 - **Atributos:** resistências e vulnerabilidades por elemento (dependem da seção 6); recompensas além de XP; estados.
 - **Elites e modificadores:** acelerado · fortificado · explosivo · vampírico · elétrico · congelante · invocador · regenerativo · espelhado · protetor. Cada modificador deve ser **legível** (cor, forma ou aviso próprio) e ter contrajogo.
 
+### 13.3. Necrópole e inimigos que respondem ao exército (0.9-alpha, prévia; `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` · `TESTADO`)
+
+A 0.9 trouxe 6 inimigos da Necrópole Silente e 3 comportamentos novos no `EnemyManager`:
+
+| Comportamento | Regra |
+|---|---|
+| **Caçador** | Persegue o lacaio mais próximo a até 12 m e o fere 4× mais |
+| **Drenador** | Para a cerca de 2,5 m do jogador, drena 4 de vida por segundo e se cura com o dobro |
+| **Falange** | Com 2 ou mais aliadas a até 2,5 m, anda e bate 50% mais forte |
+
+Os inimigos também são atraídos pelo Guardião tumular, um lacaio que funciona como isca.
+
 **Regra técnica (decisão 0010):** todo inimigo novo vive nos arrays do `EnemyManager`, com um `MultiMesh` por tipo (desenhado pelo `EnemyRenderer`, onde fica a forma de cada tipo) e comportamento no `match` de `_move()`. **Testes:** atributos, comportamento, ataques com aviso, morte e remoção, entrada por tempo (padrão de `tests/suites/inimigos_e_chefe.gd`).
 
 ---
@@ -532,6 +585,14 @@ Ficha completa no [catálogo de chefes](catalogos/14-chefes.md): vida 3.800, inv
 
 **0.4 (PR #10):** o Sentinela ganhou uma **janela de vulnerabilidade** (atordoado 2 s depois de cada investida, recebendo +50%) e um 4º ataque, a **Prisão de ecos** (anel de 10 círculos a 3,6 m do jogador com uma saída de 2 círculos; aviso de 1,3 s; 26 de dano em quem fica em cima). Na fase 2, o primeiro reforço é um Tecelão. Todos `PROPOSTO_NAO_APROVADO` (experimental) · `IMPLEMENTADO` (PR #10) · `TESTADO`. No piloto automático (`--modo=chefe`, sementes 1–3) o chefe foi derrotado nas 3 rodadas (166 a 264 s); na 0.3 o piloto não o derrotava. **Precisa de teste com pessoas.**
 
+**0.9-alpha (prévia; `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` · `TESTADO`):** o **Rei sem túmulo** é o chefe da Necrópole. Ele usa o estado novo **Ritual**:
+- canaliza por 3,5 s, vulnerável;
+- drena os lacaios a até 7 m e chama 3 servos;
+- se receber 8% da vida máxima em dano, o ritual **quebra** e ele fica atordoado;
+- se não quebrar, ele se cura e explode em volta.
+
+A Sentinela do Eco não ganhou o Ritual (há um teste para isso).
+
 **Princípio:** chefes exigem movimentação, leitura de padrões e decisões de build; vida alta não substitui mecânica. O Sentinela segue isso (todos os ataques avisados e uma janela de recuperação), mas o tempo para derrotá-lo ainda não foi medido com pessoas.
 
 ---
@@ -548,6 +609,17 @@ O roadmap aprova **"1 fase com arte e som finais"** para a vertical slice (`APRO
 - **Modificadores de estágio:** mais inimigos, menos visibilidade, tempestades, corrupção, alterações elementais, recursos escassos, chefes adicionais, recompensas aumentadas.
 
 **Impacto técnico a resolver antes:** obstáculos exigem colisão para jogador, inimigos e projéteis, e o surgimento "fora da tela" precisa evitar paredes. A câmera atual (14 m de largura) mostra pouco mapa na tela deitada.
+
+---
+
+**0.9-alpha (prévia; `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` · `TESTADO`):** a **Necrópole Silente** é o 6º bioma:
+- lápides como obstáculos;
+- covas abertas que deixam lento;
+- o evento regional **Sinos fúnebres**: as mãos da cripta prendem quem pisa no lugar errado;
+- som ambiente próprio;
+- a relíquia regional Lanterna do coveiro.
+
+Ela é liberada ao vencer no Brejo Sombrio.
 
 ---
 
@@ -953,6 +1025,15 @@ Dependência mais forte: estados de combate e elementos (Fundação) precisam vi
 
 ### 38.1. Referências de design
 
+**Atualização da 0.9-alpha (04/12/2026):** as referências passaram a ser **cinco** e ganharam um documento permanente, [`REFERENCIAS_DE_INSPIRACAO.md`](REFERENCIAS_DE_INSPIRACAO.md), com links, princípios e a regra de consulta obrigatória:
+- Vampire Survivors;
+- Diablo IV;
+- Path of Exile;
+- Path of Exile 2;
+- Sobreviventes de Eldora (referência interna).
+
+A pesquisa quantitativa foi feita e registrada em [`ESTUDO_COMPARATIVO_REFERENCIAS.md`](../versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md), com inventários, critérios, divergências, matriz de oportunidades e ideias selecionadas. A tabela abaixo é o registro histórico da versão 0.1 do documento e fica preservada.
+
 As quatro fontes indicadas pelo proprietário servem para estudar **princípios e estruturas**, nunca para copiar conteúdo:
 
 | Fonte | Endereço | Sistemas a estudar | Consultada nesta versão? |
@@ -966,7 +1047,11 @@ Nesta versão **nenhuma fonte foi consultada**: o acesso às páginas pedia uma 
 
 | Fonte | Data | Sistema estudado | Princípio ou mecanismo observado | Possível aplicação em Eudora | Adaptação para identidade original | Estado da ideia |
 |---|---|---|---|---|---|---|
-| — | — | — | — | — | — | — |
+| Diablo IV (d4guides, 3.3.0) | 04/12/2026 | Necromante: lacaios, cadáveres, sacrifício | Lacaios com papéis; a morte do inimigo vira recurso; sacrifício gradual | Lacaios com papel; restos; Adaga ritual | Restos coloridos; fragmentos de alma; tudo automático | `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` (0.9) |
+| Path of Exile 2 (poe2db, 0.5.5e) | 04/12/2026 | Lacaios, revive, morte do lacaio | Revive com tempo; gatilho na morte sem laço | Fila de reerguer; explodir ao morrer | Atalho pago com fragmentos; "lacaios não deixam restos" | `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` (0.9) |
+| Path of Exile (poedb, 3.30) | 04/12/2026 | Únicos e suportes | O único bom quebra uma regra | Efeito `lacaios` com 9 regras | Regras em relíquias, únicos, sinergias e subclasses | `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` (0.9) |
+| Vampire Survivors (wiki, 1.16) | 04/12/2026 | Familiares, relíquias e arcanas | Movimento distinto sem microgestão; relíquia que muda o sistema | Alvo preferido por lacaio; relíquias de regra | 13 tipos com silhueta própria | `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` (0.9) |
+| Sobreviventes de Eldora (interno, 0.8) | 04/12/2026 | Tetos, recursão, chefes em dados | Teto por fonte e global; "eco nunca ecoa" | Teto de 36 lacaios; validador de dados | Teste de laço infinito | `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` (0.9) |
 
 ### 38.2. Histórico do Documento Mestre
 
@@ -975,7 +1060,8 @@ Nesta versão **nenhuma fonte foi consultada**: o acesso às páginas pedia uma 
 | 0.1 | estrutura geral das 38 áreas, inventário da 0.3-alpha com os três estados, índice dos 30 catálogos, modelo de entrada, 9 catálogos com conteúdo comprovado | 26/11/2026 |
 | **0.1.1** | estados atualizados com a etapa "O Despertar de Eudora" (PR #10): estados de combate, evoluções, Pacto do eco, Tecelão, Semeador, elites, chefe, eventos, configurações mobile, som e retorno visual | 26/11/2026 |
 | **0.1.2** | 0.4-alpha integrada: estados `EM_DESENVOLVIMENTO (PR #10)` → `IMPLEMENTADO (PR #10)`; texto da Atração do eco corrigido no jogo; desenho dos inimigos separado no `EnemyRenderer` | 27/11/2026 |
-| **0.1.3** | seção 27.1: menu principal, loja e configurações no menu (`APROVADO` · `IMPLEMENTADO`); seleção de personagem e missão `IMPLEMENTADO_PARCIALMENTE` | **esta versão** (27/11/2026) |
+| **0.1.3** | seção 27.1: menu principal, loja e configurações no menu (`APROVADO` · `IMPLEMENTADO`); seleção de personagem e missão `IMPLEMENTADO_PARCIALMENTE` | 27/11/2026 |
+| **0.1.4** | 0.9-alpha (prévia): invocações e necromancia (9.1), inimigos da Necrópole (13.3), Rei sem túmulo e Ritual (14), Necrópole Silente (15), cinco referências e registro da pesquisa (38.1) | 04/12/2026 |
 | 0.2 | catálogos detalhados e matrizes de relações | planejada |
 | 0.3 | regras completas de sistemas e dados | planejada |
 | 0.4 | conteúdo original e balanceamento inicial | planejada |

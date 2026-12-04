@@ -8,6 +8,38 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 
 ---
 
+## 0.9-alpha — A Arte dos Mortos (em desenvolvimento, não publicada)
+
+**PR:** [#30](https://github.com/ederkm40/Cronicas-de-Eudora/pull/30), só na prévia · **Relatório:** `docs/versoes/0.9-alpha/RELATORIO.md`.
+
+*Entrada técnica provisória do Claude Code. O ChatGPT revisa o texto editorial depois da integração.*
+
+- **Jogabilidade (`PROPOSTO_NAO_APROVADO`):**
+  - necromancia com 13 tipos de lacaio com vida, papel e silhueta;
+  - fragmentos de alma e Maré de almas;
+  - restos de inimigos para detonar, reanimar e alimentar o Carniçal;
+  - sacrifício;
+  - reerguer limitado, sem laço infinito;
+  - 9 regras de lacaio em relíquias, únicos, sinergias e subclasses;
+  - 16 armas, 4 passivas, 9 relíquias, 6 sinergias, conjunto do Ossário e 2 afixos;
+  - afinidades em 8 classes.
+- **Mundo:**
+  - Necrópole Silente com o evento Sinos fúnebres;
+  - 6 inimigos (Caçador de ossos, Drenador de almas, Falange de lápides e mais 3);
+  - o chefe Rei sem túmulo, com o Ritual.
+- **Progressão:** 3 missões e 3 conquistas; contador de lacaios no perfil (save continua v3).
+- **Documentação:**
+  - referências de inspiração permanentes (5 jogos);
+  - estudo comparativo quantitativo;
+  - página da Wiki sobre as referências;
+  - histórico com os prompts literais da 0.7, da 0.8 e da 0.9.
+- **Testes:**
+  - suítes `lacaios`, `necropole` e `matriz_de_classes`;
+  - smoke com necromancia;
+  - simulação longa com o Necromante.
+
+---
+
 ## 0.8-alpha — Seleção corrigida, menu no celular e regiões (publicada)
 
 **Data:** 04/12/2026 · **PR:** [#28](https://github.com/ederkm40/Cronicas-de-Eudora/pull/28), integrado no commit `a427fdd` · **Deploy confirmado:** workflow [#47321123103](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47321123103) · **Relatório:** `docs/versoes/0.8-alpha/RELATORIO.md`.

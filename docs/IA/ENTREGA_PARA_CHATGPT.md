@@ -1,120 +1,194 @@
 # Entrega para o ChatGPT
 
-*Pacote de fatos técnicos da última entrega do Claude Code. Serve para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md` **depois da integração**. Não é um artigo: são dados. Os pacotes anteriores estão no histórico do git e nos relatórios em `docs/versoes/`. O pacote da 0.7-alpha é o deste arquivo no commit `a7b4913`.*
+*Pacote de fatos técnicos da última entrega do Claude Code. Serve para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md` **depois da integração**. Não é um artigo: são dados. Os pacotes anteriores estão no histórico do git. O da 0.8-alpha é o deste arquivo no commit `02a4a70`.*
 
 ## Identificação
 
 | | |
 |---|---|
-| **Etapa** | 0.8-alpha: seleção corrigida, menu no celular, regiões e chefes em fases |
-| **Versão oficial** | 0.7-alpha (`main` `a7b4913`). **Nada da 0.8 é PUBLICADO até o merge e o deploy.** O `wiki-src/site.json` continua com `versao_oficial` 0.7-alpha por isso |
-| **Branch** | `claude/bold-clarke-aixtws`, a partir do `main` `a7b4913` |
-| **Pull Request / prévia** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/28 · https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-28/ (Wiki candidata: `/previews/pr-28/wiki/`) |
-| **Relatório** | `docs/versoes/0.8-alpha/RELATORIO.md` |
-| **Decisão** | 0020 |
+| **Etapa** | 0.9-alpha: A Arte dos Mortos |
+| **Versão oficial** | 0.8-alpha. **Nada da 0.9 é PUBLICADO até o merge, o deploy e a verificação.** O `wiki-src/site.json` continua com `versao_oficial` 0.8-alpha |
+| **Branch** | `claude/bold-clarke-aixtws`, a partir do `main` `02a4a70` |
+| **Pull Request / prévia** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/30 · https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-30/ (Wiki candidata: `/previews/pr-30/wiki/`) |
+| **Relatório** | `docs/versoes/0.9-alpha/RELATORIO.md` |
+| **Pesquisa** | `docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md` e `docs/design/REFERENCIAS_DE_INSPIRACAO.md` |
+| **Decisão** | 0021 |
 | **Design** | Tudo de jogabilidade novo é `PROPOSTO_NAO_APROVADO` |
+
+## Páginas da Wiki já atualizadas pelo Claude Code nesta etapa
+
+- **Geradas a partir dos dados** (não edite à mão; mude os dados e rode `tools/catalogo/gerar_catalogos.py`):
+  - `combate/lacaios.md` (nova);
+  - `armas/comportamento-{lacaio,restos,reanimar,sacrificio}.md` (novas);
+  - arsenal, relíquias, sinergias, passivas, equipamento, inimigos, chefes, biomas, missões, conquistas e as páginas das classes.
+- **Escritas à mão**, porque o pedido da etapa as incluiu explicitamente:
+  - `desenvolvimento/referencias.md` (nova);
+  - `desenvolvimento/prompts.md` (prompts literais da 0.7, da 0.8 e da 0.9);
+  - `desenvolvimento/versoes.md` (linha da 0.9 `EM_DESENVOLVIMENTO`, e o separador da tabela corrigido);
+  - `desenvolvimento/index.md` (linha "Em desenvolvimento" e acesso às referências).
+
+O ChatGPT pode revisar o texto editorial dessas páginas e escrever os artigos narrativos que faltam. Depois do merge, a 0.9 deve virar `PUBLICADO` nas páginas de desenvolvimento e no `site.json`.
 
 ## O que mudou no jogo
 
-### Correções no menu (vale para todos)
+### Necromancia e lacaios
 
-1. **Personagens:** o cartão de resumo no alto (ou à esquerda, em tela larga) mostra o que está escolhido ou sendo visto:
-   - nome, classe e estado;
-   - vida inicial e velocidade (os números reais da partida, com Loja, equipamento e maldições);
-   - atributos, recurso e habilidade da classe, passiva e subclasses.
+- **13 tipos de lacaio.** Cada um tem vida, dano, armadura, alvo preferido, comportamento e silhueta própria:
 
-   Antes, ficava parado em "Personagem padrão" e, no jogo publicado, mostrava "Vida: 0" e "Velocidade: 0,0 m/s".
-2. **Classe bloqueada:** tocar mostra o preço em Ecos e o botão "Desbloquear (N Ecos)". Antes, o toque comprava na hora.
-3. **Missões:** o resumo mostra:
-   - objetivo;
-   - progresso ("Concluída N vezes" ou "Ainda não concluída");
-   - condições: bioma, dificuldade, chefe do bioma às 10:00, aviso se a escolha atual não serve à missão, maldições;
-   - recompensa.
+  | Lacaio | Papel |
+  |---|---|
+  | Guerreiro esqueleto | linha de frente |
+  | Arqueiro esqueleto | atirador |
+  | Mago espectral | área, com aviso |
+  | Espectro | intocável, resfria |
+  | Guardião tumular | tanque e isca; no máximo 2 |
+  | Estandarte ósseo | fortalece e cura os lacaios; no máximo 1 |
+  | Carniçal | come restos |
+  | Carcaça volátil | corre e explode |
+  | Ceifador | campeão; no máximo 1 |
+  | Lanterna de almas | gera fragmentos e cura o jogador; no máximo 2 |
+  | Revenante | temporário, nasce dos restos |
+  | Lobo espiritual | Mestre das feras |
+  | Autômato de cobre | Engenheiro |
 
-   "Vencer a Lenda" fica bloqueada até liberar a dificuldade Lenda. "Vencer no Santuário" fica bloqueada até liberar o bioma.
-4. **Estados com símbolo, não só cor:**
+- **Teto total de 36 lacaios.** Com o teto cheio, uma invocação nova não acontece.
+- **Permanentes e temporários.**
+  - As armas de lacaio mantêm lacaios **permanentes**. Quando um cai, ele volta sozinho depois de alguns segundos, ou na hora, gastando 2 fragmentos.
+  - Habilidades e regras criam lacaios **temporários**.
+- **Fragmentos de alma.** É um recurso da partida, separado das Almas da classe Necromante.
+  - **Ganho:** 0,06 por abate, 0,35 por abate feito por lacaio, 4 por elite e 10 por chefe. Só conta quando a build tem lacaios ou restos. A Lanterna de almas e o Ceifador geram mais.
+  - **Maré de almas:** com 30 fragmentos, os lacaios ganham +50% de dano, mais cadência e velocidade por 6 s, e recuperam 50% da vida.
+- **Restos.** Com lacaios ou armas de restos na build, cada inimigo derrotado deixa restos com a cor e o tamanho dele.
+  - Os restos servem para detonar, reanimar e alimentar o Carniçal.
+  - **Lacaios nunca deixam restos.** Por isso não existe laço infinito.
+- **Medidor no HUD:**
+  - o texto do exército aparece junto do recurso da classe;
+  - se a classe não tiver mecânica própria, aparece o medidor do exército;
+  - nos resultados: lacaios invocados, caídos, reerguidos, restos detonados, revenantes e marés.
 
-   | Estado | Símbolo |
-   |---|---|
-   | escolhido | ✔ |
-   | disponível | (nenhum) |
-   | concluída | ★ |
-   | bloqueado | × |
+### Armas novas (16)
 
-5. **A escolha se mantém** ao trocar de tela e chega à partida.
-6. **Celular em pé:** texto do menu cerca de 14% maior. **Deitado e no computador:** Personagens e Missões em duas colunas.
-7. **Coleção:** cada relíquia regional diz a região e se já sai em todos os baús ou só no baú da região.
+| Arma | Comportamento | Elemento | Evolução |
+|---|---|---|---|
+| Cripta de ossos | lacaio (guerreiros) | físico | Legião da cripta |
+| Aljava óssea | lacaio (arqueiros) | físico | Chuva de virotes |
+| Grimório espectral | lacaio (magos) | gelo | Conclave gélido |
+| Lamento espectral | lacaio (espectros) | gelo | Coro do inverno |
+| Pedra tumular | lacaio (guardião) | terra | Mausoléu vivo |
+| Estandarte dos mortos | lacaio (estandarte) | sombra | Estandarte da legião |
+| Jaula do carniçal | lacaio (carniçal) | veneno | Banquete profano |
+| Carcaças voláteis | lacaio (explosivo) | fogo | Procissão ardente |
+| Foice do ceifador | lacaio (ceifador) | sombra | Ceifador eterno |
+| Lanterna de almas | lacaio (lanterna) | luz | Farol dos mortos |
+| Autômato de cobre | lacaio (autômato) | raio | Oficina viva |
+| Ruptura de restos | detonar restos | sombra | Funeral em cadeia |
+| Sino dos mortos | reanimar | sombra | Dobre final |
+| Adaga ritual | sacrifício | sangue | Altar profano |
+| Foice sombria | corte | sombra | Colheita negra |
+| Correntes tumulares | cadeia | sombra | Grilhões do além |
 
-### Regiões (só nas partidas com classe, como o Brejo)
+**Totais do jogo na prévia:**
+- 76 armas, 18 comportamentos e 79 evoluções;
+- 37 passivas e 29 relíquias;
+- 36 tipos de inimigo, 6 chefes e 6 biomas;
+- 15 missões, 33 conquistas e 5 conjuntos.
 
-| Região | Evento | Objetivo | Perigo | Recompensa |
-|---|---|---|---|---|
-| Picos Gélidos | Cristais de geada | 5 cristais em 22 s | Estalactite (aviso de 1,3 s): 10 de dano e 45% mais lento por 1,5 s | baú regional com **Coração de geada** |
-| Caldeira de Cinzas | Núcleos de cinza | 4 núcleos em 24 s | Gêiser de magma (aviso de 1,2 s): 9 de dano e queimadura de 4/s por 3 s | baú regional com **Brasa eterna** |
+### Passivas, relíquias, sinergias e equipamento
 
-- **Coração de geada:** −5% de dano recebido; a esquiva solta uma nova de gelo (recarga 3 s).
-- **Brasa eterna:** +8% de dano de fogo; ao abater, 15% de chance de uma explosão de fogo (14 de dano, raio 2,2 m).
-- **Regras iguais às do Brejo:**
-  - Ecos na primeira conclusão do evento;
-  - a relíquia sai só no baú da região até vencer o chefe de lá, e depois em todos os baús.
-- **Ambiente:** luz, neblina e som ambiente próprios (gerados por código).
-- **Total de relíquias:** 20.
+- **Passivas:**
+  - Domínio dos mortos;
+  - Ossos reforçados;
+  - Marcha fúnebre;
+  - Ceifa de almas.
+- **Relíquias com regra de lacaio:**
 
-### Chefes
+  | Relíquia | Regra |
+  |---|---|
+  | Coroa do lich | metade dos lacaios, mais fortes |
+  | Cinza de pira | fogo e explosão ao cair |
+  | Relicário das almas | dano vira fragmentos |
+  | Bobina de cobre | raio que salta |
+  | Frasco de peste | rastro venenoso |
+  | Elo tumular | guarda compartilhada |
+  | Sigilo da maldição | mais dano em amaldiçoados |
+  | Sino rachado | abates erguem revenantes |
+  | Lanterna do coveiro | regional da Necrópole |
 
-- **Sentinela do Eco** (Planície): igual à 0.7, com 2 fases.
-- **Chefes regionais** (Brejo, Picos, Caldeira, Santuário): 3ª fase com 25% da vida, chamada "desespero".
-  - Avisos mais curtos.
-  - 4 reforços.
-  - Ataque novo **Onda de choque**: aviso de 1,2 s (disco no chão, chefe brilhando). Depois, um anel que se espalha até 12 m e causa 24 de dano uma vez. A esquiva atravessa.
-  - Mensagem "entra em desespero! Cuidado com a onda de choque." e barra "· desespero".
+- **Sinergias:**
+  - Exército;
+  - Ceifador de almas;
+  - Sacrifício profano;
+  - Mestre das maldições;
+  - Necromante elemental;
+  - Cortejo fúnebre.
+- **Equipamento:**
+  - conjunto do Ossário: Cajado do Ossário, Mortalha do Ossário, Coroa sem Rei e Anel do Sacrifício;
+  - afixos "de comando" (dano de lacaio) e "ósseo" (vida de lacaio);
+  - únicos com efeitos agora funcionam na partida.
 
-### Baú do desafio (só com classe)
+### Classes
 
-- Aos 4:00, e depois a cada 3:00, aparece um baú selado e vermelho a 9 m. É opcional: some em 45 s.
-- Encostar chama 3 elites. Derrotar os 3 em 25 s dá um **baú épico**; senão, um **comum**.
-- HUD: "Baú do desafio: elites 1/3 · 18 s".
-- Não aparece durante o chefe final.
+- Afinidades com armas de lacaio em 8 classes:
+  - Necromante;
+  - Engenheiro;
+  - Clérigo;
+  - Cavaleiro;
+  - Paladino;
+  - Druida;
+  - Arqueiro;
+  - Assassino (Foice sombria, que **não** é de lacaio).
 
-### Save
+  Fora o Necromante, cada classe tem no máximo 1 arma de lacaio afim; um teste confere isso.
+- **Ajustes de subclasse:**
+  - a habilidade do Necromante e a do Senhor dos ossos criam guerreiros esqueleto de verdade;
+  - Ceifador: +30% de fragmentos e a regra de fragmentos por dano;
+  - Lich: lacaios de gelo;
+  - Mestre das feras: lobos espirituais.
 
-Continua na **versão 3**. Conclusões por missão contam a partir da 0.8. Saves antigos abrem sem mudança.
+### Mundo
 
-## Wiki (o Claude Code atualizou só o que é gerado dos dados)
+- **Necrópole Silente** (6º bioma). É liberada ao vencer no Brejo Sombrio.
+  - lápides como obstáculos;
+  - covas abertas que deixam lento;
+  - som ambiente;
+  - evento **Sinos fúnebres**: as mãos da cripta prendem quem pisa no lugar errado, e o evento dá um baú e a relíquia regional.
+- **Inimigos:**
 
-**Páginas regeneradas** por `tools/catalogo/gerar_catalogos.py`:
-- `wiki-src/mapas/biomas.md`;
-- `itens/reliquias.md`;
-- `chefes/chefes-por-bioma.md`;
-- `docs/design/catalogos/40-expansao-dados.md`.
+  | Inimigo | Comportamento |
+  |---|---|
+  | Caçador de ossos | persegue lacaios a até 12 m e os fere 4× mais |
+  | Drenador de almas | para a cerca de 2,5 m e drena 4 de vida por segundo, curando-se com o dobro |
+  | Falange de lápides | com 3 juntas, anda e bate 50% mais forte |
+  | Carniceiro tumular | tanque |
+  | Vela errante | explosivo |
+  | Coveiro profano | invocador |
 
-Os itens novos estão marcados "(implementado e testado, 0.8-alpha, só na prévia)". **Depois do merge e do deploy,** trocar essa marca e atualizar `site.json`.
+- **Rei sem túmulo** (chefe da Necrópole), com 3 fases. Ataque novo, o **Ritual**:
+  - canaliza 3,5 s, vulnerável;
+  - drena os lacaios a até 7 m e chama 3 servos;
+  - se receber 8% da vida máxima, quebra e fica atordoado;
+  - se não quebrar, cura-se em 5% e explode em volta (30 de dano a até 4,5 m).
+- **Missões:**
+  - General dos mortos: 40 lacaios numa partida;
+  - Maré de almas: 2 marés;
+  - Silêncio na Necrópole: vencer lá.
+- **Conquistas:**
+  - Legião eterna: 500 lacaios no total;
+  - Sineiro;
+  - Descanso eterno.
 
-**Para o ChatGPT revisar depois da integração:**
-- páginas de menu, personagens e missões (resumo, estados, bloqueio e compra pelo botão);
-- eventos da partida (Baú do desafio);
-- chefes (3ª fase, Onda de choque);
-- biomas (Picos e Caldeira);
-- relíquias;
-- testes e problemas conhecidos.
+## Save
 
-## Testes (locais, nesta sessão)
+Sem mudança de formato (versão 3). O contador `lacaios` e os desbloqueios novos usam as estruturas existentes.
 
-- **Suítes:** 261 testes, 7.340 verificações, 0 falhas, 0 pulados.
-- **Suítes novas:**
-  - `selecao`: 11 testes;
-  - `telas_menu`: 6 testes, 7 telas × 7 resoluções;
-  - `regioes_e_desafios`: 14 testes.
-- **Smoke:** OK sem classe e com Mago/Brejo, Guerreiro/Picos e Arqueiro/Caldeira (eventos concluídos e Baú do desafio vencido).
-- **Equilíbrio sem classe:** igual ao da 0.7.
-- **Wiki e site:** 14 e 7 testes OK. **Catálogos:** 0 desatualizados.
-- **Playwright** (`selecao.spec.js` novo): só no CI. Resultado no relatório.
+## Números de testes (rodados nesta sessão)
 
-## Limitações (para a Wiki não prometer demais)
+Ver o relatório. Resumo:
+- suíte completa: 295 testes, 7.521 verificações, 0 falhas;
+- smoke ok (sem classe; Necromante e Guerreiro na Necrópole; Mago no Brejo);
+- simulação longa de 300 s ok (sem classe e Necromante);
+- equilíbrio sem classe idêntico ao da 0.8.
 
-- Sem teste em celular físico nem com pessoas.
-- Sons e ambientes novos não foram ouvidos por pessoa.
-- Sem arte própria (formas simples que brilham).
-- Planície e Santuário sem evento regional.
-- Equilíbrio dos eventos novos, da 3ª fase e do Baú do desafio não medido com muitas partidas.
-- Todo o design novo é `PROPOSTO_NAO_APROVADO`.
+## Referências de inspiração (novo, permanente)
+
+As referências são cinco: Vampire Survivors, Diablo IV, Path of Exile, Path of Exile 2 e Sobreviventes de Eldora (interna, sem Wiki pública). A página `desenvolvimento/referencias.md` resume os links e os princípios. O ChatGPT deve consultá-las antes de propor etapas de gameplay.

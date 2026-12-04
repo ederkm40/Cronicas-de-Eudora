@@ -17,6 +17,7 @@ Vale para qualquer ferramenta de IA (Claude Code, ChatGPT, outras). Instruções
 3. `docs/IA/MAPA_DO_PROJETO.md`: onde fica cada coisa.
 4. `docs/TECNICO.md`: como o jogo funciona.
 5. `docs/ROADMAP.md`: o que vem a seguir.
+6. `docs/design/REFERENCIAS_DE_INSPIRACAO.md`: as cinco referências de inspiração (obrigatório antes de planejar uma etapa de gameplay).
 
 O proprietário não programa. Escreva em **português do Brasil**, em linguagem simples.
 
@@ -48,6 +49,23 @@ Regras para não haver conflito:
 ## Documento Mestre de Sistemas
 
 `docs/design/DOCUMENTO_MESTRE_SISTEMAS.md` e `docs/design/catalogos/` organizam o design: o que cada sistema é, suas regras, dependências e três estados independentes (design, implementação, validação). **Não autorizam implementar nada** (a roadmap define as entregas). Quem implementa algo atualiza o estado de implementação e os números a partir do código; propostas novas entram como `PROPOSTO_NAO_APROVADO`.
+
+## Referências de inspiração (diretriz permanente)
+
+Crônicas de Eudora combina hordas, ARPG, roguelite e construção profunda de personagem. Cinco referências fazem parte da filosofia do projeto: **Vampire Survivors, Diablo IV, Path of Exile, Path of Exile 2 e Sobreviventes de Eldora** (referência interna do proprietário, sem Wiki pública).
+
+**Antes de planejar qualquer etapa nova de gameplay**, toda IA deve:
+
+1. Ler `docs/design/REFERENCIAS_DE_INSPIRACAO.md` e o estudo comparativo mais recente (`docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md` ou um mais novo).
+2. Consultar as fontes indicadas lá para os sistemas da etapa.
+3. Registrar data, patch, URL, critério de contagem, divergências e limitações de acesso.
+4. Responder às 8 perguntas e montar a matriz de oportunidades.
+
+Regras:
+
+- **Nada é copiado.** Nomes, textos, arte, ícones, personagens, mapas e números de balanceamento das referências ficam fora do jogo.
+- **Bloqueios de acesso são registrados**, nunca contornados.
+- **Eldora não se mistura com Eudora**: nada de nome, universo, arquivos ou assets.
 
 ## Regras técnicas (não negociáveis)
 

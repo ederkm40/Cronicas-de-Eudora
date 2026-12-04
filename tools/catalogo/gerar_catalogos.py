@@ -1268,11 +1268,11 @@ def pagina_lacaios(c: Contexto) -> dict[str, str]:
             limpo = limpo.replace(chave, "X")
         t += f"- `{regra}`: {limpo} (X depende da fonte). Fontes: {', '.join(fontes) or '—'}.\n"
     t += (
-        "\n## Inimigos que reagem aos lacaios\n\n"
+        "\n## Inimigos da 0.9 e o exército\n\n"
         "- **Caçador de ossos**: corre atrás do lacaio mais próximo (até 12 m) e o fere 4× mais.\n"
         "- **Drenador de almas**: para a 2–3 m do jogador e drena 4 de vida por segundo, curando-se.\n"
         "- **Falange de lápides**: com 3 ou mais juntas, andam e batem 50% mais forte.\n"
-        "- **Guardião tumular**: atrai quem passa a até 3,2 m dele (isca).\n"
+        "- Os inimigos que passam perto do **Guardião tumular** (o lacaio) são atraídos por ele, como uma isca.\n"
         "- **Rei sem túmulo**: o Ritual drena os lacaios a até 7 m.\n"
     )
     return {"combate/lacaios.md": t}

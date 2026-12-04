@@ -59,10 +59,10 @@ Relíquias, sinergias, únicos e subclasses podem trazer **regras** (efeito `lac
 - `maldicao_fortalece`: os lacaios causam +X de dano em amaldiçoados (X depende da fonte). Fontes: Sigilo da maldição, sinergia Mestre das maldições.
 - `restos_reerguem`: cada abate tem X de chance de erguer um revenante por X s (X depende da fonte). Fontes: Sino rachado, Lanterna do coveiro, sinergia Cortejo fúnebre, Coroa sem Rei.
 
-## Inimigos que reagem aos lacaios
+## Inimigos da 0.9 e o exército
 
 - **Caçador de ossos**: corre atrás do lacaio mais próximo (até 12 m) e o fere 4× mais.
 - **Drenador de almas**: para a 2–3 m do jogador e drena 4 de vida por segundo, curando-se.
 - **Falange de lápides**: com 3 ou mais juntas, andam e batem 50% mais forte.
-- **Guardião tumular**: atrai quem passa a até 3,2 m dele (isca).
+- Os inimigos que passam perto do **Guardião tumular** (o lacaio) são atraídos por ele, como uma isca.
 - **Rei sem túmulo**: o Ritual drena os lacaios a até 7 m.
