@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reações elementais · Crônicas de Eudora Wiki</title>
+<meta name="description" content="As 12 combinações de estado e elemento.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #27, branch <code>docs/close-0-7-publication-audit</code>, commit <code>60595f7</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../" aria-current=page>Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../" aria-current=page>Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Sistemas de combate</a></nav>
+<article>
+<h1>Reações elementais</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (<code>tests/suites/</code>). Valores de equilíbrio são provisórios.</p>
+<p>Uma reação acontece quando um golpe de um elemento atinge um inimigo que já tem certo estado. O estado é consumido. O dano das reações cresce com o atributo <em>dano das reações</em>. O resultado aparece na tela de resultados ("Reações elementais").</p>
+<div class="tabela"><table><thead><tr><th>Reação</th><th>Estado no alvo</th><th>Elemento do golpe</th><th>Efeito</th></tr></thead><tbody><tr><td>Eletrocução</td><td>Encharcado</td><td>Raio</td><td>Raio num alvo encharcado: descarga de 120% do golpe em 2,5 m.</td></tr><tr><td>Vapor</td><td>Encharcado</td><td>Fogo</td><td>Fogo num alvo encharcado: névoa que ofusca os inimigos em 3 m.</td></tr><tr><td>Lama</td><td>Encharcado</td><td>Terra</td><td>Terra num alvo encharcado: atordoa por 1,2 s.</td></tr><tr><td>Tempestade gélida</td><td>Encharcado</td><td>Gelo</td><td>Gelo num alvo encharcado: congela na hora.</td></tr><tr><td>Choque térmico</td><td>Queimadura</td><td>Gelo</td><td>Gelo num alvo queimando: estilhaça, 100% do golpe em 2 m.</td></tr><tr><td>Incêndio</td><td>Queimadura</td><td>Vento</td><td>Vento num alvo queimando: a queimadura se espalha em 3 m.</td></tr><tr><td>Explosão tóxica</td><td>Envenenado</td><td>Fogo</td><td>Fogo num alvo envenenado: 140% do golpe em 2,4 m.</td></tr><tr><td>Estilhaço</td><td>Resfriado</td><td>Físico</td><td>Golpe físico num alvo congelado: o golpe causa o dobro.</td></tr><tr><td>Eclipse</td><td>Amaldiçoado</td><td>Luz</td><td>Luz num alvo amaldiçoado: o golpe causa o dobro.</td></tr><tr><td>Hemorragia</td><td>Sangramento</td><td>Sombra</td><td>Sombra num alvo sangrando: +60% de dano e 15% vira cura.</td></tr><tr><td>Sobrecarga</td><td>Marca arcana</td><td>Raio</td><td>Raio num alvo com marca arcana: a marca detona na hora.</td></tr><tr><td>Tempestade de areia</td><td>Abalado</td><td>Vento</td><td>Vento num alvo abalado: espalha o Abalado em 3 m.</td></tr></tbody></table></div>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.7-alpha “Vertical slice e HUD mobile responsivo” · Wiki Prévia · commit 60595f7</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/close-0-7-publication-audit/wiki-src/combate/reacoes.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>
