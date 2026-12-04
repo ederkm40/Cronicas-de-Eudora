@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classe: Monge · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Corpo a corpo veloz. Golpes rápidos e ondas de chi.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #32, branch <code>docs/corrigir-versao-oficial-0-9</code>, commit <code>57801f3</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Personagens</a></nav>
+<article>
+<h1>Classe: Monge</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#mecanica-da-classe-chi">Mecânica da classe: Chi</a></li><li><a href="#subclasses">Subclasses</a></li><li><a href="#nota-de-equilibrio">Nota de equilíbrio</a></li></ol></details>
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (<code>tests/suites/</code>). Valores de equilíbrio são provisórios.</p>
+<p>Andarilho dos mosteiros suspensos. Disciplina e velocidade.</p>
+<div class="tabela"><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>Papel</td><td>Corpo a corpo veloz</td></tr><tr><td>Estilo</td><td>Golpes rápidos e ondas de chi.</td></tr><tr><td>Elementos</td><td>Vento, Água, Luz</td></tr><tr><td>Atributos</td><td>+12% de velocidade; +5% de chance de esquiva; +5% de cadência</td></tr><tr><td>Arma inicial</td><td>Punhos elementais</td></tr><tr><td>Armas afins</td><td>Punhos elementais, Pulso do chi, Maré crescente, Redemoinho, Leque de lâminas, Jato de água</td></tr><tr><td>Passiva</td><td><strong>Fluxo</strong>: +5% de chance de evitar golpes.</td></tr><tr><td>Desbloqueio</td><td>70 Ecos no menu</td></tr></tbody></table></div>
+<h2 id="mecanica-da-classe-chi">Mecânica da classe: Chi</h2>
+<p>Novidade da 0.6-alpha, publicada no jogo oficial.</p>
+<p>Esquivas e o movimento acumulam Chi. Cheio, a próxima esquiva termina numa Rajada de golpes em volta.</p>
+<ul><li>Recurso: <strong>Chi</strong> (máximo 8)</li><li>Ganho: esquiva +2; por segundo andando +0,5</li><li>Cheio, dispara na próxima esquiva; recarga mínima de 10 s entre usos</li><li>Habilidade: <strong>Rajada de golpes</strong> — Nova (explosão ao redor) de Vento — dano 80, raio (m) 3,6.</li><li>Posto da habilidade: sobe nos níveis 1, 6, 12, 18 e 24 da partida</li><li>Abater um elite enche metade do recurso</li></ul>
+<p><strong>Efeitos da classe:</strong></p>
+<ul><li>Ao esquivar: efeito por 0 s; escudo +0.</li></ul>
+<p><strong>Sinergias:</strong></p>
+<ul><li>Esquiva + relíquias de esquiva.</li></ul>
+<h2 id="subclasses">Subclasses</h2>
+<h3 id="punho-elemental">Punho Elemental</h3>
+<p>Socos que aplicam estados de todos os elementos do Monge.</p>
+<ul><li>Estilo: Golpes elementais</li><li>Elementos: Vento, Água</li><li>Atributos: +20% de potência dos estados; +20% de dano de Vento</li><li>Arma de assinatura: Jato de água</li><li>Desbloqueio: livre</li><li>Efeito: Ao acertar: 10% de chance de aplicar Encharcado.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Punho da maré</strong>. A Rajada encharca os alvos, preparando eletrocuções e congelamentos.<ul><li>Habilidade: <strong>Punho da maré</strong> — Nova (explosão ao redor) de Água — dano 46, raio (m) 4 — aplica Encharcado (100%).</li></ul></li><li>Sinergia: Eletrocução com aliados de raio.</li></ul>
+<h3 id="mestre-do-chi">Mestre do Chi</h3>
+<p>Ondas de chi maiores e regeneração.</p>
+<ul><li>Estilo: Ondas</li><li>Elementos: Vento</li><li>Atributos: +15% de área; +0,6 de regeneração (vida/s)</li><li>Arma de assinatura: Pulso do chi</li><li>Desbloqueio: maestria 2 em Monge</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Equilíbrio interior</strong>. O Chi se solta sozinho: escudo, cura e um empurrão de vento.<ul><li>Habilidade: <strong>Equilíbrio interior</strong> — Barreira de Vento — escudo 40, raio (m) 3,6, dano 30, empurrão 9, cura (fração da vida) 18.</li><li>Ganho do recurso: por segundo +0,4</li></ul></li><li>Sinergia: Amplitude.</li></ul>
+<h3 id="andarilho-espiritual">Andarilho Espiritual</h3>
+<p>Esquivas recarregam mais rápido e deixam luz.</p>
+<ul><li>Estilo: Esquiva</li><li>Elementos: Luz, Vento</li><li>Atributos: +8% de chance de esquiva; +15% de dano de Luz</li><li>Arma de assinatura: Espírito de luz</li><li>Desbloqueio: maestria 4 em Monge</li><li>Efeito: Ao esquivar: efeito por 0 s; escudo +0.</li><li>Efeito: Ao esquivar, no máximo a cada 0,4 s: <strong>Pulso espiritual</strong> — Nova (explosão ao redor) de Luz — dano 22, raio (m) 2,6.</li><li>Efeito: Postura em movimento: +4% de chance de esquiva.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Passo espiritual</strong>. Cada esquiva solta um pulso de luz; em movimento, o Andarilho esquiva melhor.</li><li>Sinergia: Reflexos.</li></ul>
+<h2 id="nota-de-equilibrio">Nota de equilíbrio</h2>
+<p>Mobilidade compensa o alcance curto. (vida relativa planejada: 0,95×).</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.9-alpha “A Arte dos Mortos” · Wiki Prévia · commit 57801f3</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/corrigir-versao-oficial-0-9/wiki-src/personagens/classe-monge.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>

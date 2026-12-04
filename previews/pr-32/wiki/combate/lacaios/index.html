@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lacaios · Crônicas de Eudora Wiki</title>
+<meta name="description" content="13 tipos de lacaio com vida e função, fragmentos de alma e restos.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #32, branch <code>docs/corrigir-versao-oficial-0-9</code>, commit <code>57801f3</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../" aria-current=page>Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../" aria-current=page>Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Sistemas de combate</a></nav>
+<article>
+<h1>Lacaios</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.9-alpha</span></p>
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#tipos-de-lacaio">Tipos de lacaio</a></li><li><a href="#fragmentos-de-alma">Fragmentos de alma</a></li><li><a href="#restos">Restos</a></li><li><a href="#regras-que-mudam-o-exercito">Regras que mudam o exército</a></li><li><a href="#inimigos-da-0-9-e-o-exercito">Inimigos da 0.9 e o exército</a></li></ol></details>
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: novidade da <strong>0.9-alpha</strong>, publicada no jogo oficial e coberta por testes automáticos. Design ainda <code>PROPOSTO_NAO_APROVADO</code>; valores provisórios.</p>
+<p>Na 0.9-alpha, as invocações ganharam corpo: cada <strong>lacaio</strong> tem vida, armadura, alvo preferido e um comportamento próprio, e é desenhado com uma silhueta própria (<code>MinionArmy</code>, <code>MinionBehaviors</code> e <code>MinionRenderer</code>, dados em <code>data/invocacoes.json</code>). As armas de comportamento <strong>Lacaios</strong> mantêm um número fixo de lacaios <strong>permanentes</strong>; habilidades e efeitos criam lacaios <strong>temporários</strong>. Um lacaio permanente que cai entra numa fila e <strong>volta sozinho</strong> depois de alguns segundos, ou na hora, gastando fragmentos de alma. Há um teto total de <strong>36 lacaios</strong> (desempenho e leitura da tela). Testes: <code>tests/suites/lacaios.gd</code>, <code>necropole.gd</code>, <code>matriz_de_classes.gd</code>.</p>
+<h2 id="tipos-de-lacaio">Tipos de lacaio</h2>
+<div class="tabela"><table><thead><tr><th>Lacaio</th><th>Papel</th><th>Comportamento</th><th>Alvo</th><th>Vida</th><th>Dano</th><th>Armadura</th><th>Volta em</th><th>Notas</th></tr></thead><tbody><tr><td>Guerreiro esqueleto</td><td>linha de frente</td><td>corpo a corpo: cerca o alvo e golpeia</td><td>o mais próximo</td><td>1×</td><td>1×</td><td>10%</td><td>6 s</td><td>—</td></tr><tr><td>Arqueiro esqueleto</td><td>atirador</td><td>atirador: fica perto do jogador e dispara virotes</td><td>o mais distante ao alcance (atiradores primeiro)</td><td>0,6×</td><td>0,9×</td><td>0%</td><td>7 s</td><td>—</td></tr><tr><td>Mago espectral</td><td>dano em área</td><td>conjurador: explosão avisada no grupo mais denso</td><td>onde há mais inimigos</td><td>0,55×</td><td>1,6×</td><td>0%</td><td>8 s</td><td>—</td></tr><tr><td>Espectro</td><td>caçador gélido</td><td>espectro: atravessa a horda sem ser tocado</td><td>o mais perto do jogador</td><td>0,7×</td><td>0,7×</td><td>0%</td><td>7 s</td><td>intocável, aplica Resfriado</td></tr><tr><td>Guardião tumular</td><td>tanque e proteção</td><td>guardião: fica entre o jogador e a ameaça, atrai e empurra em área</td><td>o mais perto do jogador</td><td>4,5×</td><td>1,3×</td><td>40%</td><td>12 s</td><td>no máximo 2</td></tr><tr><td>Estandarte ósseo</td><td>suporte</td><td>estandarte: não ataca; fortalece e cura os lacaios por perto</td><td>o mais próximo</td><td>1,4×</td><td>0×</td><td>20%</td><td>10 s</td><td>no máximo 1</td></tr><tr><td>Carniçal</td><td>devorador</td><td>devorador: come restos para se curar e crescer</td><td>o mais próximo</td><td>1,3×</td><td>1,1×</td><td>10%</td><td>8 s</td><td>—</td></tr><tr><td>Carcaça volátil</td><td>explosivo</td><td>explosivo: corre até o grupo e explode; volta depois</td><td>onde há mais inimigos</td><td>0,8×</td><td>3,2×</td><td>0%</td><td>5 s</td><td>—</td></tr><tr><td>Ceifador</td><td>campeão</td><td>ceifador: arco largo de foice; abates dão fragmentos extras</td><td>o de mais vida (elites)</td><td>3×</td><td>2,6×</td><td>25%</td><td>14 s</td><td>no máximo 1</td></tr><tr><td>Lanterna de almas</td><td>gerador de recurso</td><td>lanterna: não luta; gera fragmentos e cura o jogador</td><td>o mais próximo</td><td>1×</td><td>0×</td><td>0%</td><td>10 s</td><td>no máximo 2, intocável</td></tr><tr><td>Revenante</td><td>inimigo reanimado</td><td>corpo a corpo: cerca o alvo e golpeia</td><td>o mais próximo</td><td>1,2×</td><td>1,2×</td><td>10%</td><td>—</td><td>só temporário</td></tr><tr><td>Lobo espiritual</td><td>companheiro veloz</td><td>corpo a corpo: cerca o alvo e golpeia</td><td>o mais perto do jogador</td><td>1,1×</td><td>1×</td><td>5%</td><td>6 s</td><td>aplica Sangramento</td></tr><tr><td>Autômato de cobre</td><td>construção protetora</td><td>atirador: fica perto do jogador e dispara virotes</td><td>o mais próximo</td><td>2,6×</td><td>1,1×</td><td>35%</td><td>10 s</td><td>no máximo 2</td></tr></tbody></table></div>
+<p>Vida e dano são multiplicadores sobre a vida e o dano da arma que chama o lacaio. Inimigos que encostam num lacaio o ferem com metade do seu dano de contato (no máximo 4 por lacaio); o <strong>Caçador de ossos</strong> fere 4× mais.</p>
+<h2 id="fragmentos-de-alma">Fragmentos de alma</h2>
+<p>Recurso da partida, separado das <strong>Almas</strong> da classe Necromante. Para que serve:</p>
+<ul><li><strong>Reerguer</strong> um lacaio caído na hora: custa 2 fragmentos.</li><li><strong>Sacrifício</strong> sem lacaio: a Adaga ritual gasta fragmentos para uma explosão menor.</li><li><strong>Maré de almas</strong>: ao chegar a 30 fragmentos, os lacaios ganham +50% de dano, mais cadência e velocidade por 6 s, e recuperam 50% da vida.</li></ul>
+<p>Ganho: 0,06 por abate, 0,35 por abate de um lacaio, 4 por elite e 10 por chefe (só quando a build tem lacaios ou restos). A Lanterna de almas e o Ceifador geram fragmentos extras.</p>
+<h2 id="restos">Restos</h2>
+<p>Com lacaios ou armas de restos na build, cada inimigo derrotado deixa <strong>restos</strong> no chão por 9 s (no máximo 24), com a cor e o tamanho de quem era. Eles servem para <strong>detonar</strong> (Ruptura de restos), <strong>reanimar</strong> como revenantes temporários (Sino dos mortos) e alimentar o Carniçal. <strong>Regra de segurança:</strong> lacaios nunca deixam restos, então não há laço infinito de reanimação.</p>
+<h2 id="regras-que-mudam-o-exercito">Regras que mudam o exército</h2>
+<p>Relíquias, sinergias, únicos e subclasses podem trazer <strong>regras</strong> (efeito <code>lacaios</code>):</p>
+<ul><li><code>elemento</code>: os lacaios causam dano de X (X depende da fonte). Fontes: Cinza de pira, Lich.</li><li><code>explodir_ao_morrer</code>: cada lacaio que cai explode (X, X de dano em X m) (X depende da fonte). Fontes: Cinza de pira, Anel do Sacrifício.</li><li><code>poucos_e_fortes</code>: só X dos lacaios permanentes, cada um com +X de vida e dano (X depende da fonte). Fontes: Coroa do lich.</li><li><code>almas_por_dano</code>: a cada X de dano dos lacaios, 1 fragmento de alma (X depende da fonte). Fontes: Relicário das almas, sinergia Ceifador de almas, Ceifador de Almas.</li><li><code>raio_salta</code>: golpes dos lacaios têm X de chance de soltar um raio que salta X vezes (X depende da fonte). Fontes: Bobina de cobre, sinergia Necromante elemental.</li><li><code>rastro_venenoso</code>: os lacaios deixam um rastro que envenena a cada X s (X depende da fonte). Fontes: Frasco de peste.</li><li><code>guarda_compartilhada</code>: com um Guardião tumular de pé, você recebe X menos dano (X depende da fonte). Fontes: Elo tumular, Mortalha do Ossário.</li><li><code>maldicao_fortalece</code>: os lacaios causam +X de dano em amaldiçoados (X depende da fonte). Fontes: Sigilo da maldição, sinergia Mestre das maldições.</li><li><code>restos_reerguem</code>: cada abate tem X de chance de erguer um revenante por X s (X depende da fonte). Fontes: Sino rachado, Lanterna do coveiro, sinergia Cortejo fúnebre, Coroa sem Rei.</li></ul>
+<h2 id="inimigos-da-0-9-e-o-exercito">Inimigos da 0.9 e o exército</h2>
+<ul><li><strong>Caçador de ossos</strong>: corre atrás do lacaio mais próximo (até 12 m) e o fere 4× mais.</li><li><strong>Drenador de almas</strong>: para a 2–3 m do jogador e drena 4 de vida por segundo, curando-se.</li><li><strong>Falange de lápides</strong>: com 3 ou mais juntas, andam e batem 50% mais forte.</li><li>Os inimigos que passam perto do <strong>Guardião tumular</strong> (o lacaio) são atraídos por ele, como uma isca.</li><li><strong>Rei sem túmulo</strong>: o Ritual drena os lacaios a até 7 m.</li></ul>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.9-alpha “A Arte dos Mortos” · Wiki Prévia · commit 57801f3</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/corrigir-versao-oficial-0-9/wiki-src/combate/lacaios.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>
