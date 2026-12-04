@@ -298,3 +298,16 @@ func describe() -> String:
 		"%s %d/%d · %s (posto %d, %s)"
 		% [resource_name(), int(charge), int(maximum()), ability_name(), maxi(1, rank), trigger]
 	)
+
+
+## Linhas extras do painel de detalhes (recarga e ganho do recurso).
+func detail_lines() -> Array[String]:
+	var lines: Array[String] = []
+	if not is_active():
+		return lines
+	var gains: Array[String] = []
+	for source: String in mechanic.get("ganho", {}):
+		gains.append(source.replace("_", " "))
+	var cooldown_text := int(mechanic.get("recarga", 10))
+	lines.append("Enche com: %s · recarga mínima %d s" % [", ".join(gains), cooldown_text])
+	return lines

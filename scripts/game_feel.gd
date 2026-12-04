@@ -43,7 +43,7 @@ func _process(_delta: float) -> void:
 
 func _on_kill(where: Vector3, kind: int, _xp: int) -> void:
 	sounds.play(&"abate", randf_range(0.85, 1.25))
-	if _pops_this_frame >= MAX_POPS_PER_FRAME or not effects:
+	if not effects or _pops_this_frame >= (2 if effects.reduced else MAX_POPS_PER_FRAME):
 		return
 	_pops_this_frame += 1
 	pops += 1

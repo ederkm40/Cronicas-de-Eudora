@@ -57,6 +57,8 @@ func _ready() -> void:
 	meta = MetaProgress.load_from()
 	settings = GameSettings.load_from()
 	setup = RunSetup.take()
+	_apply_scale()
+	get_viewport().size_changed.connect(_apply_scale)
 	var background := ColorRect.new()
 	background.color = Color(0.07, 0.06, 0.09)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -88,6 +90,7 @@ func _ready() -> void:
 	_settings_panel = SettingsPanel.new()
 	_screens[SETTINGS] = _build_screen(SETTINGS, _settings_panel)
 	_settings_panel.settings = settings
+	_settings_panel.settings_changed.connect(_apply_scale)
 
 	_back = BackNavigation.new()
 	add_child(_back)
@@ -96,6 +99,12 @@ func _ready() -> void:
 	show_screen(HOME)
 	_pulse_play()
 	_attach_qa_bridge()
+
+
+## Escala da interface (0.7-alpha): a mesma conta da partida (UiLayout), com largura lógica
+## mínima de 640 em pé, porque as colunas do menu têm 600.
+func _apply_scale() -> void:
+	UiLayout.apply(get_window(), settings.ui_scale(), COLUMN_WIDTH + 40.0)
 
 
 # ---------------------------------------------------------------- navegação

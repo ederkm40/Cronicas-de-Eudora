@@ -79,7 +79,7 @@ func test_acumulo_de_experiencia() -> void:
 	game.progression.add_xp(3)
 	await _frames(1)
 	var need := Progression.requirement(1)
-	_check(_near(game.hud.xp_bar_ratio(), 3.0 / need), "a barra de XP deveria mostrar 3/%d" % need)
+	_check(_near(game.hud.bar_ratio("xp"), 3.0 / need), "a barra de XP deveria mostrar 3/%d" % need)
 
 
 func test_subida_de_nivel() -> void:

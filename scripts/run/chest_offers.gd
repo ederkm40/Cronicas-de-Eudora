@@ -110,6 +110,31 @@ func _prepare_elite(tier: int, elite: String) -> Array[StringName]:
 	return ids.slice(0, 3)
 
 
+## Título do painel: "Baú raro", "Baú de elite · Épico", "Baú do chefe · Lendário".
+func title() -> String:
+	var name := String(RARITY_NAMES.get(rarity, ""))
+	if source.begins_with("elite_"):
+		return "Baú de elite · %s" % name
+	match source:
+		"chefe":
+			return "Baú do chefe · %s" % name
+		"evento":
+			return "Baú da Fenda · %s" % name
+	return "Baú %s" % name.to_lower()
+
+
+## De onde veio e o que a raridade garante, em texto.
+func subtitle() -> String:
+	var origin := "Escolha 1 de %d" % options.size()
+	if source.begins_with("elite_"):
+		origin = "Do elite %s · escolha 1" % source.substr(6)
+	var tier := RARITIES.find(rarity)
+	var extra: Array[String] = ["relíquia até %s" % String(RARITY_NAMES[rarity]).to_lower()]
+	if tier >= 2:
+		extra.append("equipamento garantido")
+	return "%s · %s" % [origin, ", ".join(extra)]
+
+
 func _pick_relic(tier: int) -> String:
 	if loadout == null or loadout.relics.size() >= loadout.relic_slots:
 		return ""

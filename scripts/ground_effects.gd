@@ -15,6 +15,12 @@ const SHAPES := 3
 const FLOATS := 16  ## 12 da matriz + 4 da cor, por instância.
 
 @export var max_effects := 160
+## Efeitos reduzidos (acessibilidade, 0.7-alpha): os anéis decorativos ficam mais fracos e
+## limitados a `reduced_rings` de uma vez. Os avisos de perigo (disco e faixa) nunca mudam.
+@export var reduced_rings := 12
+
+var reduced := false
+var skipped_rings := 0  ## Anéis não desenhados por causa dos efeitos reduzidos (testes).
 
 var count: int:
 	get:
@@ -92,7 +98,16 @@ func warn_strip(
 func burst(
 	center: Vector3, from_radius: float, to_radius: float, duration: float, color: Color
 ) -> int:
+	if reduced:
+		if ring_count() >= reduced_rings:
+			skipped_rings += 1
+			return -1
+		color.a *= 0.5
 	return _add(ANEL, center, Vector2(from_radius, to_radius), 0.0, color, duration)
+
+
+func ring_count() -> int:
+	return _shape.count(ANEL)
 
 
 func cancel(id: int) -> void:

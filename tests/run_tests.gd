@@ -21,6 +21,7 @@ const SUITES := [
 	"res://tests/suites/interface_expansao.gd",
 	"res://tests/suites/identidade_das_classes.gd",
 	"res://tests/suites/builds_e_recompensas.gd",
+	"res://tests/suites/hud_responsivo.gd",
 ]
 const TEST_SAVE := "user://teste_progresso.json"
 const TEST_SETTINGS := "user://teste_configuracoes.json"

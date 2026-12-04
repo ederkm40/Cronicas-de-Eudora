@@ -357,11 +357,27 @@ func finish(won: bool, elapsed: float, kills: int) -> void:
 func build_summary() -> String:
 	if not loadout.has_class():
 		return ""
+	return "\n".join(class_lines().slice(0, 1) + build_lines())
+
+
+## Classe, subclasse e habilidade (painel de detalhes e pausa).
+func class_lines() -> Array[String]:
 	var lines: Array[String] = []
 	var name := String(RunLoadout.class_data(loadout.class_id).nome)
 	if loadout.subclass_id != "":
 		name += " · " + String(RunLoadout.subclass_data(loadout.subclass_id).nome)
 	lines.append("%s — %s" % [name, mechanics.describe()])
+	var spec: Dictionary = RunLoadout.subclass_data(loadout.subclass_id).get("especializacao", {})
+	if not spec.is_empty():
+		lines.append("%s: %s" % [spec.get("nome", ""), spec.get("descricao", "")])
+	for line in mechanics.detail_lines():
+		lines.append(line)
+	return lines
+
+
+## Sinergias (e a próxima ao alcance), essências e relíquias.
+func build_lines() -> Array[String]:
+	var lines: Array[String] = []
 	var active: Array[String] = []
 	for id in loadout.build.synergies:
 		active.append(String(BuildSynergies.data(id).nome))
@@ -379,19 +395,36 @@ func build_summary() -> String:
 	var essences: Array[String] = []
 	for id in loadout.build.essences:
 		essences.append(String(ContentDB.entry("essencias", id).nome))
-	lines.append(
-		(
-			"Essências %d/%d%s · Relíquias %d/%d"
-			% [
-				essences.size(),
-				RunBuild.ESSENCE_SLOTS,
-				(": " + ", ".join(essences)) if not essences.is_empty() else "",
-				loadout.relics.size(),
-				loadout.relic_slots
-			]
+	(
+		lines
+		. append(
+			(
+				"Essências %d/%d%s"
+				% [
+					essences.size(),
+					RunBuild.ESSENCE_SLOTS,
+					(": " + ", ".join(essences)) if not essences.is_empty() else "",
+				]
+			)
 		)
 	)
-	return "\n".join(lines)
+	var relics: Array[String] = []
+	for id in loadout.relics:
+		relics.append(String(ContentDB.entry("reliquias", id).nome))
+	(
+		lines
+		. append(
+			(
+				"Relíquias %d/%d%s"
+				% [
+					relics.size(),
+					loadout.relic_slots,
+					(": " + ", ".join(relics)) if not relics.is_empty() else "",
+				]
+			)
+		)
+	)
+	return lines
 
 
 func extra_lines() -> Array:
