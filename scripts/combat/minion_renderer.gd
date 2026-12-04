@@ -193,7 +193,9 @@ func draw(army: MinionArmy) -> void:
 		var lift := 0.0
 		if form in ["espectro", "lanterna"]:
 			lift = 0.1 * sin(bob + float(m.slot))
-		var xform := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * size), m.pos + Vector3(0, lift, 0))
+		var xform := Transform3D(
+			Basis(Vector3.UP, yaw).scaled(Vector3.ONE * size), m.pos + Vector3(0, lift, 0)
+		)
 		var mm: MultiMesh = _multimeshes[form]
 		mm.set_instance_transform(n, xform)
 		var color := army.color_of(m)
@@ -208,7 +210,9 @@ func draw(army: MinionArmy) -> void:
 		var fade := clampf(float(c.time) / 2.0, 0.2, 1.0)
 		var tint: Color = c.color.darkened(0.45)
 		tint.a = fade
-		var xform := Transform3D(Basis(Vector3.UP, float(c.pos.x) * 3.1).scaled(Vector3.ONE * float(c.size)), c.pos)
+		var xform := Transform3D(
+			Basis(Vector3.UP, float(c.pos.x) * 3.1).scaled(Vector3.ONE * float(c.size)), c.pos
+		)
 		_multimeshes.resto.set_instance_transform(rest, xform)
 		_multimeshes.resto.set_instance_color(rest, tint)
 		rest += 1

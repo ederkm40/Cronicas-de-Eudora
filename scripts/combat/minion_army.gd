@@ -65,9 +65,12 @@ var _hunt_timer := 0.0
 var _damage_pool := 0.0  ## Dano acumulado para a regra "almas_por_dano".
 var _proxies := {}
 var _renderer: MinionRenderer
+var _acts := MinionBehaviors.new()
+var _guarding := false
 
 
 func _ready() -> void:
+	_acts.army = self
 	_renderer = MinionRenderer.new()
 	_renderer.name = "Desenho"
 	add_child(_renderer)
@@ -283,7 +286,9 @@ func summon_temporary(w: Dictionary, amount: int, duration: float) -> int:
 
 
 ## Reanima até `amount` restos como revenantes temporários (consome os restos).
-func raise_revenants(w: Dictionary, amount: int, duration: float, near: Vector3, reach: float) -> int:
+func raise_revenants(
+	w: Dictionary, amount: int, duration: float, near: Vector3, reach: float
+) -> int:
 	var arch := MinionArmy.archetype("revenante")
 	var made := 0
 	var k := corpses.size() - 1
@@ -310,13 +315,16 @@ func on_enemy_killed(where: Vector3, kind: int, rank: int = 0) -> void:
 		return
 	var info := EnemyTypes.info(kind)
 	var table: Dictionary = MinionArmy.config("restos")
-	corpses.append(
-		{
-			"pos": Vector3(where.x, 0.0, where.z),
-			"time": float(table.get("duracao", 9.0)),
-			"color": info.get("color", Color(0.6, 0.6, 0.6)),
-			"size": clampf(float(info.get("radius", 0.32)) / 0.32, 0.7, 2.2),
-		}
+	(
+		corpses
+		. append(
+			{
+				"pos": Vector3(where.x, 0.0, where.z),
+				"time": float(table.get("duracao", 9.0)),
+				"color": info.get("color", Color(0.6, 0.6, 0.6)),
+				"size": clampf(float(info.get("radius", 0.32)) / 0.32, 0.7, 2.2),
+			}
+		)
 	)
 	while corpses.size() > int(table.get("maximo", 24)):
 		corpses.remove_at(0)
@@ -367,7 +375,9 @@ func _start_tide() -> void:
 	for m in minions:
 		m.hp = minf(m.max_hp, m.hp + m.max_hp * _cfg("mare_cura", 0.5))
 	if runtime.effects:
-		runtime.effects.burst(runtime.player.global_position, 0.5, 6.0, 0.6, Color(0.6, 1.0, 0.8, 0.7))
+		runtime.effects.burst(
+			runtime.player.global_position, 0.5, 6.0, 0.6, Color(0.6, 1.0, 0.8, 0.7)
+		)
 	tide_started.emit()
 
 
@@ -497,6 +507,10 @@ func _fall(k: int, killed: bool) -> void:
 func _process(delta: float) -> void:
 	if runtime == null or runtime.player == null or not runtime.player.alive:
 		return
+	if not active and minions.is_empty() and corpses.is_empty() and _queue.is_empty():
+		if not runtime.enemies.decoys.is_empty() or not runtime.enemies.hunt_points.is_empty():
+			_share_points()
+		return  # partida sem lacaios: nada a fazer (e nada muda na partida original)
 	if tide_left > 0.0:
 		tide_left -= delta
 	_tick_corpses(delta)
@@ -606,24 +620,24 @@ func _tick_minion(k: int, delta: float, buffs: Array) -> void:
 		speed *= 1.3
 	match String(arch.get("comportamento", "corpo_a_corpo")):
 		"atirador":
-			_act_shooter(m, arch, w, t, power, speed, delta)
+			_acts.act_shooter(m, arch, w, t, power, speed, delta)
 		"conjurador":
-			_act_caster(m, arch, w, t, power, speed, delta)
+			_acts.act_caster(m, arch, w, t, power, speed, delta)
 		"espectro":
-			_act_specter(m, arch, w, t, power, speed, delta)
+			_acts.act_specter(m, arch, w, t, power, speed, delta)
 		"guardiao":
-			_act_guardian(m, arch, w, t, power, speed, delta)
+			_acts.act_guardian(m, arch, w, t, power, speed, delta)
 		"estandarte":
 			_move_to(m, _slot(m, 1.4), speed, delta)
 		"explosivo":
-			_act_bomb(k, m, arch, w, t, power, speed, delta)
+			_acts.act_bomb(k, m, arch, w, t, power, speed, delta)
 		"lanterna":
-			_act_lantern(m, arch, speed, delta)
+			_acts.act_lantern(m, arch, speed, delta)
 		"devorador":
-			_act_ghoul(m, arch, w, t, power, speed, delta)
+			_acts.act_ghoul(m, arch, w, t, power, speed, delta)
 		_:
-			_act_melee(m, arch, w, t, power, speed, delta)
-	_tick_trail(m, delta)
+			_acts.act_melee(m, arch, w, t, power, speed, delta)
+	_acts.tick_trail(m, delta)
 
 
 func _valid_target(m: Dictionary) -> int:
@@ -789,64 +803,6 @@ func _jump_bolt(from: Vector3, attack: Dictionary, jumps: int) -> void:
 # ---------------------------------------------------------------- comportamentos
 
 
-func _act_melee(
-	m: Dictionary, arch: Dictionary, w: Dictionary, t: int, power: float, speed: float, delta: float
-) -> void:
-	if t < 0:
-		_move_to(m, _slot(m, 1.8), speed, delta)
-		return
-	var enemies := runtime.enemies
-	var goal := enemies.position_of(t)
-	var reach := float(arch.get("alcance", 1.0)) + enemies.body_radius(t)
-	var around := goal + Vector3(cos(float(m.slot)), 0.0, sin(float(m.slot))) * reach * 0.7
-	var dist: float = m.pos.distance_to(goal)
-	if dist > reach:
-		_move_to(m, around, speed, delta)
-	elif m.cd <= 0.0:
-		m.cd = float(arch.get("intervalo", 0.8)) * float(w.s.get("intervalo", 0.8)) / 0.8
-		m.facing = (goal - m.pos).normalized()
-		if String(arch.get("comportamento", "")) != "ceifador":
-			_hit(t, m, _damage(m, w, power))
-			return
-		# Ceifador: arco largo de foice, acerta todos ao alcance à frente.
-		var attack := _damage(m, w, power)
-		var radius := float(arch.get("raio", 2.4)) * (1.0 + _v("area"))
-		for i in enemies.indices_in_radius(m.pos, radius):
-			if i < enemies.count and (enemies.position_of(i) - m.pos).dot(m.facing) > -0.2:
-				_hit(i, m, attack)
-		if runtime.effects:
-			runtime.effects.burst(m.pos + m.facing * radius * 0.5, 0.1, radius * 0.6, 0.2, _color(m, 0.5))
-
-
-func _act_shooter(
-	m: Dictionary, arch: Dictionary, w: Dictionary, t: int, power: float, speed: float, delta: float
-) -> void:
-	_move_to(m, _slot(m, 2.6), speed, delta)
-	if t < 0 or m.cd > 0.0:
-		return
-	var goal := runtime.enemies.position_of(t)
-	if goal.distance_to(m.pos) > float(arch.get("alcance", 8.0)):
-		return
-	m.cd = float(arch.get("intervalo", 1.1)) * float(w.s.get("intervalo", 0.8)) / 0.8
-	var dir: Vector3 = goal - m.pos
-	dir.y = 0.0
-	m.facing = dir.normalized()
-	(
-		_bolts
-		. append(
-			{
-				"pos": m.pos + Vector3(0, 0.7, 0),
-				"dir": dir.normalized(),
-				"left": float(arch.get("alcance", 8.0)) + 1.0,
-				"attack": _damage(m, w, power),
-				"minion": m,
-				"jumps": int(arch.get("saltos", 0)),
-				"color": _color(m, 1.0),
-			}
-		)
-	)
-
-
 func _tick_bolts(delta: float) -> void:
 	var enemies := runtime.enemies
 	var k := _bolts.size() - 1
@@ -874,23 +830,6 @@ func bolt_points() -> Array:
 	return out
 
 
-func _act_caster(
-	m: Dictionary, arch: Dictionary, w: Dictionary, t: int, power: float, speed: float, delta: float
-) -> void:
-	_move_to(m, _slot(m, 2.2), speed, delta)
-	if t < 0 or m.cd > 0.0:
-		return
-	var goal := runtime.enemies.position_of(t)
-	if goal.distance_to(m.pos) > float(arch.get("alcance", 7.0)):
-		return
-	m.cd = float(arch.get("intervalo", 2.4)) * float(w.s.get("intervalo", 0.8)) / 0.8
-	var radius := float(arch.get("raio", 1.8)) * (1.0 + _v("area"))
-	var attack := _damage(m, w, power)
-	_blasts.append({"pos": goal, "time": 0.45, "radius": radius, "attack": attack, "minion": m})
-	if runtime.effects:
-		runtime.effects.warn_disc(goal, radius, 0.45, _color(m, 0.45))
-
-
 func _tick_blasts(delta: float) -> void:
 	var k := _blasts.size() - 1
 	while k >= 0:
@@ -905,128 +844,6 @@ func _tick_blasts(delta: float) -> void:
 				_hit(i, b.minion, b.attack)
 		if runtime.effects:
 			runtime.effects.burst(b.pos, 0.2, b.radius, 0.3, _color(b.minion, 0.7))
-
-
-func _act_specter(
-	m: Dictionary, arch: Dictionary, w: Dictionary, t: int, power: float, speed: float, delta: float
-) -> void:
-	if t < 0:
-		_move_to(m, _slot(m, 1.6), speed, delta)
-		return
-	var goal := runtime.enemies.position_of(t)
-	var through: Vector3 = goal + m.facing * 1.5
-	if _move_to(m, through, speed, delta) < 0.3:
-		m.rt = 0.0  # atravessou: escolhe outro
-	if m.cd <= 0.0:
-		m.cd = float(arch.get("intervalo", 0.45))
-		var attack := _damage(m, w, power)
-		for i in runtime.enemies.indices_in_radius(m.pos, float(arch.get("alcance", 0.9))):
-			if i < runtime.enemies.count:
-				_hit(i, m, attack)
-
-
-func _act_guardian(
-	m: Dictionary, arch: Dictionary, w: Dictionary, t: int, power: float, speed: float, delta: float
-) -> void:
-	var home := runtime.player.global_position
-	var post := _slot(m, 1.7)
-	if t >= 0:
-		var threat := runtime.enemies.position_of(t)
-		post = home + (threat - home).normalized() * 1.7
-	_move_to(m, post, speed, delta)
-	if m.cd > 0.0:
-		return
-	var radius := float(arch.get("raio", 1.6))
-	var near := runtime.enemies.indices_in_radius(m.pos, radius + 0.4)
-	if near.is_empty():
-		return
-	m.cd = float(arch.get("intervalo", 1.4))
-	var attack := _damage(m, w, power)
-	for i in near:
-		if i < runtime.enemies.count:
-			var away: Vector3 = runtime.enemies.position_of(i) - m.pos
-			away.y = 0.0
-			runtime.enemies.apply_effects(i, 0.0, 0.0, 0.0, away.normalized() * 3.0)
-			_hit(i, m, attack)
-	if runtime.effects:
-		runtime.effects.burst(m.pos, 0.3, radius, 0.25, _color(m, 0.6))
-
-
-func _act_bomb(
-	k: int,
-	m: Dictionary,
-	arch: Dictionary,
-	w: Dictionary,
-	t: int,
-	power: float,
-	speed: float,
-	delta: float
-) -> void:
-	if t < 0:
-		_move_to(m, _slot(m, 1.5), speed, delta)
-		return
-	var goal := runtime.enemies.position_of(t)
-	if _move_to(m, goal, speed, delta) > float(arch.get("alcance", 0.9)):
-		return
-	var radius := float(arch.get("raio", 2.6)) * (1.0 + _v("area"))
-	var attack := _damage(m, w, power)
-	for i in runtime.enemies.indices_in_radius(m.pos, radius):
-		if i < runtime.enemies.count:
-			_hit(i, m, attack)
-	if runtime.effects:
-		runtime.effects.burst(m.pos, 0.3, radius, 0.4, _color(m, 0.8))
-	_fall(k, false)
-
-
-func _act_lantern(m: Dictionary, arch: Dictionary, speed: float, delta: float) -> void:
-	var home := runtime.player.global_position
-	var a := float(m.slot) + Time.get_ticks_msec() * 0.0015
-	_move_to(m, home + Vector3(cos(a), 0.0, sin(a)) * 1.1, speed, delta)
-	if m.cd > 0.0:
-		return
-	m.cd = float(arch.get("intervalo", 4.0))
-	gain(float(arch.get("gera_fragmentos", 1.0)))
-	runtime.player.heal(float(arch.get("cura", 2.0)))
-	if runtime.effects:
-		runtime.effects.burst(m.pos, 0.1, 0.8, 0.3, _color(m, 0.7))
-
-
-func _act_ghoul(
-	m: Dictionary, arch: Dictionary, w: Dictionary, t: int, power: float, speed: float, delta: float
-) -> void:
-	var hungry := float(m.hp) < float(m.max_hp) * 0.7 or t < 0
-	if hungry:
-		var best := -1
-		var near := 6.0
-		for c in corpses.size():
-			var d: float = corpses[c].pos.distance_to(m.pos)
-			if d < near:
-				near = d
-				best = c
-		if best >= 0:
-			if _move_to(m, corpses[best].pos, speed, delta) < 0.5:
-				corpses.remove_at(best)
-				m.hp = minf(m.max_hp, m.hp + m.max_hp * 0.3)
-				var cap := float(arch.get("crescimento_maximo", 1.0))
-				m.grow = minf(cap, float(m.grow) + float(arch.get("crescimento", 0.04)))
-				m.size = 1.0 + float(m.grow) * 0.4
-			return
-	_act_melee(m, arch, w, t, power, speed, delta)
-
-
-func _tick_trail(m: Dictionary, delta: float) -> void:
-	var trail := rule("rastro_venenoso")
-	if trail.is_empty():
-		return
-	m.trail = float(m.trail) - delta
-	if m.trail <= 0.0:
-		m.trail = float(trail.get("intervalo", 3.0))
-		for i in runtime.enemies.indices_in_radius(m.pos, 1.4):
-			if i < runtime.enemies.count:
-				var s := runtime.enemies.status.index_of("envenenado")
-				runtime.enemies.status.apply(i, s, float(trail.get("dano", 6.0)))
-		if runtime.effects:
-			runtime.effects.warn_disc(m.pos, 1.4, 1.0, Color(0.5, 0.9, 0.3, 0.35))
 
 
 # ---------------------------------------------------------------- dano sofrido e iscas
@@ -1055,10 +872,14 @@ func _take_hits() -> void:
 			total += dps * enemies.damage_multiplier
 		if total > 0.0:
 			_hurt(k + 1, total * DAMAGE_TICK)
-	if runtime.sheet == null:
+	var guarding := not share.is_empty() and count("guardiao_tumular") > 0
+	if runtime.sheet == null or guarding == _guarding:
 		return
-	if not share.is_empty() and count("guardiao_tumular") > 0:
-		runtime.sheet.set_source("guarda_tumular", {"reducao_dano": float(share.get("reducao", 0.2))})
+	_guarding = guarding  # só mexe na ficha quando muda (a ficha recalcula todas as armas)
+	if guarding:
+		runtime.sheet.set_source(
+			"guarda_tumular", {"reducao_dano": float(share.get("reducao", 0.2))}
+		)
 	else:
 		runtime.sheet.clear_source("guarda_tumular")
 
@@ -1083,10 +904,16 @@ func _share_points() -> void:
 
 
 func _color(m: Dictionary, alpha: float) -> Color:
-	var color: Color = m.tint if m.tint.a > 0.0 else Color(MinionArmy.archetype(String(m.arch)).get("cor", "#ffffff"))
+	var color: Color = (
+		m.tint
+		if m.tint.a > 0.0
+		else Color(MinionArmy.archetype(String(m.arch)).get("cor", "#ffffff"))
+	)
 	var inherit := rule("elemento")
 	if not inherit.is_empty():
-		color = color.lerp(ContentDB.element_color(maxi(ContentDB.element_index(String(inherit.elemento)), 0)), 0.5)
+		color = color.lerp(
+			ContentDB.element_color(maxi(ContentDB.element_index(String(inherit.elemento)), 0)), 0.5
+		)
 	color.a = alpha
 	return color
 
@@ -1112,7 +939,9 @@ func report() -> Dictionary:
 func hud_text() -> String:
 	if not active:
 		return ""
-	var text := "Lacaios %d · Almas %d/%d" % [minions.size(), floori(souls), int(_cfg("maximo", 30.0))]
+	var text := (
+		"Lacaios %d · Almas %d/%d" % [minions.size(), floori(souls), int(_cfg("maximo", 30.0))]
+	)
 	if tide_left > 0.0:
 		text += " · Maré!"
 	return text

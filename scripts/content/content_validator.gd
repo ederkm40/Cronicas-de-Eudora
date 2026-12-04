@@ -21,6 +21,19 @@ const SYNERGY_KEYS := [
 	"reliquias",
 	"essencias"
 ]
+const MINION_BEHAVIORS := [
+	"corpo_a_corpo",
+	"atirador",
+	"conjurador",
+	"espectro",
+	"guardiao",
+	"estandarte",
+	"devorador",
+	"explosivo",
+	"ceifador",
+	"lanterna",
+]
+const MINION_TARGETS := ["proximo", "elite", "distante", "ameaca", "denso"]
 
 
 static func validate() -> Array[String]:
@@ -223,7 +236,9 @@ static func _effects(issues: Array[String], where: String, list: Array) -> void:
 					issues.append("%s: fonte de carga desconhecida" % where)
 			"lacaios":
 				if not MinionArmy.RULES.has(String(e.get("regra", ""))):
-					issues.append("%s: regra de lacaios desconhecida %s" % [where, e.get("regra", "")])
+					issues.append(
+						"%s: regra de lacaios desconhecida %s" % [where, e.get("regra", "")]
+					)
 
 
 static func _check_mechanics(issues: Array[String]) -> void:
@@ -309,21 +324,6 @@ static func _minion_ref(issues: Array[String], where: String, h: Dictionary) -> 
 		issues.append("%s: comportamento lacaio sem a chave lacaio" % where)
 	if arch != "" and not ContentDB.has_entry("arquetipos", arch):
 		issues.append("%s: arquétipo de lacaio inexistente %s" % [where, arch])
-
-
-const MINION_BEHAVIORS := [
-	"corpo_a_corpo",
-	"atirador",
-	"conjurador",
-	"espectro",
-	"guardiao",
-	"estandarte",
-	"devorador",
-	"explosivo",
-	"ceifador",
-	"lanterna",
-]
-const MINION_TARGETS := ["proximo", "elite", "distante", "ameaca", "denso"]
 
 
 static func _check_minions(issues: Array[String]) -> void:

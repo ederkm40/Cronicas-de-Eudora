@@ -26,6 +26,9 @@ const SUITES := [
 	"res://tests/suites/selecao.gd",
 	"res://tests/suites/telas_menu.gd",
 	"res://tests/suites/regioes_e_desafios.gd",
+	"res://tests/suites/lacaios.gd",
+	"res://tests/suites/necropole.gd",
+	"res://tests/suites/matriz_de_classes.gd",
 ]
 const TEST_SAVE := "user://teste_progresso.json"
 const TEST_SETTINGS := "user://teste_configuracoes.json"
