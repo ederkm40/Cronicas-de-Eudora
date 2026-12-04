@@ -233,7 +233,20 @@ Não roda nesta sessão (sem os modelos de exportação Web). Resultado no CI, a
 
 ### Equilíbrio sem classe (referência: deve ser idêntico à 0.7)
 
-RESULTADOS_EQUILIBRIO
+| Modo | 0.7 (referência) | 0.8 (esta branch) |
+|---|---|---|
+| dps | Coroa de cinzas 311/s | Coroa de cinzas 311/s |
+| partida | derrota aos 10:38, nível 20, 2.008 abates | derrota aos 10:38, nível 20, 2.008 abates |
+| chefe | derrotado em 263,5 s | derrotado em 263,5 s |
+
+Idêntico nos três modos: a partida sem classe não mudou. A Sentinela continua com 2 fases, e o Baú do desafio e os eventos regionais só existem com classe.
+
+**Simulação longa de 300 s com classe:** OK nas três combinações, `SIMULAÇÃO LONGA: OK` em todas:
+- Guerreiro nos Picos;
+- Arqueiro na Caldeira;
+- Mago no Brejo.
+
+Também OK sem classe e no pior caso (`--invulneravel --armas-maximas`).
 
 ### Desempenho comparado com a 0.7
 
