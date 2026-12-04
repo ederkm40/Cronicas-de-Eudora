@@ -58,7 +58,7 @@
 
 ## Pendências
 
-- 0.7: o proprietário aprova (ou muda) a ressonância do Mago, o evento do Brejo, as relíquias novas e o HUD, testando a prévia no próprio celular. Próximas regiões de referência seguem o modelo do Brejo, se aprovado. A Coleção ainda não mostra as relíquias regionais liberadas.
+- 0.7: as mecânicas novas permanecem `PROPOSTO_NAO_APROVADO` no eixo de design até decisão do proprietário. Teste humano em aparelhos físicos segue adiado. Limitação funcional: a Coleção ainda não mostra as relíquias regionais liberadas; só o Brejo possui evento regional.
 - Decisão do proprietário sobre cada mecânica experimental da 0.4.
 - Teste com pessoas em celulares físicos (equilíbrio, chefe — o piloto venceu 3/3 na 0.4 —, fenda, botão de pausa, joystick fixo, som) e FPS com a horda cheia.
 - Classes: aprovar ou mudar mecânicas, especializações, sinergias, essências e baú de elite (design `PROPOSTO_NAO_APROVADO`); equilibrar o arsenal da 0.5 (armas de área contra a horda) com mais sementes e teste com pessoas; arte das habilidades e dos inimigos novos.
