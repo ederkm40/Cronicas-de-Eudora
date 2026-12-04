@@ -3,5 +3,12 @@
     "commit": "a427fdd0c51e5d030718256c1a44a9b8d381b43c",
     "publicado_em": "2026-12-04T11:11:08Z"
   },
-  "previas": {}
+  "previas": {
+    "29": {
+      "branch": "docs/sync-0.8-alpha-publicada",
+      "commit": "fbff1cc66a6303e26036ccfa9ffbe256a1663de3",
+      "publicado_em": "2026-12-04T11:44:10Z",
+      "titulo": "docs: sincronizar publicação da versão 0.8-alpha"
+    }
+  }
 }

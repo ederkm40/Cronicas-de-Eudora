@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classe: Guerreiro · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Corpo a corpo resistente. Fica no meio da horda e corta em arco.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #29, branch <code>docs/sync-0.8-alpha-publicada</code>, commit <code>fbff1cc</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Personagens</a></nav>
+<article>
+<h1>Classe: Guerreiro</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#mecanica-da-classe-furia-de-batalha">Mecânica da classe: Fúria de batalha</a></li><li><a href="#subclasses">Subclasses</a></li><li><a href="#nota-de-equilibrio">Nota de equilíbrio</a></li></ol></details>
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (<code>tests/suites/</code>). Valores de equilíbrio são provisórios.</p>
+<p>Veterano das muralhas do Eco. Resistente e constante.</p>
+<div class="tabela"><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>Papel</td><td>Corpo a corpo resistente</td></tr><tr><td>Estilo</td><td>Fica no meio da horda e corta em arco.</td></tr><tr><td>Elementos</td><td>Físico, Terra</td></tr><tr><td>Atributos</td><td>+15% de vida máxima; +2 de armadura; +10% de dano de Físico</td></tr><tr><td>Arma inicial</td><td>Espada rúnica</td></tr><tr><td>Armas afins</td><td>Espada rúnica, Machado de guerra, Martelo sísmico, Escudos orbitais, Muralha de pedra, Pilar de terra</td></tr><tr><td>Passiva</td><td><strong>Couraça de batalha</strong>: +2 de armadura e +15% de vida.</td></tr><tr><td>Desbloqueio</td><td>livre desde o início</td></tr></tbody></table></div>
+<h2 id="mecanica-da-classe-furia-de-batalha">Mecânica da classe: Fúria de batalha</h2>
+<p>Novidade da 0.6-alpha, publicada no jogo oficial.</p>
+<p>Golpes dados, golpes recebidos e abates enchem a Fúria. Cheia, o Guerreiro gira a arma num Golpe giratório.</p>
+<ul><li>Recurso: <strong>Fúria</strong> (máximo 20)</li><li>Ganho: acerto +0,03; dano recebido (por ponto) +0,3; abate +0,17</li><li>Cheio, dispara sozinha; recarga mínima de 10 s entre usos</li><li>Habilidade: <strong>Golpe giratório</strong> — Corte em arco de Físico — dano 58, alcance (m) 3,2, ângulo (graus) 360, golpes 2.</li><li>Posto da habilidade: sobe nos níveis 1, 6, 12, 18 e 24 da partida</li><li>Abater um elite enche metade do recurso</li></ul>
+<p><strong>Efeitos da classe:</strong></p>
+<ul><li>Com vida abaixo de 30%: +15% de dano.</li></ul>
+<p><strong>Sinergias:</strong></p>
+<ul><li>Terra reduz a armadura dos inimigos (Abalado).</li></ul>
+<h2 id="subclasses">Subclasses</h2>
+<h3 id="berserker">Berserker</h3>
+<p>Quanto menos vida, mais dano.</p>
+<ul><li>Estilo: Fúria com pouca vida</li><li>Elementos: Físico, Sangue</li><li>Atributos: +15% de dano; +2% de roubo de vida</li><li>Arma de assinatura: Fúria berserker</li><li>Desbloqueio: livre</li><li>Efeito: Com vida abaixo de 40%: +35% de dano.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Frenesi</strong>. A Fúria vira um frenesi de 6 s: muito mais dano e velocidade, ferindo tudo em volta.<ul><li>Habilidade: <strong>Frenesi</strong> — Transformação de Físico — duração (s) 6, bônus de dano 0,5, bônus de velocidade 0,2, redução de dano 0,1, dano 20, raio (m) 2,6.</li></ul></li><li>Sinergia: Roubo de vida sustenta a fúria.</li></ul>
+<h3 id="guardiao">Guardião</h3>
+<p>Armadura e espinhos: quem toca, sangra.</p>
+<ul><li>Estilo: Muralha viva</li><li>Elementos: Terra</li><li>Atributos: +3 de armadura; +0,4 de espinhos (dano); +8% de redução de dano</li><li>Arma de assinatura: Muralha de pedra</li><li>Desbloqueio: maestria 2 em Guerreiro</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Muralha</strong>. A Fúria vira uma barreira de pedra que absorve dano e empurra a horda para longe.<ul><li>Habilidade: <strong>Muralha</strong> — Barreira de Terra — escudo 60, raio (m) 3,2, dano 30, empurrão 10.</li><li>Ganho do recurso: dano recebido (por ponto) +0,5</li></ul></li><li>Sinergia: Égide e escudos orbitais.</li></ul>
+<h3 id="cavaleiro-runico">Cavaleiro Rúnico</h3>
+<p>Golpes físicos ganham marcas arcanas.</p>
+<ul><li>Estilo: Lâmina encantada</li><li>Elementos: Arcano, Físico</li><li>Atributos: +25% de dano de Arcano</li><li>Arma de assinatura: Lança rúnica</li><li>Desbloqueio: maestria 4 em Guerreiro</li><li>Efeito: Ao acertar: 12% de chance de aplicar Marca arcana.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Runa explosiva</strong>. O giro marca os alvos com runas arcanas que detonam com os golpes seguintes.<ul><li>Habilidade: <strong>Runa explosiva</strong> — Nova (explosão ao redor) de Arcano — dano 48, raio (m) 3,8 — aplica Marca arcana (100%).</li></ul></li><li>Sinergia: Sobrecarga com armas de Raio.</li></ul>
+<h2 id="nota-de-equilibrio">Nota de equilíbrio</h2>
+<p>Precisa chegar perto; armadura compensa o contato. (vida relativa planejada: 1,15×).</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.8-alpha “Seleção corrigida, menu no celular e regiões” · Wiki Prévia · commit fbff1cc</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/sync-0.8-alpha-publicada/wiki-src/personagens/classe-guerreiro.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>
