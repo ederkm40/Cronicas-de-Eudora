@@ -129,7 +129,11 @@ static func salvage_value(item: Dictionary) -> int:
 
 
 static func describe(item: Dictionary) -> String:
-	return describe_attributes(stats_of(item))
+	var text := describe_attributes(stats_of(item))
+	var unique := ContentDB.entry("unicos", String(item.get("unico", "")))
+	if not unique.get("efeitos", []).is_empty():
+		text += " · " + String(unique.descricao)
+	return text
 
 
 ## "dano +10%, armadura +3" para qualquer dicionário de atributos.
@@ -150,3 +154,14 @@ static func describe_attributes(stats: Dictionary) -> String:
 			)
 		)
 	return ", ".join(parts)
+
+
+## Efeitos que mudam regras (0.9-alpha): só os únicos equipados têm "efeitos".
+static func equipped_effects(items: Array) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for item: Dictionary in items:
+		var unique_id := String(item.get("unico", ""))
+		if unique_id != "":
+			for e: Dictionary in ContentDB.entry("unicos", unique_id).get("efeitos", []):
+				out.append(e)
+	return out

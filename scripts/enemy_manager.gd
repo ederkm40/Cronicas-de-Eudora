@@ -92,6 +92,12 @@ var combat: ElementalCombat
 var damage_multiplier := 1.0  ## Dificuldade e maldições: dano de contato e de ataques.
 var hp_multiplier := 1.0  ## Dificuldade e maldições: vida dos inimigos que nascem.
 var amount_multiplier := 1.0  ## Dificuldade e maldições: ritmo das hordas.
+## Lacaios do jogador (0.9-alpha, MinionArmy): guardiões atraem quem passa perto (iscas) e os
+## caçadores vão atrás dos lacaios. Vazios sem lacaios: nada muda.
+var decoys := PackedVector3Array()
+var decoy_radii := PackedFloat32Array()
+var hunt_points := PackedVector3Array()
+var drained := 0.0  ## Vida drenada do jogador pelos drenadores (estatística).
 
 var _positions := PackedVector3Array()
 var _hp := PackedFloat32Array()
@@ -287,6 +293,8 @@ func _move(delta: float) -> void:
 			hitters += 1
 			var hit := float(EnemyTypes.info(kind).contact_dps)
 			hit *= status.contact_factor(i) * damage_multiplier
+			if _state[i] == ACTIVE and EnemyTypes.base_of(kind) == EnemyTypes.FALANGE:
+				hit *= 1.5
 			contact_dps += hit * (EnemyTypes.ELITE_CONTACT if _elite[i] != 0 else 1.0)
 		if kind == EnemyTypes.CHEFE:
 			i -= 1
@@ -304,6 +312,10 @@ func _move(delta: float) -> void:
 		var weight := 0.3 if base == EnemyTypes.RESISTENTE else 1.0
 		var velocity := _push[i] * separation_strength * weight
 		var dir := to_player / dist if dist > 0.05 else Vector3.ZERO
+		if base == EnemyTypes.CACADOR:
+			dir = _hunt_dir(pos, dir)
+		elif not decoys.is_empty():
+			dir = _lure_dir(pos, dir)
 		var slow := (SLOW_FACTOR if _slow[i] > 0.0 else 1.0) * status.speed_factor(i)
 		if _elite[i] == EnemyTypes.GERADOR:
 			_elite_spawner(i, pos, delta)
@@ -318,6 +330,10 @@ func _move(delta: float) -> void:
 				velocity += _sower_velocity(i, pos, dir, dist, delta) * slow
 			EnemyTypes.INVESTIDA:
 				velocity += _charge_velocity(i, dir, dist, delta) * slow
+			EnemyTypes.FALANGE:
+				velocity += dir * _speed[i] * slow * _phalanx(i, pos, delta)
+			EnemyTypes.DRENADOR:
+				velocity += _drain(i, dir, dist, delta) * slow
 			EnemyTypes.INVOCADOR:
 				velocity += _keep_distance(i, dir, dist, 6.0, 8.5) * slow
 				_summon_tick(i, pos, delta)
@@ -375,6 +391,58 @@ func _charge_velocity(i: int, dir: Vector3, dist: float, delta: float) -> Vector
 
 func _knock_dir(i: int) -> Vector3:
 	return _knock[i].normalized() if _knock[i].length_squared() > 0.0 else Vector3.ZERO
+
+
+## Caçador (0.9-alpha): vai atrás do lacaio mais próximo (até 12 m); sem lacaio, do jogador.
+func _hunt_dir(pos: Vector3, fallback: Vector3) -> Vector3:
+	var best := 144.0
+	var goal := Vector3.ZERO
+	for p in hunt_points:
+		var d := pos.distance_squared_to(p)
+		if d < best:
+			best = d
+			goal = p
+	if best >= 144.0:
+		return fallback
+	var to := goal - pos
+	to.y = 0.0
+	return to.normalized() if to.length_squared() > 0.0025 else fallback
+
+
+## Isca: quem passa perto de um guardião vai até ele em vez de ir até o jogador.
+func _lure_dir(pos: Vector3, fallback: Vector3) -> Vector3:
+	for k in decoys.size():
+		var to := decoys[k] - pos
+		to.y = 0.0
+		if to.length() <= decoy_radii[k]:
+			return to.normalized() if to.length_squared() > 0.0025 else Vector3.ZERO
+	return fallback
+
+
+## Falange: com 3 ou mais da falange a até 2,5 m, anda 50% mais rápido e bate 50% mais forte.
+## Conferido a cada 0,5 s (o grupo muda devagar).
+func _phalanx(i: int, pos: Vector3, delta: float) -> float:
+	_timer[i] -= delta
+	if _timer[i] <= 0.0:
+		_timer[i] = 0.5
+		var allies := 0
+		for j in indices_in_radius(pos, 2.5):
+			if j != i and EnemyTypes.base_of(_kind[j]) == EnemyTypes.FALANGE:
+				allies += 1
+		_state[i] = ACTIVE if allies >= 2 else NORMAL
+	return 1.5 if _state[i] == ACTIVE else 1.0
+
+
+## Drenador: chega a 2,5 m e drena 4 de vida/s do jogador, curando a si mesmo; não encosta.
+func _drain(i: int, dir: Vector3, dist: float, delta: float) -> Vector3:
+	if dist < 3.0 and player.alive and not player.is_invulnerable():
+		var amount := 4.0 * damage_multiplier * delta
+		player.take_damage(amount, "Dreno")
+		drained += amount
+		_hp[i] = minf(_max_hp[i], _hp[i] + amount * 2.0)
+	if dist < 2.2:
+		return -dir * _speed[i] * 0.4
+	return dir * _speed[i]
 
 
 ## Invocador: a cada 6 s chama dois Errantes ao lado.
@@ -789,6 +857,12 @@ func apply_effects(
 		var heavy := EnemyTypes.base_of(_kind[index]) == EnemyTypes.RESISTENTE
 		var weight := 0.3 if heavy or _elite[index] != 0 else 1.0
 		_knock[index] += Vector3(knock.x, 0.0, knock.z) * weight
+
+
+## Cura um inimigo (sem passar da vida máxima). Usado pelo Ritual do chefe da Necrópole.
+func heal(index: int, amount: float) -> void:
+	if index >= 0 and index < count:
+		_hp[index] = minf(_max_hp[index], _hp[index] + amount)
 
 
 ## Estados do inimigo agora, em bits: STATUS_BURN, STATUS_SLOW, STATUS_SHIELD, STATUS_ELITE.

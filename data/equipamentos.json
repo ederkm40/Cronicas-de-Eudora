@@ -210,7 +210,9 @@
 			"id": "de_arcano",
 			"atributo": "dano_arcano",
 			"valor": 0.06
-		}
+		},
+		{"id": "de_comando", "atributo": "dano_lacaio", "valor": 0.06},
+		{"id": "osseo", "atributo": "vida_lacaio", "valor": 0.1}
 	],
 	"conjuntos": [
 		{
@@ -263,7 +265,8 @@
 					"critico": 0.06
 				}
 			}
-		}
+		},
+		{"id": "ossario", "nome": "Conjunto do Ossário", "bonus": {"2": {"dano_lacaio": 0.15}, "3": {"vida_lacaio": 0.25, "velocidade_lacaio": 0.1}}}
 	],
 	"unicos": [
 		{
@@ -393,7 +396,11 @@
 			},
 			"conjunto": "cinzas",
 			"raridade": "lendario"
-		}
+		},
+		{"id": "cajado_do_ossario", "nome": "Cajado do Ossário", "espaco": "arma", "descricao": "Os ossos obedecem a quem o segura.", "atributos": {"dano_lacaio": 0.2, "invocacoes": 1}, "conjunto": "ossario", "raridade": "lendario"},
+		{"id": "mortalha_do_ossario", "nome": "Mortalha do Ossário", "espaco": "armadura", "descricao": "Regra: um Guardião tumular de pé reduz 10% do dano que você recebe.", "atributos": {"vida_lacaio": 0.3, "reducao_dano": 0.04}, "efeitos": [{"tipo": "lacaios", "regra": "guarda_compartilhada", "reducao": 0.1}], "conjunto": "ossario", "raridade": "lendario"},
+		{"id": "coroa_sem_rei", "nome": "Coroa sem Rei", "espaco": "elmo", "descricao": "Regra: abates às vezes erguem um revenante (5%).", "atributos": {"fragmentos": 0.25}, "efeitos": [{"tipo": "lacaios", "regra": "restos_reerguem", "chance": 0.05, "duracao": 6}], "conjunto": "ossario", "raridade": "lendario"},
+		{"id": "anel_do_sacrificio", "nome": "Anel do Sacrifício", "espaco": "anel", "descricao": "Regra: lacaios explodem em sangue ao cair.", "atributos": {"dano_sangue": 0.12}, "efeitos": [{"tipo": "lacaios", "regra": "explodir_ao_morrer", "elemento": "sangue", "dano": 18, "raio": 2.0}], "conjunto": "", "raridade": "lendario"}
 	],
 	"inventario_max": 60
 }

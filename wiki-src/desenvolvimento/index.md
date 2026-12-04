@@ -14,7 +14,9 @@ Esta área acompanha o desenvolvimento. A enciclopédia descreve o que existe no
 
 | **Última integração documental** | PR documental de sincronização da 0.8-alpha |
 | **Fase** | 1, protótipo |
-| **Próxima prioridade** | Próxima etapa de gameplay a definir pelo proprietário; validação externa segue adiada |
+| **Em desenvolvimento** | 0.9-alpha — A Arte dos Mortos {EM_DESENVOLVIMENTO}: necromancia, Necrópole Silente e Rei sem túmulo, só na prévia do Pull Request |
+| **Referências de inspiração** | [[desenvolvimento/referencias|Os cinco jogos que orientam o design]] (consulta obrigatória antes de cada etapa de gameplay) |
+| **Próxima prioridade** | Avaliação da prévia da 0.9-alpha pelo proprietário; validação externa segue adiada |
 
 ## Etapas integradas
 

@@ -173,6 +173,22 @@ static func shape_mesh(shape: String, radius: float, height: float) -> Primitive
 			pillar.height = height * 2.0
 			pillar.radial_segments = 8
 			return pillar
+		# 0.9-alpha (Necrópole): silhuetas que não se confundem com as dos lacaios.
+		"espectral":  # cone de ponta para baixo: flutua (Drenador)
+			var wraith := CylinderMesh.new()
+			wraith.top_radius = radius * 1.1
+			wraith.bottom_radius = radius * 0.15
+			wraith.height = height * 2.0
+			wraith.radial_segments = 8
+			return wraith
+		"escudo":  # laje larga e fina: a falange anda de escudos erguidos
+			var slab := BoxMesh.new()
+			slab.size = Vector3(radius * 2.6, height * 2.0, radius * 0.8)
+			return slab
+		"quadrupede":  # corpo comprido e baixo: o Caçador corre atrás dos lacaios
+			var body := BoxMesh.new()
+			body.size = Vector3(radius * 1.2, height * 1.1, radius * 3.0)
+			return body
 	var capsule := CapsuleMesh.new()
 	capsule.radius = radius
 	capsule.height = maxf(height * 2.0, radius * 2.0)

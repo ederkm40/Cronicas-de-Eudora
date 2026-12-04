@@ -18,7 +18,7 @@ Artesão das máquinas de Eco. Constrói onde passa.
 | Elementos | Fogo, Raio, Veneno |
 | Atributos | +15% de duração; +5% de área; +10% de dano de Raio; +10% de vida máxima; +2 de armadura |
 | Arma inicial | Torre balística |
-| Armas afins | Torre balística, Totem de raio, Caldeirão alquímico, Torre de gelo, Mina de fogo, Runa explosiva |
+| Armas afins | Torre balística, Totem de raio, Caldeirão alquímico, Torre de gelo, Mina de fogo, Runa explosiva, Autômato de cobre |
 | Passiva | **Engenhosidade**: +15% de duração de torres, zonas e armadilhas. |
 | Desbloqueio | 80 Ecos no menu |
 

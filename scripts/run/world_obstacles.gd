@@ -3,7 +3,7 @@ extends Node3D
 ## Obstáculos e elementos do bioma, gerados por blocos de 16 m com semente fixa (o mesmo
 ## lugar sempre tem as mesmas coisas). Só os blocos perto do jogador existem na cena.
 ## - obstáculo: bloqueia o jogador (empurra para fora);
-## - perigo: área no chão do bioma (lama/gelo desaceleram; fogo/sombra ferem);
+## - perigo: área no chão do bioma (lama/gelo/cova desaceleram; fogo/sombra ferem);
 ## - altar: interativo, cura 30% da vida uma vez.
 
 signal altar_used(position: Vector3)
@@ -86,7 +86,16 @@ func _build_chunk(key: Vector2i) -> Array:
 func _make(kind: String, pos: Vector3, radius: float) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
 	var material := StandardMaterial3D.new()
-	if kind == "obstaculo":
+	if kind == "obstaculo" and String(biome.get("obstaculo", "")) == "lapide":
+		# Necrópole (0.9-alpha): lápide, uma laje alta e fina (silhueta diferente das rochas).
+		var slab := BoxMesh.new()
+		slab.size = Vector3(radius * 1.5, 1.3, 0.32)
+		slab.material = material
+		material.albedo_color = _color
+		node.mesh = slab
+		node.position = pos + Vector3(0, 0.65, 0)
+		node.rotation.y = fmod(pos.x * 1.7 + pos.z, PI)
+	elif kind == "obstaculo":
 		var mesh := CylinderMesh.new()
 		mesh.top_radius = radius * 0.7
 		mesh.bottom_radius = radius
@@ -131,6 +140,8 @@ func _hazard_color() -> Color:
 			return Color(1.0, 0.4, 0.1, 0.55)
 		"sombra":
 			return Color(0.35, 0.15, 0.55, 0.55)
+		"cova":
+			return Color(0.12, 0.1, 0.08, 0.75)
 	return Color(0.5, 0.5, 0.5, 0.5)
 
 
@@ -162,7 +173,7 @@ func _collide(here: Vector2i, delta: float) -> void:
 		player.take_damage(hazard_dps * delta, "Perigo do bioma")
 	if touching != in_hazard:
 		in_hazard = touching
-		var slow := 0.7 if hazard in ["lama", "gelo"] else 1.0
+		var slow := 0.7 if hazard in ["lama", "gelo", "cova"] else 1.0
 		player.terrain_multiplier = slow if touching else 1.0
 
 

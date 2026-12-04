@@ -50,6 +50,8 @@ const GOALS := {
 	"reliquias": "Ter %d relíquias numa partida.",
 	"nivel_com_vida": "Chegar ao nível %d com mais de 50% de vida.",
 	"vencer_lenda": "Derrotar o chefe na dificuldade Lenda.",
+	"lacaios": "Invocar %d lacaios numa partida (armas de lacaio ou habilidades).",
+	"mares": "Provocar %d Marés de almas numa partida (fragmentos no máximo).",
 }
 
 # ---------------------------------------------------------------- personagem

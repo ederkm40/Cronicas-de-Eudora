@@ -607,7 +607,7 @@ especialização     ressonancia_fixa, ressonancia_repeticoes, disparo, recarga
 - **Playwright:** `hud.spec.js` (QA) e o teste de 320×568 em `producao.spec.js`.
 - **Smoke com classe num bioma com evento:** começa o evento aos 35 s e coleta os lírios depois de 39 s.
 
-## 0.8-alpha: seleção corrigida, menu no celular e regiões (em revisão, PR #28)
+## 0.8-alpha: seleção corrigida, menu no celular e regiões (publicada, PR #28)
 
 - Relatório: `docs/versoes/0.8-alpha/RELATORIO.md`. Decisão técnica: 0020.
 - Nada desta seção está publicado antes do merge e do deploy oficial.
@@ -713,6 +713,88 @@ Também ganharam ambiente (luz e neblina) e som contínuo próprios (`_ambience_
   - na partida, `classe` e `missao`.
 - **Playwright:** `selecao.spec.js`. Escolha real por toque e resumo no jogo exportado (Vida e Velocidade não zeradas). Classe e missão chegam à partida. O resumo cabe nas 7 resoluções.
 
+## 0.9-alpha: A Arte dos Mortos (em desenvolvimento, PR #30)
+
+Design `PROPOSTO_NAO_APROVADO`. Decisão 0021. Sem classe, a partida não mudou (as três simulações de referência continuam iguais).
+
+### Exército (`MinionArmy`, filho do `SkillRuntime` com o nome "Lacaios")
+
+- **Lacaios num array de dicionários.** Cada um tem `arch`, `weapon`, `src` (a arma de origem), `pos`, `hp`, `max_hp`, `temp`, `time` (duração do temporário), `target`, `cd` (recarga do ataque) e `tint`.
+  - Por quadro, cada lacaio escolhe um alvo pelo `alvo` do tipo e age pelo comportamento (`MinionBehaviors`).
+  - O dano passa por `EnemyManager.damage(índice, dano, arma)`, com a arma de origem, para as estatísticas por fonte.
+- **Tipos em `data/invocacoes.json` (`arquetipos`):** `vida` e `dano` (multiplicadores sobre a arma), `armadura`, `velocidade`, `alcance`, `intervalo`, `alvo` (`proximo`, `elite`, `distante`, `ameaca`, `denso`), `comportamento`, `limite`, `reerguer` (segundos), `intocavel`, `temporario`, `estado`, `atrair` e `forma`.
+- **Teto global de 36** (`limite_total`). Com o teto cheio, `summon_temporary` e `raise_revenants` param de criar.
+- **Arma `lacaio`:** `sync()` mantém o número de permanentes pedido por `quantidade` mais `invocacoes`, respeitando o `limite` do tipo.
+  - Quem cai entra em `_queue` e volta depois de `reerguer` segundos.
+  - Com fragmentos (`custo_reerguer`), volta na hora.
+- **Inimigos ferem lacaios** com metade do contato, no máximo 4 inimigos por lacaio (`MAX_ATTACKERS`). O Caçador fere 4×. A cada 0,25 s, o exército escreve `decoys` e `hunt_points` no `EnemyManager`.
+- **`_process` volta cedo** quando o exército está inativo e não há lacaios, restos nem fila.
+- **Desenho:** `MinionRenderer`, com 15 formas em `MultiMesh`.
+
+### Fragmentos e restos
+
+- **Fragmentos** (`fragmentos` nos dados): `maximo` 30; ganho por `abate` 0,06, `abate_lacaio` 0,35, `elite` 4 e `chefe` 10; o atributo `fragmentos` multiplica o ganho.
+  - Cheios, disparam a **maré**: `mare_dano` +50%, `mare_duracao` 6 s, `mare_cura` 50%.
+  - Só há ganho quando a build tem lacaios ou restos (`active`).
+- **Restos** (`restos`): no máximo 24 no chão, por 9 s. São criados em `on_enemy_killed` (chamado pelo `RunExpansion`) **só para inimigos**: lacaios não deixam restos.
+- **Comportamentos de arma:** `restos` detona, `reanimar` ergue revenantes temporários e `sacrificio` faz o lacaio permanente mais ferido explodir (sem lacaio, gasta `custo` fragmentos numa explosão menor).
+
+### Regras (`set_rules`)
+
+- **O efeito `{"tipo": "lacaios", "regra": ...}`** é lido de relíquias, únicos, sinergias e subclasses. `RunExpansion.effects_changed` chama `army.set_rules(effects)`, que refaz as regras e chama `sync()`.
+- **Regras** (`MinionArmy.RULES`), com os textos em `REGRAS_LACAIOS` do gerador de catálogos:
+  - `elemento`;
+  - `explodir_ao_morrer`;
+  - `poucos_e_fortes`;
+  - `almas_por_dano`;
+  - `raio_salta`;
+  - `rastro_venenoso`;
+  - `guarda_compartilhada`;
+  - `maldicao_fortalece`;
+  - `restos_reerguem`.
+- **`guarda_compartilhada`** escreve a fonte `guarda_tumular` na ficha só quando o estado muda. A ficha recalcula todas as armas, então mudar a cada quadro custaria caro.
+- **Únicos com `efeitos`:** contam na partida via `Equipment.equipped_effects()` → `RunLoadout.equipment_effects`.
+
+### Inimigos e chefe
+
+- **`EnemyTypes`:** `CACADOR` = 102, `DRENADOR` = 103, `FALANGE` = 104.
+  - **Caçador:** `_hunt_dir`, o lacaio mais próximo a até 12 m.
+  - **Drenador:** `_drain`, 4 de vida por segundo a até 3 m, cura 2× o que drena e recua abaixo de 2,2 m.
+  - **Falange:** `_phalanx`, ×1,5 de velocidade e de contato com 2 ou mais aliadas a até 2,5 m, conferido a cada 0,5 s.
+- **Outros inimigos** desviam para as iscas (`_lure_dir`).
+- **Método público novo:** `heal()`.
+- **`BossController`:** estado `RITUAL`, com os `@export` `ritual_*`.
+  - Fica em `ATTACK_IDS`, mas fora de `ATTACKS`; o chefe só o usa se os dados listarem `"ritual"`.
+  - Lê `minions` (o exército) e drena os lacaios com `damage_area`.
+  - Quebra com `ritual_break` (8%) da vida máxima em dano, conta `ritual_quebrado` e vai para `ATORDOADO`.
+
+### Mundo e progressão
+
+- **Necrópole** (`data/biomas.json`):
+  - obstáculo `lapide` (BoxMesh; colisão circular);
+  - perigo `cova` (lentidão);
+  - evento `sinos_funebres` no `RegionEvent`, só com dados;
+  - sons `sino` e `mao_da_cripta`;
+  - ambiência `necropole`.
+- **Missões:** tipos `lacaios` e `mares` em `RunRewards`. O contador `lacaios` vai para o perfil. Save continua v3.
+
+### Testes e ferramentas
+
+- **Suítes novas:**
+
+  | Suíte | Testes |
+  |---|---|
+  | `lacaios` | 20 |
+  | `necropole` | 11 |
+  | `matriz_de_classes` | 3 (as 36 subclasses com lacaios) |
+
+- **Smoke:** aos 20 s, o Necromante recebe Cripta de ossos, Ruptura de restos e Sino dos mortos. O resumo mostra invocados, restos detonados, revenantes e marés.
+- **Validador:** `MINION_BEHAVIORS`, `MINION_TARGETS`, `_check_minions` e `_minion_ref`. Valida também os efeitos de únicos e relíquias.
+- **Gerador de catálogos:**
+  - página `combate/lacaios.md`;
+  - marcas da 0.9 (`TESTADO`, só na prévia);
+  - textos das regras.
+
 ## Limitações conhecidas
 
 - **Sem teste em celular físico.** Os testes de navegador emulam toque e tela de Pixel 7 num Chromium de computador.
@@ -721,4 +803,5 @@ Também ganharam ambiente (luz e neblina) e som contínuo próprios (`_ambience_
 - **Destro/canhoto e ajuste do joystick:** implementados na 0.4 (PR #10); não testados em celular físico.
 - **Orbes distantes** ficam no chão até o jogador passar perto.
 - **Expansão (0.5–0.6-alpha):** equilíbrio das classes provisório, medido só pelo piloto automático (modo `classes`). Com classe, a horda é destruída muito mais depressa que na partida original. Inimigos de dados têm formas simples.
+- **Lacaios (0.9):** equilíbrio só por piloto automático; o ganho de fragmentos pode estar generoso; a colisão da lápide é circular; o som da Necrópole não foi ouvido por pessoa.
 - **Som provisório (procedural) e sem arte final.** O som da 0.4 não foi ouvido por uma pessoa nesta etapa.

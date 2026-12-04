@@ -7,7 +7,8 @@ extends RefCounted
 ## Atributos em fração (0,1 = +10%): dano, dano_<elemento>, area, cadencia, duracao, critico,
 ## dano_critico, vida_max, reducao_dano, roubo_vida, esquiva_chance, velocidade, sorte, ima,
 ## xp, potencia_estado, reacao, resistencia_elemental. Em pontos: armadura, regeneração
-## (vida/s), escudo, espinhos, projeteis, perfuracao, invocacoes.
+## (vida/s), escudo, espinhos, projeteis, perfuracao, invocacoes. Lacaios (0.9-alpha, em fração):
+## dano_lacaio, vida_lacaio, velocidade_lacaio (movimento e ataque) e fragmentos (ganho de almas).
 
 signal changed
 
@@ -36,6 +37,10 @@ const KEYS := [
 	"potencia_estado",
 	"reacao",
 	"invocacoes",
+	"dano_lacaio",
+	"vida_lacaio",
+	"velocidade_lacaio",
+	"fragmentos",
 	"espinhos",
 	"resistencia_elemental",
 	"ecos"

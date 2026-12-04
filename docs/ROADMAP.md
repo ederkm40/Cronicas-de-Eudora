@@ -42,17 +42,30 @@ Detalhes em `docs/versoes/0.4-alpha/RELATORIO.md`. Mecânicas novas são propost
 - 3 evoluções de armas, Pacto do eco, estados de combate (queimadura, lentidão, empurrão, escudo).
 - Tecelão, Semeador e elites; eventos (Fenda do Eco, Maré e Calmaria); chefe atordoado e Prisão de ecos.
 
-## Entregas 0.5–0.7 publicadas
+## Entregas 0.5–0.8 publicadas
 
 | Versão | Entrega | Estado |
 |---|---|---|
 | 0.5-alpha | Expansão integrada: classes, subclasses, arsenal, combate elemental, biomas, saque e progressão permanente | **PUBLICADO** (PRs #15 e #16) |
 | 0.6-alpha | Recursos e habilidades de classe, 36 especializações, 22 sinergias e essências de elite | **PUBLICADO** (PR #21) |
 | 0.7-alpha | HUD mobile responsivo, acessibilidade, Mago, Brejo Sombrio, evento regional e save v3 | **PUBLICADO** (PR #23; deploy confirmado no workflow #47254078083) |
+| 0.8-alpha | Seleção corrigida, menu no celular, eventos nos Picos e na Caldeira, fases dos chefes, Baú do desafio | **PUBLICADO** (PR #28; deploy confirmado no workflow #47321123103) |
+
+## Em desenvolvimento
+
+| Versão | Entrega | Estado |
+|---|---|---|
+| 0.9-alpha — A Arte dos Mortos | Necromancia (13 lacaios, fragmentos, restos, sacrifício, regras), 16 armas, Necrópole Silente, 6 inimigos, Rei sem túmulo, pesquisa das cinco referências | **EM_DESENVOLVIMENTO** (PR #30, só na prévia) |
 
 ## Próxima etapa
 
-A próxima etapa de gameplay será definida pelo proprietário com base no Documento Mestre, no estado atual do código e nas prioridades do projeto. A validação externa em celulares físicos permanece adiada até haver mais evolução.
+A próxima etapa de gameplay será definida pelo proprietário com base no Documento Mestre, no estado atual do código, nas prioridades do projeto e nas **referências de inspiração** (`docs/design/REFERENCIAS_DE_INSPIRACAO.md`). Candidatas registradas na matriz de oportunidades da 0.9 (prioridade B):
+- esquiva de comando;
+- três formas por arma;
+- runas de arma;
+- catalisador;
+- presságios;
+- juramentos. A validação externa em celulares físicos permanece adiada até haver mais evolução.
 
 Critério de saída da fase 1: 5 a 10 pessoas jogam no celular e pedem para jogar de novo.
 

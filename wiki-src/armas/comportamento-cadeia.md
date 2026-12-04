@@ -1,6 +1,6 @@
 ---
 titulo: Comportamento: Cadeia
-resumo: 2 armas que usam o comportamento Cadeia.
+resumo: 3 armas que usam o comportamento Cadeia.
 estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 67
@@ -35,4 +35,16 @@ Corrente sombria que salta e drena.
 - **Evolução: Colheita de almas** (nível 5 + Sede de sangue nível 1): Corrente que nunca acaba. (dano ×1,5; saltos +5)
 
 Etiquetas: cadeia, sombra, drenagem.
+
+## Correntes tumulares ({TESTADO}, 0.9-alpha, só na prévia)
+
+Correntes que saltam pela horda e deixam lento.
+
+- Elemento: Sombra · 30% de chance de aplicar Resfriado
+- Nível 1: dano 10, saltos 4, alcance (m) 8, intervalo (s) 1,5
+- Crescimento por nível: dano +22%
+- Marco do nível 3: saltos +2
+- **Evolução: Grilhões do além** (nível 5 + Potência elemental nível 1): Correntes que prendem. (dano ×1,4; saltos +4)
+
+Etiquetas: cadeia, sombra, controle.
 

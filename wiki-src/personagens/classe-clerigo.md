@@ -18,7 +18,7 @@ Guardião da chama clara do Eco. Cura, protege e pune quem se aproxima.
 | Elementos | Luz, Água |
 | Atributos | +0,8 de regeneração (vida/s); +12% de dano de Luz; +10 de escudo |
 | Arma inicial | Aura sagrada |
-| Armas afins | Aura sagrada, Raio de luz, Julgamento, Égide sagrada, Espírito de luz, Maré crescente |
+| Armas afins | Aura sagrada, Raio de luz, Julgamento, Égide sagrada, Espírito de luz, Maré crescente, Lanterna de almas |
 | Passiva | **Graça**: Recupera 3 de vida a cada 25 abates. |
 | Desbloqueio | livre desde o início |
 
@@ -31,7 +31,7 @@ Abates e golpes recebidos enchem a Fé. Cheia, ela vira uma Bênção: escudo, c
 - Recurso: **Fé** (máximo 24)
 - Ganho: abate +0,21; dano recebido (por ponto) +0,25
 - Cheio, dispara sozinha; recarga mínima de 10 s entre usos
-- Habilidade: **Bênção** — Barreira de Luz — escudo 30, raio (m) 3,5, dano 35, empurrão 7, cura 15.
+- Habilidade: **Bênção** — Barreira de Luz — escudo 30, raio (m) 3,5, dano 35, empurrão 7, cura (fração da vida) 15.
 - Posto da habilidade: sobe nos níveis 1, 6, 12, 18 e 24 da partida
 - Abater um elite enche metade do recurso
 
@@ -58,7 +58,7 @@ A luz cura mais e o escudo se recompõe mais forte.
 - Efeito: Ao receber dano: , onda de Luz de 20 em 2,6 m.
 - Efeito: Junto com a habilidade da classe: **Círculo sagrado** — Zona persistente de Luz — dano 12, raio (m) 3, duração (s) 6.
 - Especialização ({PUBLICADO}, 0.6-alpha): **Santuário**. A Bênção cura o dobro e deixa um círculo sagrado que fere quem entra.
-  - Habilidade: **Bênção maior** — Barreira de Luz — escudo 45, raio (m) 3,5, dano 18, empurrão 7, cura 32.
+  - Habilidade: **Bênção maior** — Barreira de Luz — escudo 45, raio (m) 3,5, dano 18, empurrão 7, cura (fração da vida) 32.
 - Sinergia: Égide sagrada.
 
 ### Exorcista

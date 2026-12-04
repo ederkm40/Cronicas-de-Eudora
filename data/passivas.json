@@ -413,6 +413,10 @@
 				"elemento",
 				"arcano"
 			]
-		}
+		},
+		{"id": "dominio_dos_mortos", "nome": "Domínio dos mortos", "descricao": "Dano dos lacaios.", "max": 5, "por_nivel": {"dano_lacaio": 0.12}, "etiquetas": ["invocacao", "lacaio"]},
+		{"id": "ossos_reforcados", "nome": "Ossos reforçados", "descricao": "Vida dos lacaios.", "max": 5, "por_nivel": {"vida_lacaio": 0.18}, "etiquetas": ["invocacao", "lacaio", "defesa"]},
+		{"id": "marcha_funebre", "nome": "Marcha fúnebre", "descricao": "Velocidade de movimento e de ataque dos lacaios.", "max": 4, "por_nivel": {"velocidade_lacaio": 0.08}, "etiquetas": ["invocacao", "lacaio"]},
+		{"id": "ceifa_de_almas", "nome": "Ceifa de almas", "descricao": "Fragmentos de alma ganhos.", "max": 4, "por_nivel": {"fragmentos": 0.15}, "etiquetas": ["lacaio", "alma"]}
 	]
 }

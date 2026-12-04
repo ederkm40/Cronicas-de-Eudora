@@ -69,7 +69,7 @@ Ondas de chi maiores e regeneração.
 - Arma de assinatura: Pulso do chi
 - Desbloqueio: maestria 2 em Monge
 - Especialização ({PUBLICADO}, 0.6-alpha): **Equilíbrio interior**. O Chi se solta sozinho: escudo, cura e um empurrão de vento.
-  - Habilidade: **Equilíbrio interior** — Barreira de Vento — escudo 40, raio (m) 3,6, dano 30, empurrão 9, cura 18.
+  - Habilidade: **Equilíbrio interior** — Barreira de Vento — escudo 40, raio (m) 3,6, dano 30, empurrão 9, cura (fração da vida) 18.
   - Ganho do recurso: por segundo +0,4
 - Sinergia: Amplitude.
 

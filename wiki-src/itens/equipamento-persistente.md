@@ -61,6 +61,8 @@ O equipamento fica no **perfil**, separado do inventário da partida. Itens acha
 | de_veneno | dano de Veneno | 0,06 |
 | de_sangue | dano de Sangue | 0,06 |
 | de_arcano | dano de Arcano | 0,06 |
+| de_comando | dano dos lacaios | 0,06 |
+| osseo | vida dos lacaios | 0,1 |
 
 ## Conjuntos
 
@@ -70,6 +72,7 @@ O equipamento fica no **perfil**, separado do inventário da partida. Itens acha
 | Conjunto das Cinzas | 2 peças: +15% de dano de Fogo; 3 peças: +25% de potência dos estados |
 | Conjunto do Vendaval | 2 peças: +8% de velocidade; 3 peças: +15% de cadência; +5% de chance de esquiva |
 | Conjunto da Lua Rubra | 2 peças: +2% de roubo de vida; 3 peças: +20% de dano de Sangue; +6% de chance de crítico |
+| Conjunto do Ossário ({TESTADO}, 0.9-alpha, só na prévia) | 2 peças: +15% de dano dos lacaios; 3 peças: +25% de vida dos lacaios; +10% de velocidade dos lacaios |
 
 ## Únicos
 
@@ -86,3 +89,7 @@ O equipamento fica no **perfil**, separado do inventário da partida. Itens acha
 | Anel da Lua Rubra | anel | +6% de chance de crítico; +20% de dano crítico | lua_rubra | Corta fundo. |
 | Brasão da Vigília | amuleto | +20 de escudo | vigilia | Proteção antiga. |
 | Amuleto das Cinzas | amuleto | +12% de potência dos estados | cinzas | Calor guardado. |
+| Cajado do Ossário ({TESTADO}, 0.9-alpha, só na prévia) | arma | +20% de dano dos lacaios; +1 de invocações | ossario | Os ossos obedecem a quem o segura. |
+| Mortalha do Ossário ({TESTADO}, 0.9-alpha, só na prévia) | armadura | +30% de vida dos lacaios; +4% de redução de dano | ossario | Regra: um Guardião tumular de pé reduz 10% do dano que você recebe. |
+| Coroa sem Rei ({TESTADO}, 0.9-alpha, só na prévia) | elmo | +25% de fragmentos de alma ganhos | ossario | Regra: abates às vezes erguem um revenante (5%). |
+| Anel do Sacrifício ({TESTADO}, 0.9-alpha, só na prévia) | anel | +12% de dano de Sangue | — | Regra: lacaios explodem em sangue ao cair. |

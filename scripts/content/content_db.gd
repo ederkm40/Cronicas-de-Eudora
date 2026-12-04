@@ -24,6 +24,7 @@ const FILES := [
 	"cosmeticos",
 	"personagens",
 	"builds",
+	"invocacoes",
 ]
 
 static var _tables := {}

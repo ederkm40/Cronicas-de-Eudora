@@ -1,9 +1,19 @@
 # Continuidade: como outra IA assume o projeto
 
-> Estado atualizado em 04/12/2026: a versão oficial é **0.8-alpha**, integrada pelo PR #28 no commit `a427fdd` e publicada com sucesso pelo workflow pós-merge #47321123103. O jogo e a Wiki foram publicados e verificados. A sincronização documental desta publicação está no PR de documentação `docs/sync-0.8-alpha-publicada`; ver `docs/versoes/0.8-alpha/RELATORIO.md`.
-
+> Estado atualizado em 04/12/2026: a versão oficial é **0.8-alpha** (PR #28, commit `a427fdd`, workflow #47321123103). A **0.9-alpha — A Arte dos Mortos** está em desenvolvimento no PR #30 (branch `claude/bold-clarke-aixtws`), só na prévia; ver `docs/versoes/0.9-alpha/RELATORIO.md`.
+>
+> **Antes de planejar uma etapa de gameplay**, leia `docs/design/REFERENCIAS_DE_INSPIRACAO.md` e o estudo comparativo mais recente (`docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md`). As cinco referências fazem parte da filosofia do projeto.
 
 ## Último estado validado
+
+- **0.9-alpha em desenvolvimento (PR #30, não publicada).** Decisão 0021.
+  - **Lacaio novo = dados.** Uma entrada em `data/invocacoes.json`, com um comportamento existente: corpo a corpo, atirador, conjurador, espectro, guardião, estandarte, devorador, explosivo, ceifador ou lanterna. Depois, uma arma com `"comportamento": "lacaio"` e `"lacaio": "<tipo>"`.
+  - **Comportamento de lacaio novo = código** em `MinionBehaviors` (não em `MinionArmy`, que tem cerca de 930 linhas), mais uma entrada em `ContentValidator.MINION_BEHAVIORS` e um teste em `tests/suites/lacaios.gd`. Uma forma nova vai no `MinionRenderer`.
+  - **Regra nova** (efeito `lacaios`): exige código em `MinionArmy`, uma entrada em `MinionArmy.RULES`, o texto em `REGRAS_LACAIOS` (`tools/catalogo/gerar_catalogos.py`) e um teste.
+  - **Nunca deixe um lacaio gerar restos** nem um revenante gerar outro: é a trava contra laço infinito, e há teste para ela.
+  - **Os inimigos não conhecem os lacaios.** O exército escreve `decoys` e `hunt_points` no `EnemyManager` e fere os inimigos pela interface pública. Não ponha lógica de lacaio no `EnemyManager`; ele está no limite de 20 métodos públicos.
+  - **Chefe com ritual:** `ATTACK_IDS["ritual"]` existe, mas o Ritual não está em `ATTACKS`, para a Sentinela não mudar. Um chefe novo o usa listando `"ritual"` nos dados.
+  - **Ganho de fragmentos:** talvez generoso (2 marés em 60 s no smoke). É o primeiro ajuste candidato, em `data/invocacoes.json`.
 
 - **0.8-alpha publicada (PR #28, commit `a427fdd`):**
   - seleção com fonte única (`SelectionInfo` + `SummaryCard`);
@@ -51,7 +61,8 @@
 2. **`docs/TECNICO.md`**: como o que existe funciona, com os números.
 3. **`docs/ROADMAP.md`**: o que está aprovado para entregar.
 4. **`docs/design/DOCUMENTO_MESTRE_SISTEMAS.md`** e **`docs/design/catalogos/`**: design de todos os sistemas, com estados independentes de design (`PROPOSTO_NAO_APROVADO`, `APROVADO`, `REJEITADO`, `SUBSTITUÍDO`), implementação e validação. **Não autoriza implementar.** Consulte antes de propor um sistema, para não duplicar. Ao implementar algo, atualize os estados e os números a partir do código.
-5. **`docs/decisoes/`**: decisões técnicas (0001–0020).
+5. **`docs/decisoes/`**: decisões técnicas (0001–0021).
+7. **`docs/design/REFERENCIAS_DE_INSPIRACAO.md`**: as cinco referências de inspiração e a regra de consulta.
 6. **`data/*.json`** e **`docs/design/catalogos/40-expansao-dados.md`** (gerado): todo o conteúdo da expansão.
 
 ## Decisões importantes (detalhes em `docs/decisoes/`)
@@ -68,6 +79,7 @@
 18. Habilidade de classe como arma virtual (`SkillRuntime.set_ability/cast`), `ClassMechanics`, especialização em dados, efeitos com gatilho, sinergias em `data/builds.json`, baú de elite só com classe.
 19. HUD responsivo por modo de tela (`UiLayout`), configurações v2 (acessibilidade), ressonância e evento regional em dados, relíquias regionais e de classe, save v3.
 20. Seleção com fonte única (`SelectionInfo`), menu por largura, fases dos chefes e eventos regionais em dados, `ChallengeChest`; save continua v3 (contadores `missao_<id>`).
+21. Lacaios como exército próprio (`MinionArmy`, `MinionBehaviors`, `MinionRenderer`), fora do `EnemyManager`; tipos, fragmentos e restos em `data/invocacoes.json`; efeito `lacaios` com regras; estado `RITUAL` do chefe; save continua v3.
 
 ## Pendências
 

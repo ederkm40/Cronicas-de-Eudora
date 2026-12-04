@@ -59,8 +59,10 @@ func build(p_game: Node, ui: CanvasLayer) -> void:
 	loadout.profile = profile
 	game.add_child(loadout)
 	var equipment := Equipment.equipped_stats(profile.equipped_items())
+	loadout.equipment_effects = Equipment.equipped_effects(profile.equipped_items())
 	loadout.setup(String(setup.character_id), String(setup.class_id), {}, equipment)
 	skills.sheet = loadout.sheet
+	game.boss.minions = skills.army
 	mechanics = ClassMechanics.new()
 	mechanics.name = "MecanicaDaClasse"
 	mechanics.loadout = loadout
@@ -69,6 +71,8 @@ func build(p_game: Node, ui: CanvasLayer) -> void:
 	mechanics.progression = game.progression
 	game.add_child(mechanics)
 	loadout.effects_changed.connect(mechanics.rebuild)
+	loadout.effects_changed.connect(func() -> void: skills.army.set_rules(loadout.effects_list))
+	skills.army.set_rules(loadout.effects_list)
 	mechanics.rebuild()
 	game.upgrades.sheet = loadout.sheet
 	game.upgrades.skills = skills
@@ -328,6 +332,7 @@ func _on_sheet_changed() -> void:
 func on_enemy_killed(where: Vector3, kind: int) -> void:
 	loadout.on_enemy_killed(where)
 	mechanics.on_enemy_killed()
+	skills.army.on_enemy_killed(where, kind)
 	var id := String(EnemyTypes.info(kind).id)
 	_kills_by_id[id] = int(_kills_by_id.get(id, 0)) + 1
 
@@ -335,6 +340,7 @@ func on_enemy_killed(where: Vector3, kind: int) -> void:
 ## Elite derrotado (com classe): metade do recurso da classe e um baú de elite no lugar,
 ## de raridade maior conforme o risco (dificuldade e maldições).
 func on_elite_killed(where: Vector3, modifier: int) -> void:
+	_bonus_souls("elite")
 	if not loadout.has_class():
 		return
 	challenge.on_elite_killed()
@@ -350,10 +356,32 @@ func on_rift_completed(where: Vector3) -> void:
 
 
 func on_boss_died(where: Vector3) -> void:
+	_bonus_souls("chefe")
 	if not loadout.has_class():
 		return
 	chests.spawn(where, "lendario", "chefe")
 	chest_offers.items_found.append(Equipment.roll_item(chest_offers.rng, chest_offers.luck, 2))
+
+
+## Fragmentos de alma extras por elite ou chefe (só se a build tem lacaios ou restos).
+func _bonus_souls(key: String) -> void:
+	if skills.army.active:
+		var table: Dictionary = MinionArmy.config("fragmentos")
+		skills.army.gain(float(table.get(key, 0.0)))
+
+
+## Linhas dos lacaios para os resultados (vazio se a build não usou lacaios).
+func _army_lines() -> Array:
+	var r := skills.army.report()
+	if int(r.invocados) == 0 and int(r.restos_detonados) == 0 and int(r.sacrificios) == 0:
+		return []
+	var lines: Array = [["Lacaios invocados", "%d (%d caídos)" % [r.invocados, r.caidos]]]
+	lines.append(["Fragmentos de alma", "%d · %d marés" % [int(r.fragmentos), r.mares]])
+	if int(r.revenantes) > 0:
+		lines.append(["Revenantes", str(r.revenantes)])
+	if int(r.restos_detonados) + int(r.sacrificios) > 0:
+		lines.append(["Restos e sacrifícios", "%d / %d" % [r.restos_detonados, r.sacrificios]])
+	return lines
 
 
 func _on_chest_opened(rarity: String, source: String) -> void:
@@ -369,6 +397,9 @@ func _process(_delta: float) -> void:
 		if mechanics.has_resonance():
 			c = ContentDB.element_color(ContentDB.element_index(mechanics.resonant_elements()[0]))
 		game.hud.set_class_meter(true, mechanics.ratio(), _meter_text(), c)
+	elif skills.army.active:
+		var ratio := skills.army.souls / float(MinionArmy.config("fragmentos").get("maximo", 30.0))
+		game.hud.set_class_meter(true, ratio, skills.army.hud_text(), Color(0.6, 1.0, 0.8))
 	if _pending_chests.is_empty() or game.is_over() or game.get_tree().paused:
 		return
 	if game.level_up_panel.is_open() or game.progression.pending_level_ups > 0:
@@ -409,6 +440,8 @@ func _meter_text() -> String:
 		for e in next:
 			names.append(String(ContentDB.entry("elementos", e).get("nome", e)))
 		text += " · " + "+".join(names)
+	if skills.army.active:
+		text += " · " + skills.army.hud_text()
 	return text
 
 
@@ -464,6 +497,8 @@ func finish(won: bool, elapsed: float, kills: int) -> void:
 		"ecos": game.ecos_earned,
 		"region_events": region.completed if region else 0,
 		"region_relic": String(biome.get("reliquia_regional", "")),
+		"minions": int(skills.army.stats.invocados),
+		"tides": int(skills.army.stats.mares),
 	}
 	last_report = RunRewards.apply(meta, summary)
 
@@ -553,6 +588,8 @@ func extra_lines() -> Array:
 		lines.append(["Classe", name])
 		if mechanics.is_active():
 			lines.append([mechanics.ability_name(), "%d vezes" % mechanics.casts])
+	lines.append_array(_army_lines())
+	if loadout.has_class():
 		if not loadout.build.synergies.is_empty():
 			var names: Array[String] = []
 			for id in loadout.build.synergies:

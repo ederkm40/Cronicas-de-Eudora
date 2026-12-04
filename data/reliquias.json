@@ -302,6 +302,15 @@
 				}
 			],
 			"regiao": "caldeira"
-		}
+		},
+		{"id": "coroa_do_lich", "nome": "Coroa do lich", "raridade": "lendario", "descricao": "Regra: metade dos lacaios permanentes, cada um com o dobro de vida e dano (+120%).", "atributos": {}, "efeitos": [{"tipo": "lacaios", "regra": "poucos_e_fortes", "quantidade": 0.5, "poder": 1.2}]},
+		{"id": "cinza_de_pira", "nome": "Cinza de pira", "raridade": "raro", "descricao": "Regra: lacaios causam dano de Fogo e explodem em chamas ao cair.", "atributos": {"dano_fogo": 0.05}, "efeitos": [{"tipo": "lacaios", "regra": "elemento", "elemento": "fogo"}, {"tipo": "lacaios", "regra": "explodir_ao_morrer", "elemento": "fogo", "dano": 24, "raio": 2.2}]},
+		{"id": "relicario_das_almas", "nome": "Relicário das almas", "raridade": "raro", "descricao": "Regra: a cada 300 de dano dos lacaios, 1 fragmento de alma.", "atributos": {"fragmentos": 0.1}, "efeitos": [{"tipo": "lacaios", "regra": "almas_por_dano", "por": 300}]},
+		{"id": "bobina_de_cobre", "nome": "Bobina de cobre", "raridade": "raro", "descricao": "Regra: golpes dos lacaios têm 25% de chance de soltar um raio que salta 2 vezes.", "atributos": {"dano_raio": 0.05}, "efeitos": [{"tipo": "lacaios", "regra": "raio_salta", "chance": 0.25, "saltos": 2}]},
+		{"id": "frasco_de_peste", "nome": "Frasco de peste", "raridade": "comum", "descricao": "Regra: lacaios deixam um rastro que envenena a cada 2,5 s.", "atributos": {}, "efeitos": [{"tipo": "lacaios", "regra": "rastro_venenoso", "intervalo": 2.5, "dano": 6}]},
+		{"id": "elo_tumular", "nome": "Elo tumular", "raridade": "raro", "descricao": "Regra: enquanto um Guardião tumular estiver de pé, você recebe 15% menos dano.", "atributos": {"vida_lacaio": 0.1}, "efeitos": [{"tipo": "lacaios", "regra": "guarda_compartilhada", "reducao": 0.15}]},
+		{"id": "sigilo_da_maldicao", "nome": "Sigilo da maldição", "raridade": "raro", "descricao": "Regra: lacaios causam +40% de dano em amaldiçoados; seus golpes às vezes amaldiçoam.", "atributos": {}, "efeitos": [{"tipo": "lacaios", "regra": "maldicao_fortalece", "bonus": 0.4}, {"tipo": "ao_acertar", "chance": 0.06, "estado": "amaldicoado"}]},
+		{"id": "sino_rachado", "nome": "Sino rachado", "raridade": "comum", "descricao": "Regra: cada abate tem 8% de chance de erguer um revenante por 6 s (com o teto de lacaios).", "atributos": {}, "efeitos": [{"tipo": "lacaios", "regra": "restos_reerguem", "chance": 0.08, "duracao": 6}]},
+		{"id": "lanterna_do_coveiro", "nome": "Lanterna do coveiro", "raridade": "raro", "descricao": "+15% de vida dos lacaios; abates às vezes erguem um revenante (6%). Vem do baú dos Sinos fúnebres; depois de derrotar o Rei sem túmulo, aparece em todos os baús.", "atributos": {"vida_lacaio": 0.15}, "efeitos": [{"tipo": "lacaios", "regra": "restos_reerguem", "chance": 0.06, "duracao": 6}], "regiao": "necropole"}
 	]
 }

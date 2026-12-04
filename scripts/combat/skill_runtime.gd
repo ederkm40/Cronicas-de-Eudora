@@ -2,7 +2,8 @@ class_name SkillRuntime
 extends Node3D
 ## Executa todas as armas de dados (res://data/armas.json) pelo comportamento de cada uma:
 ## projetil, corte, orbita, aura, nova, zona, feixe, cadeia, impacto, invocacao, torre,
-## armadilha, barreira e transformacao. As armas originais (Raio, Aura de brasas e Lâmina
+## armadilha, barreira e transformacao. 0.9-alpha: lacaio, restos, reanimar e sacrificio
+## (MinionArmy). As armas originais (Raio, Aura de brasas e Lâmina
 ## orbital) continuam nos nós próprios.
 ##
 ## Os golpes instantâneos ficam aqui; o que vive no mundo (projéteis, órbitas, zonas,
@@ -32,6 +33,7 @@ var weapons: Array[Dictionary] = []
 ## demanda por `cast()`, nunca pelo temporizador. O dano entra nas estatísticas pelo id.
 var abilities: Array[Dictionary] = []
 var entities: SkillEntities
+var army: MinionArmy  ## Lacaios com vida e função (0.9-alpha).
 var _shield_max := 0.0
 
 
@@ -40,6 +42,10 @@ func _ready() -> void:
 	entities.name = "Entidades"
 	entities.runtime = self
 	add_child(entities)
+	army = MinionArmy.new()
+	army.name = "Lacaios"
+	army.runtime = self
+	add_child(army)
 
 
 ## Define as armas de dados ativas: [{id, level, evolved}]. Mantém os temporizadores.
@@ -61,6 +67,7 @@ func set_weapons(list: Array) -> void:
 		w["element_id"] = String(data.elemento)
 		w["element"] = maxi(ContentDB.element_index(String(data.elemento)), 0)
 		w["extra"] = data.get("estado_extra", {})
+		w["minion"] = String(data.get("lacaio", ""))
 		w["raw"] = WeaponStats.compute(String(id), w.level, w.evolved)
 		weapons.append(w)
 	refresh()
@@ -79,6 +86,7 @@ func set_ability(id: StringName, definition: Dictionary, level: int) -> Dictiona
 	w["element_id"] = String(definition.get("elemento", "fisico"))
 	w["element"] = maxi(ContentDB.element_index(w.element_id), 0)
 	w["extra"] = definition.get("estado_extra", {})
+	w["minion"] = String(definition.get("lacaio", ""))
 	w["raw"] = WeaponStats.compute_from(definition, level)
 	w["s"] = final_stats(w)
 	return w
@@ -114,9 +122,18 @@ func cast(w: Dictionary) -> bool:
 			_barrier_burst(w, float(w.s.get("escudo", 0.0)))
 		"transformacao":
 			_transform_start(w)
-		"invocacao":
+		"invocacao", "lacaio":
 			var amount := maxi(1, int(w.s.get("quantidade", 1)))
-			entities.summon(w, amount, float(w.s.get("duracao", 8.0)))
+			if String(w.get("minion", "")) != "":
+				army.summon_temporary(w, amount, float(w.s.get("duracao", 8.0)))
+			else:
+				entities.summon(w, amount, float(w.s.get("duracao", 8.0)))
+		"restos":
+			acted = army.detonate(w)
+		"reanimar":
+			acted = army.reanimate(w)
+		"sacrificio":
+			acted = army.sacrifice(w)
 		_:
 			acted = entities.fire(w)
 	return acted
@@ -131,6 +148,8 @@ func refresh() -> void:
 	_refresh_barrier()
 	if entities:
 		entities.sync(weapons)
+	if army:
+		army.sync(weapons)
 
 
 func weapon_ids() -> Array[StringName]:
@@ -169,7 +188,7 @@ func final_stats(w: Dictionary) -> Dictionary:
 	var extra := 0.0
 	if w.behavior in ["projetil", "orbita", "impacto", "zona"]:
 		extra = _v("projeteis") + extra_projectiles
-	elif w.behavior in ["invocacao", "torre", "armadilha"]:
+	elif w.behavior in ["invocacao", "torre", "armadilha", "lacaio", "reanimar"]:
 		extra = _v("invocacoes")
 	if s.has("quantidade"):
 		s["quantidade"] = float(s.quantidade) + extra
@@ -210,6 +229,17 @@ func _process(delta: float) -> void:
 				_barrier_tick(w)
 			"transformacao":
 				_transform_tick(w, delta)
+			"lacaio":
+				pass  # MinionArmy cuida
+			"restos":
+				if w.timer <= 0.0:
+					w.timer = float(w.s.get("intervalo", 1.5)) if army.detonate(w) else 0.4
+			"reanimar":
+				if w.timer <= 0.0:
+					w.timer = float(w.s.get("intervalo", 6.0)) if army.reanimate(w) else 0.5
+			"sacrificio":
+				if w.timer <= 0.0:
+					w.timer = float(w.s.get("intervalo", 5.0)) if army.sacrifice(w) else 0.5
 			_:
 				if w.timer <= 0.0 and entities.fire(w):
 					w.timer = float(w.s.get("intervalo", 1.0))

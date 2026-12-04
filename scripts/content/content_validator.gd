@@ -21,6 +21,19 @@ const SYNERGY_KEYS := [
 	"reliquias",
 	"essencias"
 ]
+const MINION_BEHAVIORS := [
+	"corpo_a_corpo",
+	"atirador",
+	"conjurador",
+	"espectro",
+	"guardiao",
+	"estandarte",
+	"devorador",
+	"explosivo",
+	"ceifador",
+	"lanterna",
+]
+const MINION_TARGETS := ["proximo", "elite", "distante", "ameaca", "denso"]
 
 
 static func validate() -> Array[String]:
@@ -41,6 +54,7 @@ static func validate() -> Array[String]:
 	_check_builds(issues)
 	_check_regions(issues)
 	_check_references(issues)
+	_check_minions(issues)
 	return issues
 
 
@@ -92,6 +106,7 @@ static func _check_weapons(issues: Array[String]) -> void:
 				issues.append("%s: evolução pede passiva inexistente %s" % [where, passive])
 		if WeaponStats.compute(String(w.id), 5).is_empty():
 			issues.append("%s: sem atributos" % where)
+		_minion_ref(issues, where, w)
 	for p: Dictionary in ContentDB.list("passivas"):
 		_attrs(issues, "passiva " + String(p.id), p.por_nivel)
 	for r: Dictionary in ContentDB.list("reliquias"):
@@ -134,6 +149,9 @@ static func _check_items(issues: Array[String]) -> void:
 			issues.append("único %s: espaço inexistente" % u.id)
 		if String(u.conjunto) != "" and not ContentDB.has_entry("conjuntos", String(u.conjunto)):
 			issues.append("único %s: conjunto inexistente" % u.id)
+		_effects(issues, "único " + String(u.id), u.get("efeitos", []))
+	for r: Dictionary in ContentDB.list("reliquias"):
+		_effects(issues, "relíquia " + String(r.id), r.get("efeitos", []))
 	for s: Dictionary in ContentDB.list("conjuntos"):
 		for pieces: String in s.bonus:
 			_attrs(issues, "conjunto " + String(s.id), s.bonus[pieces])
@@ -199,6 +217,7 @@ static func _ability(issues: Array[String], where: String, h: Variant) -> void:
 		issues.append("%s: estado extra inexistente %s" % [where, extra.get("estado", "")])
 	if WeaponStats.compute_from(h, 5).is_empty():
 		issues.append("%s: sem atributos" % where)
+	_minion_ref(issues, where, h)
 
 
 static func _effects(issues: Array[String], where: String, list: Array) -> void:
@@ -215,6 +234,11 @@ static func _effects(issues: Array[String], where: String, list: Array) -> void:
 			"ganho_de_carga":
 				if not GAIN_SOURCES.has(String(e.get("fonte", ""))):
 					issues.append("%s: fonte de carga desconhecida" % where)
+			"lacaios":
+				if not MinionArmy.RULES.has(String(e.get("regra", ""))):
+					issues.append(
+						"%s: regra de lacaios desconhecida %s" % [where, e.get("regra", "")]
+					)
 
 
 static func _check_mechanics(issues: Array[String]) -> void:
@@ -291,3 +315,28 @@ static func _check_builds(issues: Array[String]) -> void:
 			issues.append(where + ": tipo de elite desconhecido")
 		_attrs(issues, where, e.get("atributos", {}))
 		_effects(issues, where, e.get("efeitos", []))
+
+
+## Lacaios (0.9-alpha): a arma "lacaio" precisa dizer o arquétipo, e o arquétipo precisa existir.
+static func _minion_ref(issues: Array[String], where: String, h: Dictionary) -> void:
+	var arch := String(h.get("lacaio", ""))
+	if String(h.get("comportamento", "")) == "lacaio" and arch == "":
+		issues.append("%s: comportamento lacaio sem a chave lacaio" % where)
+	if arch != "" and not ContentDB.has_entry("arquetipos", arch):
+		issues.append("%s: arquétipo de lacaio inexistente %s" % [where, arch])
+
+
+static func _check_minions(issues: Array[String]) -> void:
+	for a: Dictionary in ContentDB.list("arquetipos"):
+		var where := "lacaio " + String(a.id)
+		if not MINION_BEHAVIORS.has(String(a.get("comportamento", ""))):
+			issues.append("%s: comportamento desconhecido" % where)
+		if not MinionRenderer.FORMS.has(String(a.get("forma", ""))):
+			issues.append("%s: forma sem desenho" % where)
+		if not MINION_TARGETS.has(String(a.get("alvo", ""))):
+			issues.append("%s: alvo desconhecido" % where)
+		if a.has("estado") and not ContentDB.has_entry("estados", String(a.estado)):
+			issues.append("%s: estado inexistente" % where)
+		for key: String in ["vida", "dano", "velocidade", "intervalo"]:
+			if not a.has(key) or float(a[key]) < 0.0:
+				issues.append("%s: sem %s" % [where, key])

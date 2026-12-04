@@ -41,6 +41,13 @@ func test_todas_as_armas_causam_dano() -> void:
 		_clear_enemies()
 		skills.damage_by_weapon.clear()
 		skills.set_weapons([{"id": id, "level": 5, "evolved": false}])
+		var raw: Dictionary = ContentDB.entry("armas", String(id))
+		if MinionArmy.is_minion_weapon(skills.find(id)) and float(raw.base.get("dano", 1)) <= 0.0:
+			continue  # Suporte (estandarte, lanterna): não ataca; conferido em "lacaios".
+		for k in 6:  # Restos para quem detona ou reanima.
+			skills.army.on_enemy_killed(
+				game.player.global_position + Vector3(1.5 + k * 0.4, 0, 1), 0
+			)
 		_ring(4, 2.0)
 		_ring(4, 4.5)
 		var frames := 0
@@ -49,7 +56,9 @@ func test_todas_as_armas_causam_dano() -> void:
 			frames += 1
 		if float(skills.damage_by_weapon.get(id, 0.0)) <= 0.0:
 			silent.append(String(id))
-	_check(silent.is_empty(), "todas as 60 armas causam dano (sem dano: %s)" % ", ".join(silent))
+	_check(
+		silent.is_empty(), "todas as armas de ataque causam dano (sem dano: %s)" % ", ".join(silent)
+	)
 	_clear_enemies()
 
 

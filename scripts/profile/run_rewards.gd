@@ -52,6 +52,7 @@ static func apply(meta: MetaProgress, summary: Dictionary) -> Dictionary:
 	profile.add_counter("evolucoes", int(summary.get("evolutions", 0)))
 	profile.add_counter("baus", int(summary.get("chests", 0)))
 	profile.add_counter("baus_lendarios", int(summary.get("legendary_chests", 0)))
+	profile.add_counter("lacaios", int(summary.get("minions", 0)))
 	profile.add_counter("ecos_total", int(summary.get("ecos", 0)) + report.mission_ecos)
 	if summary.get("won", false):
 		profile.add_counter("vitoria_bioma_" + String(summary.get("biome", "planicie")))
@@ -124,6 +125,10 @@ static func mission_done(mission: Dictionary, s: Dictionary) -> bool:
 			return s.get("level_with_hp", false)
 		"vencer_lenda":
 			return s.get("won", false) and s.get("difficulty", "") == "lenda"
+		"lacaios":
+			return float(s.get("minions", 0)) >= goal
+		"mares":
+			return float(s.get("tides", 0)) >= goal
 	if String(mission.tipo).begins_with("vencer_bioma_"):
 		return s.get("won", false) and s.get("biome", "") == String(mission.tipo).substr(13)
 	return false

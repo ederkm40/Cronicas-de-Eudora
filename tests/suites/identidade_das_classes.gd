@@ -225,17 +225,21 @@ func test_companheiros_temporarios_somem() -> void:
 	game.player.invulnerable = true
 	var mech := _mech()
 	var entities: SkillEntities = game.expansion.skills.entities
+	var army: MinionArmy = game.expansion.skills.army
 	var permanent := entities.summons.size()
 	mech.add_fraction(1.0)
 	await _frames(2)
 	var amount := int(game.expansion.skills.find(mech.ability_id()).s.quantidade)
 	_check(amount >= 3, "Exército dos mortos: 3 esqueletos ou mais (%d)" % amount)
-	_check(entities.temporary_summons() == amount, "todos chegaram")
-	for s in entities.summons:
-		if s.has("time"):
-			s.time = 0.05
+	var temps := army.minions.filter(func(m: Dictionary) -> bool: return m.temp)
+	_check(temps.size() == amount, "todos chegaram como lacaios (%d)" % temps.size())
+	_check(army.count("esqueleto_guerreiro") >= amount, "são guerreiros esqueletos")
+	for m in army.minions:
+		if m.temp:
+			m.time = 0.05
 	await _frames(6)
-	_check(entities.temporary_summons() == 0, "somem depois do tempo")
+	temps = army.minions.filter(func(m: Dictionary) -> bool: return m.temp)
+	_check(temps.is_empty(), "somem depois do tempo")
 	_check(entities.summons.size() == permanent, "os da arma de invocação continuam")
 
 

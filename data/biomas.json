@@ -262,6 +262,82 @@
 			},
 			"obstaculo": "pilar",
 			"densidade_obstaculos": 0.9
+		},
+		{
+			"id": "necropole",
+			"nome": "Necrópole Silente",
+			"descricao": "Campo de lápides onde os mortos não descansam. Região da 0.9-alpha: lápides, covas abertas, sinos fúnebres, inimigos que caçam lacaios e drenam vida, e o Rei sem túmulo.",
+			"chao": [
+				"#1a1a1e",
+				"#34343c"
+			],
+			"inimigos": [
+				"cacador_de_ossos",
+				"drenador_de_almas",
+				"falange_de_lapides",
+				"carniceiro_tumular",
+				"vela_errante",
+				"coveiro_profano"
+			],
+			"perigo": "cova",
+			"dificuldade_extra": 0.2,
+			"chefe": "rei_sem_tumulo",
+			"desbloqueio": {
+				"tipo": "vitorias",
+				"bioma": "brejo"
+			},
+			"obstaculo": "lapide",
+			"densidade_obstaculos": 1.0,
+			"ambiente": {
+				"fundo": "#0a0a10",
+				"luz": "#a0b8b0",
+				"energia_luz": 0.5,
+				"sol": "#c8d8d0",
+				"neblina": "#22262c",
+				"densidade_neblina": 0.035
+			},
+			"som_ambiente": "necropole",
+			"evento_regional": {
+				"id": "sinos_funebres",
+				"nome": "Sinos fúnebres",
+				"aviso": "Os sinos fúnebres tocaram! Alcance todos antes que se calem.",
+				"sucesso": "Os sinos se calaram em paz.",
+				"falha": "Os sinos se calaram sem você.",
+				"inicio": 75,
+				"intervalo": 150,
+				"duracao": 24,
+				"quantidade": 4,
+				"distancia": [
+					7,
+					13
+				],
+				"coleta": {
+					"nome": "Sino",
+					"cor": "#d8c890",
+					"brilho": "#a0ffd0",
+					"som": "sino",
+					"plural": "sinos"
+				},
+				"som_pontual": "",
+				"bolhas": {
+					"nome": "Mãos da cripta",
+					"intervalo": 1.5,
+					"raio": 2.0,
+					"atraso": 1.1,
+					"dano": 9,
+					"cor": "#6a8a70",
+					"som": "mao_da_cripta",
+					"lento": {
+						"fator": 0.5,
+						"duracao": 1.4
+					}
+				},
+				"recompensa": {
+					"raridade_minima": 1,
+					"ecos_primeira_vez": 20
+				}
+			},
+			"reliquia_regional": "lanterna_do_coveiro"
 		}
 	]
 }
