@@ -1,6 +1,6 @@
 # Documentação técnica
 
-Estado de referência: versão **0.4-alpha "O Despertar de Eudora"** (integrada no `main` pelo PR #10, `f51db23`), com a manutenção pós-0.4 (PR #12). **A seção "0.5-alpha, Parte 1: menu inicial" descreve o que o PR #14 acrescenta (em revisão).** Godot 4.7.2, GDScript, renderizador Compatibility (WebGL 2 no navegador), exportação Web sem threads.
+Estado de referência: versão oficial **0.7-alpha — Vertical slice e HUD mobile responsivo**, integrada pelo PR #23 e publicada após o workflow #47254078083. Documentação editorial sincronizada pelo PR #25; a republicação está sendo validada pelo workflow #47258389454. Godot 4.7.2, GDScript, renderizador Compatibility (WebGL 2 no navegador), exportação Web sem threads.
 
 ## Visão geral
 
@@ -434,7 +434,7 @@ Grade 2×3 (botões de 96): Personagens (`ClassPanel`), Missões (`RunOptionsPan
 - `long_simulation.gd -- --classe=<id> [--bioma=<id>]`.
 - `tools/catalogo/gerar_catalogos.py`: gera 45 páginas da Wiki e o catálogo 40 a partir dos dados; `--verificar` no CI.
 
-## 0.6-alpha: identidade das classes, combate avançado e builds (em revisão)
+## 0.6-alpha: identidade das classes, combate avançado e builds (publicada)
 
 - Relatório: `docs/versoes/0.6-alpha/RELATORIO.md`.
 - Decisão técnica: 0018.
@@ -525,7 +525,7 @@ python3 tools/balanco/resumo_classes.py saida*.txt
 - No modo `classes` (o modo `partida`, referência sem classe, não mudou), o piloto busca orbes até 30 m, com peso 2,5. Com o piloto original, as habilidades abatiam longe e o XP ficava no chão: o Mago chegou ao nível 5 com 2.248 abates.
 - Partida presa na pausa: registra o estado dos painéis e segue para a próxima.
 
-## 0.7-alpha: vertical slice e HUD mobile responsivo (em revisão)
+## 0.7-alpha: vertical slice e HUD mobile responsivo (publicada)
 
 - Relatório: `docs/versoes/0.7-alpha/RELATORIO.md`. Decisão técnica: 0019.
 
