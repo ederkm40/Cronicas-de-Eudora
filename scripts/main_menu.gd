@@ -13,6 +13,8 @@ signal screen_changed(screen: StringName)
 const GAME_SCENE := "res://scenes/main.tscn"
 const QA_BRIDGE_PATH := "res://scripts/web_bridge.gd"
 const COLUMN_WIDTH := 600
+const NARROW_COLUMN := 500  ## Coluna no celular em pé (0.8-alpha): texto maior em 320 px.
+const WIDE_SPLIT := COLUMN_WIDTH * 2 + 80  ## Largura lógica a partir da qual há 2 colunas.
 const HOME := &"inicio"
 const CHARACTERS := &"personagens"
 const MISSIONS := &"missoes"
@@ -52,6 +54,11 @@ var _collection: CollectionPanel
 var _home_box: BoxContainer  ## Tela inicial: coluna (em pé) ou duas colunas (deitado).
 var _character_card: SummaryCard
 var _mission_card: SummaryCard
+var _column_width := COLUMN_WIDTH
+var _columns: Array[Control] = []  ## Controles com a largura da coluna (mudam juntos).
+var _sides := {}  ## tela -> ScrollContainer à esquerda (resumo, só em tela larga)
+var _stacks := {}  ## tela -> coluna com resumo e lista (em pé)
+var _cards := {}  ## tela -> SummaryCard
 
 
 func _ready() -> void:
@@ -73,16 +80,18 @@ func _ready() -> void:
 	_classes.setup = setup
 	_classes.changed.connect(_refresh_home)
 	_character_card = SummaryCard.new()
-	_classes.shown.connect(func(_id: String) -> void: _refresh_summaries())
+	_classes.shown.connect(_on_shown.bind(_character_card))
 	_character_card.action_pressed.connect(_on_character_action)
 	_screens[CHARACTERS] = _build_screen(CHARACTERS, _stack(_character_card, _classes))
+	_cards[CHARACTERS] = _character_card
 	_run_options = RunOptionsPanel.new()
 	_run_options.meta = meta
 	_run_options.setup = setup
 	_run_options.changed.connect(_refresh_home)
 	_mission_card = SummaryCard.new()
-	_run_options.shown.connect(func(_id: String) -> void: _refresh_summaries())
+	_run_options.shown.connect(_on_shown.bind(_mission_card))
 	_screens[MISSIONS] = _build_screen(MISSIONS, _stack(_mission_card, _run_options))
+	_cards[MISSIONS] = _mission_card
 	_equipment = EquipmentPanel.new()
 	_equipment.meta = meta
 	_equipment.changed.connect(_refresh_home)
@@ -109,9 +118,12 @@ func _ready() -> void:
 
 
 ## Escala da interface (0.7-alpha): a mesma conta da partida (UiLayout), com largura lógica
-## mínima de 640 em pé, porque as colunas do menu têm 600.
+## mínima de 40 a mais que a coluna. 0.8-alpha: no celular em pé a coluna tem 500 (e não
+## 600), para o texto não encolher demais em telas de 320 px.
 func _apply_scale() -> void:
-	UiLayout.apply(get_window(), settings.ui_scale(), COLUMN_WIDTH + 40.0)
+	var portrait := UiLayout.current_mode(get_window()) == UiLayout.Mode.PHONE_PORTRAIT
+	_column_width = NARROW_COLUMN if portrait else COLUMN_WIDTH
+	UiLayout.apply(get_window(), settings.ui_scale(), _column_width + 40.0)
 	_fit_home.call_deferred()
 
 
@@ -199,6 +211,7 @@ func _build_home() -> Control:
 	center.add_child(_home_box)
 	var column := VBoxContainer.new()
 	column.custom_minimum_size = Vector2(COLUMN_WIDTH, 0)
+	_columns.append(column)
 	column.add_theme_constant_override("separation", 16)
 	column.alignment = BoxContainer.ALIGNMENT_CENTER
 	_home_box.add_child(column)
@@ -220,6 +233,7 @@ func _build_home() -> Control:
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.custom_minimum_size = Vector2(COLUMN_WIDTH, 0)
+	_columns.append(grid)
 	grid.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	grid.add_theme_constant_override("h_separation", 16)
 	grid.add_theme_constant_override("v_separation", 16)
@@ -240,8 +254,26 @@ func _fit_home() -> void:
 	if _home_box == null or not is_inside_tree():
 		return
 	var area := get_viewport().get_visible_rect().size
-	_home_box.vertical = area.y >= 960.0 or area.x < COLUMN_WIDTH * 2 + 80.0
+	_home_box.vertical = area.y >= 960.0 or area.x < WIDE_SPLIT
 	_home_box.add_theme_constant_override("separation", 16 if _home_box.vertical else 48)
+	for control in _columns:
+		control.custom_minimum_size.x = _column_width
+	_fit_split(area.x >= WIDE_SPLIT)
+
+
+## Personagens e Missões em tela larga (deitado): o resumo fica à esquerda, sempre à vista, e a
+## lista à direita. Em pé, o resumo volta para o alto da lista (uma coluna só).
+func _fit_split(wide: bool) -> void:
+	for screen: StringName in _cards:
+		var card: SummaryCard = _cards[screen]
+		var side: ScrollContainer = _sides[screen]
+		var target: Control = side.get_child(0) if wide else _stacks[screen]
+		if card.get_parent() != target:
+			card.get_parent().remove_child(card)
+			target.add_child(card)
+			if not wide:
+				target.move_child(card, 0)
+		side.visible = wide
 
 
 ## Tela secundária: "Voltar" e título no alto, conteúdo com rolagem (cabe na tela deitada).
@@ -253,17 +285,20 @@ func _build_screen(screen: StringName, content: Control) -> Control:
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_top", 48)
 	margin.add_theme_constant_override("margin_bottom", 32)
+	margin.add_theme_constant_override("margin_left", 16)
+	margin.add_theme_constant_override("margin_right", 16)
 	root.add_child(margin)
 	var outer := VBoxContainer.new()
 	outer.add_theme_constant_override("separation", 20)
 	margin.add_child(outer)
 	var header := HBoxContainer.new()
 	header.custom_minimum_size.x = COLUMN_WIDTH
+	_columns.append(header)
 	header.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	header.add_theme_constant_override("separation", 20)
 	outer.add_child(header)
 	var back_button := UiStyle.button("‹ Voltar", 28, 80, UiStyle.Kind.QUIET)
-	back_button.custom_minimum_size.x = 190
+	back_button.custom_minimum_size.x = 168
 	back_button.pressed.connect(back)
 	header.add_child(back_button)
 	_back_buttons[screen] = back_button
@@ -272,14 +307,28 @@ func _build_screen(screen: StringName, content: Control) -> Control:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	header.add_child(title)
+	var row := HBoxContainer.new()
+	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 32)
+	outer.add_child(row)
+	var side := ScrollContainer.new()
+	side.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	side.visible = false
+	row.add_child(side)
+	var side_column := VBoxContainer.new()
+	side_column.custom_minimum_size.x = COLUMN_WIDTH
+	side.add_child(side_column)
+	_sides[screen] = side
 	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	outer.add_child(scroll)
+	row.add_child(scroll)
 	var center := CenterContainer.new()
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(center)
 	content.custom_minimum_size.x = COLUMN_WIDTH
+	_columns.append(content)
 	center.add_child(content)
 	return root
 
@@ -290,6 +339,13 @@ func _refresh_summaries() -> void:
 		return
 	_character_card.show_info(SelectionInfo.character(meta, setup, _classes.shown_id))
 	_mission_card.show_info(SelectionInfo.mission(meta, setup, _run_options.shown_mission))
+
+
+## Depois de um toque na lista, a tela rola até o resumo: a mudança aparece na hora, mesmo
+## quando o cartão tocado estava lá embaixo.
+func _on_shown(_id: String, card: SummaryCard) -> void:
+	_refresh_summaries()
+	scroll_to.call_deferred(card)
 
 
 func character_summary() -> SummaryCard:
@@ -309,12 +365,18 @@ func run_options_panel() -> RunOptionsPanel:
 
 
 ## Rola a tela atual até o controle (como o dedo faria) e devolve se ele ficou visível.
+## Um controle mais alto que a área (o resumo, no celular deitado) fica com o topo à vista.
 func scroll_to(control: Control) -> bool:
 	var node := control.get_parent()
 	while node != null and not (node is ScrollContainer):
 		node = node.get_parent()
 	if node is ScrollContainer:
-		(node as ScrollContainer).ensure_control_visible(control)
+		var scroll := node as ScrollContainer
+		var top := control.get_global_rect().position.y - scroll.get_global_rect().position.y
+		if control.size.y >= scroll.size.y or top < 0.0:
+			scroll.scroll_vertical += int(top)
+		else:
+			scroll.ensure_control_visible(control)
 	return control.is_visible_in_tree()
 
 
@@ -327,6 +389,7 @@ func _on_character_action(id: String) -> void:
 ## Resumo no alto e a lista de escolhas embaixo.
 func _stack(top: Control, bottom: Control) -> Control:
 	var column := VBoxContainer.new()
+	_stacks[CHARACTERS if bottom == _classes else MISSIONS] = column
 	column.add_theme_constant_override("separation", 24)
 	column.add_child(top)
 	column.add_child(bottom)

@@ -23,7 +23,7 @@ func refresh() -> void:
 	if not _synced:
 		shown_mission = String(setup.mission_id)
 		_synced = true
-	section("Missão", "Toque numa missão para escolher e ver os detalhes no alto.")
+	section("Missão", "Toque numa missão para escolher e ver os detalhes no resumo.")
 	for m: Dictionary in ContentDB.list("missoes"):
 		option(
 			"missao",

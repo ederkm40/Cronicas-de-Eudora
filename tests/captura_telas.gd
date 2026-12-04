@@ -4,8 +4,12 @@ extends SceneTree
 ##   xvfb-run -a godot --path . --rendering-driver opengl3 --script res://tests/captura_telas.gd \
 ##     -- --largura=390 --altura=844 --estado=chefe --saida=/tmp/hud.png
 ## Estados: combate, lirios, chefe, levelup, bau, pausa, detalhes, resultados.
+## Menu (0.8-alpha): menu:inicio, menu:personagens, menu:missoes, menu:equipamento,
+## menu:colecao, menu:loja, menu:configuracoes (Personagens com o Mago escolhido e o
+## Necromante bloqueado à vista; Missões com o Caçador).
 
 const MAIN_SCENE := "res://scenes/main.tscn"
+const MENU_SCENE := "res://scenes/menu.tscn"
 
 
 func _init() -> void:
@@ -21,6 +25,9 @@ func _run(args: Dictionary) -> void:
 	GameSettings.path = "user://captura_configuracoes.json"
 	MetaProgress.path = "user://captura_progresso.json"
 	root.size = Vector2i(int(args.largura), int(args.altura))
+	if String(args.estado).begins_with("menu"):
+		await _menu(String(args.estado).get_slice(":", 1), String(args.saida))
+		return
 	var run := RunSetup.new()
 	run.class_id = &"mago"
 	run.biome_id = &"brejo"
@@ -70,6 +77,26 @@ func _run(args: Dictionary) -> void:
 	var image := root.get_texture().get_image()
 	image.save_png(String(args.saida))
 	print("captura: ", args.saida, " ", image.get_size())
+	quit()
+
+
+func _menu(screen: String, output: String) -> void:
+	RunSetup.current = null
+	var menu: MainMenu = (load(MENU_SCENE) as PackedScene).instantiate()
+	root.add_child(menu)
+	current_scene = menu
+	await _frames(5)
+	menu.class_panel().choose("mago")
+	menu.show_screen(MainMenu.MISSIONS)
+	menu.run_options_panel().button_for("missao", "cacador").pressed.emit()
+	menu.show_screen(StringName(screen if screen != "" else "inicio"))
+	if screen == "personagens_bloqueado":
+		menu.show_screen(MainMenu.CHARACTERS)
+		menu.class_panel().button_for("classe", "necromante").pressed.emit()
+	await _frames(30)
+	var image := root.get_texture().get_image()
+	image.save_png(output)
+	print("captura: ", output, " ", image.get_size())
 	quit()
 
 
