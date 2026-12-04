@@ -1,6 +1,6 @@
 # 0.7-alpha: vertical slice e HUD mobile responsivo
 
-*Relatório técnico do Claude Code. Estado: **em revisão** (PR aberto). Nada desta versão está publicado até o merge e o deploy oficial. Mecânicas e números: design `PROPOSTO_NAO_APROVADO`.*
+*Relatório técnico do Claude Code. Estado: **em revisão** (PR aberto, CI verde, prévia verificada). Nada desta versão está publicado até o merge e o deploy oficial. Mecânicas e números: design `PROPOSTO_NAO_APROVADO`.*
 
 | | |
 |---|---|
@@ -78,6 +78,7 @@
   - o título diz a origem e a raridade ("Baú de elite · Raro", "Baú regional · Épico");
   - o subtítulo diz o que a raridade garante ("relíquia até épico, equipamento garantido");
   - a borda tem a cor da raridade.
+- **Menu inicial:** deitado, JOGAR à esquerda e os 6 botões à direita; em pé, uma coluna (`MainMenu._fit_home`).
 - **Correção:** o aviso de chefe usava sempre "Sentinela do Eco". Agora usa o nome do chefe do bioma.
 
 ### Acessibilidade (`GameSettings` versão 2)
@@ -182,7 +183,7 @@ Comandos com `G=Godot_v4.7.2-stable_linux.x86_64`, todos rodados aqui:
 | Lint | `gdlint scripts tests` | sem problemas |
 | Formatação | `gdformat --check` nos `.gd` alterados | sem problemas (2 arquivos antigos do `main`, não tocados, já estavam fora do padrão) |
 | Importação | `$G --headless --path . --import` | OK |
-| Suítes | `$G --headless --path . --fixed-fps 60 --script res://tests/run_tests.gd` | **229 testes, 6.581 verificações, 0 falhas** |
+| Suítes | `$G --headless --path . --fixed-fps 60 --script res://tests/run_tests.gd` | **230 testes, 6.606 verificações, 0 falhas** (inclui o teste do menu em 5 tamanhos de tela) |
 | HUD responsivo | suíte `hud_responsivo` | 13 testes em 320×568, 360×640, 390×844, 412×915, 720×1280, 915×412 e 1366×768, numa partida real |
 | Vertical slice | suíte `vertical_slice` | 17 testes |
 | Smoke sem classe | `smoke_test.gd` | SMOKE TEST: OK |
@@ -193,8 +194,8 @@ Comandos com `G=Godot_v4.7.2-stable_linux.x86_64`, todos rodados aqui:
 | Wiki | `python3 tools/wiki/test_wiki.py` | 14 testes OK |
 | Site | `python3 tools/site/test_montar_site.py` | 7 testes OK |
 | Catálogos | `python3 tools/catalogo/gerar_catalogos.py --verificar` | 49 arquivos, 0 desatualizados |
-| Wiki candidata | `python3 tools/wiki/build_wiki.py --saida …` | 138 páginas |
-| Playwright | CI (QA e produção, 3 perfis) | ver "CI do PR" |
+| Wiki candidata | `python3 tools/wiki/build_wiki.py --saida …` | 140 páginas |
+| Playwright | CI (QA e produção, 3 perfis) | QA 40 aprovados e 5 pulados; produção 14 aprovados e 1 pulado |
 
 **O que a suíte `hud_responsivo` confere em cada resolução:**
 - todos os blocos do HUD dentro da tela;
@@ -240,7 +241,7 @@ Situações testadas:
   - no perfil de celular em pé, a janela muda para 320×568, 360×640, 390×844 e 720×1280 durante a partida e o HUD é conferido em cada tamanho; o level-up também.
 - **`producao.spec.js`:** a build publicada abre em 320×568, com o canvas na janela inteira e sem erros.
 - **Ponte de testes:** a produção continua sem ela (testes já existentes).
-- **Rodar aqui:** não foi possível, porque a sessão não tem os modelos de exportação Web do Godot. Os resultados vêm do CI.
+- **Rodar aqui:** não foi possível, porque a sessão não tem os modelos de exportação Web do Godot. Os resultados vêm do CI (ver "CI do PR").
 
 ### Equilíbrio sem classe (referência: deve ser idêntico à 0.6)
 
@@ -302,7 +303,26 @@ São 12 partidas de até 10 min em cada lado.
 
 ### CI do PR
 
-RESULTADO_CI
+Workflow do PR no commit `8b72feb` ([run 47247565508](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47247565508)): jobs `Testar e exportar` e `Publicar` verdes.
+
+| Etapa no CI | Resultado |
+|---|---|
+| `gdlint` / `gdformat --check` | sem problemas (40 arquivos alterados) |
+| `run_tests.gd` | 230 testes, 6.606 verificações, 0 falhas |
+| Smoke sem classe e `--classe=mago --bioma=brejo` | SMOKE TEST: OK nos dois |
+| `long_simulation.gd -- --segundos=300` | SIMULAÇÃO LONGA: OK |
+| Wiki, site, catálogos | 14 e 7 testes OK; 49 arquivos, 0 desatualizados; Wiki com 140 páginas |
+| Playwright QA (3 perfis) | **40 aprovados, 5 pulados** |
+| Playwright produção (3 perfis) | **14 aprovados, 1 pulado** (sem ponte de testes; 320×568 OK) |
+| Renderizador | WebGL 2: ANGLE (Mesa, llvmpipe) nos 3 perfis |
+| Prévia | publicada e **verificada no ar** pelo workflow (jogo e Wiki com o commit `8b72feb`) |
+
+**Falhas no caminho, corrigidas antes do verde:**
+- **Smoke do Mago:** dependia de a Ruptura encher por acaso. Agora o roteiro enche o recurso aos 45 s.
+- **Menu inicial deitado (defeito real, achado pelo `menu.spec`):** com a escala nova, a coluna única (cerca de 890 de altura) passava da altura lógica de 720 e deixava Loja e Configurações fora da tela. Agora, deitado, fica em duas colunas. O teste novo no Godot (`test_menu_cabe_em_todas_as_telas`) reprova sem a correção.
+- **Dois limites errados no `hud.spec`:**
+  - o número de ícones: são 3 armas mais o "Build";
+  - o modo esperado em 720×1280 CSS: é tablet, não celular.
 
 ## Problemas encontrados e corrigidos
 

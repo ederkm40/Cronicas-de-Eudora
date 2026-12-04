@@ -118,7 +118,7 @@ Mecânicas novas: **propostas experimentais** até o proprietário dizer que fic
 
 ## Estado dos testes
 
-- 0.7-alpha (local): **229 testes, 6.581 verificações, 0 falhas**. Smoke sem classe, `--classe=mago --bioma=brejo` (com o evento regional) e `--classe=guerreiro` OK. Simulação longa de 300 s OK (sem classe, Mago no Brejo e pior caso). Equilíbrio sem classe idêntico ao `main` `fec7a3e`. Desempenho igual ao da 0.6 dentro da variação. `gdlint`/`gdformat` OK; Wiki, site e catálogos OK. Playwright: ver o CI do PR #23.
+- 0.7-alpha (local): **230 testes, 6.606 verificações, 0 falhas**. Smoke sem classe, `--classe=mago --bioma=brejo` (com o evento regional) e `--classe=guerreiro` OK. Simulação longa de 300 s OK (sem classe, Mago no Brejo e pior caso). Equilíbrio sem classe idêntico ao `main` `fec7a3e`. Desempenho igual ao da 0.6 dentro da variação. `gdlint`/`gdformat` OK; Wiki, site e catálogos OK. Playwright no CI (commit `8b72feb`): QA 40 aprovados e 5 pulados, produção 14 aprovados e 1 pulado, três perfis, WebGL 2 em Mesa/llvmpipe; prévia verificada no ar.
 
 - 0.6-alpha (local): **199 testes, 5.700 verificações, 0 falhas**; smoke sem classe e com `--classe=mago --bioma=brejo` OK; simulação longa sem classe e com `--classe=druida` OK; equilíbrio sem classe idêntico ao `main` `52ecb6e` (dps, partida, chefe); `gdlint`/`gdformat` OK; Wiki, site e catálogos OK. Playwright no CI: QA 33/3 pulados, produção 11/1 pulado.
 - 0.5-alpha: `docs/versoes/0.5-alpha-expansao/RELATORIO.md` (171 testes no fechamento do PR #16).

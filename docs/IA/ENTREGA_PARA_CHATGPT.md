@@ -50,7 +50,8 @@
    - ajuste do joystick.
 
    Tocar nos ícones do arsenal não move nem esquiva.
-9. **Correção:** o aviso do chefe agora usa o nome do chefe do bioma, e não sempre "Sentinela do Eco".
+9. **Menu inicial deitado:** JOGAR à esquerda e os 6 botões à direita (em pé, continua uma coluna).
+10. **Correção:** o aviso do chefe agora usa o nome do chefe do bioma, e não sempre "Sentinela do Eco".
 
 ### Vertical slice (só nas partidas com classe)
 
@@ -110,15 +111,15 @@
 
 | Verificação | Resultado |
 |---|---|
-| `run_tests.gd` | 229 testes, 6.581 verificações, 0 falhas |
+| `run_tests.gd` | 230 testes, 6.606 verificações, 0 falhas |
 | Suítes novas | `hud_responsivo` (13 testes, 7 resoluções: 320×568, 360×640, 390×844, 412×915, 720×1280, 915×412, 1366×768); `vertical_slice` (17) |
 | Smoke | sem classe OK; `--classe=mago --bioma=brejo` OK (evento completo, bolhas, ecos); `--classe=guerreiro` OK |
 | Simulação longa 300 s | OK sem classe, com Mago no Brejo e no pior caso (invulnerável, armas máximas) |
 | Desempenho comparado com a 0.6 (CPU por quadro, média) | sem classe 1,88 → 1,93 ms; pior caso 3,46 → 3,45 ms; cerca de 90 nós fixos a mais (HUD) |
 | Equilíbrio sem classe | idêntico ao `main` (dps, partida, chefe) |
 | `gdlint` / `gdformat` | OK |
-| Wiki / site / catálogos | OK (138 páginas; 49 arquivos gerados, 0 desatualizados) |
-| Playwright (CI) | novo `hud.spec.js` e teste de 320×568 na produção. O resultado fica no relatório e no PR |
+| Wiki / site / catálogos | OK (140 páginas; 49 arquivos gerados, 0 desatualizados) |
+| Playwright (CI, commit `8b72feb`) | QA 40 aprovados e 5 pulados; produção 14 aprovados e 1 pulado; três perfis; WebGL 2 em Mesa/llvmpipe |
 
 ## Limitações (para a Wiki não prometer demais)
 
