@@ -41,6 +41,7 @@ var _class_id := ""
 var _biome_id := ""
 var _chest_phase := 0
 var _region_started := false
+var _resonance_forced := false
 var _final_forced := false  ## Level-up (e baú) forçados perto do fim.
 var _opened_before_final := 0  ## Baús abertos antes do baú forçado do fim.
 var _settle_time := 0.0
@@ -319,11 +320,26 @@ func _report() -> void:
 ## Expansão: aos 30 s, um baú raro aparece no jogador (abre por proximidade).
 func _expansion_step() -> void:
 	_region_step()
+	_resonance_step()
 	if _class_id == "" or _chest_phase != 0 or _time < 30.0 or paused:
 		return
 	_chest_phase = 1
 	var expansion: RunExpansion = _main.expansion
 	expansion.chests.spawn(_main.player.global_position, "raro", "teste")
+
+
+## 0.7-alpha: com ressonância (Mago), enche o recurso aos 45 s para a habilidade disparar
+## e soltar o eco numa partida real, sem depender do acaso.
+func _resonance_step() -> void:
+	if _class_id == "" or paused or _resonance_forced or _time < 45.0:
+		return
+	var mechanics: ClassMechanics = _main.expansion.mechanics
+	if not mechanics.has_resonance():
+		return
+	_resonance_forced = true
+	mechanics.cooldown = 0.0
+	mechanics.charge = 0.0
+	mechanics.gain("abate", 9999.0)  # enche pelo caminho do jogo: dispara ao ficar cheio
 
 
 ## 0.7-alpha: num bioma com evento regional, começa o evento aos 35 s e vai até cada lírio.
@@ -379,6 +395,7 @@ func _report_expansion() -> void:
 		_check(expansion.region.bubbles_popped >= 1, "as bolhas deveriam estourar")
 	if expansion.mechanics.has_resonance():
 		print("Ecos da ressonância: %s" % [expansion.mechanics.echoes])
+		_check(expansion.mechanics.casts >= 1, "a habilidade deveria disparar com o recurso cheio")
 		_check(not expansion.mechanics.echoes.is_empty(), "a Ruptura deveria soltar ecos")
 	expansion.finish(false, _time, _main._kills)
 	_check(not expansion.last_report.is_empty(), "o fim da partida deveria gerar o relatório")
