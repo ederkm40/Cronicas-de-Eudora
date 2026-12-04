@@ -50,7 +50,7 @@ O histórico completo fica no [[desenvolvimento/changelog|Changelog]].
 
 - **Fase atual:** fase 1, protótipo.
 - **Versão oficial:** 0.9-alpha — A Arte dos Mortos, integrada à `main` e publicada pelo workflow #47367514712.
-- **Em desenvolvimento:** 0.10-alpha, auditoria visual, decoração de biomas e halo dos chefes (PR #35 integrado; publicação aguardando correção e aprovação do CI).
-- **Próxima prioridade:** correção da automação de testes e sincronização da Wiki; validação externa permanece adiada para etapa posterior.
+- **Em desenvolvimento:** 0.10-alpha, auditoria visual, decoração de biomas e halo dos chefes (PR #35 integrado; CI corrigido e aprovado após o PR #36; ainda não publicada).
+- **Próxima prioridade:** revisão e aprovação de design da 0.10-alpha antes de qualquer publicação; validação externa permanece adiada para etapa posterior.
 - **Validação com pessoas:** a rodada de 5 a 10 jogadores em celulares físicos continua prevista, mas foi adiada pelo proprietário.
 - **Acompanhe:** [[desenvolvimento|Painel de desenvolvimento]] · [[desenvolvimento/roadmap|Roadmap]] · [[desenvolvimento/relatorios|Relatórios]]

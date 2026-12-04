@@ -9,13 +9,13 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 ---
 
 
-## Manutenção: sincronização da Wiki e confiabilidade do smoke test (em revisão)
+## Manutenção: Wiki sincronizada e smoke test corrigido (concluída)
 
-**Data:** 04/12/2026 · **Base:** 0.10-alpha integrada, versão oficial ainda 0.9-alpha.
+**Data:** 04/12/2026 · **PR:** [#36](https://github.com/ederkm40/Cronicas-de-Eudora/pull/36), integrado no commit `92aa8735` · **CI e publicação:** workflow pós-merge [#47440764048](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47440764048), concluído com sucesso. **Versão oficial:** 0.9-alpha.
 
-- **Documentação:** corrigir a página inicial da Wiki, que permanecia em 0.7-alpha apesar de o changelog e o rodapé já indicarem 0.9-alpha; alinhar resumo, versão oficial, conteúdo, últimas atualizações e estado do desenvolvimento.
-- **Testes:** ajustar o smoke test de expansão para manter Esc pressionado entre quadros. O workflow #47435430254 passou pelos 303 testes/7.605 verificações e pelo smoke sem classe, mas falhou na verificação da pausa com classe porque o teste enviava pressionar e soltar no mesmo ciclo de processamento.
-- **Publicação:** não realizada por esta manutenção. A 0.10-alpha só poderá ser publicada depois que o CI completo passar; a versão oficial permanece 0.9-alpha até lá.
+- **Documentação:** homepage da Wiki sincronizada com a versão 0.9-alpha, incluindo resumo, conteúdo, últimas atualizações e estado real da 0.10-alpha. A publicação em `gh-pages` foi verificada.
+- **Testes:** smoke test de expansão corrigido para pressionar e soltar Esc em quadros distintos. No CI pós-merge passaram os testes automatizados, os smoke tests sem classe e com Mago no Brejo, a simulação de 5 minutos, os testes da Wiki/site e Playwright em QA e produção.
+- **Estado:** a falha que bloqueava o CI foi resolvida. A 0.10-alpha continua integrada, mas não publicada; aguarda revisão/aprovação de design. A versão oficial permanece 0.9-alpha.
 
 ## 0.9-alpha — A Arte dos Mortos (publicada)
 

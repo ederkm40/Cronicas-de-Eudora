@@ -100,9 +100,10 @@ Ficam em `prototipos/`, uma pasta que não entra no jogo publicado.
 
 ## Manutenção posterior à integração do PR #35
 
-- **Workflow pós-merge:** [#47435430254](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47435430254) falhou no smoke test de expansão com Mago no Brejo.
-- **O que passou:** 303 testes, 7.605 verificações, zero falhas; smoke sem classe aprovado.
-- **Falha isolada:** a verificação `Esc deveria abrir a pausa com as configurações`. O roteiro emitia pressionar e soltar Esc no mesmo ciclo de `_process`, sem manter a tecla por um quadro completo.
-- **Correção proposta nesta manutenção:** separar pressionar e soltar Esc em quadros distintos no smoke test. A aprovação depende do novo workflow.
-- **Wiki:** `wiki-src/index.md` estava desatualizado em 0.7-alpha enquanto o changelog e o rodapé já estavam em 0.9-alpha. A página inicial foi sincronizada com a 0.9-alpha e a 0.10-alpha aparece como integrada, mas ainda não publicada.
-- **Estado de publicação:** nenhum deploy da 0.10-alpha será considerado concluído até CI completo aprovado e verificação do site oficial.
+- **Falha inicial:** o workflow pós-merge #47435430254 falhou no smoke test de expansão com Mago no Brejo, na verificação de abertura da pausa por Esc.
+- **Causa identificada:** o smoke test pressionava e soltava Esc no mesmo ciclo de processamento.
+- **Correção integrada:** PR [#36](https://github.com/ederkm40/Cronicas-de-Eudora/pull/36), merge commit `92aa8735ba6b6bca091898975c2e5d30a8654381`. O teste agora mantém a tecla pressionada entre quadros distintos.
+- **CI pós-merge:** workflow [#47440764048](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47440764048) concluído com sucesso. Testes automatizados, smoke sem classe, smoke com Mago no Brejo, simulação de 5 minutos, testes da Wiki/site e Playwright em QA e produção passaram.
+- **Wiki publicada:** o mesmo workflow publicou o site e verificou a abertura. A homepage de `gh-pages` agora apresenta a versão oficial 0.9-alpha e o commit `92aa873`; a página do changelog também permanece atualizada.
+- **Estado oficial:** 0.9-alpha continua sendo a versão publicada. A 0.10-alpha está integrada na `main`, mas ainda não foi publicada. A próxima ação é revisar e aprovar seu conteúdo/design; não há mais pendência do smoke test que bloqueava o CI.
+- **Limites mantidos:** testes automatizados e emuladores não substituem validação humana em celulares físicos, que continua adiada.
