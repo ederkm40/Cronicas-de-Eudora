@@ -3,12 +3,5 @@
     "commit": "1ad3414ecc992d47ebfc9dfbd9382fee9244e831",
     "publicado_em": "2026-12-04T08:26:36Z"
   },
-  "previas": {
-    "27": {
-      "branch": "docs/close-0-7-publication-audit",
-      "commit": "60595f72c123d5de23b088e98f33c9bf6e7d2d18",
-      "publicado_em": "2026-12-04T08:25:02Z",
-      "titulo": "docs: registrar conclusão da publicação 0.7-alpha"
-    }
-  }
+  "previas": {}
 }
