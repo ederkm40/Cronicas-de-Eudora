@@ -254,7 +254,29 @@ RESULTADOS_DESEMPENHO
 
 ### CI do PR
 
-RESULTADOS_CI
+Workflow do PR no commit `f839c40` ([run 47312326863](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47312326863)): jobs `Testar e exportar` e `Publicar` verdes.
+
+| Etapa no CI | Resultado |
+|---|---|
+| `gdlint` / `gdformat --check` | sem problemas (27 arquivos alterados conferidos) |
+| `run_tests.gd` | 261 testes, 7.340 verificações, 0 falhas |
+| Smoke sem classe e com classe | SMOKE TEST: OK nos dois |
+| `long_simulation.gd -- --segundos=300` | SIMULAÇÃO LONGA: OK |
+| Wiki, site, catálogos | 14 e 7 testes OK; 49 arquivos, 0 desatualizados; Wiki com 142 páginas |
+| Playwright QA (3 perfis) | **44 aprovados, 7 pulados, 0 falhas** |
+| Playwright produção (3 perfis) | **14 aprovados, 1 pulado, 0 falhas** |
+| Renderizador | WebGL 2: ANGLE (Mesa, llvmpipe) nos 3 perfis |
+| Prévia | publicada e **verificada no ar** (jogo e Wiki com o commit `f839c40`) |
+
+**`selecao.spec.js`:**
+- "o resumo segue a classe e a missão, e a partida usa a escolha" aprovado nos 3 perfis;
+- "o resumo cabe na largura de todas as telas" aprovado no celular em pé.
+
+**Testes pulados de propósito** (só fazem sentido num perfil):
+- o teste das 7 larguras (só celular em pé);
+- "HUD em telas estreitas" (só celular em pé);
+- "toque habilitado" (só celulares);
+- "Espaço esquiva" (só computador).
 
 ## Problemas encontrados e corrigidos
 
