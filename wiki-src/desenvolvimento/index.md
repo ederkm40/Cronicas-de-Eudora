@@ -14,7 +14,7 @@ Esta área acompanha o desenvolvimento. A enciclopédia descreve o que existe no
 
 | **Última integração documental** | PR documental de sincronização da 0.9-alpha |
 | **Fase** | 1, protótipo |
-| **Em desenvolvimento** | Nenhuma etapa de gameplay aberta |
+| **Em desenvolvimento** | 0.10-alpha — auditoria visual e provas de conceito de ambiente e áudio (PR #35, sem gameplay novo) {EM_DESENVOLVIMENTO} |
 | **Referências de inspiração** | [[desenvolvimento/referencias|Os cinco jogos que orientam o design]] (consulta obrigatória antes de cada etapa de gameplay) |
 | **Próxima prioridade** | Avaliação do design da 0.9-alpha (`PROPOSTO_NAO_APROVADO`) e equilíbrio do Necromante; validação externa segue adiada |
 

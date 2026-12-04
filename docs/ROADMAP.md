@@ -54,7 +54,12 @@ Detalhes em `docs/versoes/0.4-alpha/RELATORIO.md`. Mecânicas novas são propost
 
 ## Em desenvolvimento
 
-Nenhuma etapa de gameplay aberta.
+### 0.10-alpha: auditoria visual e provas de conceito de ambiente e áudio (EM_DESENVOLVIMENTO, PR #35)
+Etapa sem gameplay novo. Relatório em `docs/versoes/0.10-alpha/RELATORIO.md`.
+- Auditoria visual do jogo renderizado nos 3 perfis, com as 7 perguntas, matriz de prioridades e proposta de identidade (`ESTUDO_VISUAL.md`).
+- Protótipos isolados (`prototipos/`) do ProtonScatter e do Godot Sound Manager, medidos no computador e no Chromium. Veredito proposto: **não adotar nenhum dos dois como dependência agora** (`PROTONSCATTER.md`, `AUDIO.md`).
+- No jogo: decoração do chão por bioma (alternativa própria ao ProtonScatter) e halo do chefe.
+- Próximas candidatas de legibilidade (da matriz): avisos que não vazam por cima dos painéis, orbes de XP discretos em massa, números de dano por faixa e silhueta própria dos 6 chefes.
 
 ## Próxima etapa
 

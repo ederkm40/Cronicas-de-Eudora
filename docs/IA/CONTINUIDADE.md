@@ -1,10 +1,27 @@
 # Continuidade: como outra IA assume o projeto
 
-> Estado atualizado em 04/12/2026: a versão oficial é **0.9-alpha — A Arte dos Mortos** (PR #30, commit `2118564`, workflow #47367514712); ver `docs/versoes/0.9-alpha/RELATORIO.md`. A anterior foi a 0.8-alpha (PR #28, commit `a427fdd`).
+> Estado atualizado em 04/12/2026 (0.10-alpha em desenvolvimento no PR #35): a versão oficial é **0.9-alpha — A Arte dos Mortos** (PR #30, commit `2118564`, workflow #47367514712); ver `docs/versoes/0.9-alpha/RELATORIO.md`. A anterior foi a 0.8-alpha (PR #28, commit `a427fdd`).
 >
 > **Antes de planejar uma etapa de gameplay**, leia `docs/design/REFERENCIAS_DE_INSPIRACAO.md` e o estudo comparativo mais recente (`docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md`). As cinco referências fazem parte da filosofia do projeto.
 
 ## Último estado validado
+
+- **0.10-alpha em desenvolvimento (PR #35, sem merge).** Decisão 0022. Sem gameplay novo.
+  - **Decoração do chão = dados.** Uma peça existente vai em `"decoracao"` do bioma (`data/biomas.json`). Uma peça nova entra em `BiomeDecor.PIECES` e `piece_mesh()`, com um teste em `tests/suites/ambiente_visual.gd`. Nunca use o gerador aleatório global na decoração: ela mudaria hordas e ofertas (há teste).
+  - **Addon novo = protótipo isolado primeiro:**
+    - `prototipos/<nome>/` como projeto separado;
+    - `preparar.sh` com commit fixo, addon fora do git;
+    - bateria `--auto`/`?auto=1` com JSON;
+    - relatório com veredito.
+
+    Não ponha addon de terceiros em `scripts/` nem em `addons/` do jogo: o CI passa `gdlint` e `gdformat` em todo `.gd` alterado, e a Web não tem threads nem GDExtension.
+  - **Vereditos propostos:**
+    - ProtonScatter não entra no jogo (thread na Web, draw calls);
+    - Sound Manager não agora (música gerada em código não troca, players sem teto).
+
+    Música e volumes, quando aprovados, vão no próprio `SoundBank`, usando a `MusicaNativa` do protótipo.
+  - **Próximas melhorias de legibilidade** (matriz do estudo visual): avisos atrás dos painéis, orbes discretos em massa, números de dano por faixa e silhueta dos chefes.
+  - **Capturas reais:** `tests/captura_telas.gd` aceita `--classe`, `--bioma`, `--inimigos` e os estados `exercito`/`chefe_exercito`.
 
 - **0.9-alpha publicada (PR #30).** Decisão 0021. Design ainda `PROPOSTO_NAO_APROVADO`.
   - **Lacaio novo = dados.** Uma entrada em `data/invocacoes.json`, com um comportamento existente: corpo a corpo, atirador, conjurador, espectro, guardião, estandarte, devorador, explosivo, ceifador ou lanterna. Depois, uma arma com `"comportamento": "lacaio"` e `"lacaio": "<tipo>"`.

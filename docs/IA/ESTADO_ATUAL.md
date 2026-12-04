@@ -1,6 +1,6 @@
 # Estado atual do projeto
 
-*Atualizado em 04/12/2026 pela sincronização da publicação da 0.9-alpha. A versão oficial é a 0.9-alpha.*
+*Atualizado em 04/12/2026 pela 0.10-alpha (PR #35 aberto). A versão oficial continua a 0.9-alpha.*
 
 | | |
 |---|---|
@@ -8,12 +8,25 @@
 | **Versão anterior** | 0.8-alpha (PR #28, commit `a427fdd`, workflow #47321123103) |
 | **Publicado** | jogo e Wiki oficiais (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). Build de produção **sem** a ponte de testes (decisão 0011) |
 | **Proteção da `main`** | checks obrigatórios: `Testar e exportar` e `Publicar` |
-| **Em desenvolvimento** | nenhuma etapa de gameplay aberta. A próxima será definida pelo proprietário. |
+| **Em desenvolvimento** | **0.10-alpha** — auditoria visual e provas de conceito de ambiente e áudio (PR [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35), branch `claude/auditoria-visual-0.10-1796406491`, sem merge). Sem gameplay novo. |
 | **Fase** | 1, protótipo |
 
 ## Referências de inspiração (diretriz permanente desde a 0.9)
 
 Antes de planejar uma etapa de gameplay, leia `docs/design/REFERENCIAS_DE_INSPIRACAO.md` e `docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md`. São cinco referências: Vampire Survivors, Diablo IV, Path of Exile, Path of Exile 2 e Sobreviventes de Eldora (interna).
+
+## Em desenvolvimento: 0.10-alpha (PR #35)
+
+Etapa sem gameplay novo. Relatório: `docs/versoes/0.10-alpha/RELATORIO.md` (e `ESTUDO_VISUAL.md`, `PROTONSCATTER.md`, `AUDIO.md`). Decisão 0022. Save sem mudança (versão 3). Sem classe, a partida continua idêntica à 0.9.
+
+| Item | Arquivos | Situação |
+|---|---|---|
+| Auditoria visual (107 capturas reais, 3 perfis), 7 perguntas, matriz, identidade proposta | `docs/versoes/0.10-alpha/ESTUDO_VISUAL.md`, `capturas/`, `tests/captura_telas.gd` | feito; identidade `PROPOSTO_NAO_APROVADO` |
+| Decoração do chão por bioma (MultiMesh por peça, sem colisão, semente própria) | `run/biome_decor.gd`, `run/world_obstacles.gd`, `data/biomas.json` ("decoracao"), `content/content_validator.gd` | testado (`ambiente_visual`, smoke com classe) |
+| Halo do chefe (respeita "Efeitos reduzidos") | `boss_controller.gd`, `main.gd` | testado (`ambiente_visual`) |
+| Protótipo ProtonScatter (Necrópole) | `prototipos/protonscatter/` | executável; medido no computador e no Chromium (3 perfis). Veredito proposto: **não adotar** |
+| Protótipo Godot Sound Manager | `prototipos/sound_manager/` | executável; medido no computador e no Chromium (3 perfis). Veredito proposto: **não migrar agora** |
+| Dialogic 2 e LimboAI | — | não instalados (só observações) |
 
 ## Publicada: 0.9-alpha (PR #30)
 

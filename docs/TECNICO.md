@@ -795,6 +795,48 @@ Design `PROPOSTO_NAO_APROVADO`. Decisão 0021. Sem classe, a partida não mudou 
   - marcas da 0.9 (`PUBLICADO`, desde a sincronização da publicação);
   - textos das regras.
 
+## 0.10-alpha: decoração do chão, halo do chefe e protótipos (em desenvolvimento, PR #35)
+
+Decisão 0022. Relatório e medições em `docs/versoes/0.10-alpha/`.
+
+### Decoração do chão (`BiomeDecor`, `scripts/run/biome_decor.gd`)
+
+- **Quem cria:** `WorldObstacles.setup()`, se o bioma tem `"decoracao"` em `data/biomas.json`. Cada entrada tem `peca`, `por_bloco`, `cor` e `brilho` opcional. A arena original (sem classe, na Planície) não chama `setup`, então fica sem decoração.
+- **Desenho:** uma camada por entrada, cada uma um `MultiMeshInstance3D` com capacidade `por_bloco × 9` e `custom_aabb` grande. Peça sem colisão e sem sombra.
+- **Atualização:** `update_around(pos)` é chamado por `WorldObstacles._process`. Só refaz as transformações quando o jogador muda de bloco de 16 m (3×3 blocos, como os obstáculos).
+- **Sorteio:** `RandomNumberGenerator` com `hash([seed_value, x, z, camada])`. Nunca usa o gerador global, para não mudar hordas e ofertas.
+- **Peças** (`PIECES`, `piece_mesh()`): 11 formas compostas com `SurfaceTool.append_from`. A vela tem uma segunda superfície sem sombreamento (a chama).
+- **Teto:** `MAX_PER_CHUNK` = 40 por peça e por bloco; o `ContentValidator._check_decor` recusa excesso e peça desconhecida.
+- **Custo:** uma draw call por camada (2 a 4 por bioma) e cerca de 250 a 290 instâncias visíveis.
+
+### Halo do chefe (`BossController.halo`)
+
+- `TorusMesh` sem sombreamento e transparente, achatado no chão (y 0,05), que segue o chefe em `_process`.
+- Visível de `spawn()` a `stop()`. Pulsa ±6%; `reduced_motion` (de "Efeitos reduzidos", em `Main._apply_settings`) deixa parado.
+
+### Protótipos (`prototipos/`)
+
+- **Isolamento:** `prototipos/.gdignore` deixa a pasta fora do projeto do jogo (`.pck`, testes, catálogos e importação).
+- **Projetos:** cada protótipo é um projeto Godot próprio (Compatibility, Web sem threads), com `preparar.sh` que baixa o addon num commit fixo (não versionado) e uma bateria `--auto`/`?auto=1` que publica JSON em `window.__poc_resultados`.
+- **Os dois de hoje:**
+  - `protonscatter/`: mesma receita da Necrópole pelo ProtonScatter e pela alternativa própria (Poisson de Bridson + MultiMesh);
+  - `sound_manager/`: o mesmo roteiro de áudio pelo Sound Manager e pelo `SoundBank` + `MusicaNativa`.
+- **Lint:** o código próprio dos protótipos passa no `gdlint` e no `gdformat`; o CI não os confere.
+
+### Testes
+
+- Suíte `ambiente_visual` (8 testes):
+  - todo bioma tem decoração válida;
+  - as peças aparecem em volta do jogador com uma draw call por tipo;
+  - mesma semente gera o mesmo cenário;
+  - o sorteio global fica intacto;
+  - a arena original continua sem decoração;
+  - a decoração não entra na colisão;
+  - o validador funciona;
+  - o halo aparece e some com o chefe.
+- O smoke com classe confere a decoração numa partida real.
+- O passo do desafio do smoke passou a seguir a regra de "Laços sobre inimigos com mortes em cadeia".
+
 ## Limitações conhecidas
 
 - **Sem teste em celular físico.** Os testes de navegador emulam toque e tela de Pixel 7 num Chromium de computador.
@@ -805,3 +847,4 @@ Design `PROPOSTO_NAO_APROVADO`. Decisão 0021. Sem classe, a partida não mudou 
 - **Expansão (0.5–0.6-alpha):** equilíbrio das classes provisório, medido só pelo piloto automático (modo `classes`). Com classe, a horda é destruída muito mais depressa que na partida original. Inimigos de dados têm formas simples.
 - **Lacaios (0.9):** equilíbrio só por piloto automático; o ganho de fragmentos pode estar generoso; a colisão da lápide é circular; o som da Necrópole não foi ouvido por pessoa.
 - **Som provisório (procedural) e sem arte final.** O som da 0.4 não foi ouvido por uma pessoa nesta etapa.
+- **Decoração e halo (0.10):** a decoração não evita as áreas de perigo e não tem sombra; o halo tem cor única para os 6 chefes. Desempenho medido só em CPU (llvmpipe).
