@@ -27,7 +27,7 @@
 - **Telas do menu:** a suíte `telas_menu` confere 7 telas × 7 resoluções. Um controle novo no menu precisa de fonte ≥ 20 e botão ≥ 64 lógicos.
 - **Região nova com coleta e perigo = só dados** (chaves `coleta`, `bolhas.lento`/`queimadura`, `sucesso`/`falha` em `evento_regional`). Um chefe com mais fases também é só dados, enquanto usar ataques existentes.
 
-- **Versão oficial:** 0.8-alpha, publicada no GitHub Pages. O workflow #47321123103 concluiu testes, exportação e deploy.
+- **Versão oficial:** 0.9-alpha — A Arte dos Mortos, publicada no GitHub Pages. O PR #30 integrou o jogo (`2118564`); o PR #31 sincronizou documentação e Wiki (`5f6655f`). O workflow pós-PR #31 [#47373699180](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47373699180) confirmou respostas HTTP 200 para o jogo, os arquivos de produção e a Wiki.
 - **`main` após documentação:** PR #25 integrado no commit `fd6062e9fbf2c56e2569c338aba44470cba507c6`; workflow #47258389454 valida a republicação da Wiki e do site.
 - **PR #23:** integrado. A 0.7-alpha inclui:
   - HUD responsivo por modo de tela (`UiLayout`), arsenal em ícones e painel de detalhes da build;
