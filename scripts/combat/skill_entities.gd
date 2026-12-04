@@ -54,11 +54,12 @@ func sync(weapons: Array[Dictionary]) -> void:
 		by_id[w.id] = w
 	var kept: Array[Dictionary] = []
 	for s in summons:
-		if by_id.has(s.weapon) or s.has("time"):
+		var keep: bool = by_id.has(s.weapon) and not MinionArmy.is_minion_weapon(by_id[s.weapon])
+		if keep or s.has("time"):
 			kept.append(s)
 	summons = kept
 	for w in weapons:
-		if w.behavior != "invocacao":
+		if w.behavior != "invocacao" or MinionArmy.is_minion_weapon(w):
 			continue
 		var want := maxi(1, int(w.s.get("quantidade", 1)))
 		var have := 0

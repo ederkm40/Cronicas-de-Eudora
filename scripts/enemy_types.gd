@@ -14,6 +14,10 @@ const COUNT := 8  ## Tipos originais (fixos neste arquivo). Os de res://data vê
 ## Comportamentos novos dos inimigos de dados (os originais usam o próprio tipo como base).
 const INVESTIDA := 100
 const INVOCADOR := 101
+## 0.9-alpha: caçador de lacaios, drenador de almas e falange (mais forte em grupo).
+const CACADOR := 102
+const DRENADOR := 103
+const FALANGE := 104
 const BASE_IDS := [
 	"errante",
 	"espreitador",
@@ -34,6 +38,9 @@ const BEHAVIORS := {
 	"semeador": SEMEADOR,
 	"investida": INVESTIDA,
 	"invocador": INVOCADOR,
+	"cacador": CACADOR,
+	"drenador": DRENADOR,
+	"falange": FALANGE,
 }
 const STATS := [
 	{

@@ -35,6 +35,7 @@ var character_id := ""
 var relics: Array[String] = []
 var relic_slots := 3
 var effects_list: Array[Dictionary] = []
+var equipment_effects: Array[Dictionary] = []  ## Efeitos dos únicos equipados (0.9-alpha).
 var kills := 0
 var triggered := {}  ## Gatilhos disparados por tipo (estatística e testes).
 var build := RunBuild.new()
@@ -201,6 +202,7 @@ func _rebuild_effects() -> void:
 	for relic_id in relics:
 		effects_list.append_array(ContentDB.entry("reliquias", relic_id).get("efeitos", []))
 	effects_list.append_array(build.effects())
+	effects_list.append_array(equipment_effects)
 	stance = ""
 	sheet.clear_source("postura")
 	apply_to_combat()
