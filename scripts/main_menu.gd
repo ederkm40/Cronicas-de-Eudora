@@ -50,6 +50,7 @@ var _classes: ClassPanel
 var _run_options: RunOptionsPanel
 var _equipment: EquipmentPanel
 var _collection: CollectionPanel
+var _home_box: BoxContainer  ## Tela inicial: coluna (em pé) ou duas colunas (deitado).
 
 
 func _ready() -> void:
@@ -105,6 +106,7 @@ func _ready() -> void:
 ## mínima de 640 em pé, porque as colunas do menu têm 600.
 func _apply_scale() -> void:
 	UiLayout.apply(get_window(), settings.ui_scale(), COLUMN_WIDTH + 40.0)
+	_fit_home.call_deferred()
 
 
 # ---------------------------------------------------------------- navegação
@@ -177,7 +179,20 @@ func back_navigation() -> BackNavigation:
 
 
 func _build_home() -> Control:
-	var column := _centered_column()
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(root)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.add_child(center)
+	_home_box = BoxContainer.new()
+	_home_box.add_theme_constant_override("separation", 16)
+	center.add_child(_home_box)
+	var column := VBoxContainer.new()
+	column.custom_minimum_size = Vector2(COLUMN_WIDTH, 0)
+	column.add_theme_constant_override("separation", 16)
+	column.alignment = BoxContainer.ALIGNMENT_CENTER
+	_home_box.add_child(column)
 	var title := UiStyle.label(68, UiStyle.GOLD)
 	title.text = "Crônicas\nde Eudora"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -193,19 +208,31 @@ func _build_home() -> Control:
 	_selection.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_selection.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(_selection)
-	column.add_child(_spacer(12))
 	var grid := GridContainer.new()
 	grid.columns = 2
+	grid.custom_minimum_size = Vector2(COLUMN_WIDTH, 0)
+	grid.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	grid.add_theme_constant_override("h_separation", 16)
 	grid.add_theme_constant_override("v_separation", 16)
-	column.add_child(grid)
+	_home_box.add_child(grid)
 	for screen: StringName in [CHARACTERS, MISSIONS, EQUIPMENT, COLLECTION, SHOP, SETTINGS]:
 		var button := UiStyle.button(TITLES[screen], 30, 96)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(show_screen.bind(screen))
 		grid.add_child(button)
 		_nav_buttons[screen] = button
-	return column.get_parent().get_parent()
+	_fit_home()
+	return root
+
+
+## Tela inicial: em pé, uma coluna; deitado (pouca altura), JOGAR à esquerda e os botões à
+## direita, para nada ficar abaixo da borda (a coluna única tem cerca de 890 de altura).
+func _fit_home() -> void:
+	if _home_box == null or not is_inside_tree():
+		return
+	var area := get_viewport().get_visible_rect().size
+	_home_box.vertical = area.y >= 960.0 or area.x < COLUMN_WIDTH * 2 + 80.0
+	_home_box.add_theme_constant_override("separation", 16 if _home_box.vertical else 48)
 
 
 ## Tela secundária: "Voltar" e título no alto, conteúdo com rolagem (cabe na tela deitada).
@@ -317,21 +344,6 @@ func _refresh_home() -> void:
 	_selection.text = (
 		"%s · %s" % [ClassPanel.selection_name(setup), RunOptionsPanel.selection_name(setup)]
 	)
-
-
-## Coluna centralizada na tela inteira (tela inicial).
-func _centered_column() -> VBoxContainer:
-	var root := Control.new()
-	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(root)
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	root.add_child(center)
-	var column := VBoxContainer.new()
-	column.custom_minimum_size = Vector2(COLUMN_WIDTH, 0)
-	column.add_theme_constant_override("separation", 16)
-	center.add_child(column)
-	return column
 
 
 ## Número com uma casa e vírgula, como no Brasil (5,0).

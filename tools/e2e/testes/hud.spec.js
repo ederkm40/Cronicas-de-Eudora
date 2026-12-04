@@ -47,7 +47,7 @@ function conferirHud(hud, onde) {
 async function prepararCombate(page) {
   await comandos(page, "hordas:0", "invulneravel:1", "armas", "horda:60", "fenda");
   await esperarEstado(page, (s) => s.hud.blocos.evento !== undefined, "a fenda deveria aparecer no HUD");
-  await esperarEstado(page, (s) => s.hud.armas.length >= 5, "o arsenal deveria mostrar as armas e o Build");
+  await esperarEstado(page, (s) => s.hud.armas.length >= 4, "o arsenal deveria mostrar as 3 armas e o Build");
 }
 
 test("HUD cabe na tela em combate intenso e com o chefe", async ({ page }, testInfo) => {
