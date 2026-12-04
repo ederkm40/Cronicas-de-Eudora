@@ -14,26 +14,26 @@ Fonte: `data/*.json`, lidos por `ContentDB` e validados por `ContentValidator` (
 | Classes | 12 |
 | Subclasses | 36 |
 | Personagens | 13 |
-| Comportamentos de arma | 14 |
-| Armas de dados (cada uma com evolução) | 60 |
-| Passivas de dados | 33 |
-| Relíquias | 20 |
+| Comportamentos de arma | 18 |
+| Armas de dados (cada uma com evolução) | 76 |
+| Passivas de dados | 37 |
+| Relíquias | 29 |
 | Raridades de equipamento | 5 |
 | Espaços de equipamento | 5 |
-| Afixos | 26 |
-| Conjuntos | 4 |
-| Únicos | 11 |
-| Inimigos de dados | 30 |
-| Chefes (variantes) | 5 |
-| Biomas | 5 |
+| Afixos | 28 |
+| Conjuntos | 5 |
+| Únicos | 15 |
+| Inimigos de dados | 36 |
+| Chefes (variantes) | 6 |
+| Biomas | 6 |
 | Dificuldades | 3 |
 | Maldições | 8 |
-| Missões | 12 |
-| Conquistas | 30 |
+| Missões | 15 |
+| Conquistas | 33 |
 | Cosméticos | 12 |
 | Mecânicas de classe (0.6-alpha) | 12 |
 | Especializações de subclasse (0.6-alpha) | 36 |
-| Sinergias de build (0.6-alpha) | 23 |
+| Sinergias de build (0.6-alpha) | 29 |
 | Essências de elite (0.6-alpha) | 6 |
 
 ## Mecânicas das classes (0.6-alpha)
@@ -117,6 +117,22 @@ Fonte: `data/*.json`, lidos por `ContentDB` e validados por `ContentValidator` (
 | `forma_dragontina` | Forma dragontina | transformacao | fogo | Senhor dos dragões | resiliencia 1 |
 | `furia_berserker` | Fúria berserker | transformacao | sangue | Sangue dos ancestrais | sede_de_sangue 1 |
 | `forma_espectral` | Forma espectral | transformacao | sombra | Espectro do vazio | reflexos 1 |
+| `cripta_de_ossos` | Cripta de ossos | lacaio | fisico | Legião da cripta | dominio_dos_mortos 1 |
+| `aljava_ossea` | Aljava óssea | lacaio | fisico | Chuva de virotes | penetracao 1 |
+| `grimorio_espectral` | Grimório espectral | lacaio | gelo | Conclave gélido | amplitude 1 |
+| `lamento_espectral` | Lamento espectral | lacaio | gelo | Coro do inverno | afinidade_gelo 1 |
+| `pedra_tumular` | Pedra tumular | lacaio | terra | Mausoléu vivo | couraca 1 |
+| `estandarte_dos_mortos` | Estandarte dos mortos | lacaio | sombra | Estandarte da legião | comando 1 |
+| `jaula_do_carnical` | Jaula do carniçal | lacaio | veneno | Banquete profano | afinidade_veneno 1 |
+| `carcacas_volateis` | Carcaças voláteis | lacaio | fogo | Procissão ardente | afinidade_fogo 1 |
+| `foice_do_ceifador` | Foice do ceifador | lacaio | sombra | Ceifador eterno | ceifa_de_almas 1 |
+| `lanterna_de_almas` | Lanterna de almas | lacaio | luz | Farol dos mortos | vigor 1 |
+| `automato_de_cobre` | Autômato de cobre | lacaio | raio | Oficina viva | persistencia 1 |
+| `ruptura_de_restos` | Ruptura de restos | restos | sombra | Funeral em cadeia | amplitude 1 |
+| `sino_dos_mortos` | Sino dos mortos | reanimar | sombra | Dobre final | persistencia 1 |
+| `adaga_ritual` | Adaga ritual | sacrificio | sangue | Altar profano | sede_de_sangue 1 |
+| `foice_sombria` | Foice sombria | corte | sombra | Colheita negra | afinidade_sombra 1 |
+| `correntes_tumulares` | Correntes tumulares | cadeia | sombra | Grilhões do além | potencia_elemental 1 |
 
 ## Classes e subclasses (id)
 
@@ -127,7 +143,7 @@ Fonte: `data/*.json`, lidos por `ContentDB` e validados por `ContentValidator` (
 | `assassino` | `adagas_de_arremesso` | `dancarino_das_sombras` (`forma_espectral`, 0); `venomista` (`poca_venenosa`, 2); `executor` (`laminas_gemeas`, 4) |
 | `arqueiro` | `arco_longo` | `patrulheiro` (`leque_de_laminas`, 0); `atirador_de_elite` (`besta_pesada`, 2); `mestre_das_feras` (`lobos_espirituais`, 4) |
 | `guerreiro` | `espada_runica` | `berserker` (`furia_berserker`, 0); `guardiao` (`muralha_de_pedra`, 2); `cavaleiro_runico` (`lanca_runica`, 4) |
-| `necromante` | `legiao_de_ossos` | `senhor_dos_ossos` (`ossos_giratorios`, 0); `ceifador_de_almas` (`corrente_de_almas`, 2); `lich` (`aura_de_gelo`, 4) |
+| `necromante` | `legiao_de_ossos` | `senhor_dos_ossos` (`cripta_de_ossos`, 0); `ceifador_de_almas` (`corrente_de_almas`, 2); `lich` (`aura_de_gelo`, 4) |
 | `paladino` | `raio_de_luz` | `inquisidor` (`julgamento`, 0); `bastiao_sagrado` (`muralha_de_pedra`, 2); `cruzado` (`espada_runica`, 4) |
 | `engenheiro` | `torre_balistica` | `artifice` (`torre_de_gelo`, 0); `alquimista` (`caldeirao_alquimico`, 2); `mecanico_arcano` (`totem_de_raio`, 4) |
 | `monge` | `punhos_elementais` | `punho_elemental` (`jato_de_agua`, 0); `mestre_do_chi` (`pulso_do_chi`, 2); `andarilho_espiritual` (`espirito_de_luz`, 4) |
@@ -169,3 +185,9 @@ Fonte: `data/*.json`, lidos por `ContentDB` e validados por `ContentValidator` (
 | `invocador_errante` | invocador | planicie | — |
 | `vespa_gigante` | rapido | brejo, planicie | envenenado |
 | `espirito_tempestuoso` | distancia | picos, caldeira | eletrizado |
+| `cacador_de_ossos` | cacador | necropole | — |
+| `drenador_de_almas` | drenador | necropole | resfriado |
+| `falange_de_lapides` | falange | necropole | — |
+| `carniceiro_tumular` | tanque | necropole | envenenado |
+| `vela_errante` | explosivo | necropole | queimadura |
+| `coveiro_profano` | invocador | necropole | — |

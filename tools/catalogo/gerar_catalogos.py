@@ -30,10 +30,32 @@ VERSAO_07 = "0.7-alpha"
 NOVOS_07 = {"convergencia", "grimorio_ressonante", "lirio_do_brejo"}
 MARCA_07 = " ({PUBLICADO}, 0.7-alpha)"
 VERSAO_08 = "0.8-alpha"
-# Ids novos da 0.8-alpha: {TESTADO} e "só na prévia" até o merge e o deploy oficial; depois,
-# trocar a marca para {PUBLICADO} (como MARCA_07).
+# Ids novos da 0.8-alpha (publicada: merge a427fdd, deploy verificado pelo workflow).
 NOVOS_08 = {"coracao_de_geada", "brasa_eterna", "cristais_de_geada", "nucleos_de_cinza"}
-MARCA_08 = " ({TESTADO}, 0.8-alpha, só na prévia)"
+MARCA_08 = " ({PUBLICADO}, 0.8-alpha)"
+VERSAO_09 = "0.9-alpha"
+# Ids novos da 0.9-alpha ("A Arte dos Mortos"): {TESTADO} e "só na prévia" até o merge e o
+# deploy oficial; depois, trocar a marca para {PUBLICADO} (como MARCA_08).
+NOVOS_09 = {
+    "adaga_ritual", "aljava_ossea", "altar_profano", "anel_do_sacrificio", "automato_de_cobre",
+    "banquete_profano", "bioma_necropole", "bobina_de_cobre", "cacador_de_ossos",
+    "cajado_do_ossario", "carcacas_volateis", "carniceiro_tumular", "ceifa_de_almas",
+    "ceifador_eterno", "chuva_de_virotes", "cinza_de_pira", "colheita_negra", "conclave_gelido",
+    "coro_do_inverno", "coroa_do_lich", "coroa_sem_rei", "correntes_tumulares", "cortejo",
+    "coveiro_profano", "cripta_de_ossos", "de_comando", "dobre_final", "dominio_dos_mortos",
+    "drenador_de_almas", "elo_tumular", "estandarte_da_legiao", "estandarte_dos_mortos",
+    "exercito", "falange_de_lapides", "farol_dos_mortos", "foice_do_ceifador", "foice_sombria",
+    "frasco_de_peste", "funeral_em_cadeia", "general_dos_mortos", "grilhoes_do_alem",
+    "grimorio_espectral", "jaula_do_carnical", "lacaio", "lamento_espectral", "lanterna_de_almas",
+    "lanterna_do_coveiro", "legiao_da_cripta", "legiao_eterna", "marcha_funebre",
+    "mare_de_almas", "mausoleu_vivo", "mestre_das_maldicoes", "mortalha_do_ossario",
+    "necropole", "oficina_viva", "ossario", "osseo", "ossos_reforcados", "pedra_tumular",
+    "procissao_ardente", "reanimar", "rei_sem_tumulo", "relicario_das_almas", "restos",
+    "ruptura_de_restos", "sacrificio", "sacrificio_profano", "sigilo_da_maldicao",
+    "silencio_na_necropole", "sineiro", "sino_dos_mortos", "sino_rachado",
+    "tempestade_de_ossos", "vela_errante", "sinos_funebres",
+}
+MARCA_09 = " ({TESTADO}, 0.9-alpha, só na prévia)"
 AVISO = (
     "<!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. "
     "Não edite à mão: mude os dados e rode o script. -->"
@@ -65,6 +87,10 @@ ROTULOS = {
     "espinhos": "espinhos (dano)",
     "resistencia_elemental": "resistência elemental",
     "ecos": "Ecos",
+    "dano_lacaio": "dano dos lacaios",
+    "vida_lacaio": "vida dos lacaios",
+    "velocidade_lacaio": "velocidade dos lacaios",
+    "fragmentos": "fragmentos de alma ganhos",
 }
 # Atributos somados em pontos (os demais são frações: 0,1 = 10%).
 PONTOS = {"armadura", "regeneracao", "escudo", "espinhos", "invocacoes", "projeteis", "perfuracao"}
@@ -95,6 +121,9 @@ ATRIBUTOS_ARMA = {
     "bonus_dano": "bônus de dano",
     "bonus_velocidade": "bônus de velocidade",
     "cadencia": "cadência",
+    "vida": "vida",
+    "custo": "custo (fragmentos)",
+    "cura": "cura (fração da vida)",
 }
 ESTADO_WIKI = "PUBLICADO"
 
@@ -115,6 +144,34 @@ def num(valor: float, casas: int = 2) -> str:
 def pct(valor: float) -> str:
     sinal = "+" if valor > 0 else ""
     return f"{sinal}{num(valor * 100, 1)}%"
+
+
+def marca(ident: str) -> str:
+    """Marca de versão para conteúdo novo: 0.7 e 0.8 publicadas; 0.9 só na prévia."""
+    if ident in NOVOS_09:
+        return MARCA_09
+    if ident in NOVOS_08:
+        return MARCA_08
+    if ident in NOVOS_07:
+        return MARCA_07
+    return ""
+
+
+def nm(x: dict) -> str:
+    return x["nome"] + marca(x["id"])
+
+
+REGRAS_LACAIOS = {
+    "elemento": "os lacaios causam dano de {elemento}",
+    "explodir_ao_morrer": "cada lacaio que cai explode ({elemento}, {dano} de dano em {raio} m)",
+    "poucos_e_fortes": "só {quantidade_pct} dos lacaios permanentes, cada um com +{poder_pct} de vida e dano",
+    "almas_por_dano": "a cada {por} de dano dos lacaios, 1 fragmento de alma",
+    "raio_salta": "golpes dos lacaios têm {chance_pct} de chance de soltar um raio que salta {saltos} vezes",
+    "rastro_venenoso": "os lacaios deixam um rastro que envenena a cada {intervalo} s",
+    "guarda_compartilhada": "com um Guardião tumular de pé, você recebe {reducao_pct} menos dano",
+    "maldicao_fortalece": "os lacaios causam +{bonus_pct} de dano em amaldiçoados",
+    "restos_reerguem": "cada abate tem {chance_pct} de chance de erguer um revenante por {duracao} s",
+}
 
 
 class Contexto:
@@ -148,6 +205,7 @@ class Contexto:
         builds = ler("builds")
         self.sinergias, self.essencias = builds["sinergias"], builds["essencias"]
         self.essencias_max = 3
+        self.invocacoes = ler("invocacoes")
 
     def elemento(self, eid: str) -> str:
         return self.elementos.get(eid, {}).get("nome", eid or "—")
@@ -237,6 +295,17 @@ class Contexto:
         if tipo == "ganho_de_carga":
             fonte = FONTES.get(ef.get("fonte", ""), ef.get("fonte", ""))
             return f"Recurso da classe: +{num(ef.get('valor', 0))} por {fonte}."
+        if tipo == "lacaios":
+            valores = {}
+            for k, v in ef.items():
+                if isinstance(v, (int, float)):
+                    valores[k] = num(v)
+                    valores[k + "_pct"] = f"{num(v * 100)}%"
+            valores["elemento"] = elem or "—"
+            texto = REGRAS_LACAIOS.get(ef.get("regra", ""), ef.get("regra", "?"))
+            for k, v in valores.items():
+                texto = texto.replace("{" + k + "}", v)
+            return f"Regra dos lacaios: {texto}."
         if tipo == "potencia_estado":
             estado = self.estados.get(ef.get("estado", ""), {}).get("nome", ef.get("estado", ""))
             return f"{estado} {num(ef.get('mult', 1))}× mais forte."
@@ -255,6 +324,10 @@ def cabecalho(
 NOTA_ESTADO = (
     "Estado **{PUBLICADO}**: está no jogo oficial desde a 0.5-alpha e é coberto por testes "
     "automáticos (`tests/suites/`). Valores de equilíbrio são provisórios.\n\n"
+)
+NOTA_09 = (
+    "Estado **{TESTADO}**: novidade da **0.9-alpha**, implementada e coberta por testes automáticos, "
+    "mas **só na prévia** (não publicada). Design `PROPOSTO_NAO_APROVADO`; valores provisórios.\n\n"
 )
 NOTA_NOVA = (
     "Estado **{PUBLICADO}**: novidade da **0.6-alpha**, publicada no jogo oficial e coberta por testes "
@@ -479,42 +552,54 @@ def atributos_arma(c: Contexto, arma: dict) -> str:
 
 def paginas_armas(c: Contexto) -> dict[str, str]:
     out = {}
-    t = cabecalho("Arsenal da expansão", "60 armas orientadas a dados, em 14 comportamentos.", 50)
+    t = cabecalho(
+        "Arsenal da expansão",
+        f"{len(c.armas)} armas orientadas a dados, em {len(c.comportamentos)} comportamentos.",
+        50,
+    )
     t += NOTA_ESTADO
     t += (
         "Cada arma usa um **comportamento** reutilizável (o código) e uma linha de dados "
         "(`data/armas.json`). No nível N, cada atributo vale `base × (1 + crescimento × (N − 1))`, "
         "mais os **marcos** (somas) dos níveis 3 e 5. Nível máximo: 5. Com o nível 5 e a passiva "
         "pedida, a arma pode **evoluir**. As armas só aparecem em partidas com classe.\n\n"
-        "Todas as 60 armas causam dano numa partida real (teste `test_todas_as_armas_causam_dano`).\n\n"
+        "Todas as armas de ataque causam dano numa partida real (teste "
+        "`test_todas_as_armas_causam_dano`); as de suporte (Estandarte dos mortos e Lanterna de "
+        "almas) não atacam e são conferidas na suíte `lacaios`.\n\n"
     )
     linhas = []
     for b in c.comportamentos:
         armas = [a for a in c.armas if a["comportamento"] == b["id"]]
         linhas.append(
             [
-                f"[[armas/comportamento-{b['id']}|{b['nome']}]]",
+                f"[[armas/comportamento-{b['id']}|{b['nome']}]]{marca(b['id'])}",
                 str(len(armas)),
-                ", ".join(a["nome"] for a in armas),
+                ", ".join(nm(a) for a in armas),
             ]
         )
     t += tabela(["Comportamento", "Armas", "Lista"], linhas)
     out["armas/arsenal-da-expansao.md"] = t
     for i, b in enumerate(c.comportamentos):
         armas = [a for a in c.armas if a["comportamento"] == b["id"]]
+        novo = b["id"] in NOVOS_09
         t = cabecalho(
             f"Comportamento: {b['nome']}",
             f"{len(armas)} armas que usam o comportamento {b['nome']}.",
             60 + i,
+            "TESTADO" if novo else ESTADO_WIKI,
+            VERSAO_09 if novo else VERSAO,
         )
-        t += NOTA_ESTADO
+        t += NOTA_09 if novo else NOTA_ESTADO
         t += "Valores base do comportamento: " + ", ".join(
             f"{ATRIBUTOS_ARMA.get(k, k)} {num(v)}" for k, v in b["base"].items()
         ) + ".\n\n"
         for a in armas:
             evo = a["evolucao"]
             req = ", ".join(f"{c.nome_requisito(k)} nível {v}" for k, v in evo["requer"].items())
-            t += f"## {a['nome']}\n\n{a['descricao']}\n\n"
+            t += f"## {nm(a)}\n\n{a['descricao']}\n\n"
+            if a.get("lacaio"):
+                arq = next((x for x in c.invocacoes["arquetipos"] if x["id"] == a["lacaio"]), {})
+                t += f"- Lacaio: **{arq.get('nome', a['lacaio'])}** ({arq.get('papel', '')}); ver [[combate/lacaios|Lacaios]]\n"
             t += f"- Elemento: {c.elemento(a['elemento'])}"
             if a.get("estado_extra"):
                 extra = a["estado_extra"]
@@ -618,7 +703,7 @@ def paginas_progressao(c: Contexto) -> dict[str, str]:
     )
     t += tabela(
         ["Passiva", "Por nível", "Máximo", "Descrição"],
-        [[p["nome"], c.atributos(p["por_nivel"]), str(p["max"]), p["descricao"]] for p in c.passivas],
+        [[nm(p), c.atributos(p["por_nivel"]), str(p["max"]), p["descricao"]] for p in c.passivas],
     )
     out["progressao/passivas-da-expansao.md"] = t
     t = cabecalho("Maestria", "Nível por classe que libera subclasses.", 41)
@@ -635,7 +720,7 @@ def paginas_progressao(c: Contexto) -> dict[str, str]:
     t += f"Cada conquista dá **{c.recompensa_conquista} Ecos**, uma única vez. Teste: `test_conquistas_dao_ecos_uma_vez`.\n\n"
     t += tabela(
         ["Conquista", "Objetivo", "Tipo", "Meta"],
-        [[a["nome"], a["descricao"], a["tipo"], num(a["meta"])] for a in c.conquistas],
+        [[nm(a), a["descricao"], a["tipo"], num(a["meta"])] for a in c.conquistas],
     )
     out["progressao/conquistas.md"] = t
     t = cabecalho("Missões", f"{len(c.missoes)} objetivos de partida.", 43)
@@ -646,7 +731,7 @@ def paginas_progressao(c: Contexto) -> dict[str, str]:
     )
     t += tabela(
         ["Missão", "Objetivo", "Recompensa"],
-        [[m["nome"], m["descricao"], f"{m['recompensa']} Ecos"] for m in c.missoes],
+        [[nm(m), m["descricao"], f"{m['recompensa']} Ecos"] for m in c.missoes],
     )
     out["progressao/missoes.md"] = t
     d = c.dific
@@ -732,7 +817,7 @@ def pagina_sinergias(c: Contexto) -> str:
         ["Sinergia", "Requisitos", "Bônus", "Descrição"],
         [
             [
-                x["nome"] + (MARCA_07 if x["id"] in NOVOS_07 else "") + (MARCA_08 if x["id"] in NOVOS_08 else ""),
+                x["nome"] + marca(x["id"]),
                 requisitos_sinergia(c, x["requisitos"]),
                 " ".join(
                     [c.atributos(x.get("atributos", {}))] + [c.efeito(e) for e in x.get("efeitos", [])]
@@ -813,7 +898,7 @@ def paginas_itens(c: Contexto) -> dict[str, str]:
     t += tabela(
         ["Relíquia", "Raridade", "Atributos", "Efeitos", "Descrição"],
         [
-            [r["nome"] + (MARCA_07 if r["id"] in NOVOS_07 else "") + (MARCA_08 if r["id"] in NOVOS_08 else ""), r["raridade"], c.atributos(r.get("atributos", {})), " ".join(c.efeito(e) for e in r.get("efeitos", [])) or "—", r["descricao"]]
+            [r["nome"] + marca(r["id"]), r["raridade"], c.atributos(r.get("atributos", {})), " ".join(c.efeito(e) for e in r.get("efeitos", [])) or "—", r["descricao"]]
             for r in c.reliquias
         ],
     )
@@ -842,11 +927,11 @@ def paginas_itens(c: Contexto) -> dict[str, str]:
     )
     t += "\n## Conjuntos\n\n" + tabela(
         ["Conjunto", "Bônus"],
-        [[s["nome"], "; ".join(f"{n} peças: {c.atributos(b)}" for n, b in s["bonus"].items())] for s in eq["conjuntos"]],
+        [[nm(s), "; ".join(f"{n} peças: {c.atributos(b)}" for n, b in s["bonus"].items())] for s in eq["conjuntos"]],
     )
     t += "\n## Únicos\n\n" + tabela(
         ["Item", "Espaço", "Atributos", "Conjunto", "Descrição"],
-        [[u["nome"], u["espaco"], c.atributos(u["atributos"]), u.get("conjunto") or "—", u["descricao"]] for u in eq["unicos"]],
+        [[nm(u), u["espaco"], c.atributos(u["atributos"]), u.get("conjunto") or "—", u["descricao"]] for u in eq["unicos"]],
     )
     out["itens/equipamento-persistente.md"] = t
     return out
@@ -869,14 +954,14 @@ def paginas_mundo(c: Contexto) -> dict[str, str]:
     t += tabela(
         ["Inimigo", "Comportamento", "Papel", "Vida", "Veloc.", "Contato", "Resistências", "Vulnerabilidades", "Biomas"],
         [
-            [i["nome"], i["comportamento"], i["papel"], f"{num(i['vida'])}×", num(i["velocidade"]), num(i["contato"]), mapa(i["resistencias"]), mapa(i["vulnerabilidades"]), ", ".join(i["biomas"])]
+            [nm(i), i["comportamento"], i["papel"], f"{num(i['vida'])}×", num(i["velocidade"]), num(i["contato"]), mapa(i["resistencias"]), mapa(i["vulnerabilidades"]), ", ".join(i["biomas"])]
             for i in c.inimigos
         ],
     )
     out["inimigos/inimigos-da-expansao.md"] = t
-    t = cabecalho("Chefes por bioma", "As 5 variantes do chefe, uma por bioma.", 20)
+    t = cabecalho("Chefes por bioma", f"As {len(c.chefes['chefes'])} variantes do chefe, uma por bioma.", 20)
     t += NOTA_ESTADO
-    nomes = {"investida": "Investida", "erupcao": "Erupção", "rajada": "Rajada", "prisao": "Prisão", "onda": "Onda de choque"}
+    nomes = {"investida": "Investida", "erupcao": "Erupção", "rajada": "Rajada", "prisao": "Prisão", "onda": "Onda de choque", "ritual": "Ritual"}
     t += (
         "Cada bioma troca o chefe do fim da partida por uma variante: o mesmo controlador modular "
         "(`BossController`), com outro nome, cor, vida, ordem de ataques, resistências e "
@@ -886,6 +971,12 @@ def paginas_mundo(c: Contexto) -> dict[str, str]:
         "3ª fase com 25% de vida: avisos ainda mais curtos, reforços e a **Onda de choque** no "
         "rodízio (o chefe brilha e um anel se espalha pelo chão; quem está na borda quando ela passa "
         "leva dano, e a esquiva atravessa a onda). Teste: `tests/suites/regioes_e_desafios.gd`.\n\n"
+        f"**Ritual{MARCA_09}:** o Rei sem túmulo (Necrópole) para e canaliza por 3,5 s, vulnerável "
+        "(+50% de dano), chamando 3 servos e drenando os lacaios do jogador a até 7 m. Se levar 8% "
+        "da vida máxima de dano durante o canal, o ritual **quebra** e ele fica atordoado (ainda "
+        "vulnerável). Se terminar, cura 5% da vida e solta uma explosão avisada de 4,5 m. Pune "
+        "exército parado e recompensa dano concentrado na hora certa. Teste: "
+        "`tests/suites/necropole.gd`.\n\n"
     )
 
     def fases(x: dict) -> str:
@@ -902,12 +993,12 @@ def paginas_mundo(c: Contexto) -> dict[str, str]:
     t += tabela(
         ["Chefe", "Bioma", "Vida", "Ataques (ordem)", "Fases", "Resistências", "Vulnerabilidades"],
         [
-            [x["nome"], x["bioma"], f"{num(x['vida'])}×", " → ".join(nomes.get(a, a) for a in x["ataques"]), fases(x), mapa(x["resistencias"]), mapa(x["vulnerabilidades"])]
+            [nm(x), x["bioma"], f"{num(x['vida'])}×", " → ".join(nomes.get(a, a) for a in x["ataques"]), fases(x), mapa(x["resistencias"]), mapa(x["vulnerabilidades"])]
             for x in c.chefes["chefes"]
         ],
     )
     out["chefes/chefes-por-bioma.md"] = t
-    t = cabecalho("Biomas", "Os 5 biomas: chão, inimigos, perigos, obstáculos e chefe.", 10)
+    t = cabecalho("Biomas", f"Os {len(c.biomas)} biomas: chão, inimigos, perigos, obstáculos e chefe.", 10)
     t += NOTA_ESTADO
     t += (
         "Escolhidos no menu (**Missões**). Cada bioma muda a cor do chão, soma inimigos próprios ao "
@@ -920,9 +1011,10 @@ def paginas_mundo(c: Contexto) -> dict[str, str]:
         if des.get("tipo") == "livre":
             desb = "livre"
         else:
-            desb = f"{des.get('vitorias', '?')} vitória(s)" + (f" no {des['bioma']}" if des.get("bioma") else "")
+            onde = next((x["nome"] for x in c.biomas if x["id"] == des.get("bioma")), des.get("bioma", ""))
+            desb = f"{des.get('vitorias', 1)} vitória(s)" + (f" em {onde}" if onde else "")
         linhas.append(
-            [b["nome"], ", ".join(c.inimigo[i]["nome"] for i in b["inimigos"]) or "só os originais", b.get("perigo") or "—", b.get("obstaculo", "—"), c.chefe[b["chefe"]]["nome"], desb]
+            [nm(b), ", ".join(c.inimigo[i]["nome"] for i in b["inimigos"]) or "só os originais", b.get("perigo") or "—", b.get("obstaculo", "—"), c.chefe[b["chefe"]]["nome"], desb]
         )
     t += tabela(["Bioma", "Inimigos próprios", "Perigo", "Obstáculo", "Chefe", "Desbloqueio"], linhas)
     t += (
@@ -932,7 +1024,9 @@ def paginas_mundo(c: Contexto) -> dict[str, str]:
         "ao redor do jogador. Nada nasce a "
         "menos de 4 m do ponto de partida.\n\n"
         "- **Obstáculo**: bloqueia e empurra o jogador.\n"
-        "- **Perigo**: lama e gelo deixam o jogador 30% mais lento; fogo e sombra causam 5 de dano por segundo.\n"
+        "- **Perigo**: lama, gelo e covas abertas (Necrópole) deixam o jogador 30% mais lento; fogo e "
+        "sombra causam 5 de dano por segundo.\n"
+        "- **Lápides** (Necrópole): obstáculos em laje, altos e finos.\n"
         "- **Altar**: ao encostar, cura 30% da vida (uma vez).\n"
     )
     for b in c.biomas:
@@ -943,7 +1037,7 @@ def paginas_mundo(c: Contexto) -> dict[str, str]:
         coleta = ev.get("coleta", {})
         item = coleta.get("plural", coleta.get("nome", "Lírio").lower() + "s")
         perigo = bolhas.get("nome", "Bolha de lodo")
-        marca = MARCA_08 if ev["id"] in NOVOS_08 else MARCA_07
+        marca_ev = marca(ev["id"]) or MARCA_07
         efeito = ""
         if bolhas.get("lento"):
             lento = bolhas["lento"]
@@ -955,11 +1049,13 @@ def paginas_mundo(c: Contexto) -> dict[str, str]:
             q = bolhas["queimadura"]
             efeito = f" e queima ({num(q.get('dps', 4))} de dano/s por {num(q.get('duracao', 3))} s)"
         rel = next((r["nome"] for r in c.reliquias if r["id"] == b.get("reliquia_regional")), "—")
-        teste = (
-            "`tests/suites/regioes_e_desafios.gd`" if ev["id"] in NOVOS_08 else "`tests/suites/vertical_slice.gd`"
-        )
+        teste = "`tests/suites/vertical_slice.gd`"
+        if ev["id"] in NOVOS_08:
+            teste = "`tests/suites/regioes_e_desafios.gd`"
+        elif ev["id"] in NOVOS_09:
+            teste = "`tests/suites/necropole.gd`"
         t += (
-            f"\n## Evento regional: {ev['nome']} ({b['nome']}){marca}\n\n"
+            f"\n## Evento regional: {ev['nome']} ({b['nome']}){marca_ev}\n\n"
             f"Só nas partidas com classe no bioma {b['nome']}. Aos {num(ev.get('inicio', 75))} s e depois a cada "
             f"{num(ev.get('intervalo', 150))} s, aparecem {ev.get('quantidade', 4)} {item} a "
             f"{num(ev['distancia'][0])}–{num(ev['distancia'][1])} m do jogador. Coletar todos em "
@@ -1056,10 +1152,139 @@ def catalogo_tecnico(c: Contexto) -> str:
     return t
 
 
+COMPORTAMENTOS_LACAIO = {
+    "corpo_a_corpo": "corpo a corpo: cerca o alvo e golpeia",
+    "atirador": "atirador: fica perto do jogador e dispara virotes",
+    "conjurador": "conjurador: explosão avisada no grupo mais denso",
+    "espectro": "espectro: atravessa a horda sem ser tocado",
+    "guardiao": "guardião: fica entre o jogador e a ameaça, atrai e empurra em área",
+    "estandarte": "estandarte: não ataca; fortalece e cura os lacaios por perto",
+    "devorador": "devorador: come restos para se curar e crescer",
+    "explosivo": "explosivo: corre até o grupo e explode; volta depois",
+    "ceifador": "ceifador: arco largo de foice; abates dão fragmentos extras",
+    "lanterna": "lanterna: não luta; gera fragmentos e cura o jogador",
+}
+ALVOS_LACAIO = {
+    "proximo": "o mais próximo",
+    "elite": "o de mais vida (elites)",
+    "distante": "o mais distante ao alcance (atiradores primeiro)",
+    "ameaca": "o mais perto do jogador",
+    "denso": "onde há mais inimigos",
+}
+
+
+def pagina_lacaios(c: Contexto) -> dict[str, str]:
+    inv = c.invocacoes
+    frag = inv["fragmentos"]
+    restos = inv["restos"]
+    t = cabecalho(
+        "Lacaios",
+        f"{len(inv['arquetipos'])} tipos de lacaio com vida e função, fragmentos de alma e restos.",
+        45,
+        "TESTADO",
+        VERSAO_09,
+    )
+    t += NOTA_09
+    t += (
+        "Na 0.9-alpha, as invocações ganharam corpo: cada **lacaio** tem vida, armadura, alvo "
+        "preferido e um comportamento próprio, e é desenhado com uma silhueta própria "
+        "(`MinionArmy`, `MinionBehaviors` e `MinionRenderer`, dados em `data/invocacoes.json`). "
+        "As armas de comportamento **Lacaios** mantêm um número fixo de lacaios **permanentes**; "
+        "habilidades e efeitos criam lacaios **temporários**. Um lacaio permanente que cai entra "
+        "numa fila e **volta sozinho** depois de alguns segundos, ou na hora, gastando fragmentos "
+        f"de alma. Há um teto total de **{inv['limite_total']} lacaios** (desempenho e leitura da "
+        "tela). Testes: `tests/suites/lacaios.gd`, `necropole.gd`, `matriz_de_classes.gd`.\n\n"
+        "## Tipos de lacaio\n\n"
+    )
+    linhas = []
+    for a in inv["arquetipos"]:
+        extras = []
+        if a.get("limite"):
+            extras.append(f"no máximo {a['limite']}")
+        if a.get("intocavel"):
+            extras.append("intocável")
+        if a.get("temporario"):
+            extras.append("só temporário")
+        if a.get("estado"):
+            extras.append("aplica " + c.estados.get(a["estado"], {}).get("nome", a["estado"]))
+        linhas.append(
+            [
+                a["nome"],
+                a["papel"],
+                COMPORTAMENTOS_LACAIO.get(a["comportamento"], a["comportamento"]),
+                ALVOS_LACAIO.get(a["alvo"], a["alvo"]),
+                f"{num(a['vida'])}×",
+                f"{num(a['dano'])}×",
+                pct(a.get("armadura", 0)).lstrip("+"),
+                f"{num(a['reerguer'])} s" if a.get("reerguer") else "—",
+                ", ".join(extras) or "—",
+            ]
+        )
+    t += tabela(
+        ["Lacaio", "Papel", "Comportamento", "Alvo", "Vida", "Dano", "Armadura", "Volta em", "Notas"],
+        linhas,
+    )
+    t += (
+        "\nVida e dano são multiplicadores sobre a vida e o dano da arma que chama o lacaio. "
+        "Inimigos que encostam num lacaio o ferem com metade do seu dano de contato (no máximo 4 "
+        "por lacaio); o **Caçador de ossos** fere 4× mais.\n\n"
+        "## Fragmentos de alma\n\n"
+        "Recurso da partida, separado das **Almas** da classe Necromante. Para que serve:\n\n"
+        f"- **Reerguer** um lacaio caído na hora: custa {num(frag['custo_reerguer'])} fragmentos.\n"
+        "- **Sacrifício** sem lacaio: a Adaga ritual gasta fragmentos para uma explosão menor.\n"
+        f"- **Maré de almas**: ao chegar a {num(frag['maximo'])} fragmentos, os lacaios ganham "
+        f"+{num(frag['mare_dano'] * 100)}% de dano, mais cadência e velocidade por "
+        f"{num(frag['mare_duracao'])} s, e recuperam {num(frag['mare_cura'] * 100)}% da vida.\n\n"
+        f"Ganho: {num(frag['abate'])} por abate, {num(frag['abate_lacaio'])} por abate de um lacaio, "
+        f"{num(frag['elite'])} por elite e {num(frag['chefe'])} por chefe (só quando a build tem "
+        "lacaios ou restos). A Lanterna de almas e o Ceifador geram fragmentos extras.\n\n"
+        "## Restos\n\n"
+        f"Com lacaios ou armas de restos na build, cada inimigo derrotado deixa **restos** no chão "
+        f"por {num(restos['duracao'])} s (no máximo {restos['maximo']}), com a cor e o tamanho de "
+        "quem era. Eles servem para **detonar** (Ruptura de restos), **reanimar** como revenantes "
+        "temporários (Sino dos mortos) e alimentar o Carniçal. **Regra de segurança:** lacaios "
+        "nunca deixam restos, então não há laço infinito de reanimação.\n\n"
+        "## Regras que mudam o exército\n\n"
+        "Relíquias, sinergias, únicos e subclasses podem trazer **regras** (efeito `lacaios`):\n\n"
+    )
+    for regra, texto in REGRAS_LACAIOS.items():
+        fontes = []
+        for r in c.reliquias:
+            if any(e.get("regra") == regra for e in r.get("efeitos", [])):
+                fontes.append(r["nome"])
+        for x in c.sinergias:
+            if any(e.get("regra") == regra for e in x.get("efeitos", [])):
+                fontes.append("sinergia " + x["nome"])
+        for u in c.equip["unicos"]:
+            if any(e.get("regra") == regra for e in u.get("efeitos", [])):
+                fontes.append(u["nome"])
+        for k in c.classes:
+            for sc in k["subclasses"]:
+                if any(e.get("regra") == regra for e in sc.get("efeitos", [])):
+                    fontes.append(sc["nome"])
+        limpo = texto
+        for chave in ("{elemento}", "{dano}", "{raio}", "{quantidade_pct}", "{poder_pct}", "{por}",
+                      "{chance_pct}", "{saltos}", "{intervalo}", "{reducao_pct}", "{bonus_pct}", "{duracao}"):
+            limpo = limpo.replace(chave, "X")
+        t += f"- `{regra}`: {limpo} (X depende da fonte). Fontes: {', '.join(fontes) or '—'}.\n"
+    t += (
+        "\n## Inimigos que reagem aos lacaios\n\n"
+        "- **Caçador de ossos**: corre atrás do lacaio mais próximo (até 12 m) e o fere 4× mais.\n"
+        "- **Drenador de almas**: para a 2–3 m do jogador e drena 4 de vida por segundo, curando-se.\n"
+        "- **Falange de lápides**: com 3 ou mais juntas, andam e batem 50% mais forte.\n"
+        "- **Guardião tumular**: atrai quem passa a até 3,2 m dele (isca).\n"
+        "- **Rei sem túmulo**: o Ritual drena os lacaios a até 7 m.\n"
+    )
+    return {"combate/lacaios.md": t}
+
+
 def gerar() -> dict[Path, str]:
     c = Contexto()
     paginas: dict[str, str] = {}
-    for parte in (pagina_classes, paginas_armas, paginas_combate, paginas_progressao, paginas_itens, paginas_mundo):
+    for parte in (
+        pagina_classes, paginas_armas, paginas_combate, paginas_progressao, paginas_itens, paginas_mundo,
+        pagina_lacaios,
+    ):
         paginas.update(parte(c))
     saida = {RAIZ / "wiki-src" / k: v for k, v in paginas.items()}
     saida[RAIZ / "docs" / "design" / "catalogos" / "40-expansao-dados.md"] = catalogo_tecnico(c)

@@ -1,6 +1,6 @@
 ---
 titulo: Conquistas
-resumo: 30 conquistas permanentes.
+resumo: 33 conquistas permanentes.
 estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 42
@@ -43,3 +43,6 @@ Cada conquista dá **10 Ecos**, uma única vez. Teste: `test_conquistas_dao_ecos
 | Lendário | Vença em Lenda. | vitorias_lenda | 1 |
 | Amaldiçoado | Vença com 3 maldições. | vitoria_maldicoes | 3 |
 | Cumpridor | Conclua 5 missões. | missoes | 5 |
+| Legião eterna ({TESTADO}, 0.9-alpha, só na prévia) | Invoque 500 lacaios no total. | lacaios | 500 |
+| Sineiro ({TESTADO}, 0.9-alpha, só na prévia) | Complete o evento Sinos fúnebres. | regiao_necropole | 1 |
+| Descanso eterno ({TESTADO}, 0.9-alpha, só na prévia) | Vença na Necrópole Silente. | vitoria_bioma_necropole | 1 |

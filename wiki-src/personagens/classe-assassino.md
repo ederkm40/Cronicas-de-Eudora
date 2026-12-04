@@ -18,7 +18,7 @@ Sombra que caminha entre os ecos. Rápido, crítico e venenoso.
 | Elementos | Sombra, Veneno, Sangue |
 | Atributos | +10% de velocidade; +8% de chance de crítico; -5% de vida máxima |
 | Arma inicial | Adagas de arremesso |
-| Armas afins | Adagas de arremesso, Lâminas gêmeas, Dardos de sombra, Leque de lâminas, Armadilha de espinhos, Poça venenosa |
+| Armas afins | Adagas de arremesso, Lâminas gêmeas, Dardos de sombra, Leque de lâminas, Armadilha de espinhos, Poça venenosa, Foice sombria |
 | Passiva | **Passo fantasma**: Esquivar solta uma nova de sombra. |
 | Desbloqueio | 60 Ecos no menu |
 

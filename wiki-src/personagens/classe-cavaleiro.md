@@ -18,7 +18,7 @@ Cavaleiro errante das estradas do Eco.
 | Elementos | Físico, Sombra, Fogo |
 | Atributos | +1 de armadura; +6% de velocidade; +10% de vida máxima |
 | Arma inicial | Lança rúnica |
-| Armas afins | Lança rúnica, Escudos orbitais, Espada rúnica, Dragonete, Forma dragontina, Corrente de almas |
+| Armas afins | Lança rúnica, Escudos orbitais, Espada rúnica, Dragonete, Forma dragontina, Corrente de almas, Lamento espectral |
 | Passiva | **Galope**: +6% de velocidade e +1 de armadura. |
 | Desbloqueio | 90 Ecos no menu |
 

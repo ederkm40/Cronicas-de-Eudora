@@ -15,6 +15,8 @@ extends SceneTree
 ## Expansão: com `-- --classe=mago --bioma=brejo` (bioma opcional) o roteiro escolhe a classe
 ## no menu, joga com as armas de dados e, aos 30 s, abre um baú forçado e escolhe a primeira
 ## opção. Confere dano das armas de dados, baú aberto e o relatório de fim (missão, maestria).
+## 0.9-alpha: com `--classe=necromante`, aos 20 s o roteiro pega a Cripta de ossos, a Ruptura
+## de restos e o Sino dos mortos pelo caminho das ofertas e confere lacaios, abates e restos.
 
 const SIMULATED_SECONDS := 60.0
 const SETTLE_LIMIT := 15.0  ## Segundos reais, depois dos 60 s, para resolver as escolhas.
@@ -49,6 +51,7 @@ var _settle_time := 0.0
 var _resume_elapsed := -1.0
 var _resume_frames := 0
 var _resumed := false
+var _necro_given := false
 
 
 func _initialize() -> void:
@@ -323,6 +326,7 @@ func _expansion_step() -> void:
 	_region_step()
 	_resonance_step()
 	_challenge_step()
+	_necromancy_step()
 	if _class_id == "" or _chest_phase != 0 or _time < 30.0 or paused:
 		return
 	_chest_phase = 1
@@ -342,6 +346,17 @@ func _resonance_step() -> void:
 	mechanics.cooldown = 0.0
 	mechanics.charge = 0.0
 	mechanics.gain("abate", 9999.0)  # enche pelo caminho do jogo: dispara ao ficar cheio
+
+
+## 0.9-alpha: o Necromante recebe três armas de necromancia pelo caminho das ofertas.
+func _necromancy_step() -> void:
+	if _class_id != "necromante" or paused or _necro_given or _time < 20.0:
+		return
+	_necro_given = true
+	for id: StringName in [&"cripta_de_ossos", &"ruptura_de_restos", &"sino_dos_mortos"]:
+		if _main.arsenal.can_acquire(id):
+			_main.offers.apply(id, _main.player, _main.weapon)
+	_main._sync_weapons()
 
 
 ## 0.7-alpha: num bioma com evento regional, começa o evento aos 35 s e vai até cada lírio.
@@ -429,6 +444,13 @@ func _report_expansion() -> void:
 		print("Ecos da ressonância: %s" % [expansion.mechanics.echoes])
 		_check(expansion.mechanics.casts >= 1, "a habilidade deveria disparar com o recurso cheio")
 		_check(not expansion.mechanics.echoes.is_empty(), "a Ruptura deveria soltar ecos")
+	if _class_id == "necromante":
+		var army: MinionArmy = expansion.skills.army
+		print("Lacaios: %s" % [army.report()])
+		_check(_necro_given and int(army.stats.invocados) >= 4, "deveria erguer lacaios")
+		_check(int(army.stats.abates) >= 1, "os lacaios deveriam abater inimigos")
+		var corpse_use := int(army.stats.restos_detonados) + int(army.stats.revenantes)
+		_check(corpse_use >= 1, "os restos deveriam ser detonados ou reanimados")
 	expansion.finish(false, _time, _main._kills)
 	_check(not expansion.last_report.is_empty(), "o fim da partida deveria gerar o relatório")
 	print("Relatório da expansão: %s" % [expansion.extra_lines()])

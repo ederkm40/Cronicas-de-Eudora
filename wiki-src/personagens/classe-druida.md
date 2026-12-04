@@ -18,7 +18,7 @@ Guardião dos bosques que ainda ecoam vida.
 | Elementos | Terra, Água, Vento, Veneno |
 | Atributos | +0,4 de regeneração (vida/s); +8% de área; +10% de dano de Terra |
 | Arma inicial | Enxame de vespas |
-| Armas afins | Enxame de vespas, Redemoinho, Pilar de terra, Poça venenosa, Forma bestial, Maré crescente |
+| Armas afins | Enxame de vespas, Redemoinho, Pilar de terra, Poça venenosa, Forma bestial, Maré crescente, Jaula do carniçal |
 | Passiva | **Raízes**: Regenera 0,4 de vida por segundo. |
 | Desbloqueio | 70 Ecos no menu |
 
@@ -56,7 +56,7 @@ A natureza protege: regeneração e espinhos.
 - Arma de assinatura: Pilar de terra
 - Desbloqueio: livre
 - Especialização ({PUBLICADO}, 0.6-alpha): **Casca de árvore**. O Ciclo vira uma casca que absorve dano e cura.
-  - Habilidade: **Casca de árvore** — Barreira de Terra — escudo 50, raio (m) 3, dano 20, empurrão 6, cura 20.
+  - Habilidade: **Casca de árvore** — Barreira de Terra — escudo 50, raio (m) 3, dano 20, empurrão 6, cura (fração da vida) 20.
 - Sinergia: Égide.
 
 ### Metamorfo

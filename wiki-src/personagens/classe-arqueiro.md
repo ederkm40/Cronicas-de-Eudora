@@ -18,7 +18,7 @@ Batedor das fronteiras de Eudora. Preciso e veloz.
 | Elementos | Físico, Vento, Veneno |
 | Atributos | +5% de chance de crítico; +1 de perfuração; +5% de velocidade; +10% de vida máxima |
 | Arma inicial | Arco longo |
-| Armas afins | Arco longo, Besta pesada, Arco venenoso, Leque de lâminas, Lobos espirituais, Torre balística |
+| Armas afins | Arco longo, Besta pesada, Arco venenoso, Leque de lâminas, Lobos espirituais, Torre balística, Aljava óssea |
 | Passiva | **Olho de falcão**: +1 de perfuração em todas as armas de projétil. |
 | Desbloqueio | livre desde o início |
 

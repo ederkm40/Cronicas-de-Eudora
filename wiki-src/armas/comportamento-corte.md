@@ -1,6 +1,6 @@
 ---
 titulo: Comportamento: Corte em arco
-resumo: 5 armas que usam o comportamento Corte em arco.
+resumo: 6 armas que usam o comportamento Corte em arco.
 estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 61
@@ -71,4 +71,16 @@ Socos de vento que empurram.
 - **Evolução: Punhos do furacão** (nível 5 + Reflexos nível 1): Golpes em todas as direções. (dano ×1,4, alcance (m) ×1,3; golpes +2)
 
 Etiquetas: corte, corpo_a_corpo, vento.
+
+## Foice sombria ({TESTADO}, 0.9-alpha, só na prévia)
+
+Golpe largo de foice que amaldiçoa (lacaios batem mais forte em amaldiçoados).
+
+- Elemento: Sombra · 35% de chance de aplicar Amaldiçoado
+- Nível 1: dano 18, intervalo (s) 1, alcance (m) 2,8, ângulo (graus) 150, golpes 1
+- Crescimento por nível: dano +24%
+- Marco do nível 3: golpes +1
+- **Evolução: Colheita negra** (nível 5 + Afinidade: Sombra nível 1): Dois arcos que sempre amaldiçoam. (dano ×1,4, alcance (m) ×1,2; golpes +1)
+
+Etiquetas: corte, corpo_a_corpo, sombra, controle.
 
