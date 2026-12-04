@@ -161,10 +161,12 @@ func _process(delta: float) -> bool:
 		_main.director.start_rift()
 	elif _event_phase == 1 and _time > 40.0 and not paused:
 		_event_phase = 2
+		# Mantém Esc pressionado entre quadros. Enviar pressionar e soltar no mesmo
+		# _process pode não atravessar o ciclo de input do Godot no headless.
 		_send_key(KEY_ESCAPE, true)
-		_send_key(KEY_ESCAPE, false)
-	elif _event_phase == 2 and _time > 40.3:
+	elif _event_phase == 2 and _time > 40.1:
 		_event_phase = 3
+		_send_key(KEY_ESCAPE, false)
 		_pause_seen = paused and _main.pause_menu.is_open()
 		_main.pause_menu.close()
 
