@@ -3,5 +3,12 @@
     "commit": "02a4a70934be48048ce1078f61dbb8ca14762963",
     "publicado_em": "2026-12-04T12:11:00Z"
   },
-  "previas": {}
+  "previas": {
+    "30": {
+      "branch": "claude/bold-clarke-aixtws",
+      "commit": "192fddace6dfe2432711950ee16c0270137d31e2",
+      "publicado_em": "2026-12-04T15:35:19Z",
+      "titulo": "0.9-alpha: A Arte dos Mortos"
+    }
+  }
 }

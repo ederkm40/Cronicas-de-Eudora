@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classe: Arqueiro · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Distância e perfuração. Mantém distância e atravessa fileiras.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #30, branch <code>claude/bold-clarke-aixtws</code>, commit <code>192fdda</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Personagens</a></nav>
+<article>
+<h1>Classe: Arqueiro</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#mecanica-da-classe-foco">Mecânica da classe: Foco</a></li><li><a href="#subclasses">Subclasses</a></li><li><a href="#nota-de-equilibrio">Nota de equilíbrio</a></li></ol></details>
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (<code>tests/suites/</code>). Valores de equilíbrio são provisórios.</p>
+<p>Batedor das fronteiras de Eudora. Preciso e veloz.</p>
+<div class="tabela"><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>Papel</td><td>Distância e perfuração</td></tr><tr><td>Estilo</td><td>Mantém distância e atravessa fileiras.</td></tr><tr><td>Elementos</td><td>Físico, Vento, Veneno</td></tr><tr><td>Atributos</td><td>+5% de chance de crítico; +1 de perfuração; +5% de velocidade; +10% de vida máxima</td></tr><tr><td>Arma inicial</td><td>Arco longo</td></tr><tr><td>Armas afins</td><td>Arco longo, Besta pesada, Arco venenoso, Leque de lâminas, Lobos espirituais, Torre balística, Aljava óssea</td></tr><tr><td>Passiva</td><td><strong>Olho de falcão</strong>: +1 de perfuração em todas as armas de projétil.</td></tr><tr><td>Desbloqueio</td><td>livre desde o início</td></tr></tbody></table></div>
+<h2 id="mecanica-da-classe-foco">Mecânica da classe: Foco</h2>
+<p>Novidade da 0.6-alpha, publicada no jogo oficial.</p>
+<p>Parado, o Arqueiro mira, e cada esquiva também conta: o Foco enche. Cheio, ele solta uma Saraivada de flechas perfurantes no inimigo mais próximo.</p>
+<ul><li>Recurso: <strong>Foco</strong> (máximo 10)</li><li>Ganho: por segundo parado +2; abate +0,1; esquiva +1</li><li>Cheio, dispara sozinha; recarga mínima de 10 s entre usos</li><li>Habilidade: <strong>Saraivada</strong> — Projétil de Físico — dano 34, quantidade 7, espalhamento (graus) 60, perfuração 3, alcance (m) 13, velocidade 18.</li><li>Posto da habilidade: sobe nos níveis 1, 6, 12, 18 e 24 da partida</li><li>Abater um elite enche metade do recurso</li></ul>
+<p><strong>Efeitos da classe:</strong></p>
+<ul><li>Ao acertar: 8% de chance de aplicar Vulnerável.</li></ul>
+<p><strong>Sinergias:</strong></p>
+<ul><li>Projéteis + Multiplicidade.</li><li>Feras com Comando.</li></ul>
+<h2 id="subclasses">Subclasses</h2>
+<h3 id="patrulheiro">Patrulheiro</h3>
+<p>Atira em movimento e é mais rápido.</p>
+<ul><li>Estilo: Mobilidade</li><li>Elementos: Vento</li><li>Atributos: +10% de velocidade; +12% de cadência</li><li>Arma de assinatura: Leque de lâminas</li><li>Desbloqueio: livre</li><li>Efeito: Postura em movimento: +10% de cadência.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Tiro em movimento</strong>. O Patrulheiro mira correndo: o Foco enche em movimento e a cadência sobe enquanto anda.<ul><li>Ganho do recurso: por segundo parado +0; por segundo andando +1,6</li></ul></li><li>Sinergia: Vento + Queimadura: Incêndio.</li></ul>
+<h3 id="atirador-de-elite">Atirador de Elite</h3>
+<p>Tiros pesados, críticos e com alcance maior.</p>
+<ul><li>Estilo: Precisão</li><li>Elementos: Físico</li><li>Atributos: +10% de chance de crítico; +40% de dano crítico; +15% de dano de Físico</li><li>Arma de assinatura: Besta pesada</li><li>Desbloqueio: maestria 2 em Arqueiro</li><li>Efeito: Postura parado: +15% de chance de crítico; +30% de dano crítico.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Tiro certeiro</strong>. Parado, crítico muito maior. A Saraivada vira três tiros pesados que atravessam tudo.<ul><li>Habilidade: <strong>Tiro certeiro</strong> — Projétil de Físico — dano 95, quantidade 3, espalhamento (graus) 14, perfuração 10, alcance (m) 16, velocidade 24.</li></ul></li><li>Sinergia: Estilhaço em alvos congelados.</li></ul>
+<h3 id="mestre-das-feras">Mestre das Feras</h3>
+<p>Lobos espirituais lutam ao seu lado.</p>
+<ul><li>Estilo: Matilha</li><li>Elementos: Físico, Sangue</li><li>Atributos: +1 de invocações; +10% de dano de Físico</li><li>Arma de assinatura: Lobos espirituais</li><li>Desbloqueio: maestria 4 em Arqueiro</li><li>Efeito: Ao abater (4% de chance), no máximo a cada 2 s: <strong>Lobo errante</strong> — Invocação de Físico — dano 14, quantidade 1, duração (s) 8, intervalo (s) 0,7, velocidade 7.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Matilha</strong>. O Foco chama uma matilha de lobos espirituais; abates às vezes chamam mais um.<ul><li>Habilidade: <strong>Matilha</strong> — Invocação de Físico — dano 16, quantidade 3, duração (s) 12, intervalo (s) 0,7, velocidade 7.</li><li>Ganho do recurso: abate +0,21</li></ul></li><li>Sinergia: Comando aumenta a matilha.</li></ul>
+<h2 id="nota-de-equilibrio">Nota de equilíbrio</h2>
+<p>Perfuração grátis; limite de projéteis por arma evita excesso. (vida relativa planejada: 1,05×).</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.8-alpha “Seleção corrigida, menu no celular e regiões” · Wiki Prévia · commit 192fdda</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/claude/bold-clarke-aixtws/wiki-src/personagens/classe-arqueiro.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>

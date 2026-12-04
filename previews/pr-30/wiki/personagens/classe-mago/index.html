@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classe: Mago · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Dano à distância em área. Fica longe e derrete grupos com magia elemental.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #30, branch <code>claude/bold-clarke-aixtws</code>, commit <code>192fdda</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Personagens</a></nav>
+<article>
+<h1>Classe: Mago</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#mecanica-da-classe-sobrecarga-elemental">Mecânica da classe: Sobrecarga elemental</a></li><li><a href="#ressonancia-elemental-publicado-0-7-alpha">Ressonância elemental ({PUBLICADO}, 0.7-alpha)</a></li><li><a href="#subclasses">Subclasses</a></li><li><a href="#nota-de-equilibrio">Nota de equilíbrio</a></li></ol></details>
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (<code>tests/suites/</code>). Valores de equilíbrio são provisórios.</p>
+<p>Estudioso dos ecos elementais. Frágil, mas com o maior dano em área do grupo.</p>
+<div class="tabela"><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>Papel</td><td>Dano à distância em área</td></tr><tr><td>Estilo</td><td>Fica longe e derrete grupos com magia elemental.</td></tr><tr><td>Elementos</td><td>Fogo, Gelo, Raio, Arcano</td></tr><tr><td>Atributos</td><td>-10% de vida máxima; +10% de área; +10% de dano de Fogo; +10% de dano de Gelo; +10% de dano de Raio</td></tr><tr><td>Arma inicial</td><td>Cajado de brasas</td></tr><tr><td>Armas afins</td><td>Cajado de brasas, Orbe glacial, Cetro do trovão, Foco arcano, Chuva de fogo, Tempestade de gelo, Feixe arcano, Esferas de fogo</td></tr><tr><td>Passiva</td><td><strong>Conduíte elemental</strong>: +15% de potência dos estados elementais.</td></tr><tr><td>Desbloqueio</td><td>livre desde o início</td></tr></tbody></table></div>
+<h2 id="mecanica-da-classe-sobrecarga-elemental">Mecânica da classe: Sobrecarga elemental</h2>
+<p>Novidade da 0.6-alpha, publicada no jogo oficial.</p>
+<p>Reações elementais e abates enchem a Sobrecarga. Cheia, ela explode sozinha numa Ruptura arcana ao redor. Ressonância: cada golpe das armas de Fogo, Gelo, Raio e Arcano soma ressonância ao elemento da arma; a Ruptura sai junto com o eco do elemento dominante.</p>
+<ul><li>Recurso: <strong>Sobrecarga</strong> (máximo 24)</li><li>Ganho: reação elemental +1,2; abate +0,17</li><li>Cheio, dispara sozinha; recarga mínima de 10 s entre usos</li><li>Habilidade: <strong>Ruptura arcana</strong> — Nova (explosão ao redor) de Arcano — dano 42, raio (m) 4,5 — aplica Marca arcana (100%).</li><li>Posto da habilidade: sobe nos níveis 1, 6, 12, 18 e 24 da partida</li><li>Abater um elite enche metade do recurso</li></ul>
+<h2 id="ressonancia-elemental-publicado-0-7-alpha">Ressonância elemental (<span class="selo selo-publicado">Publicado</span>, 0.7-alpha)</h2>
+<p>Cada golpe das armas conta para o elemento da arma. Quando a habilidade dispara, solta também o <strong>eco</strong> do elemento que mais acertou desde a última vez (a contagem zera). Sem golpes, o eco é Arcano. O rodapé e o painel da build dizem, em texto, qual é o próximo eco. Testes: <code>tests/suites/vertical_slice.gd</code>.</p>
+<div class="tabela"><table><thead><tr><th>Elemento</th><th>Eco</th><th>Efeito</th></tr></thead><tbody><tr><td>Fogo</td><td>Brasas: o chão em volta queima por 3 s.</td><td><strong>Eco de brasas</strong> — Aura de Fogo — dano 9, raio (m) 3,2, intervalo (s) 0,6 — aplica Queimadura (100%); repete 5 vezes a cada 0,6 s</td></tr><tr><td>Gelo</td><td>Geada: uma segunda onda resfria tudo ao redor.</td><td><strong>Eco de geada</strong> — Nova (explosão ao redor) de Gelo — dano 14, raio (m) 5 — aplica Resfriado (100%)</td></tr><tr><td>Raio</td><td>Descarga: um raio salta por 5 inimigos.</td><td><strong>Eco de descarga</strong> — Cadeia de Raio — dano 20, saltos 5, alcance (m) 7 — aplica Eletrizado (100%)</td></tr><tr><td>Arcano</td><td>Refluxo: devolve 30% da Sobrecarga.</td><td>devolve 30% do recurso</td></tr></tbody></table></div>
+<p><strong>Efeitos da classe:</strong></p>
+<ul><li>Ao abater: 5% de chance, explosão de Arcano de 14 em 2 m.</li></ul>
+<p><strong>Sinergias:</strong></p>
+<ul><li>Reações: Eletrocução e Choque térmico combinam gelo, fogo e raio.</li><li>Relíquias de área e de estado.</li></ul>
+<h2 id="subclasses">Subclasses</h2>
+<h3 id="piromante">Piromante</h3>
+<p>Domina o fogo: queimaduras mais fortes, e abates em chamas explodem.</p>
+<ul><li>Estilo: Queimaduras que se espalham</li><li>Elementos: Fogo</li><li>Atributos: +25% de dano de Fogo; +20% de potência dos estados</li><li>Arma de assinatura: Chuva de fogo</li><li>Desbloqueio: livre</li><li>Efeito: Ao abater: 15% de chance, explosão de Fogo de 18 em 2,2 m.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Chuva de cinzas</strong>. A Ruptura vira uma chuva de meteoros que incendeia os alvos; a ressonância fica presa no Fogo e as brasas duram o dobro.<ul><li>Habilidade: <strong>Chuva de cinzas</strong> — Impacto avisado de Fogo — dano 36, raio (m) 2,4, quantidade 5, atraso (s) 0,45, alcance (m) 9 — aplica Queimadura (100%).</li><li>Ganho do recurso: abate +0,35</li></ul></li><li>Sinergia: Vento espalha a queimadura (Incêndio).</li></ul>
+<h3 id="criomante">Criomante</h3>
+<p>Congela hordas e estilhaça os alvos presos.</p>
+<ul><li>Estilo: Controle e congelamento</li><li>Elementos: Gelo, Água</li><li>Atributos: +25% de dano de Gelo; +6% de redução de dano</li><li>Arma de assinatura: Tempestade de gelo</li><li>Desbloqueio: maestria 2 em Mago</li><li>Efeito: Resfriado 1,5× mais forte.</li><li>Efeito: Junto com a habilidade da classe: <strong>Barreira glacial</strong> — Barreira de Gelo — escudo 30, raio (m) 3, empurrão 4.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Inverno eterno</strong>. A Ruptura congela tudo ao redor e ergue uma barreira de gelo, mas só sai na próxima esquiva, no ponto de chegada: esquive para dentro da horda.<ul><li>Habilidade: <strong>Nova glacial</strong> — Nova (explosão ao redor) de Gelo — dano 30, raio (m) 5,5 — aplica Resfriado (100%).</li></ul></li><li>Sinergia: Golpes físicos em congelados: Estilhaço.</li></ul>
+<h3 id="tempestario">Tempestário</h3>
+<p>Raios em cadeia que saltam pela horda.</p>
+<ul><li>Estilo: Correntes elétricas</li><li>Elementos: Raio, Vento</li><li>Atributos: +25% de dano de Raio; +8% de cadência</li><li>Arma de assinatura: Anel de raios</li><li>Desbloqueio: maestria 4 em Mago</li><li>Efeito: Ao acertar: 10% de chance de aplicar Eletrizado.</li><li>Efeito: Ao causar uma reação (30% de chance), no máximo a cada 0,6 s: <strong>Faísca</strong> — Cadeia de Raio — dano 16, saltos 3, alcance (m) 6.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Tempestade viva</strong>. A Ruptura vira um raio que salta por até 8 inimigos e recarrega em 6 s em vez de 10: golpes enchem a Sobrecarga, então muitas armas rápidas giram o ciclo.<ul><li>Habilidade: <strong>Tempestade viva</strong> — Cadeia de Raio — dano 40, saltos 8, alcance (m) 9 — aplica Eletrizado (100%).</li><li>Ganho do recurso: acerto +0,03</li></ul></li><li>Sinergia: Água + Raio: Eletrocução.</li></ul>
+<h2 id="nota-de-equilibrio">Nota de equilíbrio</h2>
+<p>Compensa a vida baixa com área; testar contra Espreitadores. (vida relativa planejada: 0,9×).</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.8-alpha “Seleção corrigida, menu no celular e regiões” · Wiki Prévia · commit 192fdda</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/claude/bold-clarke-aixtws/wiki-src/personagens/classe-mago.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>

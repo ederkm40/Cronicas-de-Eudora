@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comportamento: Armadilha · Crônicas de Eudora Wiki</title>
+<meta name="description" content="3 armas que usam o comportamento Armadilha.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #30, branch <code>claude/bold-clarke-aixtws</code>, commit <code>192fdda</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../" aria-current=page>Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../" aria-current=page>Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Armas</a></nav>
+<article>
+<h1>Comportamento: Armadilha</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#mina-de-fogo">Mina de fogo</a></li><li><a href="#armadilha-de-espinhos">Armadilha de espinhos</a></li><li><a href="#runa-explosiva">Runa explosiva</a></li></ol></details>
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (<code>tests/suites/</code>). Valores de equilíbrio são provisórios.</p>
+<p>Valores base do comportamento: dano 30, raio (m) 2, intervalo (s) 2,5, duração (s) 10, quantidade 4.</p>
+<h2 id="mina-de-fogo">Mina de fogo</h2>
+<p>Deixa minas que explodem quando pisadas.</p>
+<ul><li>Elemento: Fogo</li><li>Nível 1: dano 30, raio (m) 2, intervalo (s) 2,5, duração (s) 10, quantidade 4</li><li>Crescimento por nível: dano +25%</li><li>Marco do nível 3: quantidade +2</li><li><strong>Evolução: Campo minado</strong> (nível 5 + Catálise nível 1): Muitas minas grandes. (dano ×1,4, raio (m) ×1,3, intervalo (s) ×0,7; quantidade +3)</li></ul>
+<p>Etiquetas: armadilha, fogo.</p>
+<h2 id="armadilha-de-espinhos">Armadilha de espinhos</h2>
+<p>Espinhos que fazem sangrar.</p>
+<ul><li>Elemento: Sangue</li><li>Nível 1: dano 18, raio (m) 1,8, intervalo (s) 1,8, duração (s) 10, quantidade 4</li><li>Crescimento por nível: dano +24%</li><li>Marco do nível 3: quantidade +2</li><li><strong>Evolução: Vale dos espinhos</strong> (nível 5 + Espinhos nível 1): Armadilhas por todo lado. (dano ×1,4, intervalo (s) ×0,7; quantidade +3)</li></ul>
+<p>Etiquetas: armadilha, sangue.</p>
+<h2 id="runa-explosiva">Runa explosiva</h2>
+<p>Runas que marcam e explodem.</p>
+<ul><li>Elemento: Arcano</li><li>Nível 1: dano 26, raio (m) 2,4, intervalo (s) 2,5, duração (s) 10, quantidade 4</li><li>Crescimento por nível: dano +24%</li><li>Marco do nível 4: quantidade +2</li><li><strong>Evolução: Selo do cataclismo</strong> (nível 5 + Amplitude nível 1): Runas enormes. (dano ×1,5, raio (m) ×1,4; quantidade +2)</li></ul>
+<p>Etiquetas: armadilha, arcano.</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.8-alpha “Seleção corrigida, menu no celular e regiões” · Wiki Prévia · commit 192fdda</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/claude/bold-clarke-aixtws/wiki-src/armas/comportamento-armadilha.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>
