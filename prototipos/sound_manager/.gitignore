@@ -3,3 +3,4 @@ addons/
 .godot/
 build/
 sound_bank.gd
+sound_bank.gd.uid
