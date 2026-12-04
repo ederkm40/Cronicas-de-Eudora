@@ -411,5 +411,5 @@ Simulação longa de 300 s, rodada em sequência (uma de cada vez) no `main` `02
 
 - **PR #30** integrado pelo proprietário em 04/12/2026, por squash, no commit `2118564` do `main`.
 - **CI do PR** (commit `192fdda`): "Testar e exportar" e "Publicar" com sucesso; Playwright QA 44 aprovados e 7 pulados, produção 14 aprovados e 1 pulado; WebGL 2 em Mesa/llvmpipe nos 3 perfis; prévia verificada no ar.
-- **Deploy oficial:** workflow [#47367514712](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47367514712) no `main`. RESULTADO_DEPLOY
+- **Deploy oficial:** workflow [#47367514712](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47367514712) no `main`. "Testar e exportar" e "Publicar" com sucesso. No `main`: 295 testes, 7.521 verificações, 0 falhas; smoke e simulação longa OK; Playwright QA 44 aprovados e 7 pulados, produção 14 aprovados e 1 pulado. O passo de verificação registrou: "Verificado: jogo (index.html, .js, .pck, .wasm) e Wiki respondem com o commit 2118564."
 - **Sincronização:** um PR só de documentação marcou a 0.9 como `PUBLICADO` (Wiki, `site.json`, catálogos gerados, estado e continuidade). O design continua `PROPOSTO_NAO_APROVADO`: publicar não é aprovar.
