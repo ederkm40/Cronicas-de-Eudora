@@ -131,7 +131,16 @@ Idêntico nos três modos (`balance_simulation.gd --modo=dps|partida|chefe`): a 
 
 ### CI do PR
 
-Aguardando o workflow do PR #35 (o commit `84285d12` corrige o erro intermitente do smoke visto no primeiro run).
+Workflow [#47425617624](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47425617624), commit `f6d81df`: "Testar e exportar" e "Publicar" com sucesso.
+
+- No CI: 303 testes, 7.605 verificações, 0 falhas; dois smoke OK; simulação longa OK.
+- **Playwright:**
+  - build de QA: 44 aprovados e 7 pulados;
+  - build de produção: 14 aprovados e 1 pulado;
+  - WebGL 2 em `ANGLE (Mesa, llvmpipe)` nos 3 perfis (computador, celular em pé e deitado).
+- **Exportação Web do jogo:** feita pelo CI.
+- **Prévia verificada no ar:** "jogo (index.html, .js, .pck, .wasm) e Wiki respondem com o commit f6d81df".
+- **Primeiro run** (commit `ff79e741`): falhou por um erro intermitente no smoke, corrigido em `84285d12` (ver abaixo).
 
 ## Problemas encontrados e corrigidos
 
