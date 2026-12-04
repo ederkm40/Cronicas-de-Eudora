@@ -250,6 +250,58 @@
 				}
 			],
 			"regiao": "brejo"
+		},
+		{
+			"id": "coracao_de_geada",
+			"nome": "Coração de geada",
+			"raridade": "raro",
+			"descricao": "Reduz o dano recebido em 5%; esquivar solta uma onda de gelo que resfria os inimigos em volta (recarga de 3 s). Vem do baú dos Cristais de geada; depois de derrotar o Rei da geada, aparece em todos os baús.",
+			"atributos": {
+				"reducao_dano": 0.05
+			},
+			"efeitos": [
+				{
+					"tipo": "habilidade",
+					"gatilho": "ao_esquivar",
+					"recarga": 3,
+					"habilidade": {
+						"nome": "Onda de geada",
+						"comportamento": "nova",
+						"elemento": "gelo",
+						"base": {
+							"dano": 20,
+							"raio": 3.5
+						},
+						"crescimento": {
+							"dano": 0.3
+						},
+						"estado_extra": {
+							"chance": 1.0,
+							"estado": "resfriado"
+						}
+					}
+				}
+			],
+			"regiao": "picos"
+		},
+		{
+			"id": "brasa_eterna",
+			"nome": "Brasa eterna",
+			"raridade": "raro",
+			"descricao": "+8% de dano de Fogo; abates têm 15% de chance de explodir em chamas que queimam os vizinhos. Vem do baú dos Núcleos de cinza; depois de derrotar o Colosso de magma, aparece em todos os baús.",
+			"atributos": {
+				"dano_fogo": 0.08
+			},
+			"efeitos": [
+				{
+					"tipo": "ao_abater",
+					"chance": 0.15,
+					"elemento": "fogo",
+					"dano": 14,
+					"raio": 2.2
+				}
+			],
+			"regiao": "caldeira"
 		}
 	]
 }

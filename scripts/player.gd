@@ -17,6 +17,7 @@ const DODGE_COLOR := Color(0.55, 1.0, 1.0, 0.55)
 ## o valor padrão de um @export não existe fora da instância (era a causa do "Vida: 0").
 const BASE_SPEED := 5.0
 const BASE_MAX_HP := 100.0
+const BURN_TICK := 0.5  ## Segundos entre dois pulsos de queimadura.
 
 @export var move_speed := BASE_SPEED  ## Metros por segundo, sem melhorias.
 @export var base_max_hp := BASE_MAX_HP  ## Vida máxima sem melhorias.
@@ -51,6 +52,12 @@ var time_since_hit := 99.0
 var evaded := 0  ## Golpes evitados pela chance de esquiva (estatística).
 var body_color := BODY_COLOR  ## Cor do corpo (cosmético).
 var terrain_multiplier := 1.0  ## Lama e gelo do bioma desaceleram.
+## Perigos de região (0.8-alpha): lentidão e queimadura temporárias no jogador.
+var slow_factor := 1.0
+var slow_left := 0.0
+var burn_dps := 0.0
+var burn_left := 0.0
+var burn_source := ""
 var camera_rig: CameraRig
 var effects: GroundEffects
 
@@ -60,6 +67,7 @@ var _dodge_time := 0.0  ## Tempo restante do impulso.
 var _dodge_direction := Vector3.ZERO
 var _iframes := 0.0
 var _dodge_cooldown_left := 0.0
+var _burn_pending := 0.0
 
 
 func _ready() -> void:
@@ -103,6 +111,7 @@ func _process(delta: float) -> void:
 	if not alive:
 		return
 	_tick_defense(delta)
+	_tick_hazards(delta)
 
 	if _dodge_time > 0.0:
 		var step := minf(_dodge_time, delta)
@@ -183,7 +192,36 @@ func facing() -> Vector3:
 
 
 func effective_speed() -> float:
-	return move_speed * speed_multiplier * terrain_multiplier
+	var slowed := slow_factor if slow_left > 0.0 else 1.0
+	return move_speed * speed_multiplier * terrain_multiplier * slowed
+
+
+## Deixa o jogador lento (`factor` < 1) por `seconds`. A mais forte vale; o tempo renova.
+func apply_slow(factor: float, seconds: float) -> void:
+	if slow_left <= 0.0 or factor < slow_factor:
+		slow_factor = clampf(factor, 0.2, 1.0)
+	slow_left = maxf(slow_left, seconds)
+
+
+## Queimadura: `dps` de dano por segundo durante `seconds` (passa pela defesa normal).
+func apply_burn(dps: float, seconds: float, source: String = "Queimadura") -> void:
+	burn_dps = maxf(burn_dps if burn_left > 0.0 else 0.0, dps)
+	burn_left = maxf(burn_left, seconds)
+	burn_source = source
+
+
+func _tick_hazards(delta: float) -> void:
+	if slow_left > 0.0:
+		slow_left -= delta
+	if burn_left <= 0.0:
+		return
+	# Em pulsos de 0,5 s (um número de dano e um piscar por pulso, e não um por quadro).
+	var step := minf(delta, burn_left)
+	burn_left -= delta
+	_burn_pending += burn_dps * step
+	if _burn_pending >= burn_dps * BURN_TICK or burn_left <= 0.0:
+		take_damage(_burn_pending, burn_source)
+		_burn_pending = 0.0
 
 
 ## Muda a vida máxima sem mexer na vida atual (a cura vem separada, quando houver).

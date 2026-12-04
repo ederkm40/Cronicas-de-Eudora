@@ -32,7 +32,7 @@ func test_quantidades_do_conteudo() -> void:
 		"armas": 60,
 		"comportamentos": 14,
 		"passivas": 33,
-		"reliquias": 18,
+		"reliquias": 20,
 		"inimigos": 30,
 		"chefes": 5,
 		"biomas": 5,

@@ -20,6 +20,7 @@ var chest_offers: ChestOffers
 var chest_panel: LevelUpPanel
 var obstacles: WorldObstacles
 var region: RegionEvent  ## Evento da região (0.7-alpha); parado sem "evento_regional".
+var challenge: ChallengeChest  ## Baú do desafio (0.8-alpha); só com classe.
 var biome := {}
 var boss_variant := {}
 var mods := {}
@@ -121,10 +122,44 @@ func _build_chests(ui: CanvasLayer) -> void:
 	chests.interval_multiplier = 1.0 / maxf(0.25, float(mods.get("baus", 1.0)))
 	game.add_child(chests)
 	chests.chest_opened.connect(_on_chest_opened)
+	_build_challenge()
 	chest_panel = LevelUpPanel.new()
 	chest_panel.name = "PainelDoBau"
 	ui.add_child(chest_panel)
 	chest_panel.chosen.connect(_on_chest_chosen)
+
+
+func _build_challenge() -> void:
+	challenge = ChallengeChest.new()
+	challenge.name = "BauDoDesafio"
+	challenge.player = game.player
+	challenge.effects = game.effects
+	challenge.director = game.director
+	challenge.chests = chests
+	challenge.enabled = loadout.has_class()
+	game.add_child(challenge)
+	challenge.offered.connect(
+		func(_w: Vector3) -> void:
+			game.hud.show_banner(
+				(
+					"Um Baú do desafio apareceu! Abra para enfrentar %d elites por um baú épico."
+					% challenge.elites
+				),
+				4.0
+			)
+	)
+	challenge.started.connect(
+		func(n: int) -> void:
+			game.hud.show_banner("Desafio: derrote %d elites!" % n, 2.5)
+			game.sounds.play(&"alerta")
+	)
+	challenge.finished.connect(
+		func(success: bool, _w: Vector3) -> void:
+			game.hud.show_banner(
+				"Desafio vencido: baú épico!" if success else "Tempo esgotado: baú comum.", 2.5
+			)
+	)
+	challenge.expired.connect(func() -> void: game.hud.show_banner("O Baú do desafio sumiu.", 2.0))
 
 
 func _apply_biome() -> void:
@@ -169,6 +204,7 @@ func _apply_biome() -> void:
 			order.append(BossController.ATTACK_IDS[attack])
 	if not order.is_empty():
 		boss.attack_order = order
+	boss.phases = boss_variant.get("fases", [])
 
 
 ## Região de referência (0.7-alpha): evento regional, relíquia da região, luz, neblina e som.
@@ -185,7 +221,8 @@ func _build_region() -> void:
 	region.started.connect(_on_region_started)
 	region.finished.connect(_on_region_finished)
 	region.lily_collected.connect(
-		func(n: int, total: int) -> void: game.hud.show_banner("Lírio %d/%d" % [n, total], 1.5)
+		func(n: int, total: int) -> void:
+			game.hud.show_banner("%s %d/%d" % [region.item_name(), n, total], 1.5)
 	)
 	chest_offers.region_relic = String(biome.get("reliquia_regional", ""))
 	chest_offers.unlocked_relics = game.meta.profile.data.get("reliquias_liberadas", [])
@@ -216,12 +253,11 @@ func _on_region_started() -> void:
 	game.sounds.play(&"fenda")
 
 
-## Lírios todos coletados: baú da região (com classe) ou cura (sem classe).
+## Evento completo (todos os itens coletados): baú da região (com classe) ou cura (sem classe).
 func _on_region_finished(success: bool, where: Vector3) -> void:
+	game.hud.show_banner(region.end_text(success), 2.5)
 	if not success:
-		game.hud.show_banner("Os %s murcharam." % region.name_text(), 2.5)
 		return
-	game.hud.show_banner("%s completos!" % region.name_text(), 2.5)
 	var reward: Dictionary = region.data.get("recompensa", {})
 	if chests.enabled:
 		var min_tier := int(reward.get("raridade_minima", 1))
@@ -301,6 +337,7 @@ func on_enemy_killed(where: Vector3, kind: int) -> void:
 func on_elite_killed(where: Vector3, modifier: int) -> void:
 	if not loadout.has_class():
 		return
+	challenge.on_elite_killed()
 	mechanics.add_fraction(ClassMechanics.ELITE_CHARGE)
 	var elite := String(ELITE_NAMES.get(modifier, "veloz"))
 	chests.spawn(where, chest_offers.elite_rarity(), "elite_" + elite)

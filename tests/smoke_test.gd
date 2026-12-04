@@ -42,6 +42,7 @@ var _biome_id := ""
 var _chest_phase := 0
 var _region_started := false
 var _resonance_forced := false
+var _challenge_phase := 0  ## 0.8: baú do desafio oferecido aos 50 s, aberto e vencido.
 var _final_forced := false  ## Level-up (e baú) forçados perto do fim.
 var _opened_before_final := 0  ## Baús abertos antes do baú forçado do fim.
 var _settle_time := 0.0
@@ -321,6 +322,7 @@ func _report() -> void:
 func _expansion_step() -> void:
 	_region_step()
 	_resonance_step()
+	_challenge_step()
 	if _class_id == "" or _chest_phase != 0 or _time < 30.0 or paused:
 		return
 	_chest_phase = 1
@@ -354,6 +356,29 @@ func _region_step() -> void:
 		region.start()
 	elif region.active and _time > 39.0 and not region.lily_positions().is_empty():
 		_main.player.global_position = region.lily_positions()[0]
+
+
+## 0.8-alpha: aos 50 s o Baú do desafio aparece; o jogador vai até ele, os elites chegam e
+## são derrotados (dano direto, pelo mesmo caminho das armas) para o baú épico sair.
+func _challenge_step() -> void:
+	if _class_id == "" or paused or _time < 50.0:
+		return
+	var challenge: ChallengeChest = _main.expansion.challenge
+	match _challenge_phase:
+		0:
+			_challenge_phase = 1
+			challenge.offer()
+		1:
+			_main.player.global_position = challenge.position_of_chest()
+			if challenge.is_active():
+				_challenge_phase = 2
+		2:
+			var enemies: EnemyManager = _main.enemies
+			for i in range(enemies.count - 1, -1, -1):
+				if enemies._elite[i] != EnemyTypes.SEM_ELITE and enemies.boss_index() != i:
+					enemies.damage(i, 1.0e7, &"teste")
+			if not challenge.is_active():
+				_challenge_phase = 3
 
 
 ## Expansão: confere a classe, as armas de dados, o baú e o relatório de fim.
@@ -393,6 +418,13 @@ func _report_expansion() -> void:
 		)
 		_check(expansion.region.completed >= 1, "o evento regional deveria completar")
 		_check(expansion.region.bubbles_popped >= 1, "as bolhas deveriam estourar")
+	print(
+		(
+			"Baú do desafio: vencidos %d · perdidos %d · ignorados %d"
+			% [expansion.challenge.won, expansion.challenge.lost, expansion.challenge.ignored]
+		)
+	)
+	_check(expansion.challenge.won == 1, "o desafio forçado deveria ser vencido")
 	if expansion.mechanics.has_resonance():
 		print("Ecos da ressonância: %s" % [expansion.mechanics.echoes])
 		_check(expansion.mechanics.casts >= 1, "a habilidade deveria disparar com o recurso cheio")
