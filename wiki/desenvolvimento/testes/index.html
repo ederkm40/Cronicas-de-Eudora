@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Testes · Crônicas de Eudora Wiki</title>
-<meta name="description" content="Testes automatizados registrados da 0.3-alpha à 0.6-alpha (em prévia); validação humana ainda pendente.">
+<meta name="description" content="Testes automatizados registrados da 0.3-alpha à 0.7-alpha; validação humana e em aparelho físico ainda pendente.">
 <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/wiki.css">
 </head>
@@ -36,10 +36,15 @@
 <article>
 <h1>Testes</h1>
 
-<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#0-6-alpha-identidade-das-classes-em-previa">0.6-alpha — identidade das classes (em prévia)</a></li><li><a href="#0-5-alpha-expansao-pr-15-e-correcao-pos-merge-pr-16">0.5-alpha — expansão (PR #15) e correção pós-merge (PR #16)</a></li><li><a href="#manutencao-pos-0-4-alpha-pr-12">Manutenção pós-0.4-alpha — PR #12</a></li><li><a href="#0-4-alpha-pr-10">0.4-alpha — PR #10</a></li><li><a href="#manutencao-pos-0-3-alpha-pr-7">Manutenção pós-0.3-alpha (PR #7)</a></li><li><a href="#0-3-alpha">0.3-alpha</a></li><li><a href="#limite-da-validacao">Limite da validação</a></li></ol></details>
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#0-7-alpha-hud-responsivo-e-vertical-slice-integrada-validacao-pos-merge-em-andamento">0.7-alpha — HUD responsivo e vertical slice (integrada; validação pós-merge em andamento)</a></li><li><a href="#0-6-alpha-identidade-das-classes-publicada">0.6-alpha — identidade das classes (publicada)</a></li><li><a href="#0-5-alpha-expansao-pr-15-e-correcao-pos-merge-pr-16">0.5-alpha — expansão (PR #15) e correção pós-merge (PR #16)</a></li><li><a href="#manutencao-pos-0-4-alpha-pr-12">Manutenção pós-0.4-alpha — PR #12</a></li><li><a href="#0-4-alpha-pr-10">0.4-alpha — PR #10</a></li><li><a href="#manutencao-pos-0-3-alpha-pr-7">Manutenção pós-0.3-alpha (PR #7)</a></li><li><a href="#0-3-alpha">0.3-alpha</a></li><li><a href="#limite-da-validacao">Limite da validação</a></li></ol></details>
 <p>O projeto utiliza testes automáticos no GitHub Actions antes de exportar o jogo e atualizar o site. Os resultados abaixo são os registrados em cada entrega, não uma nova execução desta atualização editorial.</p>
-<h2 id="0-6-alpha-identidade-das-classes-em-previa">0.6-alpha — identidade das classes (em prévia)</h2>
-<p>Estado: <strong>TESTADO</strong>, ainda não publicado no site oficial. Resultados locais registrados pelo Claude Code em <code>docs/versoes/0.6-alpha/RELATORIO.md</code>.</p>
+<h2 id="0-7-alpha-hud-responsivo-e-vertical-slice-integrada-validacao-pos-merge-em-andamento">0.7-alpha — HUD responsivo e vertical slice (integrada; validação pós-merge em andamento)</h2>
+<p>Resultados registrados pelo Claude Code no PR #23 e em <code>docs/versoes/0.7-alpha/RELATORIO.md</code>. A validação da branch passou; o workflow obrigatório da <code>main</code> ainda está em execução.</p>
+<div class="tabela"><table><thead><tr><th>Verificação</th><th>Resultado registrado</th></tr></thead><tbody><tr><td>Testes do Godot</td><td>230 testes, 6.606 verificações, 0 falhas</td></tr><tr><td>HUD responsivo</td><td>13 testes em 320×568, 360×640, 390×844, 412×915, 720×1280, 915×412 e 1366×768, durante partidas e telas de resultado</td></tr><tr><td>Vertical slice</td><td>17 testes específicos</td></tr><tr><td>Smoke tests</td><td>sem classe, Mago no Brejo e Guerreiro: OK</td></tr><tr><td>Simulação longa (300 s)</td><td>OK sem classe, com Mago no Brejo e no pior caso</td></tr><tr><td>Wiki e site</td><td>14 testes da Wiki, 7 da montagem do site; 140 páginas e 0 catálogos desatualizados</td></tr><tr><td>Playwright QA</td><td>40 aprovados, 5 pulados</td></tr><tr><td>Playwright produção</td><td>14 aprovados, 1 pulado</td></tr><tr><td>Perfis</td><td>computador, celular em pé e deitado, emulados no Chromium</td></tr></tbody></table></div>
+<p><strong>Desempenho comparado com a 0.6:</strong> CPU média por quadro sem classe 1,88 → 1,93 ms; pior caso 3,46 → 3,45 ms. Não há medição de FPS em celular físico.</p>
+<p><strong>Limites:</strong> sem aparelho físico nem participantes humanos; equilíbrio do Mago/evento avaliado apenas pelo piloto automático; só o Brejo tem evento regional; a coleção não mostra relíquias regionais liberadas; som procedural ainda não avaliado por pessoa. O design novo continua <code>PROPOSTO_NAO_APROVADO</code>.</p>
+<h2 id="0-6-alpha-identidade-das-classes-publicada">0.6-alpha — identidade das classes (publicada)</h2>
+<p>Estado: <strong>PUBLICADO</strong>. Resultados registrados pelo Claude Code em <code>docs/versoes/0.6-alpha/RELATORIO.md</code>.</p>
 <div class="tabela"><table><thead><tr><th>Verificação</th><th>Resultado registrado</th></tr></thead><tbody><tr><td>Testes do Godot</td><td>199 testes, 5.700 verificações, 0 falhas (suítes novas <code>identidade_das_classes</code> e <code>builds_e_recompensas</code>, com as 12 classes e as 36 subclasses uma a uma)</td></tr><tr><td>Smoke test</td><td>sem classe e com Mago no Brejo: OK</td></tr><tr><td>Simulação longa (300 s)</td><td>sem classe e com Druida: OK</td></tr><tr><td>Partida sem classe</td><td>três simulações de equilíbrio idênticas às do <code>main</code></td></tr><tr><td>Simulação com classe (piloto automático)</td><td>cerca de 260 partidas de até 10 min, em todas as classes e subclasses e nos 5 biomas</td></tr><tr><td>Navegador (Playwright, CI do PR #21)</td><td>QA 33 aprovados e 3 pulados; produção 11 aprovados e 1 pulado; computador, celular em pé e deitado (emulados)</td></tr></tbody></table></div>
 <p>O piloto automático não prova diversão nem equilíbrio humano.</p>
 <h2 id="0-5-alpha-expansao-pr-15-e-correcao-pos-merge-pr-16">0.5-alpha — expansão (PR #15) e correção pós-merge (PR #16)</h2>
@@ -77,7 +82,7 @@
 </main>
 </div>
 <footer class="rodape">
-  <p>Crônicas de Eudora · versão oficial 0.5-alpha “Expansão integrada” · Wiki Oficial · commit 0aeaebf</p>
+  <p>Crônicas de Eudora · versão oficial 0.5-alpha “Expansão integrada” · Wiki Oficial · commit e516b1c</p>
   <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/main/wiki-src/desenvolvimento/testes.md" rel="noopener">Editar esta página no GitHub</a></p>
 </footer>
 <script src="../../assets/busca.js" defer></script>
