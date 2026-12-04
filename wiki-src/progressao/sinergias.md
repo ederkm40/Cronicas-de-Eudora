@@ -7,7 +7,7 @@ ordem: 45
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: novidade da **0.6-alpha**, implementada e coberta por testes automáticos. Ainda **não está publicada no site oficial**: aparece só na prévia do Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: novidade da **0.6-alpha**, publicada no jogo oficial e coberta por testes automáticos. Valores de equilíbrio são provisórios.
 
 Nas partidas **com classe**, a composição da build ativa **sinergias**: bônus que aparecem sozinhos quando os requisitos são cumpridos e somem se deixarem de ser (por exemplo, ao trocar uma arma). Os requisitos combinam classe, subclasse, elementos e comportamentos das armas, evoluções, relíquias e [[itens/essencias-de-elite|essências de elite]]. Ao ativar, a tela mostra um aviso; o cartão de uma arma no level-up diz qual sinergia ela ativaria ("ativa: Inferno"); a pausa lista as sinergias ativas. Sem classe, não há sinergias. Testes: `tests/suites/builds_e_recompensas.gd`.
 
@@ -35,4 +35,4 @@ Nas partidas **com classe**, a composição da build ativa **sinergias**: bônus
 | Arsenal lendário | 2 arma(s) evoluída(s) | +10% de dano; +10% de área | Duas armas evoluídas: +10% de dano e de área. |
 | Colecionador | 3 relíquias | +20% de sorte | Três relíquias: sorte maior nos baús. |
 | Caçador de elites | 3 essências de elite | +5% de velocidade; +5% de chance de crítico | Três essências de elite: velocidade e crítico. |
-| Convergência ({TESTADO}, 0.7-alpha, só na prévia) | classe Mago; 3 elementos diferentes nas armas | +5% de potência dos estados {"tipo": "ressonancia", "ecos_extras": 1} | Mago com armas de três elementos diferentes: a Ruptura solta os ecos dos dois elementos com mais ressonância. |
+| Convergência ({PUBLICADO}, 0.7-alpha) | classe Mago; 3 elementos diferentes nas armas | +5% de potência dos estados {"tipo": "ressonancia", "ecos_extras": 1} | Mago com armas de três elementos diferentes: a Ruptura solta os ecos dos dois elementos com mais ressonância. |
