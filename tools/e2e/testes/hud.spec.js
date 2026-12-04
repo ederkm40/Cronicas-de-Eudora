@@ -96,7 +96,9 @@ test("HUD se reorganiza em telas estreitas de celular", async ({ page }, testInf
     await page.setViewportSize({ width: largura, height: altura });
     await page.waitForTimeout(800);
     const s = await estado(page);
-    expect(s.hud.modo, `${largura}×${altura}: modo`).toBe("celular_retrato");
+    // Lado curto abaixo de 600 px CSS é celular; 720×1280 já é tablet em pé (UiLayout.mode_for).
+    const modo = Math.min(largura, altura) < 600 ? "celular_retrato" : "tablet";
+    expect(s.hud.modo, `${largura}×${altura}: modo`).toBe(modo);
     conferirHud(s.hud, `${largura}×${altura}`);
   }
   await comandos(page, "xp:500");
