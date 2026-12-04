@@ -250,7 +250,25 @@ Também OK sem classe e no pior caso (`--invulneravel --armas-maximas`).
 
 ### Desempenho comparado com a 0.7
 
-RESULTADOS_DESEMPENHO
+Simulação longa de 300 s, rodada em sequência (uma de cada vez) no `main` `a7b4913` e nesta branch, na mesma máquina. Os números são tempo de CPU por quadro, sem renderização: **não** representam um celular.
+
+| Cenário | Versão | Média | p95 | p99 | Nós na árvore | Memória (desde o início) |
+|---|---|---|---|---|---|---|
+| Sem classe | 0.7 | 2,48 ms | 7,89 ms | 8,90 ms | 335 | +18,3 MB |
+| Sem classe | 0.8 | 2,22 ms | 7,17 ms | 8,12 ms | 337 | +18,4 MB |
+| Invulnerável, armas máximas (pior caso) | 0.7 | 4,68 ms | 9,55 ms | 10,15 ms | 335 | +16,1 MB |
+| Invulnerável, armas máximas (pior caso) | 0.8 | 4,64 ms | 8,03 ms | 9,29 ms | 337 | +16,3 MB |
+| Mago no Brejo | 0.7 | 1,34 ms | 3,34 ms | 4,77 ms | 389 | +19,8 MB |
+| Mago no Brejo | 0.8 | 1,38 ms | 3,14 ms | 4,26 ms | 391 | +19,9 MB |
+
+**Leitura:**
+- **As diferenças estão dentro da variação entre rodadas** (para cima e para baixo). Não há perda de desempenho mensurável.
+- **+2 nós fixos:** o `ChallengeChest` e a caixa dele.
+- **Picos e Caldeira** (fora da tabela, sem par na 0.7 porque lá não tinham evento):
+  - Guerreiro nos Picos: média 2,24 ms, p99 8,25 ms;
+  - Arqueiro na Caldeira: média 1,92 ms, p99 7,73 ms.
+
+  As duas rodadas foram feitas com a máquina dividida com outras simulações.
 
 ### CI do PR
 
