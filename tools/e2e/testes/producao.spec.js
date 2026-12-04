@@ -42,3 +42,22 @@ for (const endereco of ["./", "./?teste=1"]) {
     expect(erros).toEqual([]);
   });
 }
+
+// 0.7-alpha: a build publicada abre e roda numa tela estreita de celular (320×568), com o
+// canvas ocupando a janela inteira e sem erros. O layout do HUD em si é conferido na QA
+// (hud.spec.js), que tem a ponte para ler os retângulos.
+test("produção numa tela estreita de celular (320×568)", async ({ page }) => {
+  const erros = [];
+  page.on("pageerror", (erro) => erros.push(erro.message));
+  await page.setViewportSize({ width: 320, height: 568 });
+  await abrir(page, "./");
+  const caixa = await page.locator("#canvas").boundingBox();
+  expect(Math.round(caixa.width), "o canvas ocupa a largura da janela").toBe(320);
+  expect(Math.round(caixa.height), "o canvas ocupa a altura da janela").toBe(568);
+  const canvas = page.locator("#canvas");
+  const antes = await canvas.screenshot();
+  await expect
+    .poll(async () => !(await canvas.screenshot()).equals(antes), { timeout: 20_000 })
+    .toBe(true);
+  expect(erros).toEqual([]);
+});

@@ -25,6 +25,10 @@ RAIZ = Path(__file__).resolve().parents[2]
 DADOS = RAIZ / "data"
 VERSAO = "0.5-alpha"
 VERSAO_NOVA = "0.6-alpha"
+VERSAO_07 = "0.7-alpha"
+# Ids novos da 0.7-alpha (vertical slice): marcados como {TESTADO}, só na prévia.
+NOVOS_07 = {"convergencia", "grimorio_ressonante", "lirio_do_brejo"}
+MARCA_07 = " ({TESTADO}, 0.7-alpha, só na prévia)"
 AVISO = (
     "<!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. "
     "Não edite à mão: mude os dados e rode o script. -->"
@@ -342,6 +346,7 @@ def pagina_classes(c: Contexto) -> dict[str, str]:
                 "- Posto da habilidade: sobe nos níveis 1, 6, 12, 18 e 24 da partida\n"
                 "- Abater um elite enche metade do recurso\n"
             )
+            t += pagina_ressonancia(c, k)
         if k.get("efeitos"):
             t += "\n**Efeitos da classe:**\n\n" + "".join(f"- {c.efeito(e)}\n" for e in k["efeitos"])
         if k.get("sinergias"):
@@ -394,6 +399,31 @@ def pagina_classes(c: Contexto) -> dict[str, str]:
     out["personagens/personagens-da-expansao.md"] = t
     out["personagens/mecanicas-das-classes.md"] = pagina_mecanicas(c)
     return out
+
+
+def pagina_ressonancia(c: Contexto, k: dict) -> str:
+    """Seção da ressonância elemental (0.7-alpha): os ecos que a habilidade solta."""
+    res = k["mecanica"].get("ressonancia")
+    if not res:
+        return ""
+    t = (
+        f"\n## Ressonância elemental{MARCA_07}\n\n"
+        "Cada golpe das armas conta para o elemento da arma. Quando a habilidade dispara, solta também "
+        "o **eco** do elemento que mais acertou desde a última vez (a contagem zera). Sem golpes, o eco "
+        f"é {c.elemento(res.get('padrao', 'arcano'))}. O rodapé e o painel da build dizem, em texto, qual "
+        "é o próximo eco. Testes: `tests/suites/vertical_slice.gd`.\n\n"
+    )
+    linhas = []
+    for el, eco in res.get("ecos", {}).items():
+        if eco.get("habilidade"):
+            efeito = c.habilidade(eco["habilidade"]).rstrip(".")
+        else:
+            efeito = f"devolve {num(eco.get('devolve', 0) * 100)}% do recurso"
+        if eco.get("repeticoes"):
+            efeito += f"; repete {eco['repeticoes']} vezes a cada {num(eco.get('intervalo', 0.6))} s"
+        linhas.append([c.elemento(el), eco.get("descricao", ""), efeito])
+    t += tabela(["Elemento", "Eco", "Efeito"], linhas)
+    return t
 
 
 def pagina_mecanicas(c: Contexto) -> str:
@@ -698,7 +728,7 @@ def pagina_sinergias(c: Contexto) -> str:
         ["Sinergia", "Requisitos", "Bônus", "Descrição"],
         [
             [
-                x["nome"],
+                x["nome"] + (MARCA_07 if x["id"] in NOVOS_07 else ""),
                 requisitos_sinergia(c, x["requisitos"]),
                 " ".join(
                     [c.atributos(x.get("atributos", {}))] + [c.efeito(e) for e in x.get("efeitos", [])]
@@ -779,7 +809,7 @@ def paginas_itens(c: Contexto) -> dict[str, str]:
     t += tabela(
         ["Relíquia", "Raridade", "Atributos", "Efeitos", "Descrição"],
         [
-            [r["nome"], r["raridade"], c.atributos(r.get("atributos", {})), " ".join(c.efeito(e) for e in r.get("efeitos", [])) or "—", r["descricao"]]
+            [r["nome"] + (MARCA_07 if r["id"] in NOVOS_07 else ""), r["raridade"], c.atributos(r.get("atributos", {})), " ".join(c.efeito(e) for e in r.get("efeitos", [])) or "—", r["descricao"]]
             for r in c.reliquias
         ],
     )
@@ -885,6 +915,25 @@ def paginas_mundo(c: Contexto) -> dict[str, str]:
         "- **Perigo**: lama e gelo deixam o jogador 30% mais lento; fogo e sombra causam 5 de dano por segundo.\n"
         "- **Altar**: ao encostar, cura 30% da vida (uma vez).\n"
     )
+    for b in c.biomas:
+        ev = b.get("evento_regional")
+        if not ev:
+            continue
+        bolhas = ev.get("bolhas", {})
+        rel = next((r["nome"] for r in c.reliquias if r["id"] == b.get("reliquia_regional")), "—")
+        t += (
+            f"\n## Evento regional: {ev['nome']} ({b['nome']}){MARCA_07}\n\n"
+            f"Só nas partidas com classe no {b['nome']}. Aos {num(ev.get('inicio', 75))} s e depois a cada "
+            f"{num(ev.get('intervalo', 150))} s, brotam {ev.get('quantidade', 4)} lírios a "
+            f"{num(ev['distancia'][0])}–{num(ev['distancia'][1])} m do jogador. Coletar todos em "
+            f"{num(ev.get('duracao', 25))} s deixa um **baú regional**, que traz a relíquia **{rel}**. "
+            f"Enquanto os lírios estão abertos, bolhas de lodo (raio {num(bolhas.get('raio', 2))} m, "
+            f"{num(bolhas.get('dano', 10))} de dano) são avisadas no chão {num(bolhas.get('atraso', 1.1))} s "
+            "antes de estourar. A primeira vez que o evento é completado dá "
+            f"{ev.get('recompensa', {}).get('ecos_primeira_vez', 0)} Ecos; vencer o chefe do bioma libera "
+            "a relíquia da região para os baús comuns. O bioma também tem neblina, luz e som ambiente "
+            "próprios. Testes: `tests/suites/vertical_slice.gd`.\n"
+        )
     out["mapas/biomas.md"] = t
     return out
 
