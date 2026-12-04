@@ -3,12 +3,5 @@
     "commit": "5f6655f60e4c551bf559280aca10d921e67eeb74",
     "publicado_em": "2026-12-04T16:28:59Z"
   },
-  "previas": {
-    "32": {
-      "branch": "docs/corrigir-versao-oficial-0-9",
-      "commit": "57801f3b1a6b445862132b07f70146931987ab63",
-      "publicado_em": "2026-12-04T16:50:03Z",
-      "titulo": "docs: corrigir referências antigas à versão oficial"
-    }
-  }
+  "previas": {}
 }
