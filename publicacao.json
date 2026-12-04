@@ -3,12 +3,5 @@
     "commit": "16fd806c56b03cb7213c4b96a8f372151a4b8b44",
     "publicado_em": "2026-12-04T17:05:14Z"
   },
-  "previas": {
-    "35": {
-      "branch": "claude/auditoria-visual-0.10-1796406491",
-      "commit": "6e7c948e64ac896baf74fa5304dede0728abe79c",
-      "publicado_em": "2026-12-04T21:30:51Z",
-      "titulo": "0.10-alpha: auditoria visual e provas de conceito de ambiente e áudio"
-    }
-  }
+  "previas": {}
 }
