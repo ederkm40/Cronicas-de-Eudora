@@ -607,6 +607,112 @@ especialização     ressonancia_fixa, ressonancia_repeticoes, disparo, recarga
 - **Playwright:** `hud.spec.js` (QA) e o teste de 320×568 em `producao.spec.js`.
 - **Smoke com classe num bioma com evento:** começa o evento aos 35 s e coleta os lírios depois de 39 s.
 
+## 0.8-alpha: seleção corrigida, menu no celular e regiões (em revisão, PR #28)
+
+- Relatório: `docs/versoes/0.8-alpha/RELATORIO.md`. Decisão técnica: 0020.
+- Nada desta seção está publicado antes do merge e do deploy oficial.
+
+### Resumo da seleção (`SelectionInfo`, `SummaryCard`)
+
+- **`scripts/ui/selection_info.gd`:** funções estáticas que montam o resumo do personagem (`character`) e da missão (`mission`). Leem `RunSetup`, `MetaProgress` e `ContentDB`. É a única fonte dos textos do resumo.
+- **`scripts/ui/summary_card.gd`:** mostra o dicionário. A borda e a faixa mudam com o estado: escolhido, disponível, concluído e bloqueado. O botão de ação só aparece para desbloquear uma classe.
+- **`ClassPanel.shown_id` e `RunOptionsPanel.shown_mission`:** o que o resumo mostra. Tocar numa classe bloqueada só a mostra; a compra é no botão do resumo. Ao abrir a tela, `sync_with_setup()` volta o resumo para a escolha atual.
+- **Números:**
+
+  | Valor | Conta |
+  |---|---|
+  | Vida inicial | `Player.BASE_MAX_HP` × Loja (Vigor) × maldições × (1 + `vida_max` do personagem, da classe, da passiva e do equipamento) |
+  | Velocidade | `Player.BASE_SPEED` × (1 + `velocidade`) |
+  | Hora do chefe | constante `ENCOUNTER_TIME` de `main.gd` |
+
+- **Missões:**
+  - objetivo pelo `tipo`;
+  - condições: bioma, dificuldade, chefe do bioma e aviso quando a escolha não serve à missão;
+  - recompensa;
+  - progresso: contador `missao_<id>`;
+  - bloqueio: `vencer_lenda` pede Lenda liberada; `vencer_bioma_X` pede o bioma X.
+
+### Menu por largura (`MainMenu`)
+
+- **Celular em pé:** coluna `NARROW_COLUMN` = 500 e largura lógica mínima de 540. Nos outros modos, 600 e 640.
+- **Tela larga** (lógica ≥ `WIDE_SPLIT` = 1.280): em Personagens e Missões, o resumo vai para uma coluna à esquerda, com rolagem própria (`_fit_split`). Em pé, volta para o alto da lista.
+- **Depois de um toque na lista,** a tela rola até o resumo (`scroll_to`). Um controle mais alto que a área fica com o topo à vista.
+
+### Jogador: lentidão e queimadura
+
+- **`apply_slow(fator, s)`:** vale a lentidão mais forte, e o tempo renova.
+- **`apply_burn(dps, s, fonte)`:** pulsos a cada 0,5 s, que passam pela defesa normal. Invulnerável não queima.
+
+### Evento regional genérico (`RegionEvent`)
+
+Chaves opcionais em `evento_regional`. Os padrões são os do Brejo, que não mudou.
+
+| Chave | Campos |
+|---|---|
+| `coleta` | nome, plural, cor, brilho, forma "cristal", som |
+| `bolhas` | nome, cor, som, `lento` {fator, duracao}, `queimadura` {dps, duracao} |
+| outras | `som_pontual` ("" = nenhum), `sucesso`, `falha` |
+
+| Região | Evento | Coleta | Perigo | Relíquia |
+|---|---|---|---|---|
+| Picos Gélidos | Cristais de geada | 5 cristais em 22 s | estalactite: raio 1,8 m, 10 de dano, 45% mais lento por 1,5 s | Coração de geada |
+| Caldeira de Cinzas | Núcleos de cinza | 4 núcleos em 24 s | gêiser: raio 2,4 m, 9 de dano, queimadura 4/s por 3 s | Brasa eterna |
+
+Também ganharam ambiente (luz e neblina) e som contínuo próprios (`_ambience_picos` e `_ambience_caldeira`).
+
+### Fases dos chefes (`BossController.phases`, `fases` em `data/chefes.json`)
+
+- **Campos:** `limite` (fração da vida) e `tempo` (multiplica avisos e pausas; fase 2 = 0,75, como antes). Na 3ª fase também `ataque` (entra no rodízio, já como o próximo) e `reforcos`.
+- **Sentinela do Eco:** 2 fases, como antes.
+- **Chefes regionais:** 3ª fase com 25% da vida, `tempo` 0,65, Onda de choque e 4 reforços.
+- **Onda de choque:**
+
+  | Parâmetro | Valor |
+  |---|---|
+  | Aviso | 1,2 s, disco no chão e chefe brilhando |
+  | Anel | 7 m/s até 12 m, borda de 1,2 m |
+  | Dano | 24, uma vez por onda |
+  | Esquiva | atravessa (invulnerável) |
+
+- **HUD:** barra "· desespero" e aviso "entra em desespero! Cuidado com a onda de choque."
+
+### Baú do desafio (`ChallengeChest`, filho do `RunExpansion`)
+
+- **Quando:** só com classe; aos 240 s e depois a cada 180 s.
+- **Onde:** baú selado a 9 m, que pulsa em vermelho e some em 45 s se ignorado.
+- **Desafio:** encostar chama 3 elites (`EventDirector.spawn_elite`). Os abates de elite contam por 25 s.
+- **Resultado:** venceu, baú `epico`; perdeu, `comum`. A fonte é `desafio` ("Baú do desafio · Épico").
+- **HUD:** "Baú do desafio: elites 1/3 · 18 s", com barra de progresso.
+- **Encontro final:** o desafio para.
+
+### Save
+
+- Continua na **versão 3**. Conclusões por missão em `perfil.contadores.missao_<id>`; o total `missoes` continua.
+- Sem migração: um save da 0.7 abre igual. A 0.7 lendo um save da 0.8 só vê contadores a mais.
+
+### Validador (`ContentValidator`)
+
+- **`_check_regions`:** ordem dos limites e `tempo` das fases; ataque de fase; relíquia regional com a `regiao` do bioma; quantidade do evento (1–8); perigo com aviso antes.
+- **`_check_references`:** personagem → classe (e atributos); relíquia → classes e região.
+
+### Testes e ferramentas
+
+- **Suítes novas:**
+
+  | Suíte | Testes |
+  |---|---|
+  | `selecao` | 11 |
+  | `telas_menu` | 6 |
+  | `regioes_e_desafios` | 14 |
+
+- **Smoke:** com classe, aos 50 s, o Baú do desafio é oferecido, aberto e vencido. Picos e Caldeira entram como biomas com evento.
+- **`tests/captura_telas.gd`:** estados `menu:<tela>` e `menu:personagens_bloqueado`.
+- **Ponte de QA no menu:**
+  - comandos `ver:grupo:id` (rola até o cartão) e `topo`;
+  - estado com `classe`, `missao`, `selecao`, `resumo_personagem`, `resumo_missao`, `acao`, `alvo`, `cartao_personagem` e `cartao_missao`;
+  - na partida, `classe` e `missao`.
+- **Playwright:** `selecao.spec.js`. Escolha real por toque e resumo no jogo exportado (Vida e Velocidade não zeradas). Classe e missão chegam à partida. O resumo cabe nas 7 resoluções.
+
 ## Limitações conhecidas
 
 - **Sem teste em celular físico.** Os testes de navegador emulam toque e tela de Pixel 7 num Chromium de computador.

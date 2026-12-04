@@ -1,9 +1,21 @@
 # Continuidade: como outra IA assume o projeto
 
-> Estado atualizado em 04/12/2026: a versão oficial é 0.7-alpha. PR #23 integrado no commit `0aeaebf342af2854`; deploy do jogo confirmado pelo workflow #47254078083. PRs #25 e #26 sincronizaram README, `site.json`, Wiki e documentação de continuidade. PR #26 integrado no commit `1ad3414ecc992d47ebfc9dfbd9382fee9244e831`; workflow #47259587322 concluiu testes, exportação e publicação documental com sucesso. Não há PR de gameplay aberto nesta entrega.
+> Estado atualizado em 04/12/2026: a versão oficial é 0.7-alpha. PR #23 integrado no commit `0aeaebf342af2854`; deploy do jogo confirmado pelo workflow #47254078083. PRs #25 e #26 sincronizaram README, `site.json`, Wiki e documentação de continuidade. PR #26 integrado no commit `1ad3414ecc992d47ebfc9dfbd9382fee9244e831`; workflow #47259587322 concluiu testes, exportação e publicação documental com sucesso. Em revisão: 0.8-alpha no PR #28 (branch `claude/bold-clarke-aixtws`), **não publicada**; ver `docs/versoes/0.8-alpha/RELATORIO.md`.
 
 
 ## Último estado validado
+
+- **0.8-alpha em revisão (PR #28, sem merge):**
+  - seleção com fonte única (`SelectionInfo` + `SummaryCard`);
+  - menu por largura (coluna de 500 em pé, resumo ao lado em tela larga);
+  - eventos regionais em dados nos Picos e na Caldeira;
+  - fases dos chefes lidas de `data/chefes.json` (3ª fase com Onda de choque);
+  - `ChallengeChest`.
+
+  Decisão 0020. A versão oficial continua 0.7-alpha até o merge e o deploy.
+- **Resumo de personagem ou missão:** toda informação nova entra em `SelectionInfo`, nunca nos painéis. Nunca leia o padrão de `@export` com `get_property_default_value()`: no jogo exportado vem 0. Use uma constante.
+- **Telas do menu:** a suíte `telas_menu` confere 7 telas × 7 resoluções. Um controle novo no menu precisa de fonte ≥ 20 e botão ≥ 64 lógicos.
+- **Região nova com coleta e perigo = só dados** (chaves `coleta`, `bolhas.lento`/`queimadura`, `sucesso`/`falha` em `evento_regional`). Um chefe com mais fases também é só dados, enquanto usar ataques existentes.
 
 - **Versão oficial:** 0.7-alpha, publicada no GitHub Pages. O workflow #47254078083 concluiu testes, exportação e deploy.
 - **`main` após documentação:** PR #25 integrado no commit `fd6062e9fbf2c56e2569c338aba44470cba507c6`; workflow #47258389454 valida a republicação da Wiki e do site.
@@ -39,7 +51,7 @@
 2. **`docs/TECNICO.md`**: como o que existe funciona, com os números.
 3. **`docs/ROADMAP.md`**: o que está aprovado para entregar.
 4. **`docs/design/DOCUMENTO_MESTRE_SISTEMAS.md`** e **`docs/design/catalogos/`**: design de todos os sistemas, com estados independentes de design (`PROPOSTO_NAO_APROVADO`, `APROVADO`, `REJEITADO`, `SUBSTITUÍDO`), implementação e validação. **Não autoriza implementar.** Consulte antes de propor um sistema, para não duplicar. Ao implementar algo, atualize os estados e os números a partir do código.
-5. **`docs/decisoes/`**: decisões técnicas (0001–0019).
+5. **`docs/decisoes/`**: decisões técnicas (0001–0020).
 6. **`data/*.json`** e **`docs/design/catalogos/40-expansao-dados.md`** (gerado): todo o conteúdo da expansão.
 
 ## Decisões importantes (detalhes em `docs/decisoes/`)
@@ -55,10 +67,12 @@
 17. Save v2 com `perfil` (`PlayerProfile`), migração da v1, versão futura somente leitura.
 18. Habilidade de classe como arma virtual (`SkillRuntime.set_ability/cast`), `ClassMechanics`, especialização em dados, efeitos com gatilho, sinergias em `data/builds.json`, baú de elite só com classe.
 19. HUD responsivo por modo de tela (`UiLayout`), configurações v2 (acessibilidade), ressonância e evento regional em dados, relíquias regionais e de classe, save v3.
+20. Seleção com fonte única (`SelectionInfo`), menu por largura, fases dos chefes e eventos regionais em dados, `ChallengeChest`; save continua v3 (contadores `missao_<id>`).
 
 ## Pendências
 
-- 0.7: as mecânicas novas permanecem `PROPOSTO_NAO_APROVADO` no eixo de design até decisão do proprietário. Teste humano em aparelhos físicos segue adiado. Limitação funcional: a Coleção ainda não mostra as relíquias regionais liberadas; só o Brejo possui evento regional.
+- 0.8 (PR #28): aprovar ou mudar eventos e relíquias dos Picos e da Caldeira, 3ª fase dos chefes, Onda de choque e Baú do desafio; testar a prévia no celular; merge só com autorização. Planície e Santuário seguem sem evento regional.
+- 0.7: as mecânicas novas permanecem `PROPOSTO_NAO_APROVADO` no eixo de design até decisão do proprietário. Teste humano em aparelhos físicos segue adiado. (Na 0.8, a Coleção passa a mostrar a região das relíquias regionais e Picos e Caldeira ganham eventos.)
 - Decisão do proprietário sobre cada mecânica experimental da 0.4.
 - Teste com pessoas em celulares físicos (equilíbrio, chefe — o piloto venceu 3/3 na 0.4 —, fenda, botão de pausa, joystick fixo, som) e FPS com a horda cheia.
 - Classes: aprovar ou mudar mecânicas, especializações, sinergias, essências e baú de elite (design `PROPOSTO_NAO_APROVADO`); equilibrar o arsenal da 0.5 (armas de área contra a horda) com mais sementes e teste com pessoas; arte das habilidades e dos inimigos novos.
