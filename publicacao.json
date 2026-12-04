@@ -3,5 +3,12 @@
     "commit": "fd6062e9fbf2c56e2569c338aba44470cba507c6",
     "publicado_em": "2026-12-04T03:30:54Z"
   },
-  "previas": {}
+  "previas": {
+    "26": {
+      "branch": "docs/finalize-0-7-publication",
+      "commit": "c798f77d91fa2c0b8445b7a75085fd42ad3c33d3",
+      "publicado_em": "2026-12-04T03:38:49Z",
+      "titulo": "docs: concluir sincronização editorial da versão 0.7-alpha"
+    }
+  }
 }

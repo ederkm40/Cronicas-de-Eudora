@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classe: Clérigo · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Sustentação e dano sagrado. Sobrevive por desgaste e cura com a luz.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #26, branch <code>docs/finalize-0-7-publication</code>, commit <code>c798f77</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Personagens</a></nav>
+<article>
+<h1>Classe: Clérigo</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#mecanica-da-classe-fe">Mecânica da classe: Fé</a></li><li><a href="#subclasses">Subclasses</a></li><li><a href="#nota-de-equilibrio">Nota de equilíbrio</a></li></ol></details>
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (<code>tests/suites/</code>). Valores de equilíbrio são provisórios.</p>
+<p>Guardião da chama clara do Eco. Cura, protege e pune quem se aproxima.</p>
+<div class="tabela"><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>Papel</td><td>Sustentação e dano sagrado</td></tr><tr><td>Estilo</td><td>Sobrevive por desgaste e cura com a luz.</td></tr><tr><td>Elementos</td><td>Luz, Água</td></tr><tr><td>Atributos</td><td>+0,8 de regeneração (vida/s); +12% de dano de Luz; +10 de escudo</td></tr><tr><td>Arma inicial</td><td>Aura sagrada</td></tr><tr><td>Armas afins</td><td>Aura sagrada, Raio de luz, Julgamento, Égide sagrada, Espírito de luz, Maré crescente</td></tr><tr><td>Passiva</td><td><strong>Graça</strong>: Recupera 3 de vida a cada 25 abates.</td></tr><tr><td>Desbloqueio</td><td>livre desde o início</td></tr></tbody></table></div>
+<h2 id="mecanica-da-classe-fe">Mecânica da classe: Fé</h2>
+<p>Novidade da 0.6-alpha, publicada no jogo oficial.</p>
+<p>Abates e golpes recebidos enchem a Fé. Cheia, ela vira uma Bênção: escudo, cura e um pulso de luz que afasta a horda.</p>
+<ul><li>Recurso: <strong>Fé</strong> (máximo 24)</li><li>Ganho: abate +0,21; dano recebido (por ponto) +0,25</li><li>Cheio, dispara sozinha; recarga mínima de 10 s entre usos</li><li>Habilidade: <strong>Bênção</strong> — Barreira de Luz — escudo 30, raio (m) 3,5, dano 35, empurrão 7, cura 15.</li><li>Posto da habilidade: sobe nos níveis 1, 6, 12, 18 e 24 da partida</li><li>Abater um elite enche metade do recurso</li></ul>
+<p><strong>Efeitos da classe:</strong></p>
+<ul><li>{"tipo": "a_cada_abates", "n": 25, "cura": 3}</li></ul>
+<p><strong>Sinergias:</strong></p>
+<ul><li>Luz + Sombra: Eclipse.</li><li>Escudo e regeneração com relíquias defensivas.</li></ul>
+<h2 id="subclasses">Subclasses</h2>
+<h3 id="sacerdote-da-luz">Sacerdote da Luz</h3>
+<p>A luz cura mais e o escudo se recompõe mais forte.</p>
+<ul><li>Estilo: Cura e escudo</li><li>Elementos: Luz</li><li>Atributos: +1 de regeneração (vida/s); +25 de escudo</li><li>Arma de assinatura: Espírito de luz</li><li>Desbloqueio: livre</li><li>Efeito: Ao receber dano: , onda de Luz de 20 em 2,6 m.</li><li>Efeito: Junto com a habilidade da classe: <strong>Círculo sagrado</strong> — Zona persistente de Luz — dano 12, raio (m) 3, duração (s) 6.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Santuário</strong>. A Bênção cura o dobro e deixa um círculo sagrado que fere quem entra.<ul><li>Habilidade: <strong>Bênção maior</strong> — Barreira de Luz — escudo 45, raio (m) 3,5, dano 18, empurrão 7, cura 32.</li></ul></li><li>Sinergia: Égide sagrada.</li></ul>
+<h3 id="exorcista">Exorcista</h3>
+<p>Golpes de luz amaldiçoam menos e punem mais.</p>
+<ul><li>Estilo: Purificação ofensiva</li><li>Elementos: Luz, Sombra</li><li>Atributos: +30% de dano de Luz; +25% de dano das reações</li><li>Arma de assinatura: Julgamento</li><li>Desbloqueio: maestria 2 em Clérigo</li><li>Efeito: Ao acertar: 12% de chance de aplicar Vulnerável.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Exorcismo</strong>. A Fé enche também com reações e vira três feixes de luz que atravessam a horda.<ul><li>Habilidade: <strong>Exorcismo</strong> — Feixe de Luz — dano 60, quantidade 3, alcance (m) 11, largura (m) 1,2.</li><li>Ganho do recurso: reação elemental +0,9</li></ul></li><li>Sinergia: Eclipse com armas de Sombra.</li></ul>
+<h3 id="oraculo">Oráculo</h3>
+<p>Vê o caminho das recompensas: mais sorte e mais experiência.</p>
+<ul><li>Estilo: Sorte e visão</li><li>Elementos: Luz, Arcano</li><li>Atributos: +30% de sorte; +15% de experiência; +5% de chance de crítico</li><li>Arma de assinatura: Feixe arcano</li><li>Desbloqueio: maestria 4 em Clérigo</li><li>Efeito: Postura parado: +10% de chance de crítico; +10% de experiência.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Presságio</strong>. Parado, o Oráculo enxerga mais longe: crítico e experiência maiores. A Bênção vira raios de destino.<ul><li>Habilidade: <strong>Presságio</strong> — Impacto avisado de Arcano — dano 45, raio (m) 2,2, quantidade 4, atraso (s) 0,5, alcance (m) 10.</li><li>Ganho do recurso: por segundo parado +1</li></ul></li><li>Sinergia: Baús melhores com sorte.</li></ul>
+<h2 id="nota-de-equilibrio">Nota de equilíbrio</h2>
+<p>Dano menor; o ganho está em sobreviver ao chefe. (vida relativa planejada: 1×).</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.7-alpha “Vertical slice e HUD mobile responsivo” · Wiki Prévia · commit c798f77</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/finalize-0-7-publication/wiki-src/personagens/classe-clerigo.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>
