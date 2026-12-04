@@ -4,6 +4,9 @@ extends SceneTree
 ##   xvfb-run -a godot --path . --rendering-driver opengl3 --script res://tests/captura_telas.gd \
 ##     -- --largura=390 --altura=844 --estado=chefe --saida=/tmp/hud.png
 ## Estados: combate, lirios, chefe, levelup, bau, pausa, detalhes, resultados.
+## 0.10-alpha: `--classe=` e `--bioma=` (padrão mago/brejo); estados `exercito` (horda, lacaios
+## e restos) e `chefe_exercito` (chefe com lacaios em cena), pensados para o Necromante na
+## Necrópole; `--inimigos=` muda o tamanho da horda (padrão 140).
 ## Menu (0.8-alpha): menu:inicio, menu:personagens, menu:missoes, menu:equipamento,
 ## menu:colecao, menu:loja, menu:configuracoes (Personagens com o Mago escolhido e o
 ## Necromante bloqueado à vista; Missões com o Caçador).
@@ -13,7 +16,15 @@ const MENU_SCENE := "res://scenes/menu.tscn"
 
 
 func _init() -> void:
-	var args := {"largura": "390", "altura": "844", "estado": "combate", "saida": "/tmp/hud.png"}
+	var args := {
+		"largura": "390",
+		"altura": "844",
+		"estado": "combate",
+		"saida": "/tmp/hud.png",
+		"classe": "mago",
+		"bioma": "brejo",
+		"inimigos": "140",
+	}
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--") and arg.contains("="):
 			var parts := arg.substr(2).split("=", true, 1)
@@ -29,23 +40,25 @@ func _run(args: Dictionary) -> void:
 		await _menu(String(args.estado).get_slice(":", 1), String(args.saida))
 		return
 	var run := RunSetup.new()
-	run.class_id = &"mago"
-	run.biome_id = &"brejo"
+	run.class_id = StringName(args.classe)
+	run.biome_id = StringName(args.bioma)
 	RunSetup.current = run
 	var game: Node = (load(MAIN_SCENE) as PackedScene).instantiate()
 	root.add_child(game)
 	current_scene = game
 	await _frames(5)
 	game.player.invulnerable = true
-	for id: StringName in [&"orbe_glacial", &"cetro_do_trovao", &"foco_arcano", &"chuva_de_fogo"]:
-		game.arsenal.acquire(id)
-	game.arsenal.level_up(&"cajado_de_brasas")
-	game.arsenal.level_up(&"cajado_de_brasas")
-	game._sync_weapons()
-	for k in 140:
-		var angle := TAU * k / 140.0
+	_give_weapons(game, String(args.estado))
+	var horde := int(args.inimigos)
+	for k in horde:
+		var angle := TAU * k / float(horde)
 		var p: Vector3 = game.player.global_position
-		game.enemies.spawn_at(p + Vector3(cos(angle), 0, sin(angle)) * (5.0 + k % 9))
+		# 0.10: alterna o inimigo comum com os tipos do bioma; 3 elites (uma de cada modificador).
+		var kind := EnemyTypes.COMUM
+		if not EnemyTypes.biome_kinds.is_empty() and k % 3 != 0:
+			kind = EnemyTypes.biome_kinds[k % EnemyTypes.biome_kinds.size()]
+		var where: Vector3 = p + Vector3(cos(angle), 0, sin(angle)) * (5.0 + k % 9)
+		game.enemies.spawn_at(where, -1.0, kind, k / 7 + 1 if k < 21 and k % 7 == 0 else 0)
 	await _frames(90)
 	game.orbs.collected.disconnect(game._on_xp_collected)  # sem level-up no meio da captura
 	while game.level_up_panel.is_open():
@@ -56,7 +69,7 @@ func _run(args: Dictionary) -> void:
 			game.director.start_rift()
 		"lirios":
 			game.expansion.region.start()
-		"chefe":
+		"chefe", "chefe_exercito":
 			game.start_encounter()
 		"levelup":
 			game.progression.add_xp(game.progression.xp_to_next())
@@ -78,6 +91,29 @@ func _run(args: Dictionary) -> void:
 	image.save_png(String(args.saida))
 	print("captura: ", args.saida, " ", image.get_size())
 	quit()
+
+
+## Armas da captura: o Mago com fogo, gelo e raio; nos estados de exército, a necromancia.
+func _give_weapons(game: Node, state: String) -> void:
+	if state.ends_with("exercito"):
+		for id: StringName in [
+			&"cripta_de_ossos",
+			&"aljava_ossea",
+			&"grimorio_espectral",
+			&"estandarte_dos_mortos",
+			&"ruptura_de_restos",
+		]:
+			game.arsenal.acquire(id)
+		game.arsenal.level_up(&"cripta_de_ossos")
+		game.arsenal.level_up(&"cripta_de_ossos")
+	else:
+		for id: StringName in [
+			&"orbe_glacial", &"cetro_do_trovao", &"foco_arcano", &"chuva_de_fogo"
+		]:
+			game.arsenal.acquire(id)
+		game.arsenal.level_up(&"cajado_de_brasas")
+		game.arsenal.level_up(&"cajado_de_brasas")
+	game._sync_weapons()
 
 
 func _menu(screen: String, output: String) -> void:
