@@ -4,7 +4,7 @@ RPG de ação isométrico para navegador e celular, com partidas de hordas, comb
 
 | | |
 |---|---|
-| **Jogar (versão oficial; 0.6-alpha em publicação)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
+| **Jogar (versão oficial; 0.6-alpha)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
 | **Wiki oficial** | https://ederkm40.github.io/Cronicas-de-Eudora/wiki/ |
 | **Prévias em teste** | https://ederkm40.github.io/Cronicas-de-Eudora/previews/ |
 
@@ -12,22 +12,23 @@ A versão oficial acompanha o branch `main` e é publicada pelo GitHub Actions a
 
 ## Estado atual
 
-A versão oficial publicada continua sendo **0.5-alpha — Expansão integrada**. A **0.6-alpha — Identidade das classes, combate avançado e progressão de builds** foi integrada à `main` pelo PR #21 e aguarda validação/publicação pós-merge.
+A versão oficial publicada é **0.6-alpha — Identidade das classes, combate avançado e progressão de builds**. A **0.7-alpha — Vertical slice e HUD mobile responsivo** foi integrada à `main` pelo PR #23. A validação pós-merge da 0.7 está em execução; sua publicação oficial depende da conclusão bem-sucedida dos testes e da confirmação do deploy.
 
-### 0.6-alpha integrada, publicação em validação
+### 0.7-alpha integrada, publicação em validação
 
-- Recurso e habilidade próprios para as 12 classes, automáticos ou associados à esquiva.
-- Especializações mecânicas para as 36 subclasses.
-- 22 sinergias de build e seis essências de elite.
-- Baús de elite com três escolhas e recompensas por risco; baús temporizados nas partidas com classe.
-- HUD com medidor de recurso, resumo da build na pausa e dicas de sinergia.
-- Simulação de equilíbrio específica para classes, subclasses e biomas.
+- HUD adaptável para celular em retrato e paisagem, tablet e desktop, com arsenal compacto e painel de detalhes da build.
+- Opções de acessibilidade: escala da interface, alto contraste, redução de efeitos, avisos prolongados e depuração opcional.
+- Vertical slice do Mago, com ressonância elemental, ecos e especializações Piromante, Criomante e Tempestário.
+- Brejo Sombrio, evento Lírios do eco, perigos anunciados, baú regional e relíquia própria.
+- Sinergia Convergência, Grimório ressonante e progressão regional com save versão 3.
 
-A versão 0.6 só será considerada oficialmente publicada após a conclusão do workflow pós-merge e a verificação da build.
+A validação pós-merge da 0.7 está em andamento. A versão só será considerada oficialmente publicada após a conclusão dos testes e a confirmação da build implantada.
 
-### Conteúdo da versão oficial 0.5-alpha
+### Conteúdo da versão 0.6-alpha
 
-A versão 0.5-alpha, publicada em 03/12/2026, ampliou o jogo em várias frentes:
+A versão 0.6-alpha, publicada em 04/12/2026, ampliou a identidade das classes e as possibilidades de builds. Ela inclui recursos e habilidades próprios para 12 classes, especializações mecânicas para 36 subclasses, 22 sinergias e seis essências de elite, além de baús de elite com escolhas e recompensas por risco.
+
+A base de conteúdo introduzida na 0.5-alpha continua disponível:
 
 ### Personagens e combate
 
