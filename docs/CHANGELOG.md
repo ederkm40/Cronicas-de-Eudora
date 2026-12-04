@@ -8,6 +8,22 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 
 ---
 
+## 0.7-alpha — Vertical slice e HUD mobile responsivo (integrada; validação pós-merge)
+
+**Data:** 04/12/2026 · **PR:** [#23](https://github.com/ederkm40/Cronicas-de-Eudora/pull/23) · **Merge:** [0aeaebf](https://github.com/ederkm40/Cronicas-de-Eudora/commit/0aeaebf342af2854b6df56187516d9dad36715db) · **Relatório:** `docs/versoes/0.7-alpha/RELATORIO.md`. A publicação oficial da 0.7 depende da conclusão do workflow pós-merge da `main`.
+
+- **Interface:** HUD por orientação e resolução; topo reorganizado, barra de chefe, progresso de evento, arsenal em ícones e painel de detalhes da build.
+- **Mobile:** pausa, level-up, baús, configurações, detalhes e resultados adaptados a telas estreitas e paisagem.
+- **Acessibilidade:** escala de interface, alto contraste, efeitos reduzidos, avisos prolongados e depuração opcional. Configurações antigas preservadas.
+- **Jogabilidade:** Mago com ressonância elemental e quatro ecos; Piromante, Criomante e Tempestário com variações mecânicas.
+- **Builds:** Convergência e Grimório ressonante.
+- **Região:** Brejo Sombrio com evento Lírios do eco, bolhas de lodo, baú regional, Lírio do brejo e ambiente sonoro/visual.
+- **Progressão:** save v3, +20 Ecos na primeira conclusão do evento e desbloqueio permanente da relíquia ao vencer o chefe do Brejo.
+- **Testes:** 230 testes, 6.606 verificações e 0 falhas; 13 testes de HUD em sete resoluções; 17 testes da vertical slice; smoke e simulações de 300 s; Playwright QA 40 aprovados/5 pulados e produção 14 aprovados/1 pulado.
+- **Limites:** sem teste em celular físico ou com pessoas; FPS real mobile não medido; equilíbrio avaliado por piloto automático; apenas o Brejo possui evento regional. Mecânicas novas `PROPOSTO_NAO_APROVADO` até aprovação de design.
+
+---
+
 ## 0.6-alpha — Identidade das classes (integrada à main; publicação em validação)
 
 **Data:** 03/12/2026 · **PR:** [#21](https://github.com/ederkm40/Cronicas-de-Eudora/pull/21), integrado no commit `2565e41` · **Relatório:** `docs/versoes/0.6-alpha/RELATORIO.md`. A versão oficial permanece 0.5-alpha até a conclusão do workflow pós-merge.
