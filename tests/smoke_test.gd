@@ -390,6 +390,9 @@ func _challenge_step() -> void:
 		2:
 			var enemies: EnemyManager = _main.enemies
 			for i in range(enemies.count - 1, -1, -1):
+				# Uma morte pode levar outras junto (a lista encolhe mais de um): pula o que sumiu.
+				if i >= enemies.count:
+					continue
 				if enemies._elite[i] != EnemyTypes.SEM_ELITE and enemies.boss_index() != i:
 					enemies.damage(i, 1.0e7, &"teste")
 			if not challenge.is_active():
