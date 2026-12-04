@@ -272,7 +272,33 @@ Simulação longa de 300 s, rodada lado a lado no `main` `fec7a3e` e nesta branc
 
 ### Mago: modo `classes` (piloto automático)
 
-RESULTADO_CLASSES
+Comando, rodado no `main` `fec7a3e` e nesta branch:
+
+```
+balance_simulation.gd -- --modo=classes --classes=mago --subclasses=todas --biomas=planicie,brejo --sementes=1,2 --segundos=600
+python3 tools/balanco/resumo_classes.py saida.log
+```
+
+São 12 partidas de até 10 min em cada lado.
+
+| Recorte | 0.6: vivos aos 10 min | 0.7: vivos | 0.6: nível médio | 0.7: nível médio | 0.6: DPS | 0.7: DPS | 0.6: dano recebido | 0.7: dano recebido |
+|---|---|---|---|---|---|---|---|---|
+| Mago (todas) | 42% | 25% | 13,9 | 17,7 | 2.046 | 2.033 | 231 | 149 |
+| Piromante | 25% | 25% | 16,5 | 18,0 | 3.341 | 3.601 | 445 | 154 |
+| Criomante | 75% | 50% | 15,8 | 18,8 | 2.198 | 1.396 | 52 | 110 |
+| Tempestário | 25% | 0% | 9,5 | 16,2 | 598 | 1.101 | 195 | 184 |
+| Planície | 33% | 50% | 15,8 | 20,0 | 2.357 | 2.430 | 182 | 142 |
+| Brejo | 50% | 0% | 12,0 | 15,3 | 1.734 | 1.636 | 279 | 156 |
+
+**Leitura (piloto automático, só 2 sementes, variação grande):**
+- **Na Planície o Mago melhorou:** mais vivos, mais nível, mais DPS, menos dano.
+- **No Brejo o piloto morreu nas 6 partidas** (na 0.6, 3 de 6 chegaram aos 10 min).
+  - **As bolhas não causaram as mortes:** nenhuma partida registrou dano de "Bolha de lodo". O dano veio de Lançadores e de contato.
+  - **A diferença maior é o Criomante.** Na 0.6, a Nova glacial disparava sozinha e o protegia: 0 de dano nas duas partidas do Brejo. Agora ela só sai na esquiva, e o piloto morreu nas duas.
+- **O Tempestário dobrou o DPS e chegou a níveis mais altos,** mas continua morrendo cedo.
+- **Nenhum número foi ajustado:** o design é `PROPOSTO_NAO_APROVADO`. Ficam como candidatos a ajuste, para quando o proprietário decidir:
+  - o disparo na esquiva do Criomante;
+  - a dificuldade do Brejo para o Mago.
 
 ### CI do PR
 
@@ -293,7 +319,7 @@ RESULTADO_CI
 - **Sem teste em celular físico nem com pessoas.** As resoluções foram testadas no Godot (sem tela) e por emulação no Chromium (Pixel 7). FPS no celular não medido.
 - **Área segura na Web:** a página não pede `viewport-fit=cover`. Num iPhone com recorte, o navegador já reserva a área; as margens do jogo ficam nas mínimas.
 - **Som ambiente** gerado por código, não ouvido por uma pessoa nesta etapa.
-- **Equilíbrio** do Mago, do evento e das relíquias medido só pelo piloto automático, com poucas sementes.
+- **Equilíbrio** do Mago, do evento e das relíquias medido só pelo piloto automático, com 2 sementes. No Brejo, o Mago do piloto morreu nas 6 partidas da 0.7 (na 0.6, 3 de 6 sobreviveram); o Criomante, que agora dispara na esquiva, perdeu a defesa automática.
 - **Só uma região de referência:** os outros 4 biomas não têm evento regional.
 - **A Coleção do menu não mostra as relíquias regionais liberadas:** elas aparecem só nos baús e nos resultados.
 - **Baú com risco e recompensa só no evento do Brejo:** os baús comuns não ganharam uma escolha nova de risco.
