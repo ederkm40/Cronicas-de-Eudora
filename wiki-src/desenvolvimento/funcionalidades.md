@@ -1,6 +1,6 @@
 ---
 titulo: Funcionalidades
-resumo: Funcionalidades da versão oficial 0.5-alpha e novidades da 0.6-alpha integradas à main, aguardando publicação.
+resumo: Funcionalidades publicadas nas versões 0.1-alpha a 0.7-alpha e pendências conhecidas.
 ordem: 30
 ---
 ## No jogo oficial
@@ -36,6 +36,11 @@ ordem: 30
 | Atordoamento após investida e ataque Prisão de ecos | 0.4-alpha | {PUBLICADO} | [[chefes]] |
 | Som procedural, estouros nos abates, números de dano seletivos e tremor de câmera | 0.4-alpha | {PUBLICADO} | [[desenvolvimento/eventos-da-partida]] |
 | Estatísticas de elites, Fendas fechadas e armas evoluídas nos resultados | 0.4-alpha | {PUBLICADO} | [[progressao/resultados]] |
+| 12 classes, 36 subclasses, 60 armas, 33 passivas, 12 elementos e 12 reações | 0.5-alpha | {PUBLICADO} | [[personagens]] · [[armas]] · [[combate]] |
+| Recursos e habilidades de classe, especializações das 36 subclasses, 22 sinergias e seis essências de elite | 0.6-alpha | {PUBLICADO} | [[personagens/mecanicas-das-classes]] · [[progressao/sinergias]] |
+| HUD responsivo, arsenal compacto, painel da build e acessibilidade | 0.7-alpha | {PUBLICADO} | [[controles]] |
+| Mago com ressonância elemental, três subclasses e ecos | 0.7-alpha | {PUBLICADO} | [[personagens/classe-mago]] |
+| Brejo Sombrio, evento Lírios do eco, baú e relíquia regionais, save v3 | 0.7-alpha | {PUBLICADO} | [[mapas/biomas]] · [[itens/reliquias]] |
 
 As mecânicas novas de gameplay da 0.4 estão publicadas como **experimentos** e permanecem PROPOSTO_NAO_APROVADO no eixo de design até decisão do proprietário. A personalização mobile já estava aprovada.
 
@@ -70,17 +75,32 @@ As mecânicas novas de gameplay da 0.4 estão publicadas como **experimentos** e
 Os sistemas planejados não devem ser confundidos com funcionalidades presentes na versão oficial.
 
 
-## Integrada à main: 0.6-alpha (publicação em validação)
+## Publicado: 0.6-alpha
 
 | Funcionalidade | Estado | Artigo |
 |---|---|---|
-| Recurso e habilidade próprios para as 12 classes | {EM_DESENVOLVIMENTO} | [[personagens/mecanicas-das-classes]] |
-| Especialização mecânica das 36 subclasses | {EM_DESENVOLVIMENTO} | [[personagens/mecanicas-das-classes]] |
-| 22 sinergias de build | {EM_DESENVOLVIMENTO} | [[progressao/sinergias]] |
-| Seis essências de elite | {EM_DESENVOLVIMENTO} | [[itens/essencias-de-elite]] |
-| Baú de elite com três escolhas e raridade ligada ao risco | {EM_DESENVOLVIMENTO} | [[itens/essencias-de-elite]] |
-| Baús temporizados a cada 120 s em partidas com classe | {EM_DESENVOLVIMENTO} | [[itens/baus]] |
-| Medidor de recurso, resumo da build e dicas de sinergia | {EM_DESENVOLVIMENTO} | [[personagens/mecanicas-das-classes]] |
-| Simulação de equilíbrio no modo classes | {EM_DESENVOLVIMENTO} | [[desenvolvimento/testes]] |
+| Recurso e habilidade próprios para as 12 classes | {PUBLICADO} | [[personagens/mecanicas-das-classes]] |
+| Especialização mecânica das 36 subclasses | {PUBLICADO} | [[personagens/mecanicas-das-classes]] |
+| 22 sinergias de build | {PUBLICADO} | [[progressao/sinergias]] |
+| Seis essências de elite | {PUBLICADO} | [[itens/essencias-de-elite]] |
+| Baú de elite com três escolhas e raridade ligada ao risco | {PUBLICADO} | [[itens/essencias-de-elite]] |
+| Baús temporizados a cada 120 s em partidas com classe | {PUBLICADO} | [[itens/baus]] |
+| Medidor de recurso, resumo da build e dicas de sinergia | {PUBLICADO} | [[personagens/mecanicas-das-classes]] |
+| Simulação de equilíbrio no modo classes | {PUBLICADO} | [[desenvolvimento/testes]] |
 
-O PR #21 foi integrado à `main`. A 0.6 só será marcada como `{PUBLICADO}` depois do workflow pós-merge e da verificação da build. As mecânicas permanecem `PROPOSTO_NAO_APROVADO` em design até decisão do proprietário.
+A 0.6-alpha foi publicada após a integração do PR #21. As mecânicas permanecem `PROPOSTO_NAO_APROVADO` no eixo de design até decisão do proprietário.
+
+
+## Publicado: 0.7-alpha
+
+| Funcionalidade | Estado | Artigo |
+|---|---|---|
+| HUD responsivo para celular em pé/deitado, tablet e computador | {PUBLICADO} | [[controles]] |
+| Acessibilidade: escala, alto contraste, efeitos reduzidos e avisos prolongados | {PUBLICADO} | [[controles/pausa-e-configuracoes]] |
+| Painel de detalhes da build e arsenal compacto | {PUBLICADO} | [[personagens/classe-mago]] |
+| Mago, ressonância elemental, Piromante, Criomante e Tempestário | {PUBLICADO} | [[personagens/classe-mago]] |
+| Brejo Sombrio e evento Lírios do eco | {PUBLICADO} | [[mapas/biomas]] |
+| Convergência, Grimório ressonante e Lírio do brejo | {PUBLICADO} | [[progressao/sinergias]] · [[itens/reliquias]] |
+| Save v3 com migração 2 → 3 e recompensa regional | {PUBLICADO} | [[progressao]] |
+
+A publicação da 0.7-alpha foi confirmada pelo workflow #47254078083. A validação humana em aparelhos físicos continua pendente. As mecânicas novas permanecem `PROPOSTO_NAO_APROVADO` no eixo de design até aprovação do proprietário.
