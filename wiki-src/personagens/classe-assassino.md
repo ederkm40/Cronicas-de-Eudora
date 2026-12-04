@@ -24,7 +24,7 @@ Sombra que caminha entre os ecos. Rápido, crítico e venenoso.
 
 ## Mecânica da classe: Combo
 
-Novidade da 0.6-alpha, {TESTADO} e só na prévia do Pull Request.
+Novidade da 0.6-alpha, publicada no jogo oficial.
 
 Esquivas e abates enchem o Combo. Com ele cheio, a próxima esquiva vira um Golpe das sombras em volta do ponto de chegada.
 
@@ -58,7 +58,7 @@ Cada esquiva corta tudo ao redor e acelera o próximo golpe.
 - Efeito: Ao esquivar: efeito por 0 s; escudo +0.
 - Efeito: Ao esquivar, no máximo a cada 0,5 s: **Rastro de sombras** — Zona persistente de Sombra — dano 10, raio (m) 2, duração (s) 3.
 - Efeito: Postura em movimento: +5% de chance de esquiva.
-- Especialização ({TESTADO}, 0.6-alpha): **Dança das lâminas**. Cada esquiva deixa um rastro de sombras que fere; em movimento, esquiva melhor.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Dança das lâminas**. Cada esquiva deixa um rastro de sombras que fere; em movimento, esquiva melhor.
 - Sinergia: Relíquias de esquiva.
 
 ### Venomista
@@ -72,7 +72,7 @@ Venenos mais fortes que se espalham pela horda.
 - Desbloqueio: maestria 2 em Assassino
 - Efeito: Ao acertar: 15% de chance de aplicar Envenenado.
 - Efeito: Envenenado 1,4× mais forte.
-- Especialização ({TESTADO}, 0.6-alpha): **Nuvem tóxica**. O Golpe das sombras vira uma nuvem de veneno que fica no chão.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Nuvem tóxica**. O Golpe das sombras vira uma nuvem de veneno que fica no chão.
   - Habilidade: **Nuvem tóxica** — Zona persistente de Veneno — dano 20, raio (m) 3,2, duração (s) 6 — aplica Envenenado (100%).
 - Sinergia: Explosão tóxica com fogo.
 
@@ -86,7 +86,7 @@ Críticos devastadores contra alvos feridos.
 - Arma de assinatura: Lâminas gêmeas
 - Desbloqueio: maestria 4 em Assassino
 - Efeito: Executa inimigos comuns abaixo de 15% de vida.
-- Especialização ({TESTADO}, 0.6-alpha): **Sentença**. O golpe vira um corte em volta de dano enorme, que executa os feridos.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Sentença**. O golpe vira um corte em volta de dano enorme, que executa os feridos.
   - Habilidade: **Sentença** — Corte em arco de Físico — dano 120, alcance (m) 3,4, ângulo (graus) 360, golpes 1.
 - Sinergia: Elites e chefes sofrem mais com críticos.
 

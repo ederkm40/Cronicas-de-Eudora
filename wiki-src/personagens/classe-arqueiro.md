@@ -24,7 +24,7 @@ Batedor das fronteiras de Eudora. Preciso e veloz.
 
 ## Mecânica da classe: Foco
 
-Novidade da 0.6-alpha, {TESTADO} e só na prévia do Pull Request.
+Novidade da 0.6-alpha, publicada no jogo oficial.
 
 Parado, o Arqueiro mira, e cada esquiva também conta: o Foco enche. Cheio, ele solta uma Saraivada de flechas perfurantes no inimigo mais próximo.
 
@@ -56,7 +56,7 @@ Atira em movimento e é mais rápido.
 - Arma de assinatura: Leque de lâminas
 - Desbloqueio: livre
 - Efeito: Postura em movimento: +10% de cadência.
-- Especialização ({TESTADO}, 0.6-alpha): **Tiro em movimento**. O Patrulheiro mira correndo: o Foco enche em movimento e a cadência sobe enquanto anda.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Tiro em movimento**. O Patrulheiro mira correndo: o Foco enche em movimento e a cadência sobe enquanto anda.
   - Ganho do recurso: por segundo parado +0; por segundo andando +1,6
 - Sinergia: Vento + Queimadura: Incêndio.
 
@@ -70,7 +70,7 @@ Tiros pesados, críticos e com alcance maior.
 - Arma de assinatura: Besta pesada
 - Desbloqueio: maestria 2 em Arqueiro
 - Efeito: Postura parado: +15% de chance de crítico; +30% de dano crítico.
-- Especialização ({TESTADO}, 0.6-alpha): **Tiro certeiro**. Parado, crítico muito maior. A Saraivada vira três tiros pesados que atravessam tudo.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Tiro certeiro**. Parado, crítico muito maior. A Saraivada vira três tiros pesados que atravessam tudo.
   - Habilidade: **Tiro certeiro** — Projétil de Físico — dano 95, quantidade 3, espalhamento (graus) 14, perfuração 10, alcance (m) 16, velocidade 24.
 - Sinergia: Estilhaço em alvos congelados.
 
@@ -84,7 +84,7 @@ Lobos espirituais lutam ao seu lado.
 - Arma de assinatura: Lobos espirituais
 - Desbloqueio: maestria 4 em Arqueiro
 - Efeito: Ao abater (4% de chance), no máximo a cada 2 s: **Lobo errante** — Invocação de Físico — dano 14, quantidade 1, duração (s) 8, intervalo (s) 0,7, velocidade 7.
-- Especialização ({TESTADO}, 0.6-alpha): **Matilha**. O Foco chama uma matilha de lobos espirituais; abates às vezes chamam mais um.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Matilha**. O Foco chama uma matilha de lobos espirituais; abates às vezes chamam mais um.
   - Habilidade: **Matilha** — Invocação de Físico — dano 16, quantidade 3, duração (s) 12, intervalo (s) 0,7, velocidade 7.
   - Ganho do recurso: abate +0,21
 - Sinergia: Comando aumenta a matilha.

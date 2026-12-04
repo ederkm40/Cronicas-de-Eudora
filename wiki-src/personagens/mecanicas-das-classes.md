@@ -7,7 +7,7 @@ ordem: 22
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: novidade da **0.6-alpha**, implementada e coberta por testes automáticos. Ainda **não está publicada no site oficial**: aparece só na prévia do Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: novidade da **0.6-alpha**, publicada no jogo oficial e coberta por testes automáticos. Valores de equilíbrio são provisórios.
 
 Com classe, a partida ganha um **recurso** próprio (o medidor ao lado da esquiva). Ele enche com o que a classe faz de melhor: abates, reações elementais, esquivas, dano recebido, acertos, andar ou ficar parado. Cheio, a **habilidade da classe** dispara sozinha, sem botão (o Cavaleiro e outras classes de investida guardam a carga para a próxima esquiva). Entre dois usos há uma recarga mínima de 10 s. A habilidade fica mais forte nos níveis 1, 6, 12, 18 e 24 (posto 1 a 5), e abater um elite enche metade do recurso.
 

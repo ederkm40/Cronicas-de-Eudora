@@ -1,13 +1,33 @@
 ---
 titulo: Testes
-resumo: Testes automatizados registrados da 0.3-alpha à 0.6-alpha (em prévia); validação humana ainda pendente.
+resumo: Testes automatizados registrados da 0.3-alpha à 0.7-alpha; validação humana e em aparelho físico ainda pendente.
 ordem: 40
 ---
 O projeto utiliza testes automáticos no GitHub Actions antes de exportar o jogo e atualizar o site. Os resultados abaixo são os registrados em cada entrega, não uma nova execução desta atualização editorial.
 
-## 0.6-alpha — identidade das classes (em prévia)
+## 0.7-alpha — HUD responsivo e vertical slice (publicada)
 
-Estado: **TESTADO**, ainda não publicado no site oficial. Resultados locais registrados pelo Claude Code em `docs/versoes/0.6-alpha/RELATORIO.md`.
+Resultados registrados pelo Claude Code no PR #23 e em `docs/versoes/0.7-alpha/RELATORIO.md`. A validação da branch e o workflow pós-merge #47254078083 passaram; o deploy oficial do jogo foi confirmado.
+
+| Verificação | Resultado registrado |
+|---|---|
+| Testes do Godot | 230 testes, 6.606 verificações, 0 falhas |
+| HUD responsivo | 13 testes em 320×568, 360×640, 390×844, 412×915, 720×1280, 915×412 e 1366×768, durante partidas e telas de resultado |
+| Vertical slice | 17 testes específicos |
+| Smoke tests | sem classe, Mago no Brejo e Guerreiro: OK |
+| Simulação longa (300 s) | OK sem classe, com Mago no Brejo e no pior caso |
+| Wiki e site | 14 testes da Wiki, 7 da montagem do site; 140 páginas e 0 catálogos desatualizados |
+| Playwright QA | 40 aprovados, 5 pulados |
+| Playwright produção | 14 aprovados, 1 pulado |
+| Perfis | computador, celular em pé e deitado, emulados no Chromium |
+
+**Desempenho comparado com a 0.6:** CPU média por quadro sem classe 1,88 → 1,93 ms; pior caso 3,46 → 3,45 ms. Não há medição de FPS em celular físico.
+
+**Limites:** sem aparelho físico nem participantes humanos; equilíbrio do Mago/evento avaliado apenas pelo piloto automático; só o Brejo tem evento regional; a coleção não mostra relíquias regionais liberadas; som procedural ainda não avaliado por pessoa. O design novo continua `PROPOSTO_NAO_APROVADO`.
+
+## 0.6-alpha — identidade das classes (publicada)
+
+Estado: **PUBLICADO**. Resultados registrados pelo Claude Code em `docs/versoes/0.6-alpha/RELATORIO.md`.
 
 | Verificação | Resultado registrado |
 |---|---|

@@ -1,15 +1,19 @@
 # Continuidade: como outra IA assume o projeto
 
+> Estado atualizado em 04/12/2026: a versão oficial é 0.7-alpha. PR #23 integrado no commit `0aeaebf342af2854`; deploy do jogo confirmado pelo workflow #47254078083. PRs #25 e #26 sincronizaram README, `site.json`, Wiki e documentação de continuidade. PR #26 integrado no commit `1ad3414ecc992d47ebfc9dfbd9382fee9244e831`; workflow #47259587322 concluiu testes, exportação e publicação documental com sucesso. Não há PR de gameplay aberto nesta entrega.
+
+
 ## Último estado validado
 
-- **`main`:** `fec7a3e`. A 0.6-alpha está publicada (workflow do `main` com o job `Publicar` verde).
-- **Em revisão:** 0.7-alpha, PR #23. Inclui:
+- **Versão oficial:** 0.7-alpha, publicada no GitHub Pages. O workflow #47254078083 concluiu testes, exportação e deploy.
+- **`main` após documentação:** PR #25 integrado no commit `fd6062e9fbf2c56e2569c338aba44470cba507c6`; workflow #47258389454 valida a republicação da Wiki e do site.
+- **PR #23:** integrado. A 0.7-alpha inclui:
   - HUD responsivo por modo de tela (`UiLayout`), arsenal em ícones e painel de detalhes da build;
   - configurações v2 com acessibilidade;
   - vertical slice: ressonância do Mago e evento Lírios do eco no Brejo;
   - save v3.
 
-  Decisão 0019; relatório em `docs/versoes/0.7-alpha/`. Não fazer merge: o proprietário aprova.
+  Decisão 0019; relatório em `docs/versoes/0.7-alpha/`. O design das mecânicas novas continua `PROPOSTO_NAO_APROVADO` até aprovação do proprietário.
 - **HUD: todo bloco novo entra em `Hud.key_controls()`.**
   - A suíte `hud_responsivo` e o `hud.spec.js` conferem, em 7 resoluções, que os blocos ficam na tela, não se cobrem e têm texto ≥ 10,5 px reais.
   - Painéis novos medem a área visível em `_fit()`. Nunca assuma 720×1280: o `UiLayout` muda `content_scale_factor` com a janela e a escala do jogador.
@@ -54,7 +58,7 @@
 
 ## Pendências
 
-- 0.7: o proprietário aprova (ou muda) a ressonância do Mago, o evento do Brejo, as relíquias novas e o HUD, testando a prévia no próprio celular. Próximas regiões de referência seguem o modelo do Brejo, se aprovado. A Coleção ainda não mostra as relíquias regionais liberadas.
+- 0.7: as mecânicas novas permanecem `PROPOSTO_NAO_APROVADO` no eixo de design até decisão do proprietário. Teste humano em aparelhos físicos segue adiado. Limitação funcional: a Coleção ainda não mostra as relíquias regionais liberadas; só o Brejo possui evento regional.
 - Decisão do proprietário sobre cada mecânica experimental da 0.4.
 - Teste com pessoas em celulares físicos (equilíbrio, chefe — o piloto venceu 3/3 na 0.4 —, fenda, botão de pausa, joystick fixo, som) e FPS com a horda cheia.
 - Classes: aprovar ou mudar mecânicas, especializações, sinergias, essências e baú de elite (design `PROPOSTO_NAO_APROVADO`); equilibrar o arsenal da 0.5 (armas de área contra a horda) com mais sementes e teste com pessoas; arte das habilidades e dos inimigos novos.

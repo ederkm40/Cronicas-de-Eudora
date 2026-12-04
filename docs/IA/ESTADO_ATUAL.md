@@ -1,22 +1,22 @@
 # Estado atual do projeto
 
-*Atualizado pelo Claude Code a cada entrega. Última atualização: 04/12/2026, PR #23 (0.7-alpha) aberto, em revisão.*
+*Atualizado em 04/12/2026 após os PRs #23, #24 e #25. A 0.7-alpha está publicada; a atualização documental final está em revisão.*
 
 | | |
 |---|---|
-| **Versão oficial** | **0.6-alpha** (PR #21 integrado em `2565e41`; README e Wiki no PR #22). O workflow do `main` `fec7a3e` terminou com o job `Publicar` verde ([run 47232255779](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47232255779)) |
-| **Commit do `main`** | `fec7a3e` |
+| **Versão oficial** | **0.7-alpha** (PR #23, commit `0aeaebf`; deploy confirmado pelo workflow [#47254078083](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47254078083)) |
+| **Commit de documentação na `main`** | `fd6062e` (PR #25); workflow documental #47258389454 em validação |
 | **Publicado** | jogo e Wiki oficiais (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). Build de produção **sem** a ponte de testes (decisão 0011) |
 | **Proteção da `main`** | checks obrigatórios: `Testar e exportar` e `Publicar` |
-| **Em revisão** | 0.7-alpha: vertical slice (Mago e Brejo Sombrio) e HUD mobile responsivo (`docs/versoes/0.7-alpha/RELATORIO.md`, decisão 0019) |
+| **Em revisão** | Nenhuma versão de gameplay. Próxima etapa depende de planejamento/aprovação do proprietário. |
 | **Fase** | 1, protótipo |
 
 ## PR desta etapa
 
-- PR da 0.7-alpha: https://github.com/ederkm40/Cronicas-de-Eudora/pull/23 (não integrado; o merge depende do proprietário).
+- PR da 0.7-alpha: https://github.com/ederkm40/Cronicas-de-Eudora/pull/23 (integrado em `0aeaebf342af2854b6df56187516d9dad36715db`).
 - Prévia: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-23/ (Wiki candidata: `/previews/pr-23/wiki/`). Confira no comentário automático do workflow se ela foi verificada no ar.
 
-## Em revisão, não publicado: 0.7-alpha
+## Publicado: 0.7-alpha
 
 Tudo `implementado e testado` (testes automáticos). Design `PROPOSTO_NAO_APROVADO`. Sem classe, a partida continua idêntica ao `main` (dps 311/s, derrota aos 10:38 com nível 20 e 2.008 abates, chefe em 263,5 s).
 
@@ -32,7 +32,7 @@ Tudo `implementado e testado` (testes automáticos). Design `PROPOSTO_NAO_APROVA
 | Brejo: evento Lírios do eco (lírios, bolhas avisadas, baú regional), neblina, luz, som ambiente | `run/region_event.gd`, `run/run_expansion.gd`, `sound_bank.gd`, `data/biomas.json` | testado; som não ouvido por pessoa |
 | Save v3: relíquias liberadas, Ecos na primeira conclusão do evento | `meta_progress.gd`, `profile/player_profile.gd`, `profile/run_rewards.gd` | testado (migração 2 → 3) |
 
-## Publicado: 0.6-alpha
+## Publicado: 0.6-alpha (versão anterior)
 
 Publicada pelo workflow do `main` `fec7a3e`. Design `PROPOSTO_NAO_APROVADO`. Sem classe, a partida continua idêntica ao `main` (três simulações de referência iguais).
 

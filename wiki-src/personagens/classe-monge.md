@@ -24,7 +24,7 @@ Andarilho dos mosteiros suspensos. Disciplina e velocidade.
 
 ## Mecânica da classe: Chi
 
-Novidade da 0.6-alpha, {TESTADO} e só na prévia do Pull Request.
+Novidade da 0.6-alpha, publicada no jogo oficial.
 
 Esquivas e o movimento acumulam Chi. Cheio, a próxima esquiva termina numa Rajada de golpes em volta.
 
@@ -55,7 +55,7 @@ Socos que aplicam estados de todos os elementos do Monge.
 - Arma de assinatura: Jato de água
 - Desbloqueio: livre
 - Efeito: Ao acertar: 10% de chance de aplicar Encharcado.
-- Especialização ({TESTADO}, 0.6-alpha): **Punho da maré**. A Rajada encharca os alvos, preparando eletrocuções e congelamentos.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Punho da maré**. A Rajada encharca os alvos, preparando eletrocuções e congelamentos.
   - Habilidade: **Punho da maré** — Nova (explosão ao redor) de Água — dano 46, raio (m) 4 — aplica Encharcado (100%).
 - Sinergia: Eletrocução com aliados de raio.
 
@@ -68,7 +68,7 @@ Ondas de chi maiores e regeneração.
 - Atributos: +15% de área; +0,6 de regeneração (vida/s)
 - Arma de assinatura: Pulso do chi
 - Desbloqueio: maestria 2 em Monge
-- Especialização ({TESTADO}, 0.6-alpha): **Equilíbrio interior**. O Chi se solta sozinho: escudo, cura e um empurrão de vento.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Equilíbrio interior**. O Chi se solta sozinho: escudo, cura e um empurrão de vento.
   - Habilidade: **Equilíbrio interior** — Barreira de Vento — escudo 40, raio (m) 3,6, dano 30, empurrão 9, cura 18.
   - Ganho do recurso: por segundo +0,4
 - Sinergia: Amplitude.
@@ -85,7 +85,7 @@ Esquivas recarregam mais rápido e deixam luz.
 - Efeito: Ao esquivar: efeito por 0 s; escudo +0.
 - Efeito: Ao esquivar, no máximo a cada 0,4 s: **Pulso espiritual** — Nova (explosão ao redor) de Luz — dano 22, raio (m) 2,6.
 - Efeito: Postura em movimento: +4% de chance de esquiva.
-- Especialização ({TESTADO}, 0.6-alpha): **Passo espiritual**. Cada esquiva solta um pulso de luz; em movimento, o Andarilho esquiva melhor.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Passo espiritual**. Cada esquiva solta um pulso de luz; em movimento, o Andarilho esquiva melhor.
 - Sinergia: Reflexos.
 
 ## Nota de equilíbrio

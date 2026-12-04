@@ -24,7 +24,7 @@ Filho das tempestades do norte. Força bruta sem freio.
 
 ## Mecânica da classe: Sede de sangue
 
-Novidade da 0.6-alpha, {TESTADO} e só na prévia do Pull Request.
+Novidade da 0.6-alpha, publicada no jogo oficial.
 
 Abates e golpes recebidos enchem a Sede. Cheia, o Bárbaro entra em Fúria: mais dano e menos dano recebido, ferindo em volta.
 
@@ -55,7 +55,7 @@ Golpes mais rápidos e roubo de vida.
 - Arma de assinatura: Nova de sangue
 - Desbloqueio: livre
 - Efeito: Com vida abaixo de 50%: +20% de dano.
-- Especialização ({TESTADO}, 0.6-alpha): **Fúria sem fim**. A Fúria dura mais, e golpes recebidos enchem a Sede mais rápido.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Fúria sem fim**. A Fúria dura mais, e golpes recebidos enchem a Sede mais rápido.
   - Habilidade: **Fúria sem fim** — Transformação de Físico — duração (s) 9, bônus de dano 0,45, bônus de velocidade 0,15, redução de dano 0,2, dano 24, raio (m) 2,8.
   - Ganho do recurso: dano recebido (por ponto) +0,5
 - Sinergia: Sede de sangue.
@@ -70,7 +70,7 @@ Garras e transformação bestial.
 - Arma de assinatura: Forma bestial
 - Desbloqueio: maestria 2 em Bárbaro
 - Efeito: Ao acertar: 8% de chance de aplicar Sangramento.
-- Especialização ({TESTADO}, 0.6-alpha): **Garras**. A Sede vira uma sequência de três cortes em volta.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Garras**. A Sede vira uma sequência de três cortes em volta.
   - Habilidade: **Garras** — Corte em arco de Físico — dano 40, alcance (m) 3, ângulo (graus) 360, golpes 3.
 - Sinergia: Hemorragia.
 
@@ -84,7 +84,7 @@ Golpes pesados que abalam e atordoam.
 - Arma de assinatura: Pilar de terra
 - Desbloqueio: maestria 4 em Bárbaro
 - Efeito: Ao acertar: 5% de chance de aplicar Atordoado.
-- Especialização ({TESTADO}, 0.6-alpha): **Terremoto**. A Sede vira um impacto enorme de terra no meio da horda.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Terremoto**. A Sede vira um impacto enorme de terra no meio da horda.
   - Habilidade: **Terremoto** — Impacto avisado de Terra — dano 130, raio (m) 4,6, quantidade 1, atraso (s) 0,6, alcance (m) 7.
 - Sinergia: Lama com água.
 

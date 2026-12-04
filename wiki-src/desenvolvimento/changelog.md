@@ -4,6 +4,40 @@ resumo: Histórico editorial das atualizações publicadas do jogo.
 ordem: 95
 ---
 
+## 0.7-alpha — Vertical slice e HUD mobile responsivo
+
+**Publicada em 04/12/2026 · PR [#23](https://github.com/ederkm40/Cronicas-de-Eudora/pull/23) · Commit `0aeaebf`.** O workflow pós-merge [#47254078083](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47254078083) concluiu os testes e confirmou o deploy do jogo.
+
+- **Interface mobile:** HUD reorganizado para celular em pé e deitado, tablet e computador; vida com valores, nível, XP, tempo, abates, barra de chefe e progresso de evento em grupos próprios.
+- **Arsenal:** armas em ícones compactos com sigla, nível/evolução e cor elemental. O painel de detalhes reúne armas, classe, passivas, sinergias e relíquias.
+- **Telas:** pausa, level-up, baús, detalhes e resultados reorganizados para telas estreitas, com rolagem quando necessário.
+- **Acessibilidade:** escala da interface, alto contraste, redução de efeitos, avisos prolongados e depuração opcional. Preferências antigas são preservadas.
+- **Controles preservados:** joystick de um dedo, ataque automático, esquiva por duplo toque e opção para destros/canhotos.
+- **Mago:** ressonância elemental que acompanha os acertos das armas e libera ecos de fogo, gelo, raio ou arcano; Piromante, Criomante e Tempestário alteram o funcionamento.
+- **Builds:** sinergia Convergência e relíquia Grimório ressonante, com regras específicas para o Mago.
+- **Brejo Sombrio:** evento Lírios do eco, bolhas de lodo anunciadas, baú regional, relíquia Lírio do brejo, atmosfera e áudio próprios.
+- **Progressão:** save versão 3; primeira conclusão do evento concede 20 Ecos e a vitória sobre o chefe libera a relíquia regional para outros baús.
+
+**Validação:** 230 testes, 6.606 verificações e zero falhas; smoke tests sem classe, Mago no Brejo e Guerreiro; simulações prolongadas de 300 s; testes de HUD em sete resoluções; Playwright QA 40 aprovados/5 pulados e produção 14 aprovados/1 pulado, em perfis desktop e mobile emulados. O workflow pós-merge da main #47254078083 também concluiu com sucesso e publicou o jogo.
+
+**Limitações:** sem teste em celular físico nem com pessoas; FPS em aparelho real não medido. O equilíbrio foi avaliado por piloto automático, não por jogadores. Só o Brejo possui evento regional. A coleção ainda não exibe as relíquias regionais liberadas. O áudio é procedural e não foi avaliado por uma pessoa. As mecânicas novas permanecem `PROPOSTO_NAO_APROVADO` até aprovação de design.
+
+---
+
+## 0.6-alpha — Identidade das classes, combate avançado e builds (publicada)
+
+**Integrada à main pelo PR [#21](https://github.com/ederkm40/Cronicas-de-Eudora/pull/21) e publicada antes da 0.7.**
+
+- **Classes:** recurso e habilidade próprios para 12 classes e especializações mecânicas para 36 subclasses.
+- **Builds:** 22 sinergias e seis essências de elite.
+- **Recompensas:** baús de elite com três escolhas e baús temporizados nas partidas com classe.
+- **Interface:** medidor do recurso, resumo da build na pausa e dicas de sinergia.
+- **Equilíbrio:** simulação específica para classes, subclasses e biomas.
+
+**Limite:** as mecânicas continuam sujeitas à aprovação de design; simulações automáticas não substituem avaliação humana.
+
+---
+
 ## 0.5-alpha — Expansão integrada
 
 **Publicada em 03/12/2026 · PRs #15 e #16.**

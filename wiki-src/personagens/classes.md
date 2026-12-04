@@ -13,7 +13,7 @@ A classe é escolhida no menu (**Personagens**). Sem classe, a partida é a orig
 
 Nenhuma arma ou elemento fica preso à classe: as afinidades só mudam a probabilidade das ofertas.
 
-**Na 0.6-alpha ({TESTADO}, só na prévia):** cada classe ganha um recurso próprio e uma habilidade que dispara sozinha quando o recurso enche, e cada subclasse ganha uma especialização que muda essa habilidade. Veja [[personagens/mecanicas-das-classes|Mecânicas das classes]].
+**Na 0.6-alpha ({PUBLICADO}):** cada classe ganha um recurso próprio e uma habilidade que dispara sozinha quando o recurso enche, e cada subclasse ganha uma especialização que muda essa habilidade. Veja [[personagens/mecanicas-das-classes|Mecânicas das classes]].
 
 | Classe | Papel | Elementos | Arma inicial | Desbloqueio |
 |---|---|---|---|---|
