@@ -1,8 +1,8 @@
 {
   "nome": "Crônicas de Eudora",
-  "descricao": "Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, builds, classes e progressão roguelite. Versão oficial 0.6-alpha; 0.7-alpha integrada e em validação.",
-  "versao_oficial": "0.6-alpha",
-  "nome_versao": "Identidade das classes, combate avançado e builds",
+  "descricao": "Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, builds, classes e progressão roguelite. Versão oficial 0.7-alpha, com HUD mobile responsivo e vertical slice do Mago e Brejo Sombrio.",
+  "versao_oficial": "0.7-alpha",
+  "nome_versao": "Vertical slice e HUD mobile responsivo",
   "categorias": [
     {
       "id": "personagens",
@@ -44,7 +44,7 @@
       "id": "mapas",
       "titulo": "Mapas e ambientes",
       "icone": "Q",
-      "descricao": "Cinco biomas publicados e Brejo Sombrio integrado na 0.7-alpha, em validação."
+      "descricao": "Seis biomas publicados, incluindo o Brejo Sombrio e seu evento regional."
     },
     {
       "id": "combate",
