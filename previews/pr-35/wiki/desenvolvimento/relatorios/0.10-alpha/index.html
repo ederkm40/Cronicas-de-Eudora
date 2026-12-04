@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../../../assets/wiki.css">
 </head>
 <body data-raiz="../../../">
-<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #35, branch <code>claude/auditoria-visual-0.10-1796406491</code>, commit <code>f6d81df</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #35, branch <code>claude/auditoria-visual-0.10-1796406491</code>, commit <code>6e7c948</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
 <header class="topo">
   <a class="marca" href="../../../"><img src="../../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
   <form class="busca" action="../../../busca/" method="get" role="search">
@@ -65,7 +65,8 @@
 <div class="tabela"><table><thead><tr><th>Modo</th><th>0.9 (referência)</th><th>0.10 (esta branch)</th></tr></thead><tbody><tr><td>dps</td><td>Coroa de cinzas 311/s</td><td>Coroa de cinzas 311/s (todas as linhas iguais)</td></tr><tr><td>partida</td><td>derrota aos 10:38, nível 20, 2.008 abates</td><td>derrota aos 10:38, nível 20, 2.008 abates</td></tr><tr><td>chefe</td><td>derrotado em 263,5 s</td><td>derrotado em 263,5 s</td></tr></tbody></table></div>
 <p>Idêntico nos três modos (<code>balance_simulation.gd --modo=dps|partida|chefe</code>): a decoração não existe na arena original e não usa o sorteio global.</p>
 <h3 id="ci-do-pr">CI do PR</h3>
-<p>Aguardando o workflow do PR #35 (o commit <code>84285d12</code> corrige o erro intermitente do smoke visto no primeiro run).</p>
+<p>Workflow <a href="https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47425617624" rel="noopener">#47425617624</a>, commit <code>f6d81df</code>: "Testar e exportar" e "Publicar" com sucesso.</p>
+<ul><li>No CI: 303 testes, 7.605 verificações, 0 falhas; dois smoke OK; simulação longa OK.</li><li><strong>Playwright:</strong><ul><li>build de QA: 44 aprovados e 7 pulados;</li><li>build de produção: 14 aprovados e 1 pulado;</li><li>WebGL 2 em <code>ANGLE (Mesa, llvmpipe)</code> nos 3 perfis (computador, celular em pé e deitado).</li></ul></li><li><strong>Exportação Web do jogo:</strong> feita pelo CI.</li><li><strong>Prévia verificada no ar:</strong> "jogo (index.html, .js, .pck, .wasm) e Wiki respondem com o commit f6d81df".</li><li><strong>Primeiro run</strong> (commit <code>ff79e741</code>): falhou por um erro intermitente no smoke, corrigido em <code>84285d12</code> (ver abaixo).</li></ul>
 <h2 id="problemas-encontrados-e-corrigidos">Problemas encontrados e corrigidos</h2>
 <ul><li><strong>Na Web, o ProtonScatter não termina com thread:</strong> registrado e mantido no protótipo como teste. Sem thread, funciona.</li><li><strong>Lambda capturando uma variável local no protótipo:</strong> o fim da geração nunca era visto. Trocado por um campo da classe.</li><li><strong>As cenas de "presets" do addon apontavam para os exemplos apagados:</strong> a exportação dava erro. Elas foram excluídas no <code>export_presets.cfg</code> do protótipo.</li><li><strong>Capturas de chefe cobertas pelo baú de elite:</strong> as elites morriam na espera e o baú abria. A ferramenta de captura agora fecha o baú.</li><li><strong>A decoração era pequena demais na tela do celular:</strong> as peças sumiam na captura de retrato. A escala subiu (1,2× a 1,9×) e as peças continuam abaixo da altura dos inimigos.</li><li><strong>O teste da decoração lia as posições do MultiMesh:</strong> sem tela, o Godot não guarda essas posições. A decoração passou a guardar a primeira posição de cada camada.</li><li><strong>Erro intermitente no CI</strong> (<code>Out of bounds get index</code> no passo do desafio do smoke): um laço antigo do teste lia um inimigo que já tinha saído da lista quando uma morte levava outras junto. Corrigido no teste; o jogo não tinha o defeito.</li></ul>
 <h2 id="limitacoes-conhecidas">Limitações conhecidas</h2>
@@ -76,7 +77,7 @@
 </main>
 </div>
 <footer class="rodape">
-  <p>Crônicas de Eudora · versão oficial 0.9-alpha “A Arte dos Mortos” · Wiki Prévia · commit f6d81df</p>
+  <p>Crônicas de Eudora · versão oficial 0.9-alpha “A Arte dos Mortos” · Wiki Prévia · commit 6e7c948</p>
   <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/claude/auditoria-visual-0.10-1796406491/docs/versoes/0.10-alpha/RELATORIO.md" rel="noopener">Ver o documento de origem</a></p>
 </footer>
 <script src="../../../assets/busca.js" defer></script>

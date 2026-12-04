@@ -6,9 +6,9 @@
   "previas": {
     "35": {
       "branch": "claude/auditoria-visual-0.10-1796406491",
-      "commit": "f6d81df0e7e54ac50f1d83e8b4223800874bc378",
-      "publicado_em": "2026-12-04T21:17:36Z",
-      "titulo": "0.10: protótipo do ProtonScatter (Necrópole) e capturas com inimigos de bioma"
+      "commit": "6e7c948e64ac896baf74fa5304dede0728abe79c",
+      "publicado_em": "2026-12-04T21:30:51Z",
+      "titulo": "0.10-alpha: auditoria visual e provas de conceito de ambiente e áudio"
     }
   }
 }
