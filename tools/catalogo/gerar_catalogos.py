@@ -252,8 +252,8 @@ NOTA_ESTADO = (
     "automáticos (`tests/suites/`). Valores de equilíbrio são provisórios.\n\n"
 )
 NOTA_NOVA = (
-    "Estado **{PUBLICADO}**: novidade da **0.6-alpha**, implementada e coberta por testes "
-    "automáticos. Publicada no jogo oficial. Valores de equilíbrio são provisórios.\n\n"
+    "Estado **{PUBLICADO}**: novidade da **0.6-alpha**, publicada no jogo oficial e coberta por testes "
+    "automáticos. Valores de equilíbrio são provisórios.\n\n"
 )
 GATILHOS = {
     "ao_abater": "ao abater",
