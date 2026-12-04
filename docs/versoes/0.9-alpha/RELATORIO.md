@@ -292,8 +292,8 @@ Comandos com `G=Godot_v4.7.2-stable_linux.x86_64`, rodados nesta sessão:
 | Necrópole | suíte `necropole` (nova) | 11 testes |
 | Matriz de classes | suíte `matriz_de_classes` (nova) | 3 testes; as 36 subclasses com lacaios rodaram |
 | Smoke sem classe | `smoke_test.gd` | SMOKE TEST: OK |
-| Smoke com classe | `-- --classe=necromante --bioma=necropole`, `--classe=guerreiro --bioma=necropole`, `--classe=mago --bioma=brejo` | OK nos três. Necromante: 56 lacaios invocados, 77 abates, 37 restos detonados, 26 revenantes, 2 marés em 60 s |
-| Simulação longa | `long_simulation.gd -- --segundos=300` (sem classe; Necromante na Necrópole) | SIMULAÇÃO LONGA: OK nos dois |
+| Smoke com classe | `-- --classe=necromante --bioma=necropole`, `--classe=guerreiro --bioma=necropole`, `--classe=mago --bioma=brejo` | OK nos três. Necromante: 48 lacaios invocados (11 caídos, 7 reerguidos), 77 abates, 25 restos detonados, 26 revenantes, 2 marés em 60 s |
+| Simulação longa | `long_simulation.gd -- --segundos=300` (sem classe; Necromante na Necrópole; Necromante na Planície) | OK sem classe e na Necrópole; na Planície o piloto não morreu (critério da simulação), ver "Desempenho" |
 | Wiki e site | `tools/wiki/test_wiki.py`, `tools/site/test_montar_site.py` | 14 e 7 testes OK |
 | Catálogos | `gerar_catalogos.py --verificar` | 54 arquivos, 0 desatualizados |
 
@@ -345,7 +345,28 @@ O Arqueiro foi repetido com `--sementes=2,3`. É o mesmo piloto automático, sem
   - decidir se as armas de lacaio devem aparecer menos para classes sem afinidade;
   - revisar o Senhor dos ossos e o ganho de fragmentos.
 
-DESEMPENHO_REL
+### Desempenho comparado com a 0.8
+
+Simulação longa de 300 s, rodada em sequência (uma de cada vez) no `main` `02a4a70` e nesta branch, na mesma máquina. Os números são tempo de CPU por quadro, sem renderização: **não** representam um celular.
+
+| Cenário | Versão | Média | p95 | p99 | Nós na árvore | Memória | Resultado |
+|---|---|---|---|---|---|---|---|
+| Sem classe | 0.8 | 2,26 ms | 6,60 ms | 7,59 ms | 337 | +18,4 MB | OK |
+| Sem classe | 0.9 | 2,47 ms | 7,42 ms | 9,66 ms | 345 | +19,1 MB | OK |
+| Necromante na Planície | 0.8 | 2,19 ms | 5,94 ms | 7,58 ms | 336 | +18,8 MB | OK (2 mortes) |
+| Necromante na Planície | 0.9 | 3,10 ms | 7,27 ms | 11,11 ms | 392 | +18,5 MB | **o piloto não morreu** (ver abaixo) |
+| Necromante na Necrópole | 0.9 | 2,55 ms | 6,85 ms | 9,00 ms | 445 | +21,9 MB | OK |
+
+**Leitura:**
+
+- **Sem classe:**
+  - A diferença de tempo está dentro da variação entre rodadas: nesta mesma branch, uma rodada anterior deu média de 2,09 ms.
+  - Há 8 nós a mais. Seis são os MultiMesh dos 6 tipos de inimigo novos, porque o `EnemyRenderer` cria um por tipo desde a 0.5. Os outros 2 são o nó do exército e o do desenho.
+  - O desenho dos lacaios passou a criar as formas **só quando aparecem**. Antes, eram 23 nós a mais.
+- **Necromante:**
+  - Na 0.9 ele tem um exército de verdade: até 22 lacaios vivos ao mesmo tempo no smoke, e o p99 fica em cerca de 11 ms.
+  - Na Planície, o piloto **não morreu em 300 s**, e a simulação longa exige pelo menos uma morte para testar o reinício. Por isso ela marcou "FALHOU". Não houve erro de execução: é mais um sinal de que o Necromante ficou forte (ver o equilíbrio).
+  - O CI roda a simulação longa sem classe, que passou.
 
 ## Problemas encontrados e corrigidos
 
@@ -354,6 +375,7 @@ DESEMPENHO_REL
 - **A ficha de atributos era reescrita a cada 0,25 s** pela guarda compartilhada, e a ficha recalcula todas as armas. Agora só muda quando o Guardião aparece ou some.
 - **Testes com contagem fixa de lacaios** falhavam no Necromante, que ganha +1 invocação. Os testes passaram a calcular o esperado.
 - **Teste do baú da Necrópole:** o baú abria sozinho no mesmo quadro. O teste conta também os baús pendentes.
+- **O desenho dos lacaios criava 15 nós mesmo sem lacaios** (uma forma por tipo), e a partida sem classe ficava com 23 nós a mais que a 0.8. Agora cada forma só é criada quando aparece, e a diferença caiu para 8.
 
 ## Limitações conhecidas
 
@@ -363,6 +385,8 @@ DESEMPENHO_REL
 - **Sem arte final:** lacaios e inimigos novos são formas simples, com cor e silhueta próprias, feitas no código (sem assets de terceiros).
 - **Sons** (sino, mãos da cripta, ambiente) gerados por código e não ouvidos por uma pessoa.
 - **Sem comando de lacaio:** tudo é automático. A esquiva de comando ficou para depois (ver o estudo).
+- **Necromante forte:** o Senhor dos ossos chegou a 926/s numa semente, e o piloto não morreu em 300 s na Planície.
+- **Mais armas diluem as ofertas:** para classes sem afinidade, as armas de lacaio entram no sorteio e tornam menos provável achar uma arma específica.
 - **`MinionArmy`** está com cerca de 930 linhas. Comportamentos novos devem ir para `MinionBehaviors`.
 
 ## Pendências do proprietário

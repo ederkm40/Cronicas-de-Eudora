@@ -28,21 +28,25 @@ const GLOWING := ["espectro", "lanterna", "mago", "virote"]
 var _multimeshes := {}
 
 
-func _ready() -> void:
-	for form: String in FORMS:
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.use_colors = true
-		mm.mesh = _build(form)
-		mm.instance_count = CAPACITY
-		mm.visible_instance_count = 0
-		var node := MultiMeshInstance3D.new()
-		node.name = form
-		node.multimesh = mm
-		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		node.custom_aabb = AABB(Vector3(-5000, -10, -5000), Vector3(10000, 20, 10000))
-		add_child(node)
-		_multimeshes[form] = mm
+## As formas são criadas só quando aparecem pela primeira vez: numa partida sem lacaios, o
+## desenho não acrescenta nenhum nó à cena.
+func _mm(form: String) -> MultiMesh:
+	if _multimeshes.has(form):
+		return _multimeshes[form]
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.mesh = _build(form)
+	mm.instance_count = CAPACITY
+	mm.visible_instance_count = 0
+	var node := MultiMeshInstance3D.new()
+	node.name = form
+	node.multimesh = mm
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	node.custom_aabb = AABB(Vector3(-5000, -10, -5000), Vector3(10000, 20, 10000))
+	add_child(node)
+	_multimeshes[form] = mm
+	return mm
 
 
 func _material(form: String) -> StandardMaterial3D:
@@ -182,7 +186,7 @@ func draw(army: MinionArmy) -> void:
 	var bob := Time.get_ticks_msec() * 0.006
 	for m in army.minions:
 		var form := String(MinionArmy.archetype(String(m.arch)).get("forma", "esqueleto"))
-		if not _multimeshes.has(form):
+		if not form in FORMS:
 			form = "esqueleto"
 		var n := int(counts.get(form, 0))
 		if n >= CAPACITY:
@@ -196,7 +200,7 @@ func draw(army: MinionArmy) -> void:
 		var xform := Transform3D(
 			Basis(Vector3.UP, yaw).scaled(Vector3.ONE * size), m.pos + Vector3(0, lift, 0)
 		)
-		var mm: MultiMesh = _multimeshes[form]
+		var mm := _mm(form)
 		mm.set_instance_transform(n, xform)
 		var color := army.color_of(m)
 		if form == "espectro":
@@ -213,8 +217,8 @@ func draw(army: MinionArmy) -> void:
 		var xform := Transform3D(
 			Basis(Vector3.UP, float(c.pos.x) * 3.1).scaled(Vector3.ONE * float(c.size)), c.pos
 		)
-		_multimeshes.resto.set_instance_transform(rest, xform)
-		_multimeshes.resto.set_instance_color(rest, tint)
+		_mm("resto").set_instance_transform(rest, xform)
+		_mm("resto").set_instance_color(rest, tint)
 		rest += 1
 	counts["resto"] = rest
 	var bolts := 0
@@ -223,11 +227,11 @@ func draw(army: MinionArmy) -> void:
 			break
 		var dir: Vector3 = b[1]
 		var xform := Transform3D(Basis(Vector3.UP, atan2(dir.x, dir.z)), b[0])
-		_multimeshes.virote.set_instance_transform(bolts, xform)
-		_multimeshes.virote.set_instance_color(bolts, b[2])
+		_mm("virote").set_instance_transform(bolts, xform)
+		_mm("virote").set_instance_color(bolts, b[2])
 		bolts += 1
 	counts["virote"] = bolts
-	for form: String in FORMS:
+	for form: String in _multimeshes:
 		_multimeshes[form].visible_instance_count = int(counts.get(form, 0))
 
 

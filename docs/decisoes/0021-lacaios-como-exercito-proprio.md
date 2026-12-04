@@ -46,7 +46,7 @@ Tudo isso com desempenho no navegador do celular, sem threads e **sem inchar o `
 
 - **Desempenho medido** (simulação longa de 300 s, Godot headless):
   - Necromante na Necrópole: média de 2,55 ms por quadro, p95 de 6,85 ms, 445 nós;
-  - sem classe: média de 2,09 ms e 356 a 360 nós.
+  - sem classe: média de 2,09 a 2,47 ms e 345 nós (8 a mais que a 0.8: 6 MultiMesh de inimigos novos e 2 nós do exército; o desenho dos lacaios cria as formas só quando aparecem).
   - O exército não roda quando não há lacaios, restos nem fila.
 - **A partida sem classe não mudou:** as simulações de equilíbrio deram os mesmos números da 0.8.
 - **Custos que ficam:**
