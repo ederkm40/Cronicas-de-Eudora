@@ -12,7 +12,7 @@ A versão oficial acompanha o branch `main` e é publicada pelo GitHub Actions a
 
 ## Estado atual
 
-A versão oficial publicada é **0.7-alpha — Vertical slice e HUD mobile responsivo**. Ela foi integrada à `main` pelo PR #23 e publicada após a validação pós-merge bem-sucedida (workflow [#47254078083](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47254078083)). O PR #25 sincronizou o README e os metadados da Wiki; a republicação documental está sendo validada pelo workflow [#47258389454](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47258389454).
+A versão oficial publicada é **0.7-alpha — Vertical slice e HUD mobile responsivo**. Ela foi integrada à `main` pelo PR #23 e publicada após a validação pós-merge bem-sucedida (workflow [#47254078083](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47254078083)). Os PRs #25 e #26 concluíram a sincronização editorial e dos metadados da Wiki. O PR #26 foi integrado e a publicação documental foi concluída com sucesso pelo workflow [#47259587322](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47259587322).
 
 ### 0.7-alpha publicada
 
