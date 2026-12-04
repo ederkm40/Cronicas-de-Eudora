@@ -1,14 +1,14 @@
 {
   "nome": "Crônicas de Eudora",
-  "descricao": "Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, armas automáticas e progressão roguelite.",
-  "versao_oficial": "0.5-alpha",
-  "nome_versao": "Expansão integrada",
+  "descricao": "Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, builds, classes e progressão roguelite. Versão oficial 0.6-alpha; 0.7-alpha integrada e em validação.",
+  "versao_oficial": "0.6-alpha",
+  "nome_versao": "Identidade das classes, combate avançado e builds",
   "categorias": [
     {
       "id": "personagens",
       "titulo": "Personagens",
       "icone": "P",
-      "descricao": "13 personagens, 12 classes e 36 subclasses, com especializações na 0.6."
+      "descricao": "13 personagens, 12 classes e 36 subclasses, com recursos, habilidades e especializações."
     },
     {
       "id": "armas",
@@ -44,7 +44,7 @@
       "id": "mapas",
       "titulo": "Mapas e ambientes",
       "icone": "Q",
-      "descricao": "Cinco biomas com perigos, obstáculos, altares e chefes."
+      "descricao": "Cinco biomas publicados e Brejo Sombrio integrado na 0.7-alpha, em validação."
     },
     {
       "id": "combate",
@@ -62,7 +62,7 @@
       "id": "controles",
       "titulo": "Controles",
       "icone": "J",
-      "descricao": "Joystick, esquiva, teclado e configurações mobile."
+      "descricao": "HUD responsivo, joystick, esquiva, teclado e configurações de acessibilidade para mobile."
     },
     {
       "id": "estrategias",
