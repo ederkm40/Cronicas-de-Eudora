@@ -364,7 +364,7 @@ def pagina_classes(c: Contexto) -> dict[str, str]:
                 t += f"- Efeito: {c.efeito(e)}\n"
             esp = s.get("especializacao")
             if esp:
-                t += f"- Especialização ({{TESTADO}}, 0.6-alpha): **{esp['nome']}**. {esp['descricao']}\n"
+                t += f"- Especialização ({{PUBLICADO}}, 0.6-alpha): **{esp['nome']}**. {esp['descricao']}\n"
                 hab = esp.get("mecanica", {}).get("habilidade")
                 if hab:
                     t += f"  - Habilidade: {c.habilidade(hab)}\n"
