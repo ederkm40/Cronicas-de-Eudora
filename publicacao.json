@@ -6,9 +6,9 @@
   "previas": {
     "28": {
       "branch": "claude/bold-clarke-aixtws",
-      "commit": "f839c4093a1fba74dc0af52cead14ff720b76482",
-      "publicado_em": "2026-12-04T10:14:02Z",
-      "titulo": "0.8-alpha: seleção corrigida, telas no celular e expansão de jogabilidade (em andamento)"
+      "commit": "55088f779d1198f96c536c1026b984a8fe165fe8",
+      "publicado_em": "2026-12-04T10:32:43Z",
+      "titulo": "0.8-alpha: seleção corrigida, menu no celular, regiões e chefes em fases"
     }
   }
 }

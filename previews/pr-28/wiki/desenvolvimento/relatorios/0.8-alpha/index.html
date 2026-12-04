@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../../../assets/wiki.css">
 </head>
 <body data-raiz="../../../">
-<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #28, branch <code>claude/bold-clarke-aixtws</code>, commit <code>f839c40</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #28, branch <code>claude/bold-clarke-aixtws</code>, commit <code>55088f7</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
 <header class="topo">
   <a class="marca" href="../../../"><img src="../../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
   <form class="busca" action="../../../busca/" method="get" role="search">
@@ -89,9 +89,18 @@
 <ul><li>Guerreiro nos Picos;</li><li>Arqueiro na Caldeira;</li><li>Mago no Brejo.</li></ul>
 <p>Também OK sem classe e no pior caso (<code>--invulneravel --armas-maximas</code>).</p>
 <h3 id="desempenho-comparado-com-a-0-7">Desempenho comparado com a 0.7</h3>
-<p>RESULTADOS_DESEMPENHO</p>
+<p>Simulação longa de 300 s, rodada em sequência (uma de cada vez) no <code>main</code> <code>a7b4913</code> e nesta branch, na mesma máquina. Os números são tempo de CPU por quadro, sem renderização: <strong>não</strong> representam um celular.</p>
+<div class="tabela"><table><thead><tr><th>Cenário</th><th>Versão</th><th>Média</th><th>p95</th><th>p99</th><th>Nós na árvore</th><th>Memória (desde o início)</th></tr></thead><tbody><tr><td>Sem classe</td><td>0.7</td><td>2,48 ms</td><td>7,89 ms</td><td>8,90 ms</td><td>335</td><td>+18,3 MB</td></tr><tr><td>Sem classe</td><td>0.8</td><td>2,22 ms</td><td>7,17 ms</td><td>8,12 ms</td><td>337</td><td>+18,4 MB</td></tr><tr><td>Invulnerável, armas máximas (pior caso)</td><td>0.7</td><td>4,68 ms</td><td>9,55 ms</td><td>10,15 ms</td><td>335</td><td>+16,1 MB</td></tr><tr><td>Invulnerável, armas máximas (pior caso)</td><td>0.8</td><td>4,64 ms</td><td>8,03 ms</td><td>9,29 ms</td><td>337</td><td>+16,3 MB</td></tr><tr><td>Mago no Brejo</td><td>0.7</td><td>1,34 ms</td><td>3,34 ms</td><td>4,77 ms</td><td>389</td><td>+19,8 MB</td></tr><tr><td>Mago no Brejo</td><td>0.8</td><td>1,38 ms</td><td>3,14 ms</td><td>4,26 ms</td><td>391</td><td>+19,9 MB</td></tr></tbody></table></div>
+<p><strong>Leitura:</strong></p>
+<ul><li><strong>As diferenças estão dentro da variação entre rodadas</strong> (para cima e para baixo). Não há perda de desempenho mensurável.</li><li><strong>+2 nós fixos:</strong> o <code>ChallengeChest</code> e a caixa dele.</li><li><strong>Picos e Caldeira</strong> (fora da tabela, sem par na 0.7 porque lá não tinham evento):<ul><li>Guerreiro nos Picos: média 2,24 ms, p99 8,25 ms;</li><li>Arqueiro na Caldeira: média 1,92 ms, p99 7,73 ms.</li></ul></li></ul>
+<p>As duas rodadas foram feitas com a máquina dividida com outras simulações.</p>
 <h3 id="ci-do-pr">CI do PR</h3>
-<p>RESULTADOS_CI</p>
+<p>Workflow do PR no commit <code>f839c40</code> (<a href="https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47312326863" rel="noopener">run 47312326863</a>): jobs <code>Testar e exportar</code> e <code>Publicar</code> verdes.</p>
+<div class="tabela"><table><thead><tr><th>Etapa no CI</th><th>Resultado</th></tr></thead><tbody><tr><td><code>gdlint</code> / <code>gdformat --check</code></td><td>sem problemas (27 arquivos alterados conferidos)</td></tr><tr><td><code>run_tests.gd</code></td><td>261 testes, 7.340 verificações, 0 falhas</td></tr><tr><td>Smoke sem classe e com classe</td><td>SMOKE TEST: OK nos dois</td></tr><tr><td><code>long_simulation.gd -- --segundos=300</code></td><td>SIMULAÇÃO LONGA: OK</td></tr><tr><td>Wiki, site, catálogos</td><td>14 e 7 testes OK; 49 arquivos, 0 desatualizados; Wiki com 142 páginas</td></tr><tr><td>Playwright QA (3 perfis)</td><td><strong>44 aprovados, 7 pulados, 0 falhas</strong></td></tr><tr><td>Playwright produção (3 perfis)</td><td><strong>14 aprovados, 1 pulado, 0 falhas</strong></td></tr><tr><td>Renderizador</td><td>WebGL 2: ANGLE (Mesa, llvmpipe) nos 3 perfis</td></tr><tr><td>Prévia</td><td>publicada e <strong>verificada no ar</strong> (jogo e Wiki com o commit <code>f839c40</code>)</td></tr></tbody></table></div>
+<p><strong><code>selecao.spec.js</code>:</strong></p>
+<ul><li>"o resumo segue a classe e a missão, e a partida usa a escolha" aprovado nos 3 perfis;</li><li>"o resumo cabe na largura de todas as telas" aprovado no celular em pé.</li></ul>
+<p><strong>Testes pulados de propósito</strong> (só fazem sentido num perfil):</p>
+<ul><li>o teste das 7 larguras (só celular em pé);</li><li>"HUD em telas estreitas" (só celular em pé);</li><li>"toque habilitado" (só celulares);</li><li>"Espaço esquiva" (só computador).</li></ul>
 <h2 id="problemas-encontrados-e-corrigidos">Problemas encontrados e corrigidos</h2>
 <ul><li><strong>"Vida 0" só no jogo exportado:</strong> os testes do Godot não pegavam porque, no editor, o valor padrão do <code>@export</code> existe. Agora a constante é a fonte, e o Playwright confere no jogo exportado.</li><li><strong>Captura de tela travava</strong> quando o botão de missão ainda não existia: o script abre a tela antes de tocar.</li><li><strong>Escala máxima em 320 px</strong> passava 4 unidades da largura: "Voltar" mais estreito.</li><li><strong>Catálogos desatualizados no CI</strong> (run 47310320069): regenerados no commit seguinte.</li></ul>
 <h2 id="limitacoes-conhecidas">Limitações conhecidas</h2>
@@ -102,7 +111,7 @@
 </main>
 </div>
 <footer class="rodape">
-  <p>Crônicas de Eudora · versão oficial 0.7-alpha “Vertical slice e HUD mobile responsivo” · Wiki Prévia · commit f839c40</p>
+  <p>Crônicas de Eudora · versão oficial 0.7-alpha “Vertical slice e HUD mobile responsivo” · Wiki Prévia · commit 55088f7</p>
   <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/claude/bold-clarke-aixtws/docs/versoes/0.8-alpha/RELATORIO.md" rel="noopener">Ver o documento de origem</a></p>
 </footer>
 <script src="../../../assets/busca.js" defer></script>
