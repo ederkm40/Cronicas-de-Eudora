@@ -432,7 +432,7 @@ Grade 2×3 (botões de 96): Personagens (`ClassPanel`), Missões (`RunOptionsPan
 - `smoke_test.gd -- --classe=<id> [--bioma=<id>]`: partida com classe pelo menu, baú forçado aos 30 s, relatório de fim. O CI roda com `--classe=mago --bioma=brejo`.
 - **Encerramento do smoke (sem e com classe):** aos 59,8 s força um level-up (com classe, também um baú ao lado do jogador); depois dos 60 s solta os controles e espera até 15 s, escolhendo só cartões destravados (intervalo de 0,35 s), até não haver pausa, painel aberto, level-up pendente nem baú pendente; depois confere que o tempo de jogo avança em 10 quadros (partida retomada). A tecla D conta só o tempo sem pausa. Se o jogador morrer, o relatório avisa que as fases seguintes não rodaram.
 - `long_simulation.gd -- --classe=<id> [--bioma=<id>]`.
-- `tools/catalogo/gerar_catalogos.py`: gera 45 páginas da Wiki e o catálogo 40 a partir dos dados; `--verificar` no CI.
+- `tools/catalogo/gerar_catalogos.py`: gera 45 páginas de catálogo da Wiki e o catálogo 40 a partir dos dados; a Wiki publicada totaliza 140 páginas. `--verificar` no CI.
 
 ## 0.6-alpha: identidade das classes, combate avançado e builds (publicada)
 
