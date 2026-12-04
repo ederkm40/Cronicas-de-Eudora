@@ -1,6 +1,6 @@
 # Continuidade: como outra IA assume o projeto
 
-> Estado atualizado em 04/12/2026: a versão oficial é 0.7-alpha. PR #23 integrado no commit `0aeaebf342af2854`; deploy confirmado pelo workflow #47254078083. PR #25 (`fd6062e`) sincronizou README e `site.json`. O workflow #47258389454 valida a republicação documental após o PR #25. Não há PR de gameplay aberto nesta entrega.
+> Estado atualizado em 04/12/2026: a versão oficial é 0.7-alpha. PR #23 integrado no commit `0aeaebf342af2854`; deploy do jogo confirmado pelo workflow #47254078083. PRs #25 e #26 sincronizaram README, `site.json`, Wiki e documentação de continuidade. PR #26 integrado no commit `1ad3414ecc992d47ebfc9dfbd9382fee9244e831`; workflow #47259587322 concluiu testes, exportação e publicação documental com sucesso. Não há PR de gameplay aberto nesta entrega.
 
 
 ## Último estado validado
