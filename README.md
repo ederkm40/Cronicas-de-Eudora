@@ -98,13 +98,13 @@ Relatório: [docs/versoes/0.9-alpha/RELATORIO.md](docs/versoes/0.9-alpha/RELATOR
 
 ## 0.10-alpha: auditoria visual e provas de conceito (em desenvolvimento)
 
-Etapa **sem gameplay novo**, em revisão no PR [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35):
+Etapa **sem gameplay novo**, integrada à `main` pelo PR [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35), ainda aguardando publicação oficial:
 
 - auditoria visual do jogo de verdade (computador, celular em pé e deitado), com capturas, respostas às 7 perguntas, matriz de prioridades e proposta de identidade;
 - provas de conceito do **ProtonScatter** e do **Godot Sound Manager** em projetos separados (`prototipos/`), medidas no navegador. Veredito proposto: nenhum dos dois entra no jogo agora;
 - no jogo: **decoração do chão por bioma** (capim, flores, juncos, cristais, ossos, velas), sem colisão e leve, e um **halo no chão sob o chefe**.
 
-Relatório: [docs/versoes/0.10-alpha/RELATORIO.md](docs/versoes/0.10-alpha/RELATORIO.md). Tudo `PROPOSTO_NAO_APROVADO` até a avaliação do proprietário.
+Relatório: [docs/versoes/0.10-alpha/RELATORIO.md](docs/versoes/0.10-alpha/RELATORIO.md). A publicação permanece bloqueada até o smoke test da partida com classe passar. Tudo `PROPOSTO_NAO_APROVADO` até a avaliação do proprietário.
 
 ## Referências de inspiração
 
