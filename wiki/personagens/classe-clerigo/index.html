@@ -40,11 +40,11 @@
 <p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
 <p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (<code>tests/suites/</code>). Valores de equilíbrio são provisórios.</p>
 <p>Guardião da chama clara do Eco. Cura, protege e pune quem se aproxima.</p>
-<div class="tabela"><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>Papel</td><td>Sustentação e dano sagrado</td></tr><tr><td>Estilo</td><td>Sobrevive por desgaste e cura com a luz.</td></tr><tr><td>Elementos</td><td>Luz, Água</td></tr><tr><td>Atributos</td><td>+0,8 de regeneração (vida/s); +12% de dano de Luz; +10 de escudo</td></tr><tr><td>Arma inicial</td><td>Aura sagrada</td></tr><tr><td>Armas afins</td><td>Aura sagrada, Raio de luz, Julgamento, Égide sagrada, Espírito de luz, Maré crescente</td></tr><tr><td>Passiva</td><td><strong>Graça</strong>: Recupera 3 de vida a cada 25 abates.</td></tr><tr><td>Desbloqueio</td><td>livre desde o início</td></tr></tbody></table></div>
+<div class="tabela"><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>Papel</td><td>Sustentação e dano sagrado</td></tr><tr><td>Estilo</td><td>Sobrevive por desgaste e cura com a luz.</td></tr><tr><td>Elementos</td><td>Luz, Água</td></tr><tr><td>Atributos</td><td>+0,8 de regeneração (vida/s); +12% de dano de Luz; +10 de escudo</td></tr><tr><td>Arma inicial</td><td>Aura sagrada</td></tr><tr><td>Armas afins</td><td>Aura sagrada, Raio de luz, Julgamento, Égide sagrada, Espírito de luz, Maré crescente, Lanterna de almas</td></tr><tr><td>Passiva</td><td><strong>Graça</strong>: Recupera 3 de vida a cada 25 abates.</td></tr><tr><td>Desbloqueio</td><td>livre desde o início</td></tr></tbody></table></div>
 <h2 id="mecanica-da-classe-fe">Mecânica da classe: Fé</h2>
 <p>Novidade da 0.6-alpha, publicada no jogo oficial.</p>
 <p>Abates e golpes recebidos enchem a Fé. Cheia, ela vira uma Bênção: escudo, cura e um pulso de luz que afasta a horda.</p>
-<ul><li>Recurso: <strong>Fé</strong> (máximo 24)</li><li>Ganho: abate +0,21; dano recebido (por ponto) +0,25</li><li>Cheio, dispara sozinha; recarga mínima de 10 s entre usos</li><li>Habilidade: <strong>Bênção</strong> — Barreira de Luz — escudo 30, raio (m) 3,5, dano 35, empurrão 7, cura 15.</li><li>Posto da habilidade: sobe nos níveis 1, 6, 12, 18 e 24 da partida</li><li>Abater um elite enche metade do recurso</li></ul>
+<ul><li>Recurso: <strong>Fé</strong> (máximo 24)</li><li>Ganho: abate +0,21; dano recebido (por ponto) +0,25</li><li>Cheio, dispara sozinha; recarga mínima de 10 s entre usos</li><li>Habilidade: <strong>Bênção</strong> — Barreira de Luz — escudo 30, raio (m) 3,5, dano 35, empurrão 7, cura (fração da vida) 15.</li><li>Posto da habilidade: sobe nos níveis 1, 6, 12, 18 e 24 da partida</li><li>Abater um elite enche metade do recurso</li></ul>
 <p><strong>Efeitos da classe:</strong></p>
 <ul><li>{"tipo": "a_cada_abates", "n": 25, "cura": 3}</li></ul>
 <p><strong>Sinergias:</strong></p>
@@ -52,7 +52,7 @@
 <h2 id="subclasses">Subclasses</h2>
 <h3 id="sacerdote-da-luz">Sacerdote da Luz</h3>
 <p>A luz cura mais e o escudo se recompõe mais forte.</p>
-<ul><li>Estilo: Cura e escudo</li><li>Elementos: Luz</li><li>Atributos: +1 de regeneração (vida/s); +25 de escudo</li><li>Arma de assinatura: Espírito de luz</li><li>Desbloqueio: livre</li><li>Efeito: Ao receber dano: , onda de Luz de 20 em 2,6 m.</li><li>Efeito: Junto com a habilidade da classe: <strong>Círculo sagrado</strong> — Zona persistente de Luz — dano 12, raio (m) 3, duração (s) 6.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Santuário</strong>. A Bênção cura o dobro e deixa um círculo sagrado que fere quem entra.<ul><li>Habilidade: <strong>Bênção maior</strong> — Barreira de Luz — escudo 45, raio (m) 3,5, dano 18, empurrão 7, cura 32.</li></ul></li><li>Sinergia: Égide sagrada.</li></ul>
+<ul><li>Estilo: Cura e escudo</li><li>Elementos: Luz</li><li>Atributos: +1 de regeneração (vida/s); +25 de escudo</li><li>Arma de assinatura: Espírito de luz</li><li>Desbloqueio: livre</li><li>Efeito: Ao receber dano: , onda de Luz de 20 em 2,6 m.</li><li>Efeito: Junto com a habilidade da classe: <strong>Círculo sagrado</strong> — Zona persistente de Luz — dano 12, raio (m) 3, duração (s) 6.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Santuário</strong>. A Bênção cura o dobro e deixa um círculo sagrado que fere quem entra.<ul><li>Habilidade: <strong>Bênção maior</strong> — Barreira de Luz — escudo 45, raio (m) 3,5, dano 18, empurrão 7, cura (fração da vida) 32.</li></ul></li><li>Sinergia: Égide sagrada.</li></ul>
 <h3 id="exorcista">Exorcista</h3>
 <p>Golpes de luz amaldiçoam menos e punem mais.</p>
 <ul><li>Estilo: Purificação ofensiva</li><li>Elementos: Luz, Sombra</li><li>Atributos: +30% de dano de Luz; +25% de dano das reações</li><li>Arma de assinatura: Julgamento</li><li>Desbloqueio: maestria 2 em Clérigo</li><li>Efeito: Ao acertar: 12% de chance de aplicar Vulnerável.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Exorcismo</strong>. A Fé enche também com reações e vira três feixes de luz que atravessam a horda.<ul><li>Habilidade: <strong>Exorcismo</strong> — Feixe de Luz — dano 60, quantidade 3, alcance (m) 11, largura (m) 1,2.</li><li>Ganho do recurso: reação elemental +0,9</li></ul></li><li>Sinergia: Eclipse com armas de Sombra.</li></ul>
@@ -65,7 +65,7 @@
 </main>
 </div>
 <footer class="rodape">
-  <p>Crônicas de Eudora · versão oficial 0.8-alpha “Seleção corrigida, menu no celular e regiões” · Wiki Oficial · commit 02a4a70</p>
+  <p>Crônicas de Eudora · versão oficial 0.8-alpha “Seleção corrigida, menu no celular e regiões” · Wiki Oficial · commit 2118564</p>
   <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/main/wiki-src/personagens/classe-clerigo.md" rel="noopener">Editar esta página no GitHub</a></p>
 </footer>
 <script src="../../assets/busca.js" defer></script>
