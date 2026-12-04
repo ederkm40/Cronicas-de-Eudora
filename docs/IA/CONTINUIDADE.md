@@ -1,23 +1,23 @@
 # Continuidade: como outra IA assume o projeto
 
-> Estado atualizado em 04/12/2026: a versão oficial é 0.7-alpha. PR #23 integrado no commit `0aeaebf342af2854`; deploy do jogo confirmado pelo workflow #47254078083. PRs #25 e #26 sincronizaram README, `site.json`, Wiki e documentação de continuidade. PR #26 integrado no commit `1ad3414ecc992d47ebfc9dfbd9382fee9244e831`; workflow #47259587322 concluiu testes, exportação e publicação documental com sucesso. Em revisão: 0.8-alpha no PR #28 (branch `claude/bold-clarke-aixtws`), **não publicada**; ver `docs/versoes/0.8-alpha/RELATORIO.md`.
+> Estado atualizado em 04/12/2026: a versão oficial é **0.8-alpha**, integrada pelo PR #28 no commit `a427fdd` e publicada com sucesso pelo workflow pós-merge #47321123103. O jogo e a Wiki foram publicados e verificados. A sincronização documental desta publicação está no PR de documentação `docs/sync-0.8-alpha-publicada`; ver `docs/versoes/0.8-alpha/RELATORIO.md`.
 
 
 ## Último estado validado
 
-- **0.8-alpha em revisão (PR #28, sem merge):**
+- **0.8-alpha publicada (PR #28, commit `a427fdd`):**
   - seleção com fonte única (`SelectionInfo` + `SummaryCard`);
   - menu por largura (coluna de 500 em pé, resumo ao lado em tela larga);
   - eventos regionais em dados nos Picos e na Caldeira;
   - fases dos chefes lidas de `data/chefes.json` (3ª fase com Onda de choque);
   - `ChallengeChest`.
 
-  Decisão 0020. A versão oficial continua 0.7-alpha até o merge e o deploy.
+  Decisão 0020. Publicação confirmada pelo workflow #47321123103.
 - **Resumo de personagem ou missão:** toda informação nova entra em `SelectionInfo`, nunca nos painéis. Nunca leia o padrão de `@export` com `get_property_default_value()`: no jogo exportado vem 0. Use uma constante.
 - **Telas do menu:** a suíte `telas_menu` confere 7 telas × 7 resoluções. Um controle novo no menu precisa de fonte ≥ 20 e botão ≥ 64 lógicos.
 - **Região nova com coleta e perigo = só dados** (chaves `coleta`, `bolhas.lento`/`queimadura`, `sucesso`/`falha` em `evento_regional`). Um chefe com mais fases também é só dados, enquanto usar ataques existentes.
 
-- **Versão oficial:** 0.7-alpha, publicada no GitHub Pages. O workflow #47254078083 concluiu testes, exportação e deploy.
+- **Versão oficial:** 0.8-alpha, publicada no GitHub Pages. O workflow #47321123103 concluiu testes, exportação e deploy.
 - **`main` após documentação:** PR #25 integrado no commit `fd6062e9fbf2c56e2569c338aba44470cba507c6`; workflow #47258389454 valida a republicação da Wiki e do site.
 - **PR #23:** integrado. A 0.7-alpha inclui:
   - HUD responsivo por modo de tela (`UiLayout`), arsenal em ícones e painel de detalhes da build;

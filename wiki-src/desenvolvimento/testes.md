@@ -5,6 +5,23 @@ ordem: 40
 ---
 O projeto utiliza testes automáticos no GitHub Actions antes de exportar o jogo e atualizar o site. Os resultados abaixo são os registrados em cada entrega, não uma nova execução desta atualização editorial.
 
+## 0.8-alpha — seleção, menus e regiões (publicada)
+
+Resultados registrados no PR #28 e no workflow pós-merge #47321123103. A publicação do jogo e da Wiki foi confirmada. Os números abaixo são os registrados na validação da entrega, não uma nova execução desta atualização editorial.
+
+| Verificação | Resultado registrado |
+|---|---|
+| Testes do Godot | 261 testes, 7.340 verificações, 0 falhas |
+| Seleção | Resumos de classe e missão, bloqueios, persistência e início da partida cobertos pela suíte `selecao` |
+| Menus | 7 telas × 7 resoluções, com largura, rolagem, tamanho de texto e botões verificados |
+| Regiões e desafios | Eventos nos Picos e na Caldeira, relíquias, fases de chefes e Baú do desafio cobertos |
+| Simulação | 300 s, combinações com classe e comparação sem classe |
+| Playwright QA | 44 aprovados, 7 pulados |
+| Playwright produção | 14 aprovados, 1 pulado |
+| Publicação | Exportação Web, jogo e Wiki publicados e verificados pelo workflow #47321123103 |
+
+**Limites:** os perfis mobile são emulações no Chromium, não aparelhos físicos. Não houve validação humana. As mecânicas novas continuam `PROPOSTO_NAO_APROVADO` no eixo de design.
+
 ## 0.7-alpha — HUD responsivo e vertical slice (publicada)
 
 Resultados registrados pelo Claude Code no PR #23 e em `docs/versoes/0.7-alpha/RELATORIO.md`. A validação da branch e o workflow pós-merge #47254078083 passaram; o deploy oficial do jogo foi confirmado.

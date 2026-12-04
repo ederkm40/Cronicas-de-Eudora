@@ -4,7 +4,7 @@ resumo: Versões oficiais e etapas de infraestrutura integradas.
 ordem: 10
 ---
 | Versão / etapa | Nome | Data | Estado | Destaques | Relatório |
-| 0.8-alpha | Seleção corrigida, menu no celular e regiões | 04/12/2026 | {TESTADO} (em revisão, não publicada) | Resumo de personagem e missão corrigido, menu revisado em 7 resoluções, eventos nos Picos e na Caldeira, 3ª fase dos chefes regionais, Baú do desafio; PR #28 aberto, só na prévia | [[desenvolvimento/relatorios|relatórios técnicos]] |
+| 0.8-alpha | Seleção corrigida, menu no celular e regiões | 04/12/2026 | {PUBLICADO} | Resumo de personagem e missão corrigido, menu revisado em 7 resoluções, eventos nos Picos e na Caldeira, 3ª fase dos chefes regionais, Baú do desafio; PR #28 integrado no commit `a427fdd`, publicação confirmada pelo workflow #47321123103 | [[desenvolvimento/relatorios|relatórios técnicos]] |
 | 0.7-alpha | Vertical slice e HUD mobile responsivo | 04/12/2026 | {PUBLICADO} | HUD adaptável, acessibilidade, Mago, Brejo Sombrio, evento regional, relíquias e save v3; PR #23 integrado e publicação confirmada pelo workflow #47254078083 | [[desenvolvimento/relatorios|relatórios técnicos]] |
 | 0.6-alpha | Identidade das classes, combate avançado e builds | 03/12/2026 | {PUBLICADO} | Recurso e habilidade por classe, especializações, 22 sinergias, essências e baús de elite | [[desenvolvimento/relatorios|relatórios técnicos]] |
 | 0.5-alpha | Expansão integrada | 03/12/2026 | {PUBLICADO} | 12 classes, 36 subclasses, 60 armas, combate elemental, baús, equipamento, cinco biomas, missões e progressão permanente (PR #15 e correção #16) | [[desenvolvimento/relatorios|relatórios técnicos]] |
@@ -17,4 +17,4 @@ ordem: 10
 | 0.2-alpha | Ecos da Evolução | 26/11/2026 | {PUBLICADO} | Experiência, orbes, level-up e seis melhorias | [[desenvolvimento/relatorios/0.2-alpha|relatório 0.2-alpha]] |
 | 0.1-alpha | Projeto base | 26/11/2026 | {PUBLICADO} | Joystick flutuante, câmera isométrica, arma automática e hordas | [[desenvolvimento/relatorios/0.1-alpha|relatório 0.1-alpha]] |
 
-A versão oficial publicada é a **0.7-alpha**. A 0.8-alpha está em revisão no PR #28 e só existe na prévia até o merge e o deploy. O deploy do jogo foi confirmado pelo workflow #47254078083. A validação documental após o PR #25 está em execução; testes com pessoas e celulares físicos continuam adiados e não bloqueiam a publicação.
+A versão oficial publicada é a **0.8-alpha**, integrada pelo PR #28 no commit `a427fdd` e publicada pelo workflow #47321123103. Testes com pessoas e celulares físicos continuam adiados e não bloquearam a publicação.

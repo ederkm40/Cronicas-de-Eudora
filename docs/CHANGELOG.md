@@ -8,11 +8,11 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 
 ---
 
-## 0.8-alpha — Seleção corrigida, menu no celular e regiões (em revisão, não publicada)
+## 0.8-alpha — Seleção corrigida, menu no celular e regiões (publicada)
 
-**Data:** 04/12/2026 · **PR:** [#28](https://github.com/ederkm40/Cronicas-de-Eudora/pull/28) (aberto, sem merge) · **Prévia:** https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-28/ · **Relatório:** `docs/versoes/0.8-alpha/RELATORIO.md`.
+**Data:** 04/12/2026 · **PR:** [#28](https://github.com/ederkm40/Cronicas-de-Eudora/pull/28), integrado no commit `a427fdd` · **Deploy confirmado:** workflow [#47321123103](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47321123103) · **Relatório:** `docs/versoes/0.8-alpha/RELATORIO.md`.
 
-*Entrada técnica provisória do Claude Code; a redação final é do ChatGPT depois da integração.*
+*Registro editorial da versão integrada e publicada.*
 
 - **Correção:**
   - o resumo de personagem e de missão segue a escolha;
