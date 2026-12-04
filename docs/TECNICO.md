@@ -713,7 +713,7 @@ Também ganharam ambiente (luz e neblina) e som contínuo próprios (`_ambience_
   - na partida, `classe` e `missao`.
 - **Playwright:** `selecao.spec.js`. Escolha real por toque e resumo no jogo exportado (Vida e Velocidade não zeradas). Classe e missão chegam à partida. O resumo cabe nas 7 resoluções.
 
-## 0.9-alpha: A Arte dos Mortos (em desenvolvimento, PR #30)
+## 0.9-alpha: A Arte dos Mortos (publicada, PR #30)
 
 Design `PROPOSTO_NAO_APROVADO`. Decisão 0021. Sem classe, a partida não mudou (as três simulações de referência continuam iguais).
 
@@ -792,7 +792,7 @@ Design `PROPOSTO_NAO_APROVADO`. Decisão 0021. Sem classe, a partida não mudou 
 - **Validador:** `MINION_BEHAVIORS`, `MINION_TARGETS`, `_check_minions` e `_minion_ref`. Valida também os efeitos de únicos e relíquias.
 - **Gerador de catálogos:**
   - página `combate/lacaios.md`;
-  - marcas da 0.9 (`TESTADO`, só na prévia);
+  - marcas da 0.9 (`PUBLICADO`, desde a sincronização da publicação);
   - textos das regras.
 
 ## Limitações conhecidas

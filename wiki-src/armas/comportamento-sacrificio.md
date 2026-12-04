@@ -1,17 +1,17 @@
 ---
 titulo: Comportamento: Sacrifício (0.9-alpha)
 resumo: 1 armas que usam o comportamento Sacrifício (0.9-alpha).
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.9-alpha
 ordem: 77
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: novidade da **0.9-alpha**, implementada e coberta por testes automáticos, mas **só na prévia** (não publicada). Design `PROPOSTO_NAO_APROVADO`; valores provisórios.
+Estado **{PUBLICADO}**: novidade da **0.9-alpha**, publicada no jogo oficial e coberta por testes automáticos. Design ainda `PROPOSTO_NAO_APROVADO`; valores provisórios.
 
 Valores base do comportamento: dano 30, raio (m) 3, custo (fragmentos) 3, cura (fração da vida) 0,03, intervalo (s) 5.
 
-## Adaga ritual ({TESTADO}, 0.9-alpha, só na prévia)
+## Adaga ritual ({PUBLICADO}, 0.9-alpha)
 
 Sacrifica o lacaio mais fraco (ou 3 fragmentos de alma) numa explosão de sangue que cura você.
 

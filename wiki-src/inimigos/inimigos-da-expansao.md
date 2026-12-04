@@ -43,9 +43,9 @@ Aparecem nos biomas da expansão, somados aos 8 tipos originais. Vida e velocida
 | Invocador errante | invocador | suporte | 2× | 1,9 | 5 | Arcano +30% | Físico +20% | planicie |
 | Vespa gigante | rapido | enxame | 0,6× | 4,5 | 7 | Veneno +50% | Vento +50% | brejo, planicie |
 | Espírito tempestuoso | distancia | atirador | 1,3× | 2,6 | 6 | Raio +70% | Terra +50% | picos, caldeira |
-| Caçador de ossos ({TESTADO}, 0.9-alpha, só na prévia) | cacador | caça lacaios | 1,6× | 3,6 | 9 | Físico +20% | Fogo +30%, Luz +20% | necropole |
-| Drenador de almas ({TESTADO}, 0.9-alpha, só na prévia) | drenador | drena recursos | 1,8× | 2,4 | 4 | Sombra +60%, Físico +30% | Luz +50% | necropole |
-| Falange de lápides ({TESTADO}, 0.9-alpha, só na prévia) | falange | grupo | 2,4× | 1,9 | 10 | Físico +35% | Terra +30%, Raio +20% | necropole |
-| Carniceiro tumular ({TESTADO}, 0.9-alpha, só na prévia) | tanque | tanque | 3,2× | 1,7 | 13 | Veneno +50% | Fogo +30% | necropole |
-| Vela errante ({TESTADO}, 0.9-alpha, só na prévia) | explosivo | explosivo | 0,7× | 3,4 | 6 | Fogo +50% | Água +50% | necropole |
-| Coveiro profano ({TESTADO}, 0.9-alpha, só na prévia) | invocador | invocador | 2,2× | 1,8 | 5 | Sombra +40% | Luz +40% | necropole |
+| Caçador de ossos ({PUBLICADO}, 0.9-alpha) | cacador | caça lacaios | 1,6× | 3,6 | 9 | Físico +20% | Fogo +30%, Luz +20% | necropole |
+| Drenador de almas ({PUBLICADO}, 0.9-alpha) | drenador | drena recursos | 1,8× | 2,4 | 4 | Sombra +60%, Físico +30% | Luz +50% | necropole |
+| Falange de lápides ({PUBLICADO}, 0.9-alpha) | falange | grupo | 2,4× | 1,9 | 10 | Físico +35% | Terra +30%, Raio +20% | necropole |
+| Carniceiro tumular ({PUBLICADO}, 0.9-alpha) | tanque | tanque | 3,2× | 1,7 | 13 | Veneno +50% | Fogo +30% | necropole |
+| Vela errante ({PUBLICADO}, 0.9-alpha) | explosivo | explosivo | 0,7× | 3,4 | 6 | Fogo +50% | Água +50% | necropole |
+| Coveiro profano ({PUBLICADO}, 0.9-alpha) | invocador | invocador | 2,2× | 1,8 | 5 | Sombra +40% | Luz +40% | necropole |

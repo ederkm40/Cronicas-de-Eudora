@@ -76,9 +76,9 @@ Os testes mobile usam emulação de navegador. **Ainda não houve validação em
 
 Detalhes, evidências e números: [relatório técnico da 0.5-alpha](docs/versoes/0.5-alpha-expansao/RELATORIO.md).
 
-## 0.9-alpha em desenvolvimento: A Arte dos Mortos
+## 0.9-alpha: A Arte dos Mortos (versão oficial)
 
-A próxima versão está **em desenvolvimento** (`EM_DESENVOLVIMENTO`), só na prévia do Pull Request. A versão oficial continua sendo a 0.8-alpha. Destaques da candidata:
+A 0.9-alpha é a **versão oficial publicada** desde 04/12/2026 (PR #30, commit `2118564`). Destaques:
 
 - **Necromancia de verdade:**
   - 13 tipos de lacaio com vida, papel, alvo preferido e silhueta próprios;
@@ -94,7 +94,7 @@ A próxima versão está **em desenvolvimento** (`EM_DESENVOLVIMENTO`), só na p
   - 6 inimigos novos e 3 comportamentos novos de inimigo: um que caça lacaios, um que drena a vida do jogador e uma falange que fica mais forte em grupo;
   - o chefe **Rei sem túmulo**, com o Ritual que pode ser quebrado.
 
-Relatório: [docs/versoes/0.9-alpha/RELATORIO.md](docs/versoes/0.9-alpha/RELATORIO.md). Tudo continua `PROPOSTO_NAO_APROVADO` até a avaliação do proprietário.
+Relatório: [docs/versoes/0.9-alpha/RELATORIO.md](docs/versoes/0.9-alpha/RELATORIO.md). O design novo continua `PROPOSTO_NAO_APROVADO` até a avaliação do proprietário, e os valores de equilíbrio são provisórios.
 
 ## Referências de inspiração
 

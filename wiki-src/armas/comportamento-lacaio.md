@@ -1,17 +1,17 @@
 ---
 titulo: Comportamento: Lacaios (0.9-alpha)
 resumo: 11 armas que usam o comportamento Lacaios (0.9-alpha).
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.9-alpha
 ordem: 74
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: novidade da **0.9-alpha**, implementada e coberta por testes automáticos, mas **só na prévia** (não publicada). Design `PROPOSTO_NAO_APROVADO`; valores provisórios.
+Estado **{PUBLICADO}**: novidade da **0.9-alpha**, publicada no jogo oficial e coberta por testes automáticos. Design ainda `PROPOSTO_NAO_APROVADO`; valores provisórios.
 
 Valores base do comportamento: dano 9, quantidade 2, vida 40, intervalo (s) 0,8, velocidade 6.
 
-## Cripta de ossos ({TESTADO}, 0.9-alpha, só na prévia)
+## Cripta de ossos ({PUBLICADO}, 0.9-alpha)
 
 Ergue guerreiros esqueletos permanentes que cercam a horda. Caídos voltam sozinhos.
 
@@ -25,7 +25,7 @@ Ergue guerreiros esqueletos permanentes que cercam a horda. Caídos voltam sozin
 
 Etiquetas: invocacao, lacaio, sombra.
 
-## Aljava óssea ({TESTADO}, 0.9-alpha, só na prévia)
+## Aljava óssea ({PUBLICADO}, 0.9-alpha)
 
 Arqueiros esqueletos ficam atrás de você e acertam os inimigos mais distantes.
 
@@ -38,7 +38,7 @@ Arqueiros esqueletos ficam atrás de você e acertam os inimigos mais distantes.
 
 Etiquetas: invocacao, lacaio, projetil.
 
-## Grimório espectral ({TESTADO}, 0.9-alpha, só na prévia)
+## Grimório espectral ({PUBLICADO}, 0.9-alpha)
 
 Um mago espectral conjura explosões geladas onde a horda está mais densa.
 
@@ -51,7 +51,7 @@ Um mago espectral conjura explosões geladas onde a horda está mais densa.
 
 Etiquetas: invocacao, lacaio, magia, gelo.
 
-## Lamento espectral ({TESTADO}, 0.9-alpha, só na prévia)
+## Lamento espectral ({PUBLICADO}, 0.9-alpha)
 
 Espectros intocáveis atravessam a horda e resfriam quem chega perto de você.
 
@@ -64,7 +64,7 @@ Espectros intocáveis atravessam a horda e resfriam quem chega perto de você.
 
 Etiquetas: invocacao, lacaio, gelo, controle.
 
-## Pedra tumular ({TESTADO}, 0.9-alpha, só na prévia)
+## Pedra tumular ({PUBLICADO}, 0.9-alpha)
 
 Um guardião de pedra e osso fica ao seu lado, atrai a horda e golpeia em área.
 
@@ -77,7 +77,7 @@ Um guardião de pedra e osso fica ao seu lado, atrai a horda e golpeia em área.
 
 Etiquetas: invocacao, lacaio, defesa.
 
-## Estandarte dos mortos ({TESTADO}, 0.9-alpha, só na prévia)
+## Estandarte dos mortos ({PUBLICADO}, 0.9-alpha)
 
 Um totem que segue você e dá dano, cadência e cura aos lacaios por perto. Não ataca.
 
@@ -89,7 +89,7 @@ Um totem que segue você e dá dano, cadência e cura aos lacaios por perto. Nã
 
 Etiquetas: invocacao, lacaio, aura, totem.
 
-## Jaula do carniçal ({TESTADO}, 0.9-alpha, só na prévia)
+## Jaula do carniçal ({PUBLICADO}, 0.9-alpha)
 
 Um carniçal come os restos dos inimigos e cresce até o fim da partida.
 
@@ -102,7 +102,7 @@ Um carniçal come os restos dos inimigos e cresce até o fim da partida.
 
 Etiquetas: invocacao, lacaio, veneno.
 
-## Carcaças voláteis ({TESTADO}, 0.9-alpha, só na prévia)
+## Carcaças voláteis ({PUBLICADO}, 0.9-alpha)
 
 Carcaças correm até o maior grupo e explodem; voltam alguns segundos depois.
 
@@ -115,7 +115,7 @@ Carcaças correm até o maior grupo e explodem; voltam alguns segundos depois.
 
 Etiquetas: invocacao, lacaio, fogo, area.
 
-## Foice do ceifador ({TESTADO}, 0.9-alpha, só na prévia)
+## Foice do ceifador ({PUBLICADO}, 0.9-alpha)
 
 Um ceifador caça os inimigos mais fortes com uma foice em arco; cada abate dele colhe almas.
 
@@ -127,7 +127,7 @@ Um ceifador caça os inimigos mais fortes com uma foice em arco; cada abate dele
 
 Etiquetas: invocacao, lacaio, sombra, corte.
 
-## Lanterna de almas ({TESTADO}, 0.9-alpha, só na prévia)
+## Lanterna de almas ({PUBLICADO}, 0.9-alpha)
 
 Uma lanterna flutua sobre você, gera fragmentos de alma e cura um pouco. Não luta.
 
@@ -140,7 +140,7 @@ Uma lanterna flutua sobre você, gera fragmentos de alma e cura um pouco. Não l
 
 Etiquetas: invocacao, lacaio, cura, luz.
 
-## Autômato de cobre ({TESTADO}, 0.9-alpha, só na prévia)
+## Autômato de cobre ({PUBLICADO}, 0.9-alpha)
 
 Uma construção lenta e blindada que dispara um raio em cadeia curta.
 

@@ -1,6 +1,6 @@
 # 0.9-alpha: A Arte dos Mortos
 
-*Relatório técnico do Claude Code. Estado: **EM_DESENVOLVIMENTO** (PR aberto). Nada desta versão está publicado até o merge, o deploy oficial e a verificação. Mecânicas novas e números: design `PROPOSTO_NAO_APROVADO`.*
+*Relatório técnico do Claude Code. Estado: **PUBLICADO** (PR #30 integrado no commit `2118564`; deploy confirmado pelo workflow #47367514712; ver "Publicação" no fim). Mecânicas novas e números: design `PROPOSTO_NAO_APROVADO`.*
 
 | | |
 |---|---|
@@ -198,7 +198,7 @@
 - **Wiki gerada:**
   - página Lacaios;
   - 4 comportamentos;
-  - marcas "só na prévia" nas entradas da 0.9.
+  - marcas "só na prévia" nas entradas da 0.9 (trocadas por `PUBLICADO` na sincronização da publicação).
 
 ## Pesquisa das referências
 
@@ -405,4 +405,11 @@ Simulação longa de 300 s, rodada em sequência (uma de cada vez) no `main` `02
   - uma partida de Necromante na Necrópole (é preciso vencer no Brejo antes, ou usar um perfil que já tenha vencido);
   - um Arqueiro Mestre das feras;
   - um Engenheiro com o Autômato.
-- Merge do PR e publicação: só com a sua autorização. Até lá, a versão oficial continua 0.8-alpha.
+- ~~Merge do PR e publicação~~: feitos pelo proprietário (ver abaixo).
+
+## Publicação
+
+- **PR #30** integrado pelo proprietário em 04/12/2026, por squash, no commit `2118564` do `main`.
+- **CI do PR** (commit `192fdda`): "Testar e exportar" e "Publicar" com sucesso; Playwright QA 44 aprovados e 7 pulados, produção 14 aprovados e 1 pulado; WebGL 2 em Mesa/llvmpipe nos 3 perfis; prévia verificada no ar.
+- **Deploy oficial:** workflow [#47367514712](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47367514712) no `main`. RESULTADO_DEPLOY
+- **Sincronização:** um PR só de documentação marcou a 0.9 como `PUBLICADO` (Wiki, `site.json`, catálogos gerados, estado e continuidade). O design continua `PROPOSTO_NAO_APROVADO`: publicar não é aprovar.

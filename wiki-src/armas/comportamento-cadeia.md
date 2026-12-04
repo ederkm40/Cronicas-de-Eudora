@@ -36,7 +36,7 @@ Corrente sombria que salta e drena.
 
 Etiquetas: cadeia, sombra, drenagem.
 
-## Correntes tumulares ({TESTADO}, 0.9-alpha, só na prévia)
+## Correntes tumulares ({PUBLICADO}, 0.9-alpha)
 
 Correntes que saltam pela horda e deixam lento.
 

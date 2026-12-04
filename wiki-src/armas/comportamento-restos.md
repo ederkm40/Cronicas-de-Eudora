@@ -1,17 +1,17 @@
 ---
 titulo: Comportamento: Detonar restos (0.9-alpha)
 resumo: 1 armas que usam o comportamento Detonar restos (0.9-alpha).
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.9-alpha
 ordem: 75
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: novidade da **0.9-alpha**, implementada e coberta por testes automáticos, mas **só na prévia** (não publicada). Design `PROPOSTO_NAO_APROVADO`; valores provisórios.
+Estado **{PUBLICADO}**: novidade da **0.9-alpha**, publicada no jogo oficial e coberta por testes automáticos. Design ainda `PROPOSTO_NAO_APROVADO`; valores provisórios.
 
 Valores base do comportamento: dano 18, quantidade 3, raio (m) 2, alcance (m) 9, intervalo (s) 2,5.
 
-## Ruptura de restos ({TESTADO}, 0.9-alpha, só na prévia)
+## Ruptura de restos ({PUBLICADO}, 0.9-alpha)
 
 Detona os restos dos inimigos mortos perto de você. Sem restos, não dispara.
 

@@ -1,17 +1,17 @@
 ---
 titulo: Comportamento: Reanimar inimigos (0.9-alpha)
 resumo: 1 armas que usam o comportamento Reanimar inimigos (0.9-alpha).
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.9-alpha
 ordem: 76
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: novidade da **0.9-alpha**, implementada e coberta por testes automáticos, mas **só na prévia** (não publicada). Design `PROPOSTO_NAO_APROVADO`; valores provisórios.
+Estado **{PUBLICADO}**: novidade da **0.9-alpha**, publicada no jogo oficial e coberta por testes automáticos. Design ainda `PROPOSTO_NAO_APROVADO`; valores provisórios.
 
 Valores base do comportamento: dano 8, quantidade 2, vida 30, duração (s) 8, alcance (m) 9, intervalo (s) 6.
 
-## Sino dos mortos ({TESTADO}, 0.9-alpha, só na prévia)
+## Sino dos mortos ({PUBLICADO}, 0.9-alpha)
 
 Toca e ergue os restos próximos como revenantes que lutam por alguns segundos.
 

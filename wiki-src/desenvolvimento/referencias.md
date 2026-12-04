@@ -49,11 +49,11 @@ Quando uma fonte bloqueia o acesso (por exemplo, proteção contra robôs), a li
 ## Documentos no repositório
 
 - [Referências de inspiração (documento permanente)](https://github.com/ederkm40/Cronicas-de-Eudora/blob/main/docs/design/REFERENCIAS_DE_INSPIRACAO.md)
-- [Estudo comparativo da 0.9-alpha](https://github.com/ederkm40/Cronicas-de-Eudora/blob/main/docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md): inventários quantitativos, critérios, divergências, matriz de oportunidades e ideias selecionadas. Pesquisa de 04/12/2026; os arquivos chegam à `main` quando o PR da 0.9 for integrado.
+- [Estudo comparativo da 0.9-alpha](https://github.com/ederkm40/Cronicas-de-Eudora/blob/main/docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md): inventários quantitativos, critérios, divergências, matriz de oportunidades e ideias selecionadas. Pesquisa de 04/12/2026.
 
 ## O que a pesquisa de 12/2026 trouxe para o jogo
 
-Na 0.9-alpha {EM_DESENVOLVIMENTO}, só na prévia:
+Na 0.9-alpha {PUBLICADO}:
 - [[combate/lacaios|lacaios]] com papel, vida e silhueta;
 - fragmentos de alma e a Maré de almas;
 - restos de inimigos para detonar e reanimar;

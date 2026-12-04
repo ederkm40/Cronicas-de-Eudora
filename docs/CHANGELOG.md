@@ -8,11 +8,11 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 
 ---
 
-## 0.9-alpha — A Arte dos Mortos (em desenvolvimento, não publicada)
+## 0.9-alpha — A Arte dos Mortos (publicada)
 
-**PR:** [#30](https://github.com/ederkm40/Cronicas-de-Eudora/pull/30), só na prévia · **Relatório:** `docs/versoes/0.9-alpha/RELATORIO.md`.
+**Data:** 04/12/2026 · **PR:** [#30](https://github.com/ederkm40/Cronicas-de-Eudora/pull/30), integrado no commit `2118564` · **Deploy confirmado:** workflow [#47367514712](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47367514712) · **Relatório:** `docs/versoes/0.9-alpha/RELATORIO.md`.
 
-*Entrada técnica provisória do Claude Code. O ChatGPT revisa o texto editorial depois da integração.*
+*Entrada técnica do Claude Code. O ChatGPT pode revisar o texto editorial.*
 
 - **Jogabilidade (`PROPOSTO_NAO_APROVADO`):**
   - necromancia com 13 tipos de lacaio com vida, papel e silhueta;

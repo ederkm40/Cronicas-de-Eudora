@@ -5,6 +5,24 @@ ordem: 40
 ---
 O projeto utiliza testes automáticos no GitHub Actions antes de exportar o jogo e atualizar o site. Os resultados abaixo são os registrados em cada entrega, não uma nova execução desta atualização editorial.
 
+## 0.9-alpha — A Arte dos Mortos (publicada)
+
+Resultados registrados no PR #30 e no workflow pós-merge #47367514712. A publicação do jogo e da Wiki foi confirmada. Os números abaixo são os registrados na validação da entrega.
+
+| Verificação | Resultado registrado |
+|---|---|
+| Testes do Godot | 295 testes, 7.521 verificações, 0 falhas |
+| Lacaios | Suíte `lacaios`: comportamentos, teto de 36, fila de retorno, fragmentos, restos, regras e travas contra laço infinito |
+| Necrópole | Suíte `necropole`: bioma, Sinos fúnebres, Rei sem túmulo e o Ritual |
+| Classes | Suíte `matriz_de_classes`: afinidades sem transformar todas as classes em necromantes |
+| Smoke | Sem classe, Necromante na Necrópole, Guerreiro na Necrópole e Mago no Brejo |
+| Simulação | 300 s sem classe (igual à 0.8) e com o Necromante; equilíbrio comparado com a 0.8 nas mesmas sementes |
+| Playwright QA | 44 aprovados, 7 pulados |
+| Playwright produção | 14 aprovados, 1 pulado |
+| Publicação | Exportação Web, jogo e Wiki publicados e verificados pelo workflow #47367514712 |
+
+**Limites:** os perfis mobile são emulações no Chromium, não aparelhos físicos. Não houve validação humana. As mecânicas novas continuam `PROPOSTO_NAO_APROVADO` no eixo de design.
+
 ## 0.8-alpha — seleção, menus e regiões (publicada)
 
 Resultados registrados no PR #28 e no workflow pós-merge #47321123103. A publicação do jogo e da Wiki foi confirmada. Os números abaixo são os registrados na validação da entrega, não uma nova execução desta atualização editorial.

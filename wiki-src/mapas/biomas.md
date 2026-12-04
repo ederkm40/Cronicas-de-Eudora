@@ -18,7 +18,7 @@ Escolhidos no menu (**Missões**). Cada bioma muda a cor do chão, soma inimigos
 | Picos Gélidos | Lobo de gelo, Golem de neve, Arqueiro glacial, Aparição da nevasca, Carneiro das rochas, Cristal vivo, Espírito tempestuoso | gelo | cristal | Rei da geada | 1 vitória(s) em Brejo Sombrio |
 | Caldeira de Cinzas | Diabrete de cinza, Magmático, Salamandra, Piromante caído, Brasa viva, Forjador, Espírito tempestuoso | fogo | rocha | Colosso de magma | 1 vitória(s) em Picos Gélidos |
 | Santuário Partido | Eco corrompido, Sentinela quebrada, Vigia sem rosto, Sombra veloz, Arauto do vazio, Cavaleiro oco, Tecelão rúnico | sombra | pilar | Guardião partido | 1 vitória(s) em Caldeira de Cinzas |
-| Necrópole Silente ({TESTADO}, 0.9-alpha, só na prévia) | Caçador de ossos, Drenador de almas, Falange de lápides, Carniceiro tumular, Vela errante, Coveiro profano | cova | lapide | Rei sem túmulo | 1 vitória(s) em Brejo Sombrio |
+| Necrópole Silente ({PUBLICADO}, 0.9-alpha) | Caçador de ossos, Drenador de almas, Falange de lápides, Carniceiro tumular, Vela errante, Coveiro profano | cova | lapide | Rei sem túmulo | 1 vitória(s) em Brejo Sombrio |
 
 ## Obstáculos, perigos e altares
 
@@ -41,6 +41,6 @@ Só nas partidas com classe no bioma Picos Gélidos. Aos 75 s e depois a cada 15
 
 Só nas partidas com classe no bioma Caldeira de Cinzas. Aos 75 s e depois a cada 150 s, aparecem 4 núcleos a 7–12 m do jogador. Coletar todos em 24 s deixa um **baú regional**, que traz a relíquia **Brasa eterna**. Enquanto o evento dura, o perigo **Gêiser de magma** (raio 2,4 m, 9 de dano e queima (4 de dano/s por 3 s)) é avisado no chão 1,2 s antes. A primeira vez que o evento é completado dá 20 Ecos; vencer o chefe do bioma libera a relíquia da região para os baús comuns. O bioma também tem neblina, luz e som ambiente próprios. Testes: `tests/suites/regioes_e_desafios.gd`.
 
-## Evento regional: Sinos fúnebres (Necrópole Silente) ({TESTADO}, 0.9-alpha, só na prévia)
+## Evento regional: Sinos fúnebres (Necrópole Silente) ({PUBLICADO}, 0.9-alpha)
 
 Só nas partidas com classe no bioma Necrópole Silente. Aos 75 s e depois a cada 150 s, aparecem 4 sinos a 7–13 m do jogador. Coletar todos em 24 s deixa um **baú regional**, que traz a relíquia **Lanterna do coveiro**. Enquanto o evento dura, o perigo **Mãos da cripta** (raio 2 m, 9 de dano e deixa 50% mais lento por 1,4 s) é avisado no chão 1,1 s antes. A primeira vez que o evento é completado dá 20 Ecos; vencer o chefe do bioma libera a relíquia da região para os baús comuns. O bioma também tem neblina, luz e som ambiente próprios. Testes: `tests/suites/necropole.gd`.

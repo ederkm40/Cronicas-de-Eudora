@@ -25,6 +25,6 @@ A missão é escolhida no menu (**Missões**). Concluí-la dá Ecos extras ao fi
 | Relicário | Tenha 3 relíquias. | 30 Ecos |
 | Matador de chefes | Derrote o chefe em Lenda. | 80 Ecos |
 | Explorador | Vença no Santuário Partido. | 80 Ecos |
-| General dos mortos ({TESTADO}, 0.9-alpha, só na prévia) | Invoque 40 lacaios numa partida. | 40 Ecos |
-| Maré de almas ({TESTADO}, 0.9-alpha, só na prévia) | Provoque 2 Marés de almas numa partida. | 40 Ecos |
-| Silêncio na Necrópole ({TESTADO}, 0.9-alpha, só na prévia) | Vença na Necrópole Silente. | 80 Ecos |
+| General dos mortos ({PUBLICADO}, 0.9-alpha) | Invoque 40 lacaios numa partida. | 40 Ecos |
+| Maré de almas ({PUBLICADO}, 0.9-alpha) | Provoque 2 Marés de almas numa partida. | 40 Ecos |
+| Silêncio na Necrópole ({PUBLICADO}, 0.9-alpha) | Vença na Necrópole Silente. | 80 Ecos |

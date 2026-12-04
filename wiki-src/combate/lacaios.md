@@ -1,13 +1,13 @@
 ---
 titulo: Lacaios
 resumo: 13 tipos de lacaio com vida e função, fragmentos de alma e restos.
-estado: TESTADO
+estado: PUBLICADO
 versao: 0.9-alpha
 ordem: 45
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: novidade da **0.9-alpha**, implementada e coberta por testes automáticos, mas **só na prévia** (não publicada). Design `PROPOSTO_NAO_APROVADO`; valores provisórios.
+Estado **{PUBLICADO}**: novidade da **0.9-alpha**, publicada no jogo oficial e coberta por testes automáticos. Design ainda `PROPOSTO_NAO_APROVADO`; valores provisórios.
 
 Na 0.9-alpha, as invocações ganharam corpo: cada **lacaio** tem vida, armadura, alvo preferido e um comportamento próprio, e é desenhado com uma silhueta própria (`MinionArmy`, `MinionBehaviors` e `MinionRenderer`, dados em `data/invocacoes.json`). As armas de comportamento **Lacaios** mantêm um número fixo de lacaios **permanentes**; habilidades e efeitos criam lacaios **temporários**. Um lacaio permanente que cai entra numa fila e **volta sozinho** depois de alguns segundos, ou na hora, gastando fragmentos de alma. Há um teto total de **36 lacaios** (desempenho e leitura da tela). Testes: `tests/suites/lacaios.gd`, `necropole.gd`, `matriz_de_classes.gd`.
 

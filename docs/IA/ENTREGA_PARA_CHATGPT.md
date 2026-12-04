@@ -7,9 +7,9 @@
 | | |
 |---|---|
 | **Etapa** | 0.9-alpha: A Arte dos Mortos |
-| **Versão oficial** | 0.8-alpha. **Nada da 0.9 é PUBLICADO até o merge, o deploy e a verificação.** O `wiki-src/site.json` continua com `versao_oficial` 0.8-alpha |
+| **Versão oficial** | **0.9-alpha**, publicada: PR #30 integrado no commit `2118564`, deploy confirmado pelo workflow #47367514712. O `wiki-src/site.json` já tem `versao_oficial` 0.9-alpha |
 | **Branch** | `claude/bold-clarke-aixtws`, a partir do `main` `02a4a70` |
-| **Pull Request / prévia** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/30 · https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-30/ (Wiki candidata: `/previews/pr-30/wiki/`) |
+| **Pull Request** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/30 (integrado; a prévia foi apagada no fechamento) |
 | **Relatório** | `docs/versoes/0.9-alpha/RELATORIO.md` |
 | **Pesquisa** | `docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md` e `docs/design/REFERENCIAS_DE_INSPIRACAO.md` |
 | **Decisão** | 0021 |
@@ -24,10 +24,10 @@
 - **Escritas à mão**, porque o pedido da etapa as incluiu explicitamente:
   - `desenvolvimento/referencias.md` (nova);
   - `desenvolvimento/prompts.md` (prompts literais da 0.7, da 0.8 e da 0.9);
-  - `desenvolvimento/versoes.md` (linha da 0.9 `EM_DESENVOLVIMENTO`, e o separador da tabela corrigido);
+  - `desenvolvimento/versoes.md` (linha da 0.9, agora `PUBLICADO`, e o separador da tabela corrigido);
   - `desenvolvimento/index.md` (linha "Em desenvolvimento" e acesso às referências).
 
-O ChatGPT pode revisar o texto editorial dessas páginas e escrever os artigos narrativos que faltam. Depois do merge, a 0.9 deve virar `PUBLICADO` nas páginas de desenvolvimento e no `site.json`.
+O ChatGPT pode revisar o texto editorial dessas páginas e escrever os artigos narrativos que faltam. A sincronização da publicação já marcou a 0.9 como `PUBLICADO` nas páginas de desenvolvimento, nos catálogos gerados e no `site.json`; também acrescentou as entradas em `desenvolvimento/changelog.md` e `desenvolvimento/testes.md`.
 
 ## O que mudou no jogo
 
@@ -87,7 +87,7 @@ O ChatGPT pode revisar o texto editorial dessas páginas e escrever os artigos n
 | Foice sombria | corte | sombra | Colheita negra |
 | Correntes tumulares | cadeia | sombra | Grilhões do além |
 
-**Totais do jogo na prévia:**
+**Totais do jogo na versão oficial 0.9:**
 - 76 armas, 18 comportamentos e 79 evoluções;
 - 37 passivas e 29 relíquias;
 - 36 tipos de inimigo, 6 chefes e 6 biomas;
