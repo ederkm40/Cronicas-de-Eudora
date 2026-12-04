@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comportamento: Torre / totem · Crônicas de Eudora Wiki</title>
+<meta name="description" content="4 armas que usam o comportamento Torre / totem.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #31, branch <code>claude/publicar-0.9-179639891420245</code>, commit <code>6fbdf2b</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../" aria-current=page>Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../" aria-current=page>Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Armas</a></nav>
+<article>
+<h1>Comportamento: Torre / totem</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#torre-balistica">Torre balística</a></li><li><a href="#totem-de-raio">Totem de raio</a></li><li><a href="#caldeirao-alquimico">Caldeirão alquímico</a></li><li><a href="#torre-de-gelo">Torre de gelo</a></li></ol></details>
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (<code>tests/suites/</code>). Valores de equilíbrio são provisórios.</p>
+<p>Valores base do comportamento: dano 8, intervalo (s) 6, duração (s) 8, cadência 0,7, alcance (m) 7, quantidade 2.</p>
+<h2 id="torre-balistica">Torre balística</h2>
+<p>Monta uma torre que atira no inimigo mais próximo.</p>
+<ul><li>Elemento: Físico</li><li>Nível 1: dano 9, intervalo (s) 6, duração (s) 8, cadência 0,7, alcance (m) 7, quantidade 2</li><li>Crescimento por nível: dano +22%, cadência -5%</li><li>Marco do nível 3: quantidade +1</li><li><strong>Evolução: Fortaleza mecânica</strong> (nível 5 + Persistência nível 1): Torres duradouras e rápidas. (dano ×1,4, duração (s) ×1,5, cadência ×0,7; quantidade +1)</li></ul>
+<p>Etiquetas: torre, projetil.</p>
+<h2 id="totem-de-raio">Totem de raio</h2>
+<p>Totem que solta raios.</p>
+<ul><li>Elemento: Raio</li><li>Nível 1: dano 11, intervalo (s) 6, duração (s) 8, cadência 1, alcance (m) 7, quantidade 2</li><li>Crescimento por nível: dano +22%</li><li>Marco do nível 4: quantidade +1</li><li><strong>Evolução: Para-raios ancestral</strong> (nível 5 + Afinidade: Raio nível 1): Totens em rede elétrica. (dano ×1,5, alcance (m) ×1,3; quantidade +1)</li></ul>
+<p>Etiquetas: torre, raio.</p>
+<h2 id="caldeirao-alquimico">Caldeirão alquímico</h2>
+<p>Caldeirão que lança frascos de veneno.</p>
+<ul><li>Elemento: Veneno</li><li>Nível 1: dano 6, intervalo (s) 6, duração (s) 8, cadência 0,9, alcance (m) 6, quantidade 2</li><li>Crescimento por nível: dano +24%</li><li>Marco do nível 3: quantidade +1</li><li><strong>Evolução: Laboratório ambulante</strong> (nível 5 + Catálise nível 1): Caldeirões duradouros. (dano ×1,5, duração (s) ×1,4; quantidade +1)</li></ul>
+<p>Etiquetas: torre, veneno.</p>
+<h2 id="torre-de-gelo">Torre de gelo</h2>
+<p>Torre que resfria os inimigos.</p>
+<ul><li>Elemento: Gelo</li><li>Nível 1: dano 7, intervalo (s) 6, duração (s) 8, cadência 0,8, alcance (m) 7, quantidade 2</li><li>Crescimento por nível: dano +22%</li><li>Marco do nível 3: quantidade +1</li><li><strong>Evolução: Bastião congelado</strong> (nível 5 + Persistência nível 1): Torres que congelam rápido. (dano ×1,4, cadência ×0,7; quantidade +1)</li></ul>
+<p>Etiquetas: torre, gelo, controle.</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.9-alpha “A Arte dos Mortos” · Wiki Prévia · commit 6fbdf2b</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/claude/publicar-0.9-179639891420245/wiki-src/armas/comportamento-torre.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>

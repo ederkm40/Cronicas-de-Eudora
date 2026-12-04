@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referências de inspiração · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Os cinco jogos que orientam o design de Crônicas de Eudora, com links, objetivos e princípios.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #31, branch <code>claude/publicar-0.9-179639891420245</code>, commit <code>6fbdf2b</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../" aria-current=page>Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../" aria-current=page>Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Painel de desenvolvimento</a></nav>
+<article>
+<h1>Referências de inspiração</h1>
+
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#as-cinco-referencias">As cinco referências</a></li><li><a href="#principios-adotados">Princípios adotados</a></li><li><a href="#regra-de-consulta">Regra de consulta</a></li><li><a href="#documentos-no-repositorio">Documentos no repositório</a></li><li><a href="#o-que-a-pesquisa-de-12-2026-trouxe-para-o-jogo">O que a pesquisa de 12/2026 trouxe para o jogo</a></li></ol></details>
+<p>Crônicas de Eudora combina:</p>
+<ul><li>combate de hordas;</li><li>RPG de ação;</li><li>roguelite;</li><li>construção profunda de personagem.</li></ul>
+<p>Por isso o projeto <strong>não</strong> olha só para jogos de sobrevivência contra hordas. Cinco referências fazem parte da filosofia permanente de desenvolvimento. Toda IA ou pessoa que planejar uma nova etapa de gameplay deve consultá-las antes.</p>
+<p><strong>Nada é copiado.</strong> Das referências saem <strong>princípios, escala e padrões de design</strong>. Nomes, textos, arte, ícones, personagens, mapas e números de balanceamento ficam fora do jogo.</p>
+<h2 id="as-cinco-referencias">As cinco referências</h2>
+<div class="tabela"><table><thead><tr><th>Referência</th><th>O que estudamos</th><th>Fontes</th></tr></thead><tbody><tr><td><strong>Vampire Survivors</strong></td><td>Como armas, passivas e relíquias criam interações; evoluções e uniões; ritmo contra hordas; relíquias que liberam sistemas; coleções</td><td><a href="https://vampire.survivors.wiki/" rel="noopener">Wiki</a></td></tr><tr><td><strong>Diablo IV</strong></td><td>Identidade de classe com várias builds; o Necromante (guerreiros, magos e golens personalizáveis, essência, cadáveres, sacrifício); itens que mudam habilidades</td><td><a href="https://d4guides.gg/en/database" rel="noopener">d4guides</a>, <a href="https://www.purediablo.com/diablo4/Diablo_4_Wiki" rel="noopener">PureDiablo</a>, <a href="https://d4guides.gg/en/database/classes/necromancer" rel="noopener">Necromante</a></td></tr><tr><td><strong>Path of Exile</strong></td><td>Modularidade: gemas de suporte, modificadores e itens únicos que quebram regras; lacaios, auras, maldições, totens e armadilhas</td><td><a href="https://www.poewiki.net/" rel="noopener">poewiki</a>, <a href="https://poedb.tw/us/" rel="noopener">poedb</a></td></tr><tr><td><strong>Path of Exile 2</strong></td><td>Lacaios persistentes e temporários, companheiros, papéis de lacaio, morte e revive como parte da estratégia</td><td><a href="https://www.poe2wiki.net/" rel="noopener">poe2wiki</a>, <a href="https://poe2db.tw/us/Minions" rel="noopener">poe2db: lacaios</a></td></tr><tr><td><strong>Sobreviventes de Eldora</strong></td><td>Referência interna do proprietário: tetos por fonte e globais, travas contra recursão, chefes guiados por dados, economia com crédito único</td><td>Materiais internos. Não há Wiki pública, e nenhum endereço deve ser inventado</td></tr></tbody></table></div>
+<h2 id="principios-adotados">Princípios adotados</h2>
+<ol><li><strong>Regra antes de número.</strong> Uma boa escolha muda como o jogo funciona, não só "+10%".</li><li><strong>Identidade de classe com várias builds.</strong> Nem toda classe vira necromante.</li><li><strong>A morte é recurso, com teto.</strong> Inimigos deixam restos; lacaios não deixam restos, para não criar laço infinito.</li><li><strong>Papéis legíveis.</strong> Cada lacaio tem papel, alvo e silhueta próprios.</li><li><strong>Automático, sem botões extras.</strong> O jogo é feito para jogar com um dedo.</li><li><strong>Tetos e travas testados.</strong></li><li><strong>Dados como fonte única.</strong> As páginas de conteúdo desta Wiki são geradas a partir dos dados do jogo.</li><li><strong>Escala com qualidade.</strong> Nada de conteúdo fictício só para aumentar contagens.</li></ol>
+<h2 id="regra-de-consulta">Regra de consulta</h2>
+<p>Antes de planejar uma etapa de gameplay:</p>
+<ol><li>Leia as referências e o estudo comparativo mais recente.</li><li>Registre a data, o patch, as fontes, os critérios de contagem, as divergências e as limitações de acesso.</li><li>Responda às 8 perguntas (o que torna a mecânica interessante, que problema resolve, que decisão oferece, como cria builds, como interage, como se adapta ao ritmo de Eudora, qual seria a versão original, qual o custo e o risco).</li><li>Classifique as ideias numa matriz de oportunidades.</li><li>Marque o que for implementado como <code>PROPOSTO_NAO_APROVADO</code> até o proprietário aprovar.</li></ol>
+<p>Quando uma fonte bloqueia o acesso (por exemplo, proteção contra robôs), a limitação é registrada e outra fonte pública é usada. <strong>O bloqueio não é contornado.</strong></p>
+<h2 id="documentos-no-repositorio">Documentos no repositório</h2>
+<ul><li><a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/main/docs/design/REFERENCIAS_DE_INSPIRACAO.md" rel="noopener">Referências de inspiração (documento permanente)</a></li><li><a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/main/docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md" rel="noopener">Estudo comparativo da 0.9-alpha</a>: inventários quantitativos, critérios, divergências, matriz de oportunidades e ideias selecionadas. Pesquisa de 04/12/2026.</li></ul>
+<h2 id="o-que-a-pesquisa-de-12-2026-trouxe-para-o-jogo">O que a pesquisa de 12/2026 trouxe para o jogo</h2>
+<p>Na 0.9-alpha <span class="selo selo-publicado">Publicado</span>:</p>
+<ul><li><a href="../../combate/lacaios/">lacaios</a> com papel, vida e silhueta;</li><li>fragmentos de alma e a Maré de almas;</li><li>restos de inimigos para detonar e reanimar;</li><li>sacrifício;</li><li>regras de lacaio em relíquias e itens;</li><li>inimigos que reagem ao exército;</li><li>o chefe Rei sem túmulo, com um ritual que pode ser quebrado;</li><li>o bioma Necrópole Silente.</li></ul>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.9-alpha “A Arte dos Mortos” · Wiki Prévia · commit 6fbdf2b</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/claude/publicar-0.9-179639891420245/wiki-src/desenvolvimento/referencias.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>
