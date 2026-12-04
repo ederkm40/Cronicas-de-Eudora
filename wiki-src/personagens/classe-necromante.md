@@ -24,7 +24,7 @@ Escuta os ecos dos que caíram e os traz de volta para lutar.
 
 ## Mecânica da classe: Colheita de almas
 
-Novidade da 0.6-alpha, {TESTADO} e só na prévia do Pull Request.
+Novidade da 0.6-alpha, publicada no jogo oficial.
 
 Cada abate colhe uma alma. Com 12, o Necromante ergue um exército de mortos que luta por alguns segundos.
 
@@ -56,7 +56,7 @@ Mais esqueletos, mais fortes.
 - Arma de assinatura: Ossos giratórios
 - Desbloqueio: livre
 - Efeito: Ao abater (5% de chance), no máximo a cada 1,5 s: **Esqueleto** — Invocação de Sombra — dano 11, quantidade 1, duração (s) 8, intervalo (s) 0,8, velocidade 6,5.
-- Especialização ({TESTADO}, 0.6-alpha): **Legião**. O exército é maior e dura mais; abates às vezes erguem um esqueleto extra.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Legião**. O exército é maior e dura mais; abates às vezes erguem um esqueleto extra.
   - Habilidade: **Legião** — Invocação de Sombra — dano 13, quantidade 5, duração (s) 13, intervalo (s) 0,8, velocidade 6,5.
 - Sinergia: Comando.
 
@@ -70,7 +70,7 @@ Cada abate alimenta você.
 - Arma de assinatura: Corrente de almas
 - Desbloqueio: maestria 2 em Necromante
 - Efeito: {"tipo": "a_cada_abates", "n": 15, "cura": 4}
-- Especialização ({TESTADO}, 0.6-alpha): **Ceifa**. As almas viram uma corrente que salta pela horda e devolve vida ao Ceifador.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Ceifa**. As almas viram uma corrente que salta pela horda e devolve vida ao Ceifador.
   - Habilidade: **Ceifa** — Cadeia de Sombra — dano 45, saltos 6, alcance (m) 8, cura 12.
 - Sinergia: Hemorragia.
 
@@ -85,7 +85,7 @@ Sombra e gelo: o que congela, apodrece.
 - Desbloqueio: maestria 4 em Necromante
 - Efeito: Ao acertar: 10% de chance de aplicar Amaldiçoado.
 - Efeito: Junto com a habilidade da classe: **Filactério** — Barreira de Sombra — escudo 30, raio (m) 2, empurrão 2.
-- Especialização ({TESTADO}, 0.6-alpha): **Filactério**. As almas explodem numa nova de gelo e sombra que congela; o Lich ganha escudo a cada uma.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Filactério**. As almas explodem numa nova de gelo e sombra que congela; o Lich ganha escudo a cada uma.
   - Habilidade: **Nova da tumba** — Nova (explosão ao redor) de Gelo — dano 40, raio (m) 5 — aplica Resfriado (100%).
 - Sinergia: Estilhaço.
 
