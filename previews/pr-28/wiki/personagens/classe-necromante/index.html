@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classe: Necromante · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Invocações e drenagem. Comanda mortos e drena vida.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #28, branch <code>claude/bold-clarke-aixtws</code>, commit <code>f839c40</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Personagens</a></nav>
+<article>
+<h1>Classe: Necromante</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#mecanica-da-classe-colheita-de-almas">Mecânica da classe: Colheita de almas</a></li><li><a href="#subclasses">Subclasses</a></li><li><a href="#nota-de-equilibrio">Nota de equilíbrio</a></li></ol></details>
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (<code>tests/suites/</code>). Valores de equilíbrio são provisórios.</p>
+<p>Escuta os ecos dos que caíram e os traz de volta para lutar.</p>
+<div class="tabela"><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>Papel</td><td>Invocações e drenagem</td></tr><tr><td>Estilo</td><td>Comanda mortos e drena vida.</td></tr><tr><td>Elementos</td><td>Sombra, Sangue, Gelo</td></tr><tr><td>Atributos</td><td>+1 de invocações; +12% de dano de Sombra; +1% de roubo de vida</td></tr><tr><td>Arma inicial</td><td>Legião de ossos</td></tr><tr><td>Armas afins</td><td>Legião de ossos, Corrente de almas, Grimório das sombras, Ossos giratórios, Dardos de sombra, Nova de sangue</td></tr><tr><td>Passiva</td><td><strong>Colheita</strong>: Abates têm 6% de chance de explodir em sombra.</td></tr><tr><td>Desbloqueio</td><td>80 Ecos no menu</td></tr></tbody></table></div>
+<h2 id="mecanica-da-classe-colheita-de-almas">Mecânica da classe: Colheita de almas</h2>
+<p>Novidade da 0.6-alpha, publicada no jogo oficial.</p>
+<p>Cada abate colhe uma alma. Com 12, o Necromante ergue um exército de mortos que luta por alguns segundos.</p>
+<ul><li>Recurso: <strong>Almas</strong> (máximo 12)</li><li>Ganho: abate +0,24</li><li>Cheio, dispara sozinha; recarga mínima de 10 s entre usos</li><li>Habilidade: <strong>Exército dos mortos</strong> — Invocação de Sombra — dano 13, quantidade 3, duração (s) 10, intervalo (s) 0,8, velocidade 6,5.</li><li>Posto da habilidade: sobe nos níveis 1, 6, 12, 18 e 24 da partida</li><li>Abater um elite enche metade do recurso</li></ul>
+<p><strong>Efeitos da classe:</strong></p>
+<ul><li>Ao abater: 6% de chance, explosão de Sombra de 14 em 2 m.</li></ul>
+<p><strong>Sinergias:</strong></p>
+<ul><li>Comando + invocações.</li><li>Sangue + Sombra: Hemorragia.</li></ul>
+<h2 id="subclasses">Subclasses</h2>
+<h3 id="senhor-dos-ossos">Senhor dos Ossos</h3>
+<p>Mais esqueletos, mais fortes.</p>
+<ul><li>Estilo: Exército</li><li>Elementos: Físico, Sombra</li><li>Atributos: +2 de invocações</li><li>Arma de assinatura: Ossos giratórios</li><li>Desbloqueio: livre</li><li>Efeito: Ao abater (5% de chance), no máximo a cada 1,5 s: <strong>Esqueleto</strong> — Invocação de Sombra — dano 11, quantidade 1, duração (s) 8, intervalo (s) 0,8, velocidade 6,5.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Legião</strong>. O exército é maior e dura mais; abates às vezes erguem um esqueleto extra.<ul><li>Habilidade: <strong>Legião</strong> — Invocação de Sombra — dano 13, quantidade 5, duração (s) 13, intervalo (s) 0,8, velocidade 6,5.</li></ul></li><li>Sinergia: Comando.</li></ul>
+<h3 id="ceifador-de-almas">Ceifador de Almas</h3>
+<p>Cada abate alimenta você.</p>
+<ul><li>Estilo: Drenagem</li><li>Elementos: Sombra, Sangue</li><li>Atributos: +3% de roubo de vida; +20% de dano de Sombra</li><li>Arma de assinatura: Corrente de almas</li><li>Desbloqueio: maestria 2 em Necromante</li><li>Efeito: {"tipo": "a_cada_abates", "n": 15, "cura": 4}</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Ceifa</strong>. As almas viram uma corrente que salta pela horda e devolve vida ao Ceifador.<ul><li>Habilidade: <strong>Ceifa</strong> — Cadeia de Sombra — dano 45, saltos 6, alcance (m) 8, cura 12.</li></ul></li><li>Sinergia: Hemorragia.</li></ul>
+<h3 id="lich">Lich</h3>
+<p>Sombra e gelo: o que congela, apodrece.</p>
+<ul><li>Estilo: Frio da morte</li><li>Elementos: Gelo, Sombra</li><li>Atributos: +20% de dano de Gelo; +15% de dano de Sombra; +20 de escudo</li><li>Arma de assinatura: Aura de gelo</li><li>Desbloqueio: maestria 4 em Necromante</li><li>Efeito: Ao acertar: 10% de chance de aplicar Amaldiçoado.</li><li>Efeito: Junto com a habilidade da classe: <strong>Filactério</strong> — Barreira de Sombra — escudo 30, raio (m) 2, empurrão 2.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Filactério</strong>. As almas explodem numa nova de gelo e sombra que congela; o Lich ganha escudo a cada uma.<ul><li>Habilidade: <strong>Nova da tumba</strong> — Nova (explosão ao redor) de Gelo — dano 40, raio (m) 5 — aplica Resfriado (100%).</li></ul></li><li>Sinergia: Estilhaço.</li></ul>
+<h2 id="nota-de-equilibrio">Nota de equilíbrio</h2>
+<p>Invocações com teto por arma (desempenho). (vida relativa planejada: 0,95×).</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.7-alpha “Vertical slice e HUD mobile responsivo” · Wiki Prévia · commit f839c40</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/claude/bold-clarke-aixtws/wiki-src/personagens/classe-necromante.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>

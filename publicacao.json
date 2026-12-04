@@ -3,5 +3,12 @@
     "commit": "a7b4913930df768abff4b3727bc0c7e5e5ed0d2b",
     "publicado_em": "2026-12-04T08:42:03Z"
   },
-  "previas": {}
+  "previas": {
+    "28": {
+      "branch": "claude/bold-clarke-aixtws",
+      "commit": "f839c4093a1fba74dc0af52cead14ff720b76482",
+      "publicado_em": "2026-12-04T10:14:02Z",
+      "titulo": "0.8-alpha: seleção corrigida, telas no celular e expansão de jogabilidade (em andamento)"
+    }
+  }
 }
