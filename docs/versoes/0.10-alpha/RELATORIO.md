@@ -124,8 +124,10 @@ Comandos com `G=Godot_v4.7.2-stable_linux.x86_64`, rodados nesta sessão na nuve
 | Modo | 0.9 (referência) | 0.10 (esta branch) |
 |---|---|---|
 | dps | Coroa de cinzas 311/s | Coroa de cinzas 311/s (todas as linhas iguais) |
-| partida | derrota aos 10:38, nível 20, 2.008 abates | (simulação em andamento) |
-| chefe | derrotado em 263,5 s | (simulação em andamento) |
+| partida | derrota aos 10:38, nível 20, 2.008 abates | derrota aos 10:38, nível 20, 2.008 abates |
+| chefe | derrotado em 263,5 s | derrotado em 263,5 s |
+
+Idêntico nos três modos (`balance_simulation.gd --modo=dps|partida|chefe`): a decoração não existe na arena original e não usa o sorteio global.
 
 ### CI do PR
 
