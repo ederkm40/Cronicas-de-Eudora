@@ -1,194 +1,98 @@
 # Entrega para o ChatGPT
 
-*Pacote de fatos técnicos da última entrega do Claude Code. Serve para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md` **depois da integração**. Não é um artigo: são dados. Os pacotes anteriores estão no histórico do git. O da 0.8-alpha é o deste arquivo no commit `02a4a70`.*
+*Pacote de fatos técnicos da última entrega do Claude Code. Serve para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md` **depois da integração**. Não é um artigo: são dados. Os pacotes anteriores estão no histórico do git. O da 0.9-alpha é o deste arquivo no commit `16fd806`.*
 
 ## Identificação
 
 | | |
 |---|---|
-| **Etapa** | 0.9-alpha: A Arte dos Mortos |
-| **Versão oficial** | **0.9-alpha**, publicada: PR #30 integrado no commit `2118564`, deploy confirmado pelo workflow #47367514712. O `wiki-src/site.json` já tem `versao_oficial` 0.9-alpha |
-| **Branch** | `claude/bold-clarke-aixtws`, a partir do `main` `02a4a70` |
-| **Pull Request** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/30 (integrado; a prévia foi apagada no fechamento) |
-| **Relatório** | `docs/versoes/0.9-alpha/RELATORIO.md` |
-| **Pesquisa** | `docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md` e `docs/design/REFERENCIAS_DE_INSPIRACAO.md` |
-| **Decisão** | 0021 |
-| **Design** | Tudo de jogabilidade novo é `PROPOSTO_NAO_APROVADO` |
+| **Etapa** | 0.10-alpha: auditoria visual e provas de conceito de ambiente e áudio |
+| **Versão oficial** | continua **0.9-alpha** (o `wiki-src/site.json` **não** muda nesta etapa) |
+| **Estado da 0.10** | `EM_DESENVOLVIMENTO`: PR aberto, sem merge |
+| **Branch** | `claude/auditoria-visual-0.10-1796406491`, a partir do `main` `16fd806` |
+| **Pull Request** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/35 |
+| **Relatório** | `docs/versoes/0.10-alpha/RELATORIO.md` (e `ESTUDO_VISUAL.md`, `PROTONSCATTER.md`, `AUDIO.md`) |
+| **Decisão** | 0022 |
+| **Design** | Decoração, halo e identidade visual: `PROPOSTO_NAO_APROVADO`. Vereditos dos addons: `PENDENTE_DE_APROVACAO` |
 
 ## Páginas da Wiki já atualizadas pelo Claude Code nesta etapa
 
-- **Geradas a partir dos dados** (não edite à mão; mude os dados e rode `tools/catalogo/gerar_catalogos.py`):
-  - `combate/lacaios.md` (nova);
-  - `armas/comportamento-{lacaio,restos,reanimar,sacrificio}.md` (novas);
-  - arsenal, relíquias, sinergias, passivas, equipamento, inimigos, chefes, biomas, missões, conquistas e as páginas das classes.
-- **Escritas à mão**, porque o pedido da etapa as incluiu explicitamente:
-  - `desenvolvimento/referencias.md` (nova);
-  - `desenvolvimento/prompts.md` (prompts literais da 0.7, da 0.8 e da 0.9);
-  - `desenvolvimento/versoes.md` (linha da 0.9, agora `PUBLICADO`, e o separador da tabela corrigido);
-  - `desenvolvimento/index.md` (linha "Em desenvolvimento" e acesso às referências).
+- `desenvolvimento/versoes.md`: linha da 0.10-alpha como `EM_DESENVOLVIMENTO`.
+- `desenvolvimento/index.md`: linha "Em desenvolvimento".
+- **Catálogos gerados: sem mudança.** O gerador não publica a chave nova `decoracao` dos biomas (`gerar_catalogos.py --verificar`: 54 arquivos, 0 desatualizados).
 
-O ChatGPT pode revisar o texto editorial dessas páginas e escrever os artigos narrativos que faltam. A sincronização da publicação já marcou a 0.9 como `PUBLICADO` nas páginas de desenvolvimento, nos catálogos gerados e no `site.json`; também acrescentou as entradas em `desenvolvimento/changelog.md` e `desenvolvimento/testes.md`.
+Depois da integração, o ChatGPT pode:
+- acrescentar a decoração na página de cada bioma (lista abaixo);
+- registrar o halo na página dos chefes;
+- criar uma página de desenvolvimento sobre os protótipos e os vereditos;
+- escrever a entrada do changelog.
 
 ## O que mudou no jogo
 
-### Necromancia e lacaios
+### Decoração do chão por bioma
 
-- **13 tipos de lacaio.** Cada um tem vida, dano, armadura, alvo preferido, comportamento e silhueta própria:
+- **O que é:** peças pequenas que só enfeitam o chão. **Não bloqueiam, não ferem, não dão nada.**
+- **Onde aparece:** em todo bioma, numa partida com classe. Sem classe, na Planície (a arena original), não há decoração.
+- **Como se comporta:** o mesmo lugar do mapa sempre tem as mesmas peças na mesma partida, e outra partida tem outro arranjo. A decoração não muda hordas, ofertas nem baús.
+- **Leveza:** de 2 a 4 "draw calls" a mais por bioma (uma por tipo de peça) e cerca de 250 a 290 peças em volta do jogador.
 
-  | Lacaio | Papel |
-  |---|---|
-  | Guerreiro esqueleto | linha de frente |
-  | Arqueiro esqueleto | atirador |
-  | Mago espectral | área, com aviso |
-  | Espectro | intocável, resfria |
-  | Guardião tumular | tanque e isca; no máximo 2 |
-  | Estandarte ósseo | fortalece e cura os lacaios; no máximo 1 |
-  | Carniçal | come restos |
-  | Carcaça volátil | corre e explode |
-  | Ceifador | campeão; no máximo 1 |
-  | Lanterna de almas | gera fragmentos e cura o jogador; no máximo 2 |
-  | Revenante | temporário, nasce dos restos |
-  | Lobo espiritual | Mestre das feras |
-  | Autômato de cobre | Engenheiro |
+| Bioma | Peças |
+|---|---|
+| Planície do Eco | capim, flores amarelas, pedrinhas |
+| Brejo Sombrio | juncos, cogumelos, capim escuro |
+| Picos | cristais pequenos, pedrinhas claras |
+| Caldeira | pedrinhas escuras, brasas com brilho fraco |
+| Santuário | runas no chão com brilho fraco, pedrinhas, cristais pequenos |
+| Necrópole Silente | capim seco, ossos, cruzes pequenas, velas acesas |
 
-- **Teto total de 36 lacaios.** Com o teto cheio, uma invocação nova não acontece.
-- **Permanentes e temporários.**
-  - As armas de lacaio mantêm lacaios **permanentes**. Quando um cai, ele volta sozinho depois de alguns segundos, ou na hora, gastando 2 fragmentos.
-  - Habilidades e regras criam lacaios **temporários**.
-- **Fragmentos de alma.** É um recurso da partida, separado das Almas da classe Necromante.
-  - **Ganho:** 0,06 por abate, 0,35 por abate feito por lacaio, 4 por elite e 10 por chefe. Só conta quando a build tem lacaios ou restos. A Lanterna de almas e o Ceifador geram mais.
-  - **Maré de almas:** com 30 fragmentos, os lacaios ganham +50% de dano, mais cadência e velocidade por 6 s, e recuperam 50% da vida.
-- **Restos.** Com lacaios ou armas de restos na build, cada inimigo derrotado deixa restos com a cor e o tamanho dele.
-  - Os restos servem para detonar, reanimar e alimentar o Carniçal.
-  - **Lacaios nunca deixam restos.** Por isso não existe laço infinito.
-- **Medidor no HUD:**
-  - o texto do exército aparece junto do recurso da classe;
-  - se a classe não tiver mecânica própria, aparece o medidor do exército;
-  - nos resultados: lacaios invocados, caídos, reerguidos, restos detonados, revenantes e marés.
+### Halo do chefe
 
-### Armas novas (16)
+- **O que é:** um anel magenta no chão, embaixo do chefe, enquanto ele está ativo. É o mesmo para os 6 chefes.
+- **Movimento:** pulsa devagar; com "Efeitos reduzidos" ligado, fica parado.
+- **Motivo:** na Necrópole, o Rei sem túmulo sumia no meio dos inimigos verdes do bioma.
 
-| Arma | Comportamento | Elemento | Evolução |
-|---|---|---|---|
-| Cripta de ossos | lacaio (guerreiros) | físico | Legião da cripta |
-| Aljava óssea | lacaio (arqueiros) | físico | Chuva de virotes |
-| Grimório espectral | lacaio (magos) | gelo | Conclave gélido |
-| Lamento espectral | lacaio (espectros) | gelo | Coro do inverno |
-| Pedra tumular | lacaio (guardião) | terra | Mausoléu vivo |
-| Estandarte dos mortos | lacaio (estandarte) | sombra | Estandarte da legião |
-| Jaula do carniçal | lacaio (carniçal) | veneno | Banquete profano |
-| Carcaças voláteis | lacaio (explosivo) | fogo | Procissão ardente |
-| Foice do ceifador | lacaio (ceifador) | sombra | Ceifador eterno |
-| Lanterna de almas | lacaio (lanterna) | luz | Farol dos mortos |
-| Autômato de cobre | lacaio (autômato) | raio | Oficina viva |
-| Ruptura de restos | detonar restos | sombra | Funeral em cadeia |
-| Sino dos mortos | reanimar | sombra | Dobre final |
-| Adaga ritual | sacrifício | sangue | Altar profano |
-| Foice sombria | corte | sombra | Colheita negra |
-| Correntes tumulares | cadeia | sombra | Grilhões do além |
+### Sem mudança
 
-**Totais do jogo na versão oficial 0.9:**
-- 76 armas, 18 comportamentos e 79 evoluções;
-- 37 passivas e 29 relíquias;
-- 36 tipos de inimigo, 6 chefes e 6 biomas;
-- 15 missões, 33 conquistas e 5 conjuntos.
+- Números de combate, inimigos, armas, classes, save (versão 3) e configurações.
+- A partida sem classe ficou idêntica à 0.9 nas simulações de equilíbrio (detalhes no relatório).
 
-### Passivas, relíquias, sinergias e equipamento
+## Protótipos (fora do jogo)
 
-- **Passivas:**
-  - Domínio dos mortos;
-  - Ossos reforçados;
-  - Marcha fúnebre;
-  - Ceifa de almas.
-- **Relíquias com regra de lacaio:**
+Ficam em `prototipos/`, uma pasta que não entra no jogo publicado.
 
-  | Relíquia | Regra |
-  |---|---|
-  | Coroa do lich | metade dos lacaios, mais fortes |
-  | Cinza de pira | fogo e explosão ao cair |
-  | Relicário das almas | dano vira fragmentos |
-  | Bobina de cobre | raio que salta |
-  | Frasco de peste | rastro venenoso |
-  | Elo tumular | guarda compartilhada |
-  | Sigilo da maldição | mais dano em amaldiçoados |
-  | Sino rachado | abates erguem revenantes |
-  | Lanterna do coveiro | regional da Necrópole |
+- **ProtonScatter** (addon MIT para espalhar cenário):
+  - funciona na Web **só sem thread**;
+  - com a configuração padrão, gera de 151 a 170 draw calls contra 25 da alternativa própria, e monta o cenário de 3 a 9 vezes mais devagar;
+  - **veredito proposto: não usar no jogo**. A decoração do jogo é a alternativa própria.
+- **Godot Sound Manager** (addon MIT de áudio):
+  - tem volumes separados, música com transição e parar um som;
+  - **a troca de música falha com os sons gerados em código do jogo**;
+  - os players crescem sem limite numa rajada;
+  - **veredito proposto: não migrar agora**. Quando o jogo ganhar música e volumes, fazer no próprio sistema (`SoundBank`).
+- **Dialogic 2 e LimboAI:** não instalados. Há só observações de compatibilidade.
 
-- **Sinergias:**
-  - Exército;
-  - Ceifador de almas;
-  - Sacrifício profano;
-  - Mestre das maldições;
-  - Necromante elemental;
-  - Cortejo fúnebre.
-- **Equipamento:**
-  - conjunto do Ossário: Cajado do Ossário, Mortalha do Ossário, Coroa sem Rei e Anel do Sacrifício;
-  - afixos "de comando" (dano de lacaio) e "ósseo" (vida de lacaio);
-  - únicos com efeitos agora funcionam na partida.
+## Auditoria visual: fatos para uma página de desenvolvimento
 
-### Classes
+- **Capturas:** 107 capturas reais em 3 perfis; seleção em `docs/versoes/0.10-alpha/capturas/`.
+- **Principais achados:**
+  - chefes com a mesma silhueta (cone);
+  - orbes de XP viram confete em massa;
+  - números de dano empilham sobre o chefe;
+  - avisos da partida aparecem por trás dos painéis de nível, pausa e resultado;
+  - ícones de arma são siglas;
+  - Planície e Brejo eram parecidos (resolvido pela decoração).
+- **Identidade proposta:** "Ecos sobre a penumbra":
+  - paleta reservada: inimigo em vermelho, coleta em ciano, aliado em verde-osso, aviso em magenta;
+  - fogo separado de sangue;
+  - silhueta por classe e por chefe.
 
-- Afinidades com armas de lacaio em 8 classes:
-  - Necromante;
-  - Engenheiro;
-  - Clérigo;
-  - Cavaleiro;
-  - Paladino;
-  - Druida;
-  - Arqueiro;
-  - Assassino (Foice sombria, que **não** é de lacaio).
+  Ainda é `PROPOSTO_NAO_APROVADO`.
 
-  Fora o Necromante, cada classe tem no máximo 1 arma de lacaio afim; um teste confere isso.
-- **Ajustes de subclasse:**
-  - a habilidade do Necromante e a do Senhor dos ossos criam guerreiros esqueleto de verdade;
-  - Ceifador: +30% de fragmentos e a regra de fragmentos por dano;
-  - Lich: lacaios de gelo;
-  - Mestre das feras: lobos espirituais.
+## Testes executados
 
-### Mundo
-
-- **Necrópole Silente** (6º bioma). É liberada ao vencer no Brejo Sombrio.
-  - lápides como obstáculos;
-  - covas abertas que deixam lento;
-  - som ambiente;
-  - evento **Sinos fúnebres**: as mãos da cripta prendem quem pisa no lugar errado, e o evento dá um baú e a relíquia regional.
-- **Inimigos:**
-
-  | Inimigo | Comportamento |
-  |---|---|
-  | Caçador de ossos | persegue lacaios a até 12 m e os fere 4× mais |
-  | Drenador de almas | para a cerca de 2,5 m e drena 4 de vida por segundo, curando-se com o dobro |
-  | Falange de lápides | com 3 juntas, anda e bate 50% mais forte |
-  | Carniceiro tumular | tanque |
-  | Vela errante | explosivo |
-  | Coveiro profano | invocador |
-
-- **Rei sem túmulo** (chefe da Necrópole), com 3 fases. Ataque novo, o **Ritual**:
-  - canaliza 3,5 s, vulnerável;
-  - drena os lacaios a até 7 m e chama 3 servos;
-  - se receber 8% da vida máxima, quebra e fica atordoado;
-  - se não quebrar, cura-se em 5% e explode em volta (30 de dano a até 4,5 m).
-- **Missões:**
-  - General dos mortos: 40 lacaios numa partida;
-  - Maré de almas: 2 marés;
-  - Silêncio na Necrópole: vencer lá.
-- **Conquistas:**
-  - Legião eterna: 500 lacaios no total;
-  - Sineiro;
-  - Descanso eterno.
-
-## Save
-
-Sem mudança de formato (versão 3). O contador `lacaios` e os desbloqueios novos usam as estruturas existentes.
-
-## Números de testes (rodados nesta sessão)
-
-Ver o relatório. Resumo:
-- suíte completa: 295 testes, 7.521 verificações, 0 falhas;
-- smoke ok (sem classe; Necromante e Guerreiro na Necrópole; Mago no Brejo);
-- simulação longa de 300 s ok (sem classe e Necromante);
-- equilíbrio sem classe idêntico ao da 0.8.
-
-## Referências de inspiração (novo, permanente)
-
-As referências são cinco: Vampire Survivors, Diablo IV, Path of Exile, Path of Exile 2 e Sobreviventes de Eldora (interna, sem Wiki pública). A página `desenvolvimento/referencias.md` resume os links e os princípios. O ChatGPT deve consultá-las antes de propor etapas de gameplay.
+- **Suítes:** 303 testes, 7.605 verificações, 0 falhas (8 novos na suíte `ambiente_visual`).
+- **Smoke:** sem classe, Mago no Brejo e Necromante na Necrópole: OK.
+- **Simulação longa** de 300 s: OK.
+- **Ferramentas:** Wiki, site e catálogos OK.
+- **Protótipos:** exportados para a Web e rodados no Chromium (3 perfis, emulação) sem erros no console.
+- **Não testado:** aparelho físico e Android.

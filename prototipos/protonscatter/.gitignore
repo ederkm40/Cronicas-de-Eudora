@@ -1,0 +1,4 @@
+# O addon é baixado por preparar.sh (commit fixo); não fica no repositório.
+addons/
+.godot/
+build/

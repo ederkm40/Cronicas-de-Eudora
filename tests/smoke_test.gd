@@ -390,6 +390,9 @@ func _challenge_step() -> void:
 		2:
 			var enemies: EnemyManager = _main.enemies
 			for i in range(enemies.count - 1, -1, -1):
+				# Uma morte pode levar outras junto (a lista encolhe mais de um): pula o que sumiu.
+				if i >= enemies.count:
+					continue
 				if enemies._elite[i] != EnemyTypes.SEM_ELITE and enemies.boss_index() != i:
 					enemies.damage(i, 1.0e7, &"teste")
 			if not challenge.is_active():
@@ -399,6 +402,12 @@ func _challenge_step() -> void:
 ## Expansão: confere a classe, as armas de dados, o baú e o relatório de fim.
 func _report_expansion() -> void:
 	var expansion: RunExpansion = _main.expansion
+	# 0.10-alpha: decoração do chão do bioma numa partida real (peças em volta do jogador).
+	var decor: BiomeDecor = expansion.obstacles.decor
+	_check(decor != null, "o bioma da partida deveria ter decoração no chão")
+	if decor:
+		print("Decoração: %d peças em %d MultiMesh" % [decor.instance_total(), decor.layer_count()])
+		_check(decor.instance_total() > 0, "a decoração deveria acompanhar o jogador")
 	var data_damage := 0.0
 	for id: Variant in expansion.skills.damage_by_weapon:
 		data_damage += float(expansion.skills.damage_by_weapon[id])

@@ -96,6 +96,16 @@ A 0.9-alpha é a **versão oficial publicada** desde 04/12/2026 (PR #30, commit 
 
 Relatório: [docs/versoes/0.9-alpha/RELATORIO.md](docs/versoes/0.9-alpha/RELATORIO.md). O design novo continua `PROPOSTO_NAO_APROVADO` até a avaliação do proprietário, e os valores de equilíbrio são provisórios.
 
+## 0.10-alpha: auditoria visual e provas de conceito (em desenvolvimento)
+
+Etapa **sem gameplay novo**, em revisão no PR [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35):
+
+- auditoria visual do jogo de verdade (computador, celular em pé e deitado), com capturas, respostas às 7 perguntas, matriz de prioridades e proposta de identidade;
+- provas de conceito do **ProtonScatter** e do **Godot Sound Manager** em projetos separados (`prototipos/`), medidas no navegador. Veredito proposto: nenhum dos dois entra no jogo agora;
+- no jogo: **decoração do chão por bioma** (capim, flores, juncos, cristais, ossos, velas), sem colisão e leve, e um **halo no chão sob o chefe**.
+
+Relatório: [docs/versoes/0.10-alpha/RELATORIO.md](docs/versoes/0.10-alpha/RELATORIO.md). Tudo `PROPOSTO_NAO_APROVADO` até a avaliação do proprietário.
+
 ## Referências de inspiração
 
 Crônicas de Eudora **não** se inspira só em jogos de hordas. Cinco referências fazem parte da filosofia de desenvolvimento e devem ser consultadas antes de cada etapa de gameplay:

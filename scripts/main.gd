@@ -308,6 +308,7 @@ func _apply_settings() -> void:
 	UiLayout.apply(get_window(), settings.ui_scale())
 	hud.set_accessibility(settings.accessibility())
 	effects.reduced = settings.values.efeitos_reduzidos
+	boss.reduced_motion = settings.values.efeitos_reduzidos
 	camera_rig.shake_scale = 0.5 if settings.values.efeitos_reduzidos else 1.0
 	joystick.configure(
 		settings.joystick_scale(), settings.values.joystick_modo == "fixo", settings.fixed_anchor()
