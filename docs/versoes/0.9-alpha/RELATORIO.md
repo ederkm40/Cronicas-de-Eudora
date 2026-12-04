@@ -307,7 +307,45 @@ Comandos com `G=Godot_v4.7.2-stable_linux.x86_64`, rodados nesta sessão:
 
 Idêntico nos três modos: a partida sem classe não mudou.
 
-COMPARACAO_CLASSES
+### Equilíbrio com classe: 0.8 × 0.9 com as mesmas sementes
+
+Comando, rodado no `main` `02a4a70` e nesta branch:
+
+`balance_simulation.gd -- --modo=classes --classes=necromante,guerreiro,mago,arqueiro --subclasses=todas --biomas=planicie --sementes=1 --segundos=300`
+
+O Arqueiro foi repetido com `--sementes=2,3`. É o mesmo piloto automático, sem pessoas. Dano por segundo médio da partida:
+
+| Classe / subclasse | 0.8 | 0.9 | Observação |
+|---|---|---|---|
+| Necromante / Senhor dos ossos | 162/s (nível 7; o piloto não chegou à subclasse) | **926/s** (nível 9; 114 mil de dano de lacaios) | Lacaios de verdade. **Possivelmente forte demais** |
+| Necromante / Lich | 162/s (mesma partida sem subclasse) | 377/s | — |
+| Necromante / Ceifador de almas | 162/s (idem) | 236/s | — |
+| Mago / Piromante | 1.980/s | 1.917/s | Topo nas duas versões |
+| Mago / Criomante | 1.138/s | 923/s | — |
+| Mago / Tempestário | 588/s | 436/s | — |
+| Guerreiro / Berserker | 70/s | 42/s | O piloto quase não abate com o Guerreiro nas duas versões |
+| Guerreiro / Cavaleiro rúnico | 6/s (sem subclasse) | 48/s | — |
+| Guerreiro / Guardião | 6/s (sem subclasse) | 230/s (sem subclasse) | — |
+| Arqueiro / Atirador de elite (sementes 1, 2, 3) | 222, 236, 265/s; 0 derrotas | 241, 320, 145/s; 2 derrotas | — |
+| Arqueiro / Mestre das feras (1, 2, 3) | 748, 411, 348/s; 1 derrota | 202, 602, 337/s; 0 derrotas | Dano dos lobos: média de 10,1 mil → **16,4 mil** |
+| Arqueiro / Patrulheiro (1, 2, 3) | 547, 172, 538/s; 1 derrota | 260, 311, 332/s; 1 derrota | — |
+
+**Leitura:**
+
+- **Necromante:** é a classe que mais muda, como era a meta. O Senhor dos ossos ficou entre os mais fortes. Na semente 1, 926/s fica abaixo do Piromante (1.917/s), mas muito acima da 0.8. É o primeiro candidato a ajuste, com mais sementes e com pessoas.
+- **Mesma semente não quer dizer mesma partida.** Com 16 armas novas, o sorteio das ofertas muda.
+  - As melhores partidas de Arqueiro da 0.8 vieram de achar o Pilar de terra (cerca de 70 mil de dano) ou a Poça venenosa (87 mil). Na 0.9, o piloto não os achou nessas sementes.
+  - A média do Arqueiro caiu de cerca de 387/s para 305/s, mas a faixa de cada versão se sobrepõe à da outra.
+  - É o efeito de **diluir o conjunto de ofertas** (76 armas em vez de 60), não de uma mudança nas armas antigas, que estão iguais.
+- **Mestre das feras:** os lobos agora têm vida e podem cair, mas causam **mais** dano (16,4 mil contra 10,1 mil em média).
+- **Guerreiro:** o piloto joga mal com ele nas duas versões (poucos abates). O número não diz muito sobre a classe.
+- **Conclusão honesta:** 1 a 3 sementes não bastam para decidir números. **Não mexi** nos valores de design por causa dessas rodadas.
+- **Ficam como pendências:**
+  - medir com mais sementes;
+  - decidir se as armas de lacaio devem aparecer menos para classes sem afinidade;
+  - revisar o Senhor dos ossos e o ganho de fragmentos.
+
+DESEMPENHO_REL
 
 ## Problemas encontrados e corrigidos
 
