@@ -25,6 +25,10 @@ var luck := 0.0
 var mechanics: ClassMechanics
 var reward_multiplier := 1.0  ## Dificuldade e maldições: mais risco, baú de elite melhor.
 var elite_opened := 0
+## Relíquias de região (0.7-alpha, "regiao" na relíquia): só saem no baú da região
+## (fonte "regiao") ou, depois de liberadas no perfil, em qualquer baú.
+var region_relic := ""  ## Relíquia da região desta partida ("" = nenhuma).
+var unlocked_relics: Array = []  ## Relíquias de região já liberadas no perfil.
 
 
 func _init(p_upgrades: Upgrades, p_arsenal: Arsenal, p_player: Player = null) -> void:
@@ -68,6 +72,8 @@ func prepare(p_rarity: String, p_source: String) -> Array[StringName]:
 		return _prepare_elite(tier, source.substr(6))
 	var ids: Array[StringName] = []
 	var relic := _pick_relic(tier)
+	if source == "regiao" and loadout and loadout.can_add_relic(region_relic):
+		relic = region_relic
 	if relic != "":
 		ids.append(_add("reliquia", relic))
 	var weapon_ids := valid_ids().filter(
@@ -120,6 +126,8 @@ func title() -> String:
 			return "Baú do chefe · %s" % name
 		"evento":
 			return "Baú da Fenda · %s" % name
+		"regiao":
+			return "Baú regional · %s" % name
 	return "Baú %s" % name.to_lower()
 
 
@@ -141,6 +149,9 @@ func _pick_relic(tier: int) -> String:
 	var pool: Array[String] = []
 	for r: Dictionary in ContentDB.list("reliquias"):
 		var r_tier := ["comum", "raro", "epico", "lendario"].find(String(r.raridade))
+		var regional := String(r.get("regiao", "")) != ""
+		if regional and not unlocked_relics.has(String(r.id)):
+			continue
 		if r_tier <= tier and loadout.can_add_relic(String(r.id)):
 			pool.append(String(r.id))
 	return pool[rng.randi() % pool.size()] if not pool.is_empty() else ""

@@ -159,10 +159,12 @@ func passive_affinity(id: StringName) -> float:
 # ---------------------------------------------------------------- relíquias
 
 
+## Relíquia cabe e serve: algumas são de uma classe só ("classes", 0.7-alpha).
 func can_add_relic(id: String) -> bool:
-	return (
-		relics.size() < relic_slots and not relics.has(id) and ContentDB.has_entry("reliquias", id)
-	)
+	if relics.size() >= relic_slots or relics.has(id) or not ContentDB.has_entry("reliquias", id):
+		return false
+	var only: Array = ContentDB.entry("reliquias", id).get("classes", [])
+	return only.is_empty() or only.has(class_id)
 
 
 func add_relic(id: String) -> bool:

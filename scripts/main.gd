@@ -374,6 +374,8 @@ func _update_hud() -> void:
 	var progress := -1.0
 	if director.rift_active:
 		progress = director.rift_progress / maxf(0.01, director.rift_channel)
+	elif expansion and expansion.region and expansion.region.active:
+		progress = expansion.region.progress()
 	hud.set_event(_event_text(), progress)
 	joystick.blocked_rects = hud.touch_blocked_rects()
 	var index := enemies.boss_index()
@@ -396,6 +398,8 @@ func _event_text() -> String:
 			% [director.rift_progress, director.rift_channel, ceili(director.rift_time_left())]
 		)
 		return text.replace(".", ",")
+	if expansion and expansion.region and expansion.region.active:
+		return expansion.region.hud_text()
 	match director.tide:
 		EventDirector.Tide.MARE:
 			return "Maré da horda"
@@ -462,6 +466,7 @@ func start_encounter() -> void:
 	enemies.spawn_rate_multiplier = encounter_spawn_rate
 	director.stop()
 	director.base_rate = encounter_spawn_rate
+	expansion.region.stop()  # no encontro final, nada de lírios
 	sounds.play(&"chefe")
 	camera_rig.shake(0.35, 0.6)
 	enemies.excluded_kinds = [EnemyTypes.ATIRADOR]

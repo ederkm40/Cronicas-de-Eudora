@@ -3,7 +3,7 @@ extends SceneTree
 ## fora do CI). Precisa de tela (no Linux sem tela: xvfb-run) e do renderizador de verdade:
 ##   xvfb-run -a godot --path . --rendering-driver opengl3 --script res://tests/captura_telas.gd \
 ##     -- --largura=390 --altura=844 --estado=chefe --saida=/tmp/hud.png
-## Estados: combate, chefe, levelup, bau, pausa, detalhes, resultados.
+## Estados: combate, lirios, chefe, levelup, bau, pausa, detalhes, resultados.
 
 const MAIN_SCENE := "res://scenes/main.tscn"
 
@@ -47,6 +47,8 @@ func _run(args: Dictionary) -> void:
 	match String(args.estado):
 		"combate":
 			game.director.start_rift()
+		"lirios":
+			game.expansion.region.start()
 		"chefe":
 			game.start_encounter()
 		"levelup":

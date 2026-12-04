@@ -280,7 +280,7 @@ func test_habilidade_sai_no_quadro_seguinte() -> void:
 	game.player.invulnerable = true
 	_targets()
 	var mech := _mech()
-	mech.charge = mech.maximum() - 0.01
+	mech.charge = maxf(1.0, float(mech.mechanic.get("maximo", 10.0))) - 0.01
 	mech.on_reaction()
 	_check(mech.casts == 1, "a reação encheu a Sobrecarga e a Ruptura foi pedida")
 	_check(game.stats.damage_of(mech.ability_id()) == 0.0, "nada de dano no meio do golpe")

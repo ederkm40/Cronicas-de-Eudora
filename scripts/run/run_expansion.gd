@@ -19,6 +19,7 @@ var chests: WorldChests
 var chest_offers: ChestOffers
 var chest_panel: LevelUpPanel
 var obstacles: WorldObstacles
+var region: RegionEvent  ## Evento da região (0.7-alpha); parado sem "evento_regional".
 var biome := {}
 var boss_variant := {}
 var mods := {}
@@ -96,7 +97,7 @@ func _connect_mechanics() -> void:
 	game.player.damaged.connect(
 		func(amount: float, _s: String) -> void: mechanics.on_damaged(amount)
 	)
-	skills.struck.connect(func(_id: StringName, _a: float) -> void: mechanics.on_struck())
+	skills.struck.connect(func(id: StringName, _a: float) -> void: mechanics.on_struck(id))
 	game.enemies.combat.reaction.connect(
 		func(_id: String, _p: Vector3) -> void: mechanics.on_reaction()
 	)
@@ -147,6 +148,7 @@ func _apply_biome() -> void:
 	obstacles.altar_used.connect(
 		func(_p: Vector3) -> void: game.hud.show_banner("Altar: +30% de vida", 2.0)
 	)
+	_build_region()
 	var boss_info := EnemyTypes.info(EnemyTypes.CHEFE)
 	boss_variant = ContentDB.entry("chefes", String(biome.get("chefe", "sentinela_do_eco")))
 	if boss_variant.is_empty():
@@ -167,6 +169,65 @@ func _apply_biome() -> void:
 			order.append(BossController.ATTACK_IDS[attack])
 	if not order.is_empty():
 		boss.attack_order = order
+
+
+## Região de referência (0.7-alpha): evento regional, relíquia da região, luz, neblina e som.
+## Nada disso existe na arena original.
+func _build_region() -> void:
+	region = RegionEvent.new()
+	region.name = "EventoRegional"
+	region.player = game.player
+	region.effects = game.effects
+	game.add_child(region)
+	if is_original_arena():
+		return
+	region.setup(biome.get("evento_regional", {}), randi())
+	region.started.connect(_on_region_started)
+	region.finished.connect(_on_region_finished)
+	region.lily_collected.connect(
+		func(n: int, total: int) -> void: game.hud.show_banner("Lírio %d/%d" % [n, total], 1.5)
+	)
+	chest_offers.region_relic = String(biome.get("reliquia_regional", ""))
+	chest_offers.unlocked_relics = game.meta.profile.data.get("reliquias_liberadas", [])
+	_apply_ambience(biome.get("ambiente", {}))
+
+
+## Luz, fundo e neblina da região (cores em res://data/biomas.json).
+func _apply_ambience(look: Dictionary) -> void:
+	if look.is_empty():
+		return
+	for child in game.get_children():
+		if child is WorldEnvironment:
+			var env: Environment = (child as WorldEnvironment).environment
+			env.background_color = Color.html(String(look.get("fundo", "#121016")))
+			env.ambient_light_color = Color.html(String(look.get("luz", "#8c80a6")))
+			env.ambient_light_energy = float(look.get("energia_luz", 0.6))
+			if look.has("neblina"):
+				env.fog_enabled = true
+				env.fog_light_color = Color.html(String(look.neblina))
+				env.fog_density = float(look.get("densidade_neblina", 0.02))
+				env.fog_sky_affect = 0.0
+		elif child is DirectionalLight3D and look.has("sol"):
+			(child as DirectionalLight3D).light_color = Color.html(String(look.sol))
+
+
+func _on_region_started() -> void:
+	game.hud.show_banner(String(region.data.get("aviso", region.name_text())), 4.0)
+	game.sounds.play(&"fenda")
+
+
+## Lírios todos coletados: baú da região (com classe) ou cura (sem classe).
+func _on_region_finished(success: bool, where: Vector3) -> void:
+	if not success:
+		game.hud.show_banner("Os %s murcharam." % region.name_text(), 2.5)
+		return
+	game.hud.show_banner("%s completos!" % region.name_text(), 2.5)
+	var reward: Dictionary = region.data.get("recompensa", {})
+	if chests.enabled:
+		var min_tier := int(reward.get("raridade_minima", 1))
+		chests.spawn(where + Vector3(1.2, 0, 0), chest_offers.roll_rarity(min_tier), "regiao")
+	else:
+		game.player.heal(game.player.max_hp * 0.3)
 
 
 ## Partida sem classe na Planície: o jogo original, sem nada da expansão no mundo.
@@ -263,8 +324,13 @@ func _on_chest_opened(rarity: String, source: String) -> void:
 
 
 func _process(_delta: float) -> void:
+	if region and region.sounds == null and game.sounds and region.is_enabled():
+		region.sounds = game.sounds
+		game.sounds.play_ambience(StringName(biome.get("som_ambiente", "")))
 	if mechanics.is_active():
-		var c := ContentDB.element_color(int(mechanics.ability_element()))
+		var c := ContentDB.element_color(int(skills.find(mechanics.ability_id()).get("element", 0)))
+		if mechanics.has_resonance():
+			c = ContentDB.element_color(ContentDB.element_index(mechanics.resonant_elements()[0]))
 		game.hud.set_class_meter(true, mechanics.ratio(), _meter_text(), c)
 	if _pending_chests.is_empty() or game.is_over() or game.get_tree().paused:
 		return
@@ -292,10 +358,21 @@ func _on_chest_chosen(id: StringName) -> void:
 	game.joystick.set_enabled(true)
 
 
+## Texto do medidor: o estado ("pronta") e, com ressonância, o próximo eco em texto (a cor
+## da barra é a do elemento, mas a informação não depende só dela).
 func _meter_text() -> String:
+	var text := String(mechanics.mechanic.get("recurso", ""))
 	if mechanics.is_full() and mechanics.fires_on_dodge():
-		return "%s pronta: esquive!" % mechanics.ability_name()
-	return mechanics.resource_name()
+		text = "%s pronta: esquive!" % mechanics.ability_name()
+	elif mechanics.is_full():
+		text += " cheia"
+	if mechanics.has_resonance():
+		var next := mechanics.resonant_elements()
+		var names: Array[String] = []
+		for e in next:
+			names.append(String(ContentDB.entry("elementos", e).get("nome", e)))
+		text += " · " + "+".join(names)
+	return text
 
 
 func _on_rank_changed(rank: int) -> void:
@@ -348,6 +425,8 @@ func finish(won: bool, elapsed: float, kills: int) -> void:
 		"items": chest_offers.items_found,
 		"mission": String(setup.mission_id),
 		"ecos": game.ecos_earned,
+		"region_events": region.completed if region else 0,
+		"region_relic": String(biome.get("reliquia_regional", "")),
 	}
 	last_report = RunRewards.apply(meta, summary)
 
@@ -366,11 +445,12 @@ func class_lines() -> Array[String]:
 	var name := String(RunLoadout.class_data(loadout.class_id).nome)
 	if loadout.subclass_id != "":
 		name += " · " + String(RunLoadout.subclass_data(loadout.subclass_id).nome)
-	lines.append("%s — %s" % [name, mechanics.describe()])
+	var details := mechanics.detail_lines()
+	lines.append("%s — %s" % [name, details[0] if not details.is_empty() else ""])
 	var spec: Dictionary = RunLoadout.subclass_data(loadout.subclass_id).get("especializacao", {})
 	if not spec.is_empty():
 		lines.append("%s: %s" % [spec.get("nome", ""), spec.get("descricao", "")])
-	for line in mechanics.detail_lines():
+	for line in details.slice(1):
 		lines.append(line)
 	return lines
 
@@ -444,6 +524,13 @@ func extra_lines() -> Array:
 		if not loadout.build.essences.is_empty():
 			lines.append(["Essências de elite", str(loadout.build.essences.size())])
 	lines.append(["Bioma", String(biome.get("nome", ""))])
+	if region and region.is_enabled():
+		lines.append([region.name_text(), "%d completos" % region.completed])
+	if last_report.get("region_first", false):
+		lines.append(["Primeiros %s" % region.name_text(), "+%d Ecos" % last_report.region_ecos])
+	if String(last_report.get("region_unlock", "")) != "":
+		var relic := ContentDB.entry("reliquias", last_report.region_unlock)
+		lines.append(["Relíquia liberada", "%s (em todos os baús)" % relic.get("nome", "")])
 	lines.append(["Reações elementais", str(game.enemies.combat.reactions_total)])
 	lines.append(["Baús abertos", str(chest_offers.opened)])
 	lines.append(["Relíquias", str(loadout.relics.size())])

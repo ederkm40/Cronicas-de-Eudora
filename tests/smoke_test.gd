@@ -40,6 +40,7 @@ var _failures: Array[String] = []
 var _class_id := ""
 var _biome_id := ""
 var _chest_phase := 0
+var _region_started := false
 var _final_forced := false  ## Level-up (e baú) forçados perto do fim.
 var _opened_before_final := 0  ## Baús abertos antes do baú forçado do fim.
 var _settle_time := 0.0
@@ -317,11 +318,26 @@ func _report() -> void:
 
 ## Expansão: aos 30 s, um baú raro aparece no jogador (abre por proximidade).
 func _expansion_step() -> void:
+	_region_step()
 	if _class_id == "" or _chest_phase != 0 or _time < 30.0 or paused:
 		return
 	_chest_phase = 1
 	var expansion: RunExpansion = _main.expansion
 	expansion.chests.spawn(_main.player.global_position, "raro", "teste")
+
+
+## 0.7-alpha: num bioma com evento regional, começa o evento aos 35 s e vai até cada lírio.
+func _region_step() -> void:
+	if _class_id == "" or paused or _time < 35.0:
+		return
+	var region: RegionEvent = _main.expansion.region
+	if not region.is_enabled():
+		return
+	if not _region_started:
+		_region_started = true
+		region.start()
+	elif region.active and _time > 39.0 and not region.lily_positions().is_empty():
+		_main.player.global_position = region.lily_positions()[0]
 
 
 ## Expansão: confere a classe, as armas de dados, o baú e o relatório de fim.
@@ -347,6 +363,23 @@ func _report_expansion() -> void:
 	_check(data_damage > 0.0, "as armas de dados deveriam causar dano")
 	_check(_chest_phase == 2, "o baú forçado deveria abrir e ter uma opção escolhida")
 	_check(expansion.chest_offers.opened >= 1, "o baú deveria contar como aberto")
+	if expansion.region.is_enabled():
+		print(
+			(
+				"Evento regional: completos %d · falhos %d · bolhas %d (acertos %d)"
+				% [
+					expansion.region.completed,
+					expansion.region.failed,
+					expansion.region.bubbles_popped,
+					expansion.region.bubble_hits,
+				]
+			)
+		)
+		_check(expansion.region.completed >= 1, "o evento regional deveria completar")
+		_check(expansion.region.bubbles_popped >= 1, "as bolhas deveriam estourar")
+	if expansion.mechanics.has_resonance():
+		print("Ecos da ressonância: %s" % [expansion.mechanics.echoes])
+		_check(not expansion.mechanics.echoes.is_empty(), "a Ruptura deveria soltar ecos")
 	expansion.finish(false, _time, _main._kills)
 	_check(not expansion.last_report.is_empty(), "o fim da partida deveria gerar o relatório")
 	print("Relatório da expansão: %s" % [expansion.extra_lines()])

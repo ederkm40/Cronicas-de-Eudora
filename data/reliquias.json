@@ -198,6 +198,58 @@
 					"cura": 8
 				}
 			]
+		},
+		{
+			"id": "grimorio_ressonante",
+			"nome": "Grimório ressonante",
+			"raridade": "raro",
+			"descricao": "Os ecos da ressonância do Mago causam 50% mais dano; o Refluxo devolve 15% a mais.",
+			"atributos": {
+				"area": 0.05
+			},
+			"efeitos": [
+				{
+					"tipo": "ressonancia",
+					"potencia": 0.5,
+					"devolve": 0.15
+				}
+			],
+			"classes": [
+				"mago"
+			]
+		},
+		{
+			"id": "lirio_do_brejo",
+			"nome": "Lírio do brejo",
+			"raridade": "raro",
+			"descricao": "Regenera 0,6 de vida por segundo; ao receber dano, solta esporos venenosos ao redor (recarga de 4 s). Vem do baú dos Lírios do eco; depois de derrotar a Matriarca do lodo, aparece em todos os baús.",
+			"atributos": {
+				"regeneracao": 0.6
+			},
+			"efeitos": [
+				{
+					"tipo": "habilidade",
+					"gatilho": "ao_receber_dano",
+					"recarga": 4,
+					"habilidade": {
+						"nome": "Esporos do lírio",
+						"comportamento": "nova",
+						"elemento": "veneno",
+						"base": {
+							"dano": 16,
+							"raio": 3.0
+						},
+						"crescimento": {
+							"dano": 0.3
+						},
+						"estado_extra": {
+							"chance": 1.0,
+							"estado": "envenenado"
+						}
+					}
+				}
+			],
+			"regiao": "brejo"
 		}
 	]
 }

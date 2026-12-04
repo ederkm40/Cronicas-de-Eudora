@@ -4,13 +4,17 @@ extends RefCounted
 ## desbloqueios (classes, biomas, cosméticos), maestria por classe, conquistas, bestiário,
 ## relíquias vistas, contadores, inventário e equipamento persistentes, cosmético ativo e a
 ## última escolha do menu. Campos desconhecidos são mantidos ao salvar.
+## 0.7-alpha (save versão 3): "reliquias_liberadas" (relíquias de região que passam a sair em
+## todos os baús) e os contadores "regiao_<bioma>" (eventos regionais completados).
 ##
 ## O inventário persistente fica aqui; o inventário temporário da partida (armas, passivas,
 ## relíquias) fica no Arsenal, no Upgrades e no RunLoadout e some no fim da partida.
 
 const MASTERY_PER_LEVEL := 100
 const MAX_MASTERY := 10
-const LISTS := ["classes", "biomas", "cosmeticos", "conquistas", "reliquias_vistas"]
+const LISTS := [
+	"classes", "biomas", "cosmeticos", "conquistas", "reliquias_vistas", "reliquias_liberadas"
+]
 
 var data := {}
 

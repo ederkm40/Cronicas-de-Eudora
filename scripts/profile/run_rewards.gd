@@ -10,7 +10,15 @@ extends RefCounted
 ## Aplica tudo e devolve o que aconteceu (para a tela de resultados).
 static func apply(meta: MetaProgress, summary: Dictionary) -> Dictionary:
 	var profile := meta.profile
-	var report := {"mission": false, "mission_ecos": 0, "achievements": [], "items": 0}
+	var report := {
+		"mission": false,
+		"mission_ecos": 0,
+		"achievements": [],
+		"items": 0,
+		"region_first": false,
+		"region_ecos": 0,
+		"region_unlock": "",
+	}
 	var mission := ContentDB.entry("missoes", String(summary.get("mission", "padrao")))
 	if not mission.is_empty() and mission_done(mission, summary):
 		report.mission = true
@@ -47,6 +55,7 @@ static func apply(meta: MetaProgress, summary: Dictionary) -> Dictionary:
 		if String(summary.get("difficulty", "")) == "lenda":
 			profile.add_counter("vitorias_lenda")
 		_set_max(profile, "vitoria_maldicoes", summary.get("curses", []).size())
+	_region_rewards(meta, summary, report)
 	profile.refresh_biome_unlocks()
 	for item: Dictionary in summary.get("items", []):
 		if profile.add_item(item):
@@ -55,6 +64,27 @@ static func apply(meta: MetaProgress, summary: Dictionary) -> Dictionary:
 				profile.add_counter("equip_lendario")
 	report.achievements = check_achievements(meta)
 	return report
+
+
+## Região (0.7-alpha): o primeiro evento regional completado dá Ecos uma vez; vencer o chefe
+## da região libera a relíquia da região em todos os baús, para sempre (não é só número).
+static func _region_rewards(meta: MetaProgress, summary: Dictionary, report: Dictionary) -> void:
+	var profile := meta.profile
+	var biome_id := String(summary.get("biome", ""))
+	var biome := ContentDB.entry("biomas", biome_id)
+	var events := int(summary.get("region_events", 0))
+	if events > 0:
+		var key := "regiao_" + biome_id
+		if profile.counter(key) == 0:
+			var reward: Dictionary = biome.get("evento_regional", {}).get("recompensa", {})
+			report.region_first = true
+			report.region_ecos = int(reward.get("ecos_primeira_vez", 0))
+			meta.ecos += report.region_ecos
+		profile.add_counter(key, events)
+	var relic := String(summary.get("region_relic", ""))
+	if summary.get("won", false) and relic != "":
+		if profile.unlock("reliquias_liberadas", relic):
+			report.region_unlock = relic
 
 
 ## Maestria ganha numa partida: 1 a cada 10 s, 1 a cada 50 abates e 30 por vitória.

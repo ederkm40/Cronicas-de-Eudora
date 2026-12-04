@@ -1,6 +1,6 @@
 {
 	"versao": 1,
-	"descricao": "Biomas: cores do chão, inimigos extras (somados aos 8 tipos originais), perigo, obstáculos, chefe e desbloqueio.",
+	"descricao": "Biomas: cores do chão, inimigos extras (somados aos 8 tipos originais), perigo, obstáculos, chefe e desbloqueio. 0.7-alpha: ambiente (cores da luz e neblina), som ambiente, evento regional e relíquia regional (Brejo).",
 	"biomas": [
 		{
 			"id": "planicie",
@@ -23,7 +23,7 @@
 		{
 			"id": "brejo",
 			"nome": "Brejo Sombrio",
-			"descricao": "Lama, veneno e raízes vivas.",
+			"descricao": "Lama, veneno e raízes vivas. Região de referência da 0.7-alpha: neblina, som próprio e o evento Lírios do eco.",
 			"chao": [
 				"#1f2b24",
 				"#35503c"
@@ -46,7 +46,40 @@
 				"bioma": "planicie"
 			},
 			"obstaculo": "arvore",
-			"densidade_obstaculos": 0.9
+			"densidade_obstaculos": 0.9,
+			"ambiente": {
+				"fundo": "#0a110d",
+				"luz": "#8fb39a",
+				"energia_luz": 0.5,
+				"sol": "#c8e0b0",
+				"neblina": "#1c3326",
+				"densidade_neblina": 0.03
+			},
+			"som_ambiente": "brejo",
+			"evento_regional": {
+				"id": "lirios_do_eco",
+				"nome": "Lírios do eco",
+				"aviso": "Lírios do eco brotaram no brejo! Colete todos antes que murchem.",
+				"inicio": 75,
+				"intervalo": 150,
+				"duracao": 25,
+				"quantidade": 4,
+				"distancia": [
+					7,
+					13
+				],
+				"bolhas": {
+					"intervalo": 1.6,
+					"raio": 2.2,
+					"atraso": 1.1,
+					"dano": 12
+				},
+				"recompensa": {
+					"raridade_minima": 1,
+					"ecos_primeira_vez": 20
+				}
+			},
+			"reliquia_regional": "lirio_do_brejo"
 		},
 		{
 			"id": "picos",
