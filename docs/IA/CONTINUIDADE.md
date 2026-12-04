@@ -2,8 +2,21 @@
 
 ## Último estado validado
 
-- **`main`:** `2565e41`: PR #21 integrado. A versão oficial publicada ainda é 0.5-alpha até terminar o workflow pós-merge; a 0.6-alpha está integrada, mas ainda não confirmada como publicada.
-- **Integrada, publicação pendente:** 0.6-alpha, PR #21: identidade das classes (recurso + habilidade, especializações), sinergias, essências e baú de elite, modo `classes` da simulação (decisão 0018, relatório `docs/versoes/0.6-alpha/`). Não fazer merge: o proprietário aprova.
+- **`main`:** `fec7a3e`. A 0.6-alpha está publicada (workflow do `main` com o job `Publicar` verde).
+- **Em revisão:** 0.7-alpha, PR #23. Inclui:
+  - HUD responsivo por modo de tela (`UiLayout`), arsenal em ícones e painel de detalhes da build;
+  - configurações v2 com acessibilidade;
+  - vertical slice: ressonância do Mago e evento Lírios do eco no Brejo;
+  - save v3.
+
+  Decisão 0019; relatório em `docs/versoes/0.7-alpha/`. Não fazer merge: o proprietário aprova.
+- **HUD: todo bloco novo entra em `Hud.key_controls()`.**
+  - A suíte `hud_responsivo` e o `hud.spec.js` conferem, em 7 resoluções, que os blocos ficam na tela, não se cobrem e têm texto ≥ 10,5 px reais.
+  - Painéis novos medem a área visível em `_fit()`. Nunca assuma 720×1280: o `UiLayout` muda `content_scale_factor` com a janela e a escala do jogador.
+  - Texto no HUD: fonte mínima de 20 lógicos.
+- **Ver as telas de verdade:** `tests/captura_telas.gd` com `xvfb-run` e `--rendering-driver opengl3`. Sem tela, o Godot não renderiza.
+- **Região de referência = dados** (`evento_regional`, `ambiente`, `som_ambiente`, `reliquia_regional` em `data/biomas.json`). Um tipo de evento diferente de lírios e bolhas precisa de código no `RegionEvent` (ou numa classe irmã) e de testes.
+- **Ressonância = dados** (`mecanica.ressonancia`). Os ecos são habilidades virtuais `res:<elemento>`; ids com ":" não contam golpes.
 - **Mecânica de classe = dados.** Uma habilidade nova é uma entrada no formato de arma em `mecanica.habilidade` ou num efeito `habilidade` com `gatilho`; não crie um script por habilidade. Uma fonte de ganho ou um gatilho novo precisa de código em `ClassMechanics` e de entrada nas listas do `ContentValidator`.
 - **Ganchos de combate não podem matar no meio do golpe.** `ClassMechanics` põe a habilidade numa fila e solta no quadro seguinte. Faça o mesmo com qualquer efeito novo disparado por sinal de abate, reação ou acerto.
 - **Equilíbrio com classe:** `balance_simulation.gd --modo=classes` + `tools/balanco/resumo_classes.py`. Compare lotes com o mesmo plano (classes, subclasses, sementes) e lembre que 2 sementes variam muito.
@@ -22,7 +35,7 @@
 2. **`docs/TECNICO.md`**: como o que existe funciona, com os números.
 3. **`docs/ROADMAP.md`**: o que está aprovado para entregar.
 4. **`docs/design/DOCUMENTO_MESTRE_SISTEMAS.md`** e **`docs/design/catalogos/`**: design de todos os sistemas, com estados independentes de design (`PROPOSTO_NAO_APROVADO`, `APROVADO`, `REJEITADO`, `SUBSTITUÍDO`), implementação e validação. **Não autoriza implementar.** Consulte antes de propor um sistema, para não duplicar. Ao implementar algo, atualize os estados e os números a partir do código.
-5. **`docs/decisoes/`**: decisões técnicas (0001–0018).
+5. **`docs/decisoes/`**: decisões técnicas (0001–0019).
 6. **`data/*.json`** e **`docs/design/catalogos/40-expansao-dados.md`** (gerado): todo o conteúdo da expansão.
 
 ## Decisões importantes (detalhes em `docs/decisoes/`)
@@ -37,9 +50,11 @@
 16. Estados em arrays (`EnemyStatus`), dano elemental por `ElementalCombat.strike`, ficha por fontes (`StatSheet`), armas por comportamento (`SkillRuntime`), expansão num nó (`RunExpansion`); baú nunca abre junto do level-up.
 17. Save v2 com `perfil` (`PlayerProfile`), migração da v1, versão futura somente leitura.
 18. Habilidade de classe como arma virtual (`SkillRuntime.set_ability/cast`), `ClassMechanics`, especialização em dados, efeitos com gatilho, sinergias em `data/builds.json`, baú de elite só com classe.
+19. HUD responsivo por modo de tela (`UiLayout`), configurações v2 (acessibilidade), ressonância e evento regional em dados, relíquias regionais e de classe, save v3.
 
 ## Pendências
 
+- 0.7: o proprietário aprova (ou muda) a ressonância do Mago, o evento do Brejo, as relíquias novas e o HUD, testando a prévia no próprio celular. Próximas regiões de referência seguem o modelo do Brejo, se aprovado. A Coleção ainda não mostra as relíquias regionais liberadas.
 - Decisão do proprietário sobre cada mecânica experimental da 0.4.
 - Teste com pessoas em celulares físicos (equilíbrio, chefe — o piloto venceu 3/3 na 0.4 —, fenda, botão de pausa, joystick fixo, som) e FPS com a horda cheia.
 - Classes: aprovar ou mudar mecânicas, especializações, sinergias, essências e baú de elite (design `PROPOSTO_NAO_APROVADO`); equilibrar o arsenal da 0.5 (armas de área contra a horda) com mais sementes e teste com pessoas; arte das habilidades e dos inimigos novos.

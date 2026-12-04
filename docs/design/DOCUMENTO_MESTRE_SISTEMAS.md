@@ -744,6 +744,15 @@ A estudar: conquistas, marcos, maestria, coleções, chefes derrotados, builds d
 
 Tempo e abates; barra de vida; nível e barra de XP; linha das armas com níveis (★ e o nome da evolução, quando evoluída); barra do chefe (só no encontro); avisos no meio da tela; indicador "Esquiva pronta"; FPS e número de inimigos. **0.4 (PR #10):** botão de pausa "II" e uma linha de evento (progresso da Fenda do Eco, Maré, Calmaria). Na tela deitada, as barras ficam numa coluna central de até 720 de largura. **Não existem:** efeitos/estados, objetivos e recursos no HUD.
 
+**0.7-alpha (PR #23, em revisão; `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` · `TESTADO`, sem celular físico):** o HUD se reorganiza por modo de tela (`UiLayout`: celular em pé, celular deitado, tablet, computador) e pela escala da interface.
+- O topo agrupa pausa, vida com números, nível/XP, tempo e abates.
+- A barra do chefe mostra nome e porcentagem; deitado, sobe para o topo junto com os avisos.
+- A linha de armas virou **ícones** (sigla, nível "n/m", "EVO", borda do elemento) com um ícone "Build" que abre o **painel de detalhes da build** (armas, evolução e o que falta, classe, passivas, sinergias e relíquias).
+- Os avisos duram pelo menos 2 s (até 3 juntos).
+- O evento tem barra de progresso.
+- FPS e inimigos ficam só na opção de depuração.
+- Testado em 320×568, 360×640, 390×844, 412×915, 720×1280, 915×412 e 1366×768 (`tests/suites/hud_responsivo.gd`, `tools/e2e/testes/hud.spec.js`).
+
 ### 27.3. Mobile e desktop
 
 Ver seção 7.2 para as diretrizes mobile aprovadas. Desktop atual: WASD, setas, Espaço, 1–3, R e mouse (o mouse funciona como dedo). Proporções: retrato (base 720 × 1280) e paisagem testados por emulação.
@@ -752,15 +761,26 @@ Ver seção 7.2 para as diretrizes mobile aprovadas. Desktop atual: WASD, setas,
 
 ## 28. Acessibilidade
 
-**Estado:** não há opções de acessibilidade. Existem só práticas no design atual: avisos de ataque por **forma** (faixa, círculos, anel) além da cor, e uma pausa segura (o level-up congela tudo; o joystick retoma sem gestos fantasmas).
+**0.7-alpha (PR #23, em revisão; `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` · `TESTADO`):** opções salvas em `user://configuracoes.json` (versão 2, migração da 1):
+- escala da interface (pequena, normal, grande, máxima);
+- alto contraste;
+- efeitos reduzidos (anéis no chão limitados, estouros limitados, tremor pela metade; avisos de perigo nunca reduzidos);
+- avisos mais longos;
+- depuração.
 
-A estudar (`PROPOSTO_NAO_APROVADO` · `NÃO_IMPLEMENTADO`): escala de interface, contraste, tamanho de texto, indicadores visuais, redução de efeitos, redução de tremor, áudio, controles configuráveis, alternativas a informações só por cor, pausa e retomada seguras (manual, fora do level-up).
+Informação não só por cor: nível e "EVO" nos ícones, vida com números, porcentagem do chefe, estado e eco da classe em texto, raridade escrita no baú. Ainda não existem: áudio separado por canal, remapeamento de controles e testes com leitores de tela.
+
+**Estado até a 0.6:** não havia opções de acessibilidade. Existiam só práticas no design: avisos de ataque por **forma** (faixa, círculos, anel) além da cor, e uma pausa segura (o level-up congela tudo; o joystick retoma sem gestos fantasmas).
+
+A estudar (`PROPOSTO_NAO_APROVADO` · `NÃO_IMPLEMENTADO`): áudio por canal, controles configuráveis além do joystick, indicadores visuais extras.
 
 ---
 
 ## 29. Áudio e identidade sensorial
 
 **0.4 (PR #10):** som **procedural** (gerado no código ao abrir o jogo, sem arquivos de áudio nem serviços externos; 12 sons: golpe, abate, orbe, dano, explosão, esquiva, nível, alerta, evolução, fenda, chefe, vitória; 10 vozes, com intervalo mínimo por som para não saturar), números de dano só em golpes no chefe e em elites (até 24 ao mesmo tempo), estouro colorido no chão em cada abate (até 6 por quadro) e tremor de câmera. Tudo `PROPOSTO_NAO_APROVADO` (experimental) · `IMPLEMENTADO` (PR #10) · `TESTADO`, com opções para desligar som, tremor e números. **O som não foi ouvido por uma pessoa** nesta etapa: só a geração e a reprodução foram conferidas por teste.
+
+**0.7-alpha (PR #23, em revisão, `PROPOSTO_NAO_APROVADO`):** primeira **ambiência** por região. No Brejo Sombrio há um som contínuo em laço (zumbido de 55 Hz, ruído e insetos, gerado no código), sapos coaxando e os sons de bolha e de lírio do evento regional. A região também tem neblina, luz e fundo próprios. Nada foi ouvido por uma pessoa nesta etapa.
 
 **Estado até a 0.3:** o jogo **não tinha som**. Os efeitos visuais são provisórios: piscada branca ao levar dano, brilho dos inimigos antes de atacar, círculos e faixas de aviso, anel da esquiva, onda da Aura, rastro da Lâmina. Arte e som finais: `APROVADO` para a fase 2 ("1 fase com arte e som finais") · `NÃO_IMPLEMENTADO`.
 

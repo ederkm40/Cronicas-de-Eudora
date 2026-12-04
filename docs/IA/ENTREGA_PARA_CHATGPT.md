@@ -1,86 +1,131 @@
 # Entrega para o ChatGPT
 
-*Pacote de fatos técnicos da última entrega do Claude Code. Serve para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md`. Não é um artigo: são dados. Os pacotes anteriores estão no histórico do git e nos relatórios em `docs/versoes/`; o da publicação da 0.5-alpha é o commit `52ecb6e`.*
+*Pacote de fatos técnicos da última entrega do Claude Code. Serve para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md`. Não é um artigo: são dados. Os pacotes anteriores estão no histórico do git e nos relatórios em `docs/versoes/`. O pacote da 0.6-alpha é o deste arquivo no commit `fec7a3e`.*
 
 ## Identificação
 
 | | |
 |---|---|
-| **Etapa** | 0.6-alpha: identidade das classes, combate avançado e progressão de builds |
-| **Versão oficial** | 0.5-alpha (publicada, `main` `52ecb6e`). Nada da 0.6 é PUBLICADO até o merge e o deploy |
-| **Branch** | `claude/bold-clarke-aixtws` (a partir do `main` `52ecb6e`) |
-| **Pull Request / prévia** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/21 · https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-21/ (verificada no ar, commit `0923179`) |
-| **Relatório** | `docs/versoes/0.6-alpha/RELATORIO.md` (com tabelas de equilíbrio na mesma pasta) |
-| **Decisão** | 0018 |
-| **Prompt** | registrado literalmente em `wiki-src/desenvolvimento/prompts.md` |
+| **Etapa** | 0.7-alpha: vertical slice (Mago e Brejo Sombrio) e HUD mobile responsivo |
+| **Versão oficial** | 0.6-alpha (`main` `fec7a3e`, publicada pelo workflow do `main`). Nada da 0.7 é PUBLICADO até o merge e o deploy |
+| **Branch** | `claude/bold-clarke-aixtws`, a partir do `main` `fec7a3e` |
+| **Pull Request / prévia** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/23 · https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-23/ (Wiki candidata: `/previews/pr-23/wiki/`) |
+| **Relatório** | `docs/versoes/0.7-alpha/RELATORIO.md` |
+| **Decisão** | 0019 |
 
-## O que mudou no jogo (só nas partidas com classe)
+## O que mudou no jogo
 
-1. **Recurso e habilidade de classe.**
-   - Cada uma das 12 classes tem um recurso que enche com o estilo dela.
-   - Cheio, a habilidade dispara sozinha, ou na próxima esquiva para Assassino, Monge e Cavaleiro.
-   - Recarga mínima de 10 s.
-   - A habilidade sobe de posto nos níveis 1, 6, 12, 18 e 24.
-   - Um elite abatido enche metade do recurso.
-   - O medidor fica ao lado da esquiva.
-   - A tabela das 12 classes (recurso, ganho, habilidade, disparo) está no relatório e na página gerada `personagens/mecanicas-das-classes`.
-2. **Especialização das 36 subclasses.** Cada uma troca a habilidade, muda o ganho do recurso, ou acrescenta efeitos com gatilho (ao abater, ao reagir, ao esquivar, ao receber dano, junto com a habilidade) e posturas (parado ou em movimento).
-3. **Sinergias (22) e essências de elite (6)** (`data/builds.json`).
-   - A sinergia aparece pela composição da build.
-   - O cartão da arma avisa ("ativa: Inferno").
-   - Até 3 essências por partida; três delas ativam o Caçador de elites.
-4. **Baú de elite.**
-   - Todo elite deixa um baú com 3 escolhas: essência (ou Eco da elite), +1 numa arma possuída e equipamento.
-   - Raridade: raro, ou épico nas dificuldades de recompensa ≥ 1,3.
-5. **Baús do tempo com classe a cada 120 s** (eram 75 s).
-6. **Ajustes de equilíbrio com justificativa:** tabela no relatório. Engenheiro, Arqueiro, Monge, Clérigo, Cavaleiro, Assassino e Druida mudaram. As explosões "ao abater" crescem 5% por nível (eram 8%).
-7. **Correções:**
-   - uma explosão em cadeia não dispara outras;
-   - a habilidade não age mais no meio de outro golpe (erro "Out of bounds").
+### Interface (vale para todas as partidas, com ou sem classe)
 
-**Sem classe:** nada mudou. Isso foi conferido com as três simulações de referência idênticas ao `main`:
-- dps: Coroa de cinzas 311/s;
+1. **HUD por modo de tela.**
+   - Modos: celular em pé, celular deitado, tablet e computador.
+   - O texto fica maior no celular estreito. Num 320×568, a largura lógica é 560 em vez de 720.
+   - **Topo:** pausa, vida com números ("90 / 90"), nível, XP, tempo e abates.
+   - **Chefe:** nome, barra e porcentagem. Deitado, o chefe e os avisos ficam na barra do topo e não cobrem o personagem.
+   - **Evento:** barra de progresso (Fenda do Eco, Lírios do eco).
+2. **Arsenal em ícones.**
+   - Cada ícone mostra a sigla da arma, o nível "3/5" ou "EVO", e tem a borda na cor do elemento.
+   - O último ícone é "Build".
+   - Tocar num ícone (ou em "Ver build e armas", na pausa) abre o **painel de detalhes**: armas (nível, elemento, dano, evolução e o que falta), classe, passivas, sinergias e relíquias. O painel pausa o jogo.
+3. **Avisos:** até 3 juntos. Cada um fica pelo menos 2 s (3,5 s com "avisos longos").
+4. **FPS e número de inimigos:** só com a opção "FPS e inimigos".
+5. **Telas estreitas e deitadas:** pausa, level-up, baú e resultados cabem nelas, com rolagem vertical. Deitado, os 3 cartões ficam lado a lado.
+6. **Baú:** o título diz origem e raridade ("Baú de elite · Raro", "Baú regional · Épico"); o subtítulo diz o que a raridade garante; a borda tem a cor da raridade.
+7. **Configurações novas (Acessibilidade):**
+
+   | Opção | Valores |
+   |---|---|
+   | Tamanho da interface | pequeno, normal, grande, máximo |
+   | Alto contraste | sim / não |
+   | Efeitos reduzidos | menos anéis e estouros; tremor pela metade; avisos de perigo nunca reduzidos |
+   | Avisos na tela | normais / longos |
+   | FPS e inimigos (depuração) | sim / não |
+
+   As configurações antigas continuam valendo.
+8. **Controles iguais:**
+   - joystick de um dedo;
+   - ataque automático;
+   - esquiva com duplo toque;
+   - mão esquerda ou direita;
+   - ajuste do joystick.
+
+   Tocar nos ícones do arsenal não move nem esquiva.
+9. **Correção:** o aviso do chefe agora usa o nome do chefe do bioma, e não sempre "Sentinela do Eco".
+
+### Vertical slice (só nas partidas com classe)
+
+1. **Mago, ressonância elemental.**
+   - Cada golpe das armas conta para o elemento da arma.
+   - Quando a Ruptura arcana dispara, solta também o eco do elemento que mais acertou desde a última vez. Sem golpes, o eco é Arcano.
+
+   | Eco | Efeito |
+   |---|---|
+   | Fogo (brasas) | aura de 9 de dano, raio 3,2 m, a cada 0,6 s, 5 vezes, queimadura |
+   | Gelo (geada) | onda de 14 de dano, raio 5 m, resfriado |
+   | Raio (descarga) | cadeia de 20 de dano, 5 saltos, eletrizado |
+   | Arcano (refluxo) | devolve 30% da Sobrecarga |
+
+   O rodapé e o painel da build dizem o próximo eco em texto.
+2. **Subclasses do Mago:**
+   - **Piromante:** a ressonância fica presa no fogo, com brasas 10 vezes;
+   - **Criomante:** a habilidade dispara na esquiva;
+   - **Tempestário:** recarga de 6 s (era 10).
+3. **Sinergia Convergência:** Mago com 3 elementos distintos nas armas. Dá +5% de potência dos estados e solta 2 ecos (os 2 elementos com mais golpes).
+4. **Relíquia Grimório ressonante** (rara, só para o Mago): +5% de área, ecos +50% de dano, o Refluxo devolve 45%.
+5. **Brejo Sombrio, região de referência.**
+   - **Evento Lírios do eco:** aos 75 s e depois a cada 150 s brotam 4 lírios a 7–13 m. Coletar todos em 25 s deixa um **baú regional**.
+   - **Risco:** enquanto o evento dura, bolhas de lodo (raio 2,2 m, 12 de dano) são avisadas no chão 1,1 s antes de estourar.
+   - **Falha:** se o tempo acaba, os lírios murcham, sem baú.
+   - **Relíquia Lírio do brejo** (rara, regional): +0,6 de vida/s. Ao receber dano, solta esporos venenosos (16 de dano, raio 3 m, recarga 4 s).
+   - **Ambiente:** neblina, luz e fundo esverdeados; som contínuo do brejo; sapos.
+   - **Encontro final:** o evento para.
+6. **Progressão permanente** (save versão 3):
+   - a primeira vez que o evento é completado dá **+20 Ecos**;
+   - **vencer o chefe do Brejo** libera o Lírio do brejo para todos os baús (antes, só sai do baú regional);
+   - os resultados mostram o evento e as recompensas;
+   - saves antigos migram sem perder nada.
+
+**Sem classe:** nada mudou na jogabilidade. A interface é a nova. As três simulações de referência são idênticas à 0.6:
+- dps: Coroa 311/s;
 - partida: derrota aos 10:38, nível 20, 2.008 abates;
 - chefe: derrotado em 263,5 s.
 
-## Wiki (o Claude Code já atualizou o que é gerado dos dados)
+## Wiki (o Claude Code atualizou só o que é gerado dos dados)
 
-- **Gerador `tools/catalogo/gerar_catalogos.py`:**
-  - as páginas da 0.5 passaram a `estado: PUBLICADO` (a 0.5 está publicada), e a nota no topo diz que está no jogo oficial;
-  - as seções e páginas da 0.6 dizem `{TESTADO}`, "só na prévia".
-- **Páginas novas (geradas, `estado: TESTADO`, `versao: 0.6-alpha`):** `personagens/mecanicas-das-classes`, `progressao/sinergias`, `itens/essencias-de-elite`.
-- **Páginas de classe (12):** seção "Mecânica da classe" e a especialização de cada subclasse.
-- **`itens/baus`:** seção "Mudanças da 0.6-alpha" (120 s, baú de elite).
-- **Índices de categoria (escritos à mão):** a 0.5 passou a `{PUBLICADO}`, e há linhas novas para a 0.6 (Personagens, Progressão, Itens).
-- **`desenvolvimento/testes`:** estado da 0.5 corrigido para PUBLICADO. **Falta a seção da 0.6** (dados abaixo).
-- **`desenvolvimento/prompts`:** prompt literal da 0.6.
+- **Gerador `tools/catalogo/gerar_catalogos.py`:** marca o que é novo da 0.7 com "({TESTADO}, 0.7-alpha, só na prévia)". As constantes são `VERSAO_07`, `NOVOS_07` e `MARCA_07`.
+- **Páginas geradas que mudaram:**
+  - `personagens/classe-mago`: seção "Ressonância elemental" e as descrições novas das subclasses;
+  - `mapas/biomas`: seção "Evento regional: Lírios do eco";
+  - `itens/reliquias`: Grimório ressonante e Lírio do brejo;
+  - `progressao/sinergias`: Convergência.
+- **Nenhum artigo editorial nem o changelog foram escritos à mão.**
 
 **Para o ChatGPT:**
-- seção da 0.6 em `desenvolvimento/testes`;
-- entrada do changelog (o Claude Code deixou uma entrada curta "em revisão");
-- depois do merge e do deploy, trocar os `{TESTADO}` da 0.6 por `{PUBLICADO}`. As páginas geradas mudam pelo gerador: `ESTADO_WIKI`, `NOTA_NOVA` e `VERSAO_NOVA` no topo do script.
+- **Artigo de interface:** HUD por modo de tela, arsenal em ícones, painel de detalhes, opções de acessibilidade. Os dados estão acima.
+- **`desenvolvimento/testes`:** seção da 0.7 (dados abaixo).
+- **Changelog:** entrada da 0.7-alpha "em revisão".
+- **Depois do merge e do deploy:** trocar os `{TESTADO}` da 0.7 por `{PUBLICADO}`. Nas páginas geradas, a troca é feita pelo gerador, em `MARCA_07`.
 
 ## Testes (locais, nesta sessão)
 
 | Verificação | Resultado |
 |---|---|
-| `run_tests.gd` | 199 testes, 5.700 verificações, 0 falhas |
-| Suítes novas | `identidade_das_classes` (14 testes: as 12 classes e as 36 subclasses, uma a uma), `builds_e_recompensas` (14) |
-| Smoke | sem classe OK; `--classe=mago --bioma=brejo` OK |
-| Simulação longa 300 s | sem classe OK; `--classe=druida` OK |
+| `run_tests.gd` | 229 testes, 6.581 verificações, 0 falhas |
+| Suítes novas | `hud_responsivo` (13 testes, 7 resoluções: 320×568, 360×640, 390×844, 412×915, 720×1280, 915×412, 1366×768); `vertical_slice` (17) |
+| Smoke | sem classe OK; `--classe=mago --bioma=brejo` OK (evento completo, bolhas, ecos); `--classe=guerreiro` OK |
+| Simulação longa 300 s | OK sem classe, com Mago no Brejo e no pior caso (invulnerável, armas máximas) |
+| Desempenho comparado com a 0.6 (CPU por quadro, média) | sem classe 1,88 → 1,93 ms; pior caso 3,46 → 3,45 ms; cerca de 90 nós fixos a mais (HUD) |
 | Equilíbrio sem classe | idêntico ao `main` (dps, partida, chefe) |
-| Modo `classes` | cerca de 260 partidas de até 10 min (antes, depois, confirmação e biomas) |
 | `gdlint` / `gdformat` | OK |
-| Wiki / site / catálogos | OK (136 páginas; 49 arquivos gerados, 0 desatualizados) |
-| Playwright (CI) | QA 33 aprovados e 3 pulados; produção 11 aprovados e 1 pulado; três perfis |
+| Wiki / site / catálogos | OK (138 páginas; 49 arquivos gerados, 0 desatualizados) |
+| Playwright (CI) | novo `hud.spec.js` e teste de 320×568 na produção. O resultado fica no relatório e no PR |
 
 ## Limitações (para a Wiki não prometer demais)
 
-- **Equilíbrio** medido só com piloto automático e 2 sementes:
-  - variação grande;
-  - Mago, Assassino e Engenheiro morrem cedo nos biomas difíceis;
-  - Druida, Mago, Assassino e Necromante muito acima em dano, por causa das armas de área da 0.5.
-- **Orbe fundido** (limite de 400): pode dar dezenas de níveis de uma vez com classe (até 41 numa simulação). Decisão do proprietário pendente.
-- **Sem teste em celular físico** nem com pessoas.
-- **Sem arte própria** das habilidades.
-- **Design `PROPOSTO_NAO_APROVADO`:** mecânicas, especializações, sinergias, essências, baú de elite e números.
+- **Sem teste em celular físico** nem com pessoas. FPS no celular não medido.
+- **Equilíbrio** do Mago, do evento e das relíquias medido só pelo piloto automático.
+- **Só o Brejo tem evento regional.**
+- **A Coleção do menu não mostra as relíquias regionais liberadas.**
+- **Som ambiente gerado por código,** não ouvido por uma pessoa. Sem arte própria para lírios e bolhas.
+- **Na Web, a área segura usa as margens mínimas** (a página não usa `viewport-fit=cover`).
+- **Design `PROPOSTO_NAO_APROVADO`:** ressonância, subclasses, Convergência, relíquias, evento e números.

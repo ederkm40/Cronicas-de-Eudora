@@ -1,25 +1,40 @@
 # Estado atual do projeto
 
-*Atualizado pelo Claude Code a cada entrega. Última atualização: 03/12/2026, PR #21 integrado; workflow pós-merge ainda em execução.*
+*Atualizado pelo Claude Code a cada entrega. Última atualização: 04/12/2026, PR #23 (0.7-alpha) aberto, em revisão.*
 
 | | |
 |---|---|
-| **Versão oficial** | **0.5-alpha** "Expansão integrada" (PRs #15 e #16; Wiki e changelog no PR #17; README no PR #18) |
-| **Commit do `main`** | `2565e41` |
-| **Publicado** | jogo e Wiki oficiais da 0.5-alpha (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). Build de produção **sem** a ponte de testes (decisão 0011) |
+| **Versão oficial** | **0.6-alpha** (PR #21 integrado em `2565e41`; README e Wiki no PR #22). O workflow do `main` `fec7a3e` terminou com o job `Publicar` verde ([run 47232255779](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47232255779)) |
+| **Commit do `main`** | `fec7a3e` |
+| **Publicado** | jogo e Wiki oficiais (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). Build de produção **sem** a ponte de testes (decisão 0011) |
 | **Proteção da `main`** | checks obrigatórios: `Testar e exportar` e `Publicar` |
-| **Etapa integrada, publicação pendente** | 0.6-alpha: identidade das classes, combate avançado e builds (`docs/versoes/0.6-alpha/RELATORIO.md`, decisão 0018) |
+| **Em revisão** | 0.7-alpha: vertical slice (Mago e Brejo Sombrio) e HUD mobile responsivo (`docs/versoes/0.7-alpha/RELATORIO.md`, decisão 0019) |
 | **Fase** | 1, protótipo |
 
 ## PR desta etapa
 
-- PR da 0.6-alpha: https://github.com/ederkm40/Cronicas-de-Eudora/pull/21
-- Prévia: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-21/ (Wiki: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-21/wiki/)
-- CI do PR verde no commit `f44aa37`: 199 testes, 5.700 verificações, 0 falhas; dois smoke tests e simulação longa OK; Playwright QA 33 aprovados e 3 pulados, produção 11 aprovados e 1 pulado, nos três perfis (computador, celular em pé, celular deitado), WebGL 2 em Mesa/llvmpipe; prévia verificada no ar pelo workflow; PR integrado no commit `2565e41`, com workflow pós-merge ainda em execução.
+- PR da 0.7-alpha: https://github.com/ederkm40/Cronicas-de-Eudora/pull/23 (não integrado; o merge depende do proprietário).
+- Prévia: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-23/ (Wiki candidata: `/previews/pr-23/wiki/`). Confira no comentário automático do workflow se ela foi verificada no ar.
 
-## Em revisão, não publicado: 0.6-alpha
+## Em revisão, não publicado: 0.7-alpha
 
-Tudo `implementado e testado` (testes automáticos). Design `PROPOSTO_NAO_APROVADO`. Sem classe, a partida continua idêntica ao `main` (três simulações de referência iguais).
+Tudo `implementado e testado` (testes automáticos). Design `PROPOSTO_NAO_APROVADO`. Sem classe, a partida continua idêntica ao `main` (dps 311/s, derrota aos 10:38 com nível 20 e 2.008 abates, chefe em 263,5 s).
+
+| Sistema | Arquivos | Situação |
+|---|---|---|
+| Layout por modo de tela e escala da interface | `scripts/ui/ui_layout.gd`, `main.gd`, `main_menu.gd` | testado em 7 resoluções (`hud_responsivo`); Playwright no CI |
+| HUD reorganizado, arsenal em ícones, avisos com duração mínima, depuração opcional | `hud.gd`, `ui/arsenal_strip.gd` | testado |
+| Painel de detalhes da build | `ui/build_details_panel.gd`, `run/build_report.gd` | testado (Godot e Playwright) |
+| Pausa, level-up, baú e resultados em telas estreitas e deitadas | `pause_menu.gd`, `level_up_panel.gd`, `results_screen.gd` | testado |
+| Configurações v2: escala, contraste, efeitos reduzidos, avisos longos, depuração | `game_settings.gd`, `settings_panel.gd`, `ground_effects.gd`, `camera_rig.gd`, `game_feel.gd` | testado (com migração da v1) |
+| Mago: ressonância elemental, Piromante, Criomante e Tempestário | `run/class_mechanics.gd`, `data/classes.json` | testado (`vertical_slice`) |
+| Sinergia Convergência, relíquias Grimório ressonante (só Mago) e Lírio do brejo (regional) | `data/builds.json`, `data/reliquias.json`, `run/run_loadout.gd`, `run/chest_offers.gd` | testado |
+| Brejo: evento Lírios do eco (lírios, bolhas avisadas, baú regional), neblina, luz, som ambiente | `run/region_event.gd`, `run/run_expansion.gd`, `sound_bank.gd`, `data/biomas.json` | testado; som não ouvido por pessoa |
+| Save v3: relíquias liberadas, Ecos na primeira conclusão do evento | `meta_progress.gd`, `profile/player_profile.gd`, `profile/run_rewards.gd` | testado (migração 2 → 3) |
+
+## Publicado: 0.6-alpha
+
+Publicada pelo workflow do `main` `fec7a3e`. Design `PROPOSTO_NAO_APROVADO`. Sem classe, a partida continua idêntica ao `main` (três simulações de referência iguais).
 
 | Sistema | Arquivos | Situação |
 |---|---|---|
@@ -98,9 +113,12 @@ Mecânicas novas: **propostas experimentais** até o proprietário dizer que fic
 - `EnemyManager`: 848 linhas e 19 de 20 métodos públicos (não mudou na 0.6).
 - Não testado em celular físico nem por pessoas; FPS no celular não medido.
 - Ações contextuais (mobile) continuam não implementadas.
+- 0.7: só o Brejo tem evento regional; a Coleção do menu não mostra as relíquias regionais liberadas; área segura da Web nas margens mínimas (a página não usa `viewport-fit=cover`).
 - Sem arte final (as habilidades usam os efeitos das armas); som provisório.
 
 ## Estado dos testes
+
+- 0.7-alpha (local): **229 testes, 6.581 verificações, 0 falhas**. Smoke sem classe, `--classe=mago --bioma=brejo` (com o evento regional) e `--classe=guerreiro` OK. Simulação longa de 300 s OK (sem classe, Mago no Brejo e pior caso). Equilíbrio sem classe idêntico ao `main` `fec7a3e`. Desempenho igual ao da 0.6 dentro da variação. `gdlint`/`gdformat` OK; Wiki, site e catálogos OK. Playwright: ver o CI do PR #23.
 
 - 0.6-alpha (local): **199 testes, 5.700 verificações, 0 falhas**; smoke sem classe e com `--classe=mago --bioma=brejo` OK; simulação longa sem classe e com `--classe=druida` OK; equilíbrio sem classe idêntico ao `main` `52ecb6e` (dps, partida, chefe); `gdlint`/`gdformat` OK; Wiki, site e catálogos OK. Playwright no CI: QA 33/3 pulados, produção 11/1 pulado.
 - 0.5-alpha: `docs/versoes/0.5-alpha-expansao/RELATORIO.md` (171 testes no fechamento do PR #16).
