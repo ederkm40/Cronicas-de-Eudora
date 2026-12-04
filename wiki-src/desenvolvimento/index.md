@@ -8,11 +8,11 @@ Esta área acompanha o desenvolvimento. A enciclopédia descreve o que existe no
 
 | | |
 |---|---|
-| **Versão oficial publicada** | 0.7-alpha — Vertical slice e HUD mobile responsivo {PUBLICADO} |
-| **Última integração de gameplay** | PR #23 — 0.7-alpha, integrada e publicada |
+| **Versão oficial publicada** | 0.8-alpha — Seleção corrigida, menu no celular e regiões {PUBLICADO} |
+| **Última integração de gameplay** | PR #28 — 0.8-alpha, integrada e publicada |
 | **Branch principal** | main |
 
-| **Última integração documental** | PR #25 — README e metadados; este PR conclui a sincronização editorial da 0.7 |
+| **Última integração documental** | PR documental de sincronização da 0.8-alpha |
 | **Fase** | 1, protótipo |
 | **Próxima prioridade** | Próxima etapa de gameplay a definir pelo proprietário; validação externa segue adiada |
 
@@ -34,6 +34,7 @@ Esta é a linha do tempo oficial das entregas que chegaram à branch main. Manut
 | 0.5-alpha — Expansão integrada | Classes, arsenal, combate elemental, baús, equipamento, biomas e progressão | PR #15 e correção #16 · 03/12/2026 | {PUBLICADO} |
 | 0.6-alpha — Identidade das classes | Recursos, habilidades, especializações, sinergias e essências | PR #21 · 03/12/2026 | {PUBLICADO} |
 | 0.7-alpha — Vertical slice e HUD mobile | HUD responsivo, acessibilidade, Mago, Brejo Sombrio, evento regional e save v3 | PR #23 · 04/12/2026 | {PUBLICADO} |
+| 0.8-alpha — Seleção corrigida, menu no celular e regiões | Seleção corrigida, menus responsivos, eventos nos Picos e na Caldeira, fases de chefes e Baú do desafio | PR #28 · commit `a427fdd` · 04/12/2026 | {PUBLICADO} |
 | Documentação e metadados | README, versão oficial e metadados da Wiki | PRs #24 e #25 · 04/12/2026 | {PUBLICADO} |
 
 ## Manutenção pós-0.4-alpha (PR #12)
