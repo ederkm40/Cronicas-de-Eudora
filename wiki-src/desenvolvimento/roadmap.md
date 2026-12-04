@@ -15,10 +15,13 @@ O projeto está na **fase 1, protótipo**. O critério para sair dela continua s
 | 0.3-alpha | Expansão do combate e progressão inicial | {PUBLICADO} |
 | Manutenção pós-0.3 + Documento Mestre | Estabilidade, save, build de produção/QA e documentação | {PUBLICADO} |
 | 0.4-alpha — O Despertar de Eudora | Configurações mobile, feedback audiovisual, evoluções, inimigos, elites, eventos e chefe | {PUBLICADO} |
+| 0.5-alpha — Expansão integrada | 12 classes, 36 subclasses, 60 armas, combate elemental, baús, equipamento, biomas e progressão permanente | {PUBLICADO} |
+| 0.6-alpha — Identidade das classes | Recursos e habilidades de classe, 36 especializações, 22 sinergias e essências de elite | {PUBLICADO} |
+| 0.7-alpha — Vertical slice e HUD mobile responsivo | HUD adaptável, acessibilidade, Mago, Brejo Sombrio, evento regional, relíquias e save v3 | {PUBLICADO} |
 
-## Situação após a 0.4-alpha
+## Situação após a 0.7-alpha
 
-A 0.4 ampliou o núcleo de gameplay e implementou a personalização mobile aprovada. As mecânicas novas de gameplay (evoluções, Pacto do Eco, novos inimigos e elites, eventos e alterações no chefe) permanecem experimentais no eixo de design até decisão do proprietário.
+As versões 0.5, 0.6 e 0.7 estão publicadas. A 0.7 acrescentou HUD responsivo, acessibilidade, vertical slice do Mago e Brejo Sombrio com evento regional. As mecânicas novas de gameplay continuam experimentais no eixo de design até aprovação do proprietário. A próxima etapa de gameplay ainda será definida.
 
 ## Próxima prioridade
 
