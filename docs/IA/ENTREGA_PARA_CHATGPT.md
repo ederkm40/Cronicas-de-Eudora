@@ -1,5 +1,8 @@
 # Entrega para o ChatGPT
 
+> **Atualização pós-merge (04/12/2026):** o conteúdo abaixo registra o pacote original preparado para o PR #23. Desde então, o PR #23 foi integrado e publicado (workflow #47254078083). O PR #25 sincronizou README e metadados de versão; o workflow #47258389454 está validando a republicação documental. A versão oficial atual é 0.7-alpha. Os trechos históricos abaixo descrevem o estado no momento da entrega original e não devem ser usados como estado atual.
+
+
 *Pacote de fatos técnicos da última entrega do Claude Code. Serve para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md`. Não é um artigo: são dados. Os pacotes anteriores estão no histórico do git e nos relatórios em `docs/versoes/`. O pacote da 0.6-alpha é o deste arquivo no commit `fec7a3e`.*
 
 ## Identificação

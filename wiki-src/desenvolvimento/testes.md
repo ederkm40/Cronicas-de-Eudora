@@ -5,9 +5,9 @@ ordem: 40
 ---
 O projeto utiliza testes automáticos no GitHub Actions antes de exportar o jogo e atualizar o site. Os resultados abaixo são os registrados em cada entrega, não uma nova execução desta atualização editorial.
 
-## 0.7-alpha — HUD responsivo e vertical slice (integrada; validação pós-merge em andamento)
+## 0.7-alpha — HUD responsivo e vertical slice (publicada)
 
-Resultados registrados pelo Claude Code no PR #23 e em `docs/versoes/0.7-alpha/RELATORIO.md`. A validação da branch passou; o workflow obrigatório da `main` ainda está em execução.
+Resultados registrados pelo Claude Code no PR #23 e em `docs/versoes/0.7-alpha/RELATORIO.md`. A validação da branch e o workflow pós-merge #47254078083 passaram; o deploy oficial do jogo foi confirmado.
 
 | Verificação | Resultado registrado |
 |---|---|

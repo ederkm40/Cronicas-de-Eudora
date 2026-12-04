@@ -7,7 +7,7 @@ ordem: 15
 ---
 <!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. -->
 
-Estado **{TESTADO}**: novidade da **0.6-alpha**, implementada e coberta por testes automáticos. Ainda **não está publicada no site oficial**: aparece só na prévia do Pull Request. Valores de equilíbrio são provisórios.
+Estado **{PUBLICADO}**: novidade da **0.6-alpha**, publicada no jogo oficial e coberta por testes automáticos. Valores de equilíbrio são provisórios.
 
 Nas partidas **com classe**, todo elite abatido deixa um **baú de elite** no lugar onde morreu (sem classe, o elite dá só a recompensa original: orbes e cura). O baú abre ao encostar e oferece **três escolhas de natureza diferente**, para a decisão ter peso:
 

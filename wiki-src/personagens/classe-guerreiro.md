@@ -24,7 +24,7 @@ Veterano das muralhas do Eco. Resistente e constante.
 
 ## Mecânica da classe: Fúria de batalha
 
-Novidade da 0.6-alpha, {TESTADO} e só na prévia do Pull Request.
+Novidade da 0.6-alpha, publicada no jogo oficial.
 
 Golpes dados, golpes recebidos e abates enchem a Fúria. Cheia, o Guerreiro gira a arma num Golpe giratório.
 
@@ -55,7 +55,7 @@ Quanto menos vida, mais dano.
 - Arma de assinatura: Fúria berserker
 - Desbloqueio: livre
 - Efeito: Com vida abaixo de 40%: +35% de dano.
-- Especialização ({TESTADO}, 0.6-alpha): **Frenesi**. A Fúria vira um frenesi de 6 s: muito mais dano e velocidade, ferindo tudo em volta.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Frenesi**. A Fúria vira um frenesi de 6 s: muito mais dano e velocidade, ferindo tudo em volta.
   - Habilidade: **Frenesi** — Transformação de Físico — duração (s) 6, bônus de dano 0,5, bônus de velocidade 0,2, redução de dano 0,1, dano 20, raio (m) 2,6.
 - Sinergia: Roubo de vida sustenta a fúria.
 
@@ -68,7 +68,7 @@ Armadura e espinhos: quem toca, sangra.
 - Atributos: +3 de armadura; +0,4 de espinhos (dano); +8% de redução de dano
 - Arma de assinatura: Muralha de pedra
 - Desbloqueio: maestria 2 em Guerreiro
-- Especialização ({TESTADO}, 0.6-alpha): **Muralha**. A Fúria vira uma barreira de pedra que absorve dano e empurra a horda para longe.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Muralha**. A Fúria vira uma barreira de pedra que absorve dano e empurra a horda para longe.
   - Habilidade: **Muralha** — Barreira de Terra — escudo 60, raio (m) 3,2, dano 30, empurrão 10.
   - Ganho do recurso: dano recebido (por ponto) +0,5
 - Sinergia: Égide e escudos orbitais.
@@ -83,7 +83,7 @@ Golpes físicos ganham marcas arcanas.
 - Arma de assinatura: Lança rúnica
 - Desbloqueio: maestria 4 em Guerreiro
 - Efeito: Ao acertar: 12% de chance de aplicar Marca arcana.
-- Especialização ({TESTADO}, 0.6-alpha): **Runa explosiva**. O giro marca os alvos com runas arcanas que detonam com os golpes seguintes.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Runa explosiva**. O giro marca os alvos com runas arcanas que detonam com os golpes seguintes.
   - Habilidade: **Runa explosiva** — Nova (explosão ao redor) de Arcano — dano 48, raio (m) 3,8 — aplica Marca arcana (100%).
 - Sinergia: Sobrecarga com armas de Raio.
 

@@ -8,9 +8,9 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 
 ---
 
-## 0.7-alpha — Vertical slice e HUD mobile responsivo (integrada; validação pós-merge)
+## 0.7-alpha — Vertical slice e HUD mobile responsivo (publicada)
 
-**Data:** 04/12/2026 · **PR:** [#23](https://github.com/ederkm40/Cronicas-de-Eudora/pull/23) · **Merge:** [0aeaebf](https://github.com/ederkm40/Cronicas-de-Eudora/commit/0aeaebf342af2854b6df56187516d9dad36715db) · **Relatório:** `docs/versoes/0.7-alpha/RELATORIO.md`. A publicação oficial da 0.7 depende da conclusão do workflow pós-merge da `main`.
+**Data:** 04/12/2026 · **PR:** [#23](https://github.com/ederkm40/Cronicas-de-Eudora/pull/23) · **Merge:** [0aeaebf](https://github.com/ederkm40/Cronicas-de-Eudora/commit/0aeaebf342af2854b6df56187516d9dad36715db) · **Deploy confirmado:** workflow [#47254078083](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47254078083) · **Relatório:** `docs/versoes/0.7-alpha/RELATORIO.md`.
 
 - **Interface:** HUD por orientação e resolução; topo reorganizado, barra de chefe, progresso de evento, arsenal em ícones e painel de detalhes da build.
 - **Mobile:** pausa, level-up, baús, configurações, detalhes e resultados adaptados a telas estreitas e paisagem.
@@ -24,9 +24,9 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 
 ---
 
-## 0.6-alpha — Identidade das classes (integrada à main; publicação em validação)
+## 0.6-alpha — Identidade das classes (publicada)
 
-**Data:** 03/12/2026 · **PR:** [#21](https://github.com/ederkm40/Cronicas-de-Eudora/pull/21), integrado no commit `2565e41` · **Relatório:** `docs/versoes/0.6-alpha/RELATORIO.md`. A versão oficial permanece 0.5-alpha até a conclusão do workflow pós-merge.
+**Data:** 03/12/2026 · **PR:** [#21](https://github.com/ederkm40/Cronicas-de-Eudora/pull/21), integrado no commit `2565e41` e publicado antes da 0.7 · **Relatório:** `docs/versoes/0.6-alpha/RELATORIO.md`.
 
 - **Jogabilidade:**
   - cada classe ganha recurso e habilidade própria (automática ou na esquiva, recarga de 10 s, posto pelo nível);

@@ -24,7 +24,7 @@ Artesão das máquinas de Eco. Constrói onde passa.
 
 ## Mecânica da classe: Sucata
 
-Novidade da 0.6-alpha, {TESTADO} e só na prévia do Pull Request.
+Novidade da 0.6-alpha, publicada no jogo oficial.
 
 Abates e golpes recebidos deixam sucata. Com 12 peças, o Engenheiro monta uma torre de emergência a seu lado e se cobre com placas de sucata (escudo).
 
@@ -56,7 +56,7 @@ Torres atiram mais rápido e duram mais.
 - Atributos: +20% de duração; +10% de cadência
 - Arma de assinatura: Torre de gelo
 - Desbloqueio: livre
-- Especialização ({TESTADO}, 0.6-alpha): **Criotorre**. A torre atira gelo e dura mais.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Criotorre**. A torre atira gelo e dura mais.
   - Habilidade: **Criotorre** — Torre / totem de Gelo — dano 13, quantidade 2, duração (s) 16, cadência 0,5, alcance (m) 8 — aplica Resfriado (50%).
 - Sinergia: Persistência.
 
@@ -71,7 +71,7 @@ Venenos e explosões tóxicas.
 - Desbloqueio: maestria 2 em Engenheiro
 - Efeito: Ao abater: 10% de chance, explosão de Veneno de 14 em 2,2 m.
 - Efeito: Ao causar uma reação (20% de chance), no máximo a cada 1 s: **Nuvem alquímica** — Zona persistente de Veneno — dano 8, raio (m) 2,2, duração (s) 3, alcance (m) 6.
-- Especialização ({TESTADO}, 0.6-alpha): **Campo minado**. A sucata vira minas de veneno; reações espalham nuvens tóxicas.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Campo minado**. A sucata vira minas de veneno; reações espalham nuvens tóxicas.
   - Habilidade: **Campo minado** — Armadilha de Veneno — dano 40, raio (m) 2,4, quantidade 6, duração (s) 14 — aplica Envenenado (100%).
 - Sinergia: Explosão tóxica.
 
@@ -84,7 +84,7 @@ Máquinas de raio e arcano.
 - Atributos: +20% de dano de Raio; +15% de dano de Arcano
 - Arma de assinatura: Totem de raio
 - Desbloqueio: maestria 4 em Engenheiro
-- Especialização ({TESTADO}, 0.6-alpha): **Bobina de Tesla**. A torre lança raios que saltam entre os inimigos.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Bobina de Tesla**. A torre lança raios que saltam entre os inimigos.
   - Habilidade: **Bobina de Tesla** — Torre / totem de Raio — dano 18, quantidade 2, duração (s) 12, cadência 0,6, alcance (m) 9 — aplica Eletrizado (50%).
 - Sinergia: Sobrecarga.
 
