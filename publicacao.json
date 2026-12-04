@@ -3,12 +3,5 @@
     "commit": "a7b4913930df768abff4b3727bc0c7e5e5ed0d2b",
     "publicado_em": "2026-12-04T08:42:03Z"
   },
-  "previas": {
-    "28": {
-      "branch": "claude/bold-clarke-aixtws",
-      "commit": "55088f779d1198f96c536c1026b984a8fe165fe8",
-      "publicado_em": "2026-12-04T10:32:43Z",
-      "titulo": "0.8-alpha: seleção corrigida, menu no celular, regiões e chefes em fases"
-    }
-  }
+  "previas": {}
 }
