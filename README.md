@@ -4,7 +4,7 @@ RPG de ação isométrico para navegador e celular, com partidas de hordas, comb
 
 | | |
 |---|---|
-| **Jogar (versão oficial; 0.8-alpha)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
+| **Jogar (versão oficial; 0.9-alpha)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
 | **Wiki oficial** | https://ederkm40.github.io/Cronicas-de-Eudora/wiki/ |
 | **Prévias em teste** | https://ederkm40.github.io/Cronicas-de-Eudora/previews/ |
 
@@ -12,7 +12,7 @@ A versão oficial acompanha o branch `main` e é publicada pelo GitHub Actions a
 
 ## Estado atual
 
-A versão oficial publicada é **0.8-alpha — Seleção corrigida, menu no celular e regiões**. Foi integrada pelo PR [#28](https://github.com/ederkm40/Cronicas-de-Eudora/pull/28), no commit `a427fdd`, e publicada com sucesso pelo workflow [#47321123103](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47321123103).
+A versão oficial publicada é **0.9-alpha — A Arte dos Mortos**. A implementação foi integrada pelo PR [#30](https://github.com/ederkm40/Cronicas-de-Eudora/pull/30), no commit `2118564`; a sincronização documental foi integrada pelo PR [#31](https://github.com/ederkm40/Cronicas-de-Eudora/pull/31), no commit `5f6655f`, e a publicação do jogo e da Wiki foi confirmada pelo workflow [#47373699180](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47373699180).
 
 ### 0.7-alpha publicada
 
