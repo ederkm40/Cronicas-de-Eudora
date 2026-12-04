@@ -104,7 +104,7 @@ Etapa **sem gameplay novo**, integrada à `main` pelo PR [#35](https://github.co
 - provas de conceito do **ProtonScatter** e do **Godot Sound Manager** em projetos separados (`prototipos/`), medidas no navegador. Veredito proposto: nenhum dos dois entra no jogo agora;
 - no jogo: **decoração do chão por bioma** (capim, flores, juncos, cristais, ossos, velas), sem colisão e leve, e um **halo no chão sob o chefe**.
 
-Relatório: [docs/versoes/0.10-alpha/RELATORIO.md](docs/versoes/0.10-alpha/RELATORIO.md). A publicação permanece bloqueada até o smoke test da partida com classe passar. Tudo `PROPOSTO_NAO_APROVADO` até a avaliação do proprietário.
+Relatório: [docs/versoes/0.10-alpha/RELATORIO.md](docs/versoes/0.10-alpha/RELATORIO.md). A falha do smoke test com classe foi corrigida no PR [#36](https://github.com/ederkm40/Cronicas-de-Eudora/pull/36). O CI completo do merge passou no workflow [#47440764048](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47440764048), incluindo os dois smoke tests, simulação de 5 minutos, Wiki/site e Playwright em QA e produção. A Wiki foi republicada e verificada. A versão oficial continua 0.9-alpha; a 0.10-alpha ainda não foi publicada e aguarda revisão/aprovação de design. Tudo permanece `PROPOSTO_NAO_APROVADO` até a avaliação do proprietário.
 
 ## Referências de inspiração
 
