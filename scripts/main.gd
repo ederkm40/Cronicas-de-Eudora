@@ -14,8 +14,9 @@ const GROUND_SIZE := 120.0
 const GRID_CELL := 2.0
 const QA_BRIDGE_PATH := "res://scripts/web_bridge.gd"
 const MENU_SCENE := "res://scenes/menu.tscn"
+const ENCOUNTER_TIME := 600.0  ## Hora padrão do chefe (lida pelo menu, ver Player.BASE_SPEED).
 
-@export var encounter_time := 600.0  ## Segundos de partida até o chefe aparecer.
+@export var encounter_time := ENCOUNTER_TIME  ## Segundos de partida até o chefe aparecer.
 @export var encounter_spawn_rate := 0.3  ## Ritmo das hordas durante o encontro final.
 @export var encounter_warning := 10.0  ## Segundos de aviso antes do encontro.
 @export var level_up_heal := 0.12  ## Fração da vida máxima recuperada a cada nível ganho.

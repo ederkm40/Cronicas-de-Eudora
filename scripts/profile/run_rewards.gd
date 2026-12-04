@@ -25,6 +25,9 @@ static func apply(meta: MetaProgress, summary: Dictionary) -> Dictionary:
 		report.mission_ecos = int(mission.recompensa)
 		meta.ecos += int(mission.recompensa)
 		profile.add_counter("missoes")
+		# 0.8-alpha: conclusões por missão (o menu mostra "concluída"). Saves antigos só têm o
+		# total "missoes"; as conclusões por missão contam a partir desta versão.
+		profile.add_counter("missao_" + String(mission.id))
 	var class_id := String(summary.get("class_id", ""))
 	if class_id != "":
 		profile.add_mastery(

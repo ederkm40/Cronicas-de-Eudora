@@ -5,12 +5,12 @@ extends Control
 ## do navegador ou do Android e o Esc fazem o mesmo (BackNavigation).
 ##
 ## Ao tocar em JOGAR, o menu grava a escolha em `RunSetup.current` e troca para a partida.
-## Parte 1: só existem o personagem e a missão atuais, mostrados com números do código.
+## 0.8-alpha: Personagens e Missões têm um resumo (`SummaryCard`) refeito a cada escolha, a
+## partir de `setup` (a mesma escolha que vai para a partida) e de `SelectionInfo`.
 
 signal screen_changed(screen: StringName)
 
 const GAME_SCENE := "res://scenes/main.tscn"
-const GAME_SCRIPT := "res://scripts/main.gd"  ## Para ler a hora do chefe sem abrir a partida.
 const QA_BRIDGE_PATH := "res://scripts/web_bridge.gd"
 const COLUMN_WIDTH := 600
 const HOME := &"inicio"
@@ -30,7 +30,6 @@ const TITLES := {
 }
 const CHARACTER_NAME := "Personagem padrão"
 const MISSION_NAME := "Partida padrão"
-const COMING_SOON := "Toque numa opção abaixo para escolher."
 
 var meta: MetaProgress
 var settings: GameSettings
@@ -51,6 +50,8 @@ var _run_options: RunOptionsPanel
 var _equipment: EquipmentPanel
 var _collection: CollectionPanel
 var _home_box: BoxContainer  ## Tela inicial: coluna (em pé) ou duas colunas (deitado).
+var _character_card: SummaryCard
+var _mission_card: SummaryCard
 
 
 func _ready() -> void:
@@ -71,12 +72,17 @@ func _ready() -> void:
 	_classes.meta = meta
 	_classes.setup = setup
 	_classes.changed.connect(_refresh_home)
-	_screens[CHARACTERS] = _build_screen(CHARACTERS, _stack(_build_characters(), _classes))
+	_character_card = SummaryCard.new()
+	_classes.shown.connect(func(_id: String) -> void: _refresh_summaries())
+	_character_card.action_pressed.connect(_on_character_action)
+	_screens[CHARACTERS] = _build_screen(CHARACTERS, _stack(_character_card, _classes))
 	_run_options = RunOptionsPanel.new()
 	_run_options.meta = meta
 	_run_options.setup = setup
 	_run_options.changed.connect(_refresh_home)
-	_screens[MISSIONS] = _build_screen(MISSIONS, _stack(_build_missions(), _run_options))
+	_mission_card = SummaryCard.new()
+	_run_options.shown.connect(func(_id: String) -> void: _refresh_summaries())
+	_screens[MISSIONS] = _build_screen(MISSIONS, _stack(_mission_card, _run_options))
 	_equipment = EquipmentPanel.new()
 	_equipment.meta = meta
 	_equipment.changed.connect(_refresh_home)
@@ -125,7 +131,10 @@ func show_screen(screen: StringName) -> void:
 	var panels := {
 		CHARACTERS: _classes, MISSIONS: _run_options, EQUIPMENT: _equipment, COLLECTION: _collection
 	}
-	if panels.has(screen):
+	if screen == CHARACTERS or screen == MISSIONS:
+		panels[screen].sync_with_setup()
+		_refresh_summaries()
+	elif panels.has(screen):
 		panels[screen].refresh()
 	if screen == SHOP:
 		_shop.refresh()
@@ -275,26 +284,44 @@ func _build_screen(screen: StringName, content: Control) -> Control:
 	return root
 
 
-func _build_characters() -> Control:
-	var player := Player as Script
-	var lines := [
-		"Vida: %d" % roundi(player.get_property_default_value("base_max_hp")),
-		"Velocidade: %s m/s" % _decimal(float(player.get_property_default_value("move_speed"))),
-		"Arma inicial: %s" % WeaponCatalog.definition(WeaponCatalog.BOLT).name,
-		"Esquiva: duplo toque no joystick",
-	]
-	return _choice_list(CHARACTER_NAME, lines)
+## Refaz os dois resumos a partir da escolha atual (ou da classe/missão só vista).
+func _refresh_summaries() -> void:
+	if _character_card == null or meta == null:
+		return
+	_character_card.show_info(SelectionInfo.character(meta, setup, _classes.shown_id))
+	_mission_card.show_info(SelectionInfo.mission(meta, setup, _run_options.shown_mission))
 
 
-func _build_missions() -> Control:
-	var main_script := load(GAME_SCRIPT) as Script
-	var boss_at := float(main_script.get_property_default_value("encounter_time"))
-	var lines := [
-		"Sobreviva às hordas e fique mais forte.",
-		"Aos %s surge a Sentinela do Eco." % Hud.format_time(boss_at),
-		"Vitória: derrotar a Sentinela.",
-	]
-	return _choice_list(MISSION_NAME, lines)
+func character_summary() -> SummaryCard:
+	return _character_card
+
+
+func mission_summary() -> SummaryCard:
+	return _mission_card
+
+
+func class_panel() -> ClassPanel:
+	return _classes
+
+
+func run_options_panel() -> RunOptionsPanel:
+	return _run_options
+
+
+## Rola a tela atual até o controle (como o dedo faria) e devolve se ele ficou visível.
+func scroll_to(control: Control) -> bool:
+	var node := control.get_parent()
+	while node != null and not (node is ScrollContainer):
+		node = node.get_parent()
+	if node is ScrollContainer:
+		(node as ScrollContainer).ensure_control_visible(control)
+	return control.is_visible_in_tree()
+
+
+## Botão do resumo de uma classe bloqueada: desbloqueia com Ecos e já escolhe.
+func _on_character_action(id: String) -> void:
+	_classes.choose(id)
+	_refresh_summaries()
 
 
 ## Resumo no alto e a lista de escolhas embaixo.
@@ -306,37 +333,6 @@ func _stack(top: Control, bottom: Control) -> Control:
 	return column
 
 
-## Lista com uma opção (a atual, já escolhida) e o aviso de que outras virão.
-func _choice_list(title: String, lines: Array) -> Control:
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 16)
-	var card := PanelContainer.new()
-	card.add_theme_stylebox_override(
-		"panel", UiStyle.box(Color(0.2, 0.16, 0.1, 0.95), UiStyle.GOLD, 3)
-	)
-	column.add_child(card)
-	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 6)
-	card.add_child(body)
-	var name_label := UiStyle.label(34)
-	name_label.text = title
-	body.add_child(name_label)
-	var chosen := UiStyle.label(24, UiStyle.GOLD)
-	chosen.text = "Base de todas as partidas"
-	body.add_child(chosen)
-	for line: String in lines:
-		var text := UiStyle.label(24, UiStyle.MUTED)
-		text.text = line
-		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		body.add_child(text)
-	var note := UiStyle.label(22, UiStyle.MUTED)
-	note.text = COMING_SOON
-	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	column.add_child(note)
-	return column
-
-
 func _refresh_home() -> void:
 	if _ecos == null:
 		return
@@ -344,6 +340,7 @@ func _refresh_home() -> void:
 	_selection.text = (
 		"%s · %s" % [ClassPanel.selection_name(setup), RunOptionsPanel.selection_name(setup)]
 	)
+	_refresh_summaries()
 
 
 ## Número com uma casa e vírgula, como no Brasil (5,0).

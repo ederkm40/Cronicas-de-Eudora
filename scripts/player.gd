@@ -13,9 +13,13 @@ signal dodged(direction: Vector3)
 const BODY_COLOR := Color(0.35, 0.65, 1.0)
 const FLASH_COLOR := Color(1.0, 1.0, 1.0)
 const DODGE_COLOR := Color(0.55, 1.0, 1.0, 0.55)
+## Valores-base em constantes: o menu os lê para o resumo do personagem. No jogo exportado,
+## o valor padrão de um @export não existe fora da instância (era a causa do "Vida: 0").
+const BASE_SPEED := 5.0
+const BASE_MAX_HP := 100.0
 
-@export var move_speed := 5.0  ## Metros por segundo, sem melhorias.
-@export var base_max_hp := 100.0  ## Vida máxima sem melhorias.
+@export var move_speed := BASE_SPEED  ## Metros por segundo, sem melhorias.
+@export var base_max_hp := BASE_MAX_HP  ## Vida máxima sem melhorias.
 @export var hit_flash_time := 0.12
 @export_group("Esquiva")
 @export var dodge_distance := 4.0  ## Metros percorridos no impulso.
