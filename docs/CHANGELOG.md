@@ -8,6 +8,15 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 
 ---
 
+
+## Manutenção: sincronização da Wiki e confiabilidade do smoke test (em revisão)
+
+**Data:** 04/12/2026 · **Base:** 0.10-alpha integrada, versão oficial ainda 0.9-alpha.
+
+- **Documentação:** corrigir a página inicial da Wiki, que permanecia em 0.7-alpha apesar de o changelog e o rodapé já indicarem 0.9-alpha; alinhar resumo, versão oficial, conteúdo, últimas atualizações e estado do desenvolvimento.
+- **Testes:** ajustar o smoke test de expansão para manter Esc pressionado entre quadros. O workflow #47435430254 passou pelos 303 testes/7.605 verificações e pelo smoke sem classe, mas falhou na verificação da pausa com classe porque o teste enviava pressionar e soltar no mesmo ciclo de processamento.
+- **Publicação:** não realizada por esta manutenção. A 0.10-alpha só poderá ser publicada depois que o CI completo passar; a versão oficial permanece 0.9-alpha até lá.
+
 ## 0.9-alpha — A Arte dos Mortos (publicada)
 
 **Data:** 04/12/2026 · **PR:** [#30](https://github.com/ederkm40/Cronicas-de-Eudora/pull/30), integrado no commit `2118564` · **Deploy confirmado:** workflow [#47367514712](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47367514712) · **Relatório:** `docs/versoes/0.9-alpha/RELATORIO.md`.
