@@ -4,11 +4,11 @@
     "publicado_em": "2026-12-04T17:05:14Z"
   },
   "previas": {
-    "33": {
-      "branch": "docs/corrigir-status-oficial-0.9",
-      "commit": "737c55a34556339038d5a891233266b26bb900af",
-      "publicado_em": "2026-12-04T17:01:21Z",
-      "titulo": "docs: corrigir referências à versão oficial 0.9-alpha"
+    "35": {
+      "branch": "claude/auditoria-visual-0.10-1796406491",
+      "commit": "f6d81df0e7e54ac50f1d83e8b4223800874bc378",
+      "publicado_em": "2026-12-04T21:17:36Z",
+      "titulo": "0.10: protótipo do ProtonScatter (Necrópole) e capturas com inimigos de bioma"
     }
   }
 }
