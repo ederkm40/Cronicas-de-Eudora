@@ -1,6 +1,6 @@
 # Documentação técnica
 
-Estado de referência: versão oficial **0.7-alpha — Vertical slice e HUD mobile responsivo**, integrada pelo PR #23 e publicada após o workflow #47254078083. Documentação editorial sincronizada pelo PR #25; a republicação está sendo validada pelo workflow #47258389454. Godot 4.7.2, GDScript, renderizador Compatibility (WebGL 2 no navegador), exportação Web sem threads.
+Estado de referência: versão oficial **0.7-alpha — Vertical slice e HUD mobile responsivo**, integrada pelo PR #23 e publicada após o workflow #47254078083. Documentação editorial sincronizada pelos PRs #25 e #26; publicação documental concluída com sucesso pelo workflow #47259587322. Godot 4.7.2, GDScript, renderizador Compatibility (WebGL 2 no navegador), exportação Web sem threads.
 
 ## Visão geral
 
