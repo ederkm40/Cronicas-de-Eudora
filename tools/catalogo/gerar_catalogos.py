@@ -26,9 +26,9 @@ DADOS = RAIZ / "data"
 VERSAO = "0.5-alpha"
 VERSAO_NOVA = "0.6-alpha"
 VERSAO_07 = "0.7-alpha"
-# Ids novos da 0.7-alpha (vertical slice): marcados como {TESTADO}, só na prévia.
+# Ids novos da 0.7-alpha (vertical slice): marcados como {PUBLICADO} após deploy oficial.
 NOVOS_07 = {"convergencia", "grimorio_ressonante", "lirio_do_brejo"}
-MARCA_07 = " ({TESTADO}, 0.7-alpha, só na prévia)"
+MARCA_07 = " ({PUBLICADO}, 0.7-alpha)"
 AVISO = (
     "<!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. "
     "Não edite à mão: mude os dados e rode o script. -->"
@@ -253,7 +253,7 @@ NOTA_ESTADO = (
 )
 NOTA_NOVA = (
     "Estado **{TESTADO}**: novidade da **0.6-alpha**, implementada e coberta por testes "
-    "automáticos. Ainda **não está publicada no site oficial**: aparece só na prévia do Pull "
+    "automáticos. publicada no jogo oficial. Valores de equilíbrio são provisórios.\n\n" # "
     "Request. Valores de equilíbrio são provisórios.\n\n"
 )
 GATILHOS = {
@@ -310,7 +310,7 @@ def pagina_classes(c: Contexto) -> dict[str, str]:
         "8** aparece a escolha da subclasse: ela dá uma arma de assinatura (num espaço extra), "
         "atributos e efeitos. A 2ª e a 3ª subclasse pedem maestria 2 e 4 na classe.\n\n"
         "Nenhuma arma ou elemento fica preso à classe: as afinidades só mudam a probabilidade das ofertas.\n\n"
-        "**Na 0.6-alpha ({TESTADO}, só na prévia):** cada classe ganha um recurso próprio e uma "
+        "**Na 0.6-alpha ({PUBLICADO}):** cada classe ganha um recurso próprio e uma "
         "habilidade que dispara sozinha quando o recurso enche, e cada subclasse ganha uma "
         "especialização que muda essa habilidade. Veja [[personagens/mecanicas-das-classes|Mecânicas "
         "das classes]].\n\n"
@@ -339,7 +339,7 @@ def pagina_classes(c: Contexto) -> dict[str, str]:
         if k.get("mecanica"):
             t += (
                 f"\n## Mecânica da classe: {k['mecanica']['nome']}\n\n"
-                "Novidade da 0.6-alpha, {TESTADO} e só na prévia do Pull Request.\n\n"
+                "Novidade da 0.6-alpha, publicada no jogo oficial.\n\n"
                 f"{k['mecanica'].get('descricao', '')}\n\n" + c.mecanica(k["mecanica"])
             )
             t += (
@@ -795,7 +795,7 @@ def paginas_itens(c: Contexto) -> dict[str, str]:
         "Raridade sorteada com pesos 62 / 26 / 9,5 / 2,5 (comum, raro, épico, lendário); a **sorte** "
         "multiplica o peso de cada raridade acima da comum por (1 + sorte)^posição. Testes: "
         "`tests/suites/saque_e_equipamento.gd`.\n\n"
-        "## Mudanças da 0.6-alpha ({TESTADO}, só na prévia)\n\n"
+        "## Mudanças da 0.6-alpha ({PUBLICADO})\n\n"
         "- Os baús do tempo ficam mais espaçados: **a cada 120 s** (eram 75 s), para conter a inflação "
         "de poder agora que as classes têm habilidade própria.\n"
         "- Cada **elite** abatido deixa um [[itens/essencias-de-elite|baú de elite]], com escolhas "
