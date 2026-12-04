@@ -4,6 +4,20 @@ resumo: Histórico editorial das atualizações publicadas do jogo.
 ordem: 95
 ---
 
+## 0.9-alpha — A Arte dos Mortos (publicada)
+
+**Publicada em 04/12/2026 · PR [#30](https://github.com/ederkm40/Cronicas-de-Eudora/pull/30) · Merge `2118564` · Deploy confirmado:** workflow [#47367514712](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47367514712).
+
+- **Necromancia:** 13 tipos de lacaio com vida, papel, alvo preferido e silhueta; fragmentos de alma e a Maré de almas; restos de inimigos para detonar, reanimar ou alimentar o Carniçal; sacrifício; lacaio caído volta por uma fila, sem laço infinito; teto de 36 lacaios.
+- **Build:** 16 armas em 4 comportamentos novos, 4 passivas, 9 relíquias e 6 sinergias de necromancia; 9 regras de lacaio em relíquias, únicos, sinergias e subclasses; conjunto do Ossário e 2 afixos; afinidades de lacaio em 8 classes.
+- **Mundo:** bioma Necrópole Silente com lápides, covas e o evento Sinos fúnebres; 6 inimigos e 3 comportamentos novos (caça lacaios, drena recursos, falange); o chefe Rei sem túmulo, com o Ritual que pode ser quebrado.
+- **Progressão:** 3 missões e 3 conquistas; contador de lacaios no perfil. O save continua na versão 3, sem migração.
+- **Pesquisa:** referências de inspiração permanentes e estudo comparativo das cinco referências.
+- **Testes registrados no PR:** 295 testes, 7.521 verificações e zero falhas; Playwright QA 44 aprovados/7 pulados e produção 14 aprovados/1 pulado; simulações de 300 s; partida sem classe idêntica à 0.8.
+- **Limites:** testes de tela são emulações de navegador, não aparelhos físicos. O Necromante parece forte demais e o ganho de fragmentos pode estar generoso. Mecânicas novas permanecem `PROPOSTO_NAO_APROVADO` até aprovação de design.
+
+---
+
 ## 0.8-alpha — Seleção corrigida, menu no celular e regiões (publicada)
 
 **Publicada em 04/12/2026 · PR [#28](https://github.com/ederkm40/Cronicas-de-Eudora/pull/28) · Merge `a427fdd` · Deploy confirmado:** workflow [#47321123103](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47321123103).

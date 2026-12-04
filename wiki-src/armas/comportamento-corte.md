@@ -72,7 +72,7 @@ Socos de vento que empurram.
 
 Etiquetas: corte, corpo_a_corpo, vento.
 
-## Foice sombria ({TESTADO}, 0.9-alpha, só na prévia)
+## Foice sombria ({PUBLICADO}, 0.9-alpha)
 
 Golpe largo de foice que amaldiçoa (lacaios batem mais forte em amaldiçoados).
 

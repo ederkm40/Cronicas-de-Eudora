@@ -1,12 +1,12 @@
 # Continuidade: como outra IA assume o projeto
 
-> Estado atualizado em 04/12/2026: a versão oficial é **0.8-alpha** (PR #28, commit `a427fdd`, workflow #47321123103). A **0.9-alpha — A Arte dos Mortos** está em desenvolvimento no PR #30 (branch `claude/bold-clarke-aixtws`), só na prévia; ver `docs/versoes/0.9-alpha/RELATORIO.md`.
+> Estado atualizado em 04/12/2026: a versão oficial é **0.9-alpha — A Arte dos Mortos** (PR #30, commit `2118564`, workflow #47367514712); ver `docs/versoes/0.9-alpha/RELATORIO.md`. A anterior foi a 0.8-alpha (PR #28, commit `a427fdd`).
 >
 > **Antes de planejar uma etapa de gameplay**, leia `docs/design/REFERENCIAS_DE_INSPIRACAO.md` e o estudo comparativo mais recente (`docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md`). As cinco referências fazem parte da filosofia do projeto.
 
 ## Último estado validado
 
-- **0.9-alpha em desenvolvimento (PR #30, não publicada).** Decisão 0021.
+- **0.9-alpha publicada (PR #30).** Decisão 0021. Design ainda `PROPOSTO_NAO_APROVADO`.
   - **Lacaio novo = dados.** Uma entrada em `data/invocacoes.json`, com um comportamento existente: corpo a corpo, atirador, conjurador, espectro, guardião, estandarte, devorador, explosivo, ceifador ou lanterna. Depois, uma arma com `"comportamento": "lacaio"` e `"lacaio": "<tipo>"`.
   - **Comportamento de lacaio novo = código** em `MinionBehaviors` (não em `MinionArmy`, que tem cerca de 930 linhas), mais uma entrada em `ContentValidator.MINION_BEHAVIORS` e um teste em `tests/suites/lacaios.gd`. Uma forma nova vai no `MinionRenderer`.
   - **Regra nova** (efeito `lacaios`): exige código em `MinionArmy`, uma entrada em `MinionArmy.RULES`, o texto em `REGRAS_LACAIOS` (`tools/catalogo/gerar_catalogos.py`) e um teste.

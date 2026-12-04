@@ -396,7 +396,7 @@ A especialização da subclasse troca a habilidade ou o ganho, ou acrescenta efe
 
 Não existem habilidades ativas por botão, supremas nem mana. O restante abaixo continua `PROPOSTO_NAO_APROVADO` · `NÃO_IMPLEMENTADO`.
 
-### 9.1. Invocações e necromancia (0.9-alpha, prévia; `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` · `TESTADO`)
+### 9.1. Invocações e necromancia (0.9-alpha, publicada; `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` · `TESTADO`)
 
 A 0.9-alpha ("A Arte dos Mortos") transformou as invocações em um sistema completo. A decisão técnica é a 0021; as referências que o informaram estão no [estudo comparativo](../versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md).
 
@@ -551,7 +551,7 @@ Comportamentos existentes: perseguição (todos), interceptação (Espreitador),
 - **Atributos:** resistências e vulnerabilidades por elemento (dependem da seção 6); recompensas além de XP; estados.
 - **Elites e modificadores:** acelerado · fortificado · explosivo · vampírico · elétrico · congelante · invocador · regenerativo · espelhado · protetor. Cada modificador deve ser **legível** (cor, forma ou aviso próprio) e ter contrajogo.
 
-### 13.3. Necrópole e inimigos que respondem ao exército (0.9-alpha, prévia; `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` · `TESTADO`)
+### 13.3. Necrópole e inimigos que respondem ao exército (0.9-alpha, publicada; `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` · `TESTADO`)
 
 A 0.9 trouxe 6 inimigos da Necrópole Silente e 3 comportamentos novos no `EnemyManager`:
 
@@ -585,7 +585,7 @@ Ficha completa no [catálogo de chefes](catalogos/14-chefes.md): vida 3.800, inv
 
 **0.4 (PR #10):** o Sentinela ganhou uma **janela de vulnerabilidade** (atordoado 2 s depois de cada investida, recebendo +50%) e um 4º ataque, a **Prisão de ecos** (anel de 10 círculos a 3,6 m do jogador com uma saída de 2 círculos; aviso de 1,3 s; 26 de dano em quem fica em cima). Na fase 2, o primeiro reforço é um Tecelão. Todos `PROPOSTO_NAO_APROVADO` (experimental) · `IMPLEMENTADO` (PR #10) · `TESTADO`. No piloto automático (`--modo=chefe`, sementes 1–3) o chefe foi derrotado nas 3 rodadas (166 a 264 s); na 0.3 o piloto não o derrotava. **Precisa de teste com pessoas.**
 
-**0.9-alpha (prévia; `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` · `TESTADO`):** o **Rei sem túmulo** é o chefe da Necrópole. Ele usa o estado novo **Ritual**:
+**0.9-alpha (publicada; `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` · `TESTADO`):** o **Rei sem túmulo** é o chefe da Necrópole. Ele usa o estado novo **Ritual**:
 - canaliza por 3,5 s, vulnerável;
 - drena os lacaios a até 7 m e chama 3 servos;
 - se receber 8% da vida máxima em dano, o ritual **quebra** e ele fica atordoado;
@@ -612,7 +612,7 @@ O roadmap aprova **"1 fase com arte e som finais"** para a vertical slice (`APRO
 
 ---
 
-**0.9-alpha (prévia; `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` · `TESTADO`):** a **Necrópole Silente** é o 6º bioma:
+**0.9-alpha (publicada; `PROPOSTO_NAO_APROVADO` · `IMPLEMENTADO` · `TESTADO`):** a **Necrópole Silente** é o 6º bioma:
 - lápides como obstáculos;
 - covas abertas que deixam lento;
 - o evento regional **Sinos fúnebres**: as mãos da cripta prendem quem pisa no lugar errado;
@@ -1062,6 +1062,7 @@ Nesta versão **nenhuma fonte foi consultada**: o acesso às páginas pedia uma 
 | **0.1.2** | 0.4-alpha integrada: estados `EM_DESENVOLVIMENTO (PR #10)` → `IMPLEMENTADO (PR #10)`; texto da Atração do eco corrigido no jogo; desenho dos inimigos separado no `EnemyRenderer` | 27/11/2026 |
 | **0.1.3** | seção 27.1: menu principal, loja e configurações no menu (`APROVADO` · `IMPLEMENTADO`); seleção de personagem e missão `IMPLEMENTADO_PARCIALMENTE` | 27/11/2026 |
 | **0.1.4** | 0.9-alpha (prévia): invocações e necromancia (9.1), inimigos da Necrópole (13.3), Rei sem túmulo e Ritual (14), Necrópole Silente (15), cinco referências e registro da pesquisa (38.1) | 04/12/2026 |
+| **0.1.5** | 0.9-alpha publicada (PR #30, commit `2118564`): seções 9.1, 13.3, 14 e 15 deixam de dizer "prévia". O design continua `PROPOSTO_NAO_APROVADO` | 04/12/2026 |
 | 0.2 | catálogos detalhados e matrizes de relações | planejada |
 | 0.3 | regras completas de sistemas e dados | planejada |
 | 0.4 | conteúdo original e balanceamento inicial | planejada |

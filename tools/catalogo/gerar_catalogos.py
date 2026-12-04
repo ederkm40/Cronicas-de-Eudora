@@ -34,8 +34,8 @@ VERSAO_08 = "0.8-alpha"
 NOVOS_08 = {"coracao_de_geada", "brasa_eterna", "cristais_de_geada", "nucleos_de_cinza"}
 MARCA_08 = " ({PUBLICADO}, 0.8-alpha)"
 VERSAO_09 = "0.9-alpha"
-# Ids novos da 0.9-alpha ("A Arte dos Mortos"): {TESTADO} e "só na prévia" até o merge e o
-# deploy oficial; depois, trocar a marca para {PUBLICADO} (como MARCA_08).
+# Ids novos da 0.9-alpha ("A Arte dos Mortos", publicada: merge 2118564, deploy verificado
+# pelo workflow).
 NOVOS_09 = {
     "adaga_ritual", "aljava_ossea", "altar_profano", "anel_do_sacrificio", "automato_de_cobre",
     "banquete_profano", "bioma_necropole", "bobina_de_cobre", "cacador_de_ossos",
@@ -55,7 +55,7 @@ NOVOS_09 = {
     "silencio_na_necropole", "sineiro", "sino_dos_mortos", "sino_rachado",
     "tempestade_de_ossos", "vela_errante", "sinos_funebres",
 }
-MARCA_09 = " ({TESTADO}, 0.9-alpha, só na prévia)"
+MARCA_09 = " ({PUBLICADO}, 0.9-alpha)"
 AVISO = (
     "<!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. "
     "Não edite à mão: mude os dados e rode o script. -->"
@@ -147,7 +147,7 @@ def pct(valor: float) -> str:
 
 
 def marca(ident: str) -> str:
-    """Marca de versão para conteúdo novo: 0.7 e 0.8 publicadas; 0.9 só na prévia."""
+    """Marca de versão para conteúdo novo: 0.7, 0.8 e 0.9 publicadas."""
     if ident in NOVOS_09:
         return MARCA_09
     if ident in NOVOS_08:
@@ -326,8 +326,8 @@ NOTA_ESTADO = (
     "automáticos (`tests/suites/`). Valores de equilíbrio são provisórios.\n\n"
 )
 NOTA_09 = (
-    "Estado **{TESTADO}**: novidade da **0.9-alpha**, implementada e coberta por testes automáticos, "
-    "mas **só na prévia** (não publicada). Design `PROPOSTO_NAO_APROVADO`; valores provisórios.\n\n"
+    "Estado **{PUBLICADO}**: novidade da **0.9-alpha**, publicada no jogo oficial e coberta por "
+    "testes automáticos. Design ainda `PROPOSTO_NAO_APROVADO`; valores provisórios.\n\n"
 )
 NOTA_NOVA = (
     "Estado **{PUBLICADO}**: novidade da **0.6-alpha**, publicada no jogo oficial e coberta por testes "
@@ -586,7 +586,7 @@ def paginas_armas(c: Contexto) -> dict[str, str]:
             f"Comportamento: {b['nome']}",
             f"{len(armas)} armas que usam o comportamento {b['nome']}.",
             60 + i,
-            "TESTADO" if novo else ESTADO_WIKI,
+            ESTADO_WIKI,
             VERSAO_09 if novo else VERSAO,
         )
         t += NOTA_09 if novo else NOTA_ESTADO
@@ -1181,7 +1181,7 @@ def pagina_lacaios(c: Contexto) -> dict[str, str]:
         "Lacaios",
         f"{len(inv['arquetipos'])} tipos de lacaio com vida e função, fragmentos de alma e restos.",
         45,
-        "TESTADO",
+        ESTADO_WIKI,
         VERSAO_09,
     )
     t += NOTA_09

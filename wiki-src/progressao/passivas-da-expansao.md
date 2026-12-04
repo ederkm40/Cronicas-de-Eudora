@@ -46,7 +46,7 @@ Aparecem no level-up das partidas com classe, junto das 7 melhorias originais. A
 | Afinidade: Veneno | +12% de dano de Veneno | 5 | +12% de dano de Veneno. |
 | Afinidade: Sangue | +12% de dano de Sangue | 5 | +12% de dano de Sangue. |
 | Afinidade: Arcano | +12% de dano de Arcano | 5 | +12% de dano de Arcano. |
-| Domínio dos mortos ({TESTADO}, 0.9-alpha, só na prévia) | +12% de dano dos lacaios | 5 | Dano dos lacaios. |
-| Ossos reforçados ({TESTADO}, 0.9-alpha, só na prévia) | +18% de vida dos lacaios | 5 | Vida dos lacaios. |
-| Marcha fúnebre ({TESTADO}, 0.9-alpha, só na prévia) | +8% de velocidade dos lacaios | 4 | Velocidade de movimento e de ataque dos lacaios. |
-| Ceifa de almas ({TESTADO}, 0.9-alpha, só na prévia) | +15% de fragmentos de alma ganhos | 4 | Fragmentos de alma ganhos. |
+| Domínio dos mortos ({PUBLICADO}, 0.9-alpha) | +12% de dano dos lacaios | 5 | Dano dos lacaios. |
+| Ossos reforçados ({PUBLICADO}, 0.9-alpha) | +18% de vida dos lacaios | 5 | Vida dos lacaios. |
+| Marcha fúnebre ({PUBLICADO}, 0.9-alpha) | +8% de velocidade dos lacaios | 4 | Velocidade de movimento e de ataque dos lacaios. |
+| Ceifa de almas ({PUBLICADO}, 0.9-alpha) | +15% de fragmentos de alma ganhos | 4 | Fragmentos de alma ganhos. |

@@ -13,7 +13,7 @@ Cada bioma troca o chefe do fim da partida por uma variante: o mesmo controlador
 
 **3ª fase ({PUBLICADO}, 0.8-alpha):** os chefes regionais (todos menos a Sentinela do Eco) entram numa 3ª fase com 25% de vida: avisos ainda mais curtos, reforços e a **Onda de choque** no rodízio (o chefe brilha e um anel se espalha pelo chão; quem está na borda quando ela passa leva dano, e a esquiva atravessa a onda). Teste: `tests/suites/regioes_e_desafios.gd`.
 
-**Ritual ({TESTADO}, 0.9-alpha, só na prévia):** o Rei sem túmulo (Necrópole) para e canaliza por 3,5 s, vulnerável (+50% de dano), chamando 3 servos e drenando os lacaios do jogador a até 7 m. Se levar 8% da vida máxima de dano durante o canal, o ritual **quebra** e ele fica atordoado (ainda vulnerável). Se terminar, cura 5% da vida e solta uma explosão avisada de 4,5 m. Pune exército parado e recompensa dano concentrado na hora certa. Teste: `tests/suites/necropole.gd`.
+**Ritual ({PUBLICADO}, 0.9-alpha):** o Rei sem túmulo (Necrópole) para e canaliza por 3,5 s, vulnerável (+50% de dano), chamando 3 servos e drenando os lacaios do jogador a até 7 m. Se levar 8% da vida máxima de dano durante o canal, o ritual **quebra** e ele fica atordoado (ainda vulnerável). Se terminar, cura 5% da vida e solta uma explosão avisada de 4,5 m. Pune exército parado e recompensa dano concentrado na hora certa. Teste: `tests/suites/necropole.gd`.
 
 | Chefe | Bioma | Vida | Ataques (ordem) | Fases | Resistências | Vulnerabilidades |
 |---|---|---|---|---|---|---|
@@ -22,4 +22,4 @@ Cada bioma troca o chefe do fim da partida por uma variante: o mesmo controlador
 | Rei da geada | picos | 1,1× | Prisão → Rajada → Investida → Prisão | 1: +100% da vida, tempo ×1; 2: +50% da vida, tempo ×0,75; 3: +25% da vida, tempo ×0,65, + Onda de choque, 4 reforços | Gelo +70% | Fogo +40% |
 | Colosso de magma | caldeira | 1,2× | Erupção → Investida → Erupção → Rajada | 1: +100% da vida, tempo ×1; 2: +50% da vida, tempo ×0,75; 3: +25% da vida, tempo ×0,65, + Onda de choque, 4 reforços | Fogo +70% | Água +40%, Gelo +20% |
 | Guardião partido | santuario | 1,3× | Rajada → Prisão → Investida → Erupção → Rajada | 1: +100% da vida, tempo ×1; 2: +50% da vida, tempo ×0,75; 3: +25% da vida, tempo ×0,65, + Onda de choque, 4 reforços | Sombra +50% | Luz +40% |
-| Rei sem túmulo ({TESTADO}, 0.9-alpha, só na prévia) | necropole | 1,25× | Ritual → Rajada → Prisão → Investida → Ritual → Erupção | 1: +100% da vida, tempo ×1; 2: +50% da vida, tempo ×0,75; 3: +25% da vida, tempo ×0,65, + Onda de choque, 4 reforços | Sombra +60%, Gelo +30% | Luz +45%, Fogo +20% |
+| Rei sem túmulo ({PUBLICADO}, 0.9-alpha) | necropole | 1,25× | Ritual → Rajada → Prisão → Investida → Ritual → Erupção | 1: +100% da vida, tempo ×1; 2: +50% da vida, tempo ×0,75; 3: +25% da vida, tempo ×0,65, + Onda de choque, 4 reforços | Sombra +60%, Gelo +30% | Luz +45%, Fogo +20% |

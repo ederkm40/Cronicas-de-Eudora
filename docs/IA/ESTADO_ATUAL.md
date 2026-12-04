@@ -1,23 +1,23 @@
 # Estado atual do projeto
 
-*Atualizado em 04/12/2026 pelo PR #30 (0.9-alpha em desenvolvimento). A versão oficial é a 0.8-alpha.*
+*Atualizado em 04/12/2026 pela sincronização da publicação da 0.9-alpha. A versão oficial é a 0.9-alpha.*
 
 | | |
 |---|---|
-| **Versão oficial** | **0.8-alpha** (PR [#28](https://github.com/ederkm40/Cronicas-de-Eudora/pull/28), commit `a427fdd`; deploy confirmado pelo workflow [#47321123103](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47321123103)) |
-| **Commit de documentação na `main`** | `02a4a70` (PR #29) |
+| **Versão oficial** | **0.9-alpha — A Arte dos Mortos** (PR [#30](https://github.com/ederkm40/Cronicas-de-Eudora/pull/30), commit `2118564`; deploy confirmado pelo workflow [#47367514712](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47367514712)) |
+| **Versão anterior** | 0.8-alpha (PR #28, commit `a427fdd`, workflow #47321123103) |
 | **Publicado** | jogo e Wiki oficiais (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). Build de produção **sem** a ponte de testes (decisão 0011) |
 | **Proteção da `main`** | checks obrigatórios: `Testar e exportar` e `Publicar` |
-| **Em desenvolvimento** | **0.9-alpha — A Arte dos Mortos** (`EM_DESENVOLVIMENTO`), PR [#30](https://github.com/ederkm40/Cronicas-de-Eudora/pull/30) (branch `claude/bold-clarke-aixtws`), prévia `/previews/pr-30/`. **Não publicada:** sem merge nem deploy. |
+| **Em desenvolvimento** | nenhuma etapa de gameplay aberta. A próxima será definida pelo proprietário. |
 | **Fase** | 1, protótipo |
 
 ## Referências de inspiração (diretriz permanente desde a 0.9)
 
 Antes de planejar uma etapa de gameplay, leia `docs/design/REFERENCIAS_DE_INSPIRACAO.md` e `docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md`. São cinco referências: Vampire Survivors, Diablo IV, Path of Exile, Path of Exile 2 e Sobreviventes de Eldora (interna).
 
-## Em desenvolvimento: 0.9-alpha (PR #30, não publicada)
+## Publicada: 0.9-alpha (PR #30)
 
-Tudo `implementado e testado` (testes automáticos). Design novo `PROPOSTO_NAO_APROVADO`. Sem classe, a partida continua idêntica à 0.8 (dps 311/s; derrota aos 10:38 com nível 20 e 2.008 abates; chefe em 263,5 s). Relatório: `docs/versoes/0.9-alpha/RELATORIO.md`. Decisão 0021. Save sem mudança (versão 3).
+Publicada (merge `2118564`, workflow #47367514712). Testada por testes automáticos. Design novo ainda `PROPOSTO_NAO_APROVADO`: publicar não é aprovar o design. Sem classe, a partida continua idêntica à 0.8 (dps 311/s; derrota aos 10:38 com nível 20 e 2.008 abates; chefe em 263,5 s). Relatório: `docs/versoes/0.9-alpha/RELATORIO.md`. Decisão 0021. Save sem mudança (versão 3).
 
 | Sistema | Arquivos | Situação |
 |---|---|---|
@@ -37,7 +37,7 @@ Tudo `implementado e testado` (testes automáticos). Design novo `PROPOSTO_NAO_A
 
 ## Publicado: 0.8-alpha (PR #28)
 
-Integrada no commit `a427fdd` e publicada pelo workflow [#47321123103](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47321123103). Tudo `implementado e testado` (testes automáticos). Design novo `PROPOSTO_NAO_APROVADO`. Sem classe, a partida continua idêntica ao `main` (simulações de referência). Relatório: `docs/versoes/0.8-alpha/RELATORIO.md`. Decisão 0020.
+Integrada no commit `a427fdd` e publicada pelo workflow [#47321123103](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47321123103). Publicada (merge `2118564`, workflow #47367514712). Testada por testes automáticos. Design novo ainda `PROPOSTO_NAO_APROVADO`: publicar não é aprovar o design. Sem classe, a partida continua idêntica ao `main` (simulações de referência). Relatório: `docs/versoes/0.8-alpha/RELATORIO.md`. Decisão 0020.
 
 | Sistema | Arquivos | Situação |
 |---|---|---|

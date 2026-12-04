@@ -50,12 +50,11 @@ Detalhes em `docs/versoes/0.4-alpha/RELATORIO.md`. Mecânicas novas são propost
 | 0.6-alpha | Recursos e habilidades de classe, 36 especializações, 22 sinergias e essências de elite | **PUBLICADO** (PR #21) |
 | 0.7-alpha | HUD mobile responsivo, acessibilidade, Mago, Brejo Sombrio, evento regional e save v3 | **PUBLICADO** (PR #23; deploy confirmado no workflow #47254078083) |
 | 0.8-alpha | Seleção corrigida, menu no celular, eventos nos Picos e na Caldeira, fases dos chefes, Baú do desafio | **PUBLICADO** (PR #28; deploy confirmado no workflow #47321123103) |
+| 0.9-alpha — A Arte dos Mortos | Necromancia (13 lacaios, fragmentos, restos, sacrifício, regras), 16 armas, Necrópole Silente, 6 inimigos, Rei sem túmulo, pesquisa das cinco referências | **PUBLICADO** (PR #30; deploy confirmado no workflow #47367514712) |
 
 ## Em desenvolvimento
 
-| Versão | Entrega | Estado |
-|---|---|---|
-| 0.9-alpha — A Arte dos Mortos | Necromancia (13 lacaios, fragmentos, restos, sacrifício, regras), 16 armas, Necrópole Silente, 6 inimigos, Rei sem túmulo, pesquisa das cinco referências | **EM_DESENVOLVIMENTO** (PR #30, só na prévia) |
+Nenhuma etapa de gameplay aberta.
 
 ## Próxima etapa
 

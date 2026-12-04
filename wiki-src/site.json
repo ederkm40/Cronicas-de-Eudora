@@ -1,8 +1,8 @@
 {
   "nome": "Crônicas de Eudora",
-  "descricao": "Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, builds, classes e progressão roguelite. Versão oficial 0.8-alpha, com seleção corrigida, menu responsivo, eventos regionais nos Picos Gélidos e na Caldeira de Cinzas e baú do desafio.",
-  "versao_oficial": "0.8-alpha",
-  "nome_versao": "Seleção corrigida, menu no celular e regiões",
+  "descricao": "Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, builds, classes e progressão roguelite. Versão oficial 0.9-alpha, com necromancia, lacaios, fragmentos de alma, a Necrópole Silente e o Rei sem túmulo.",
+  "versao_oficial": "0.9-alpha",
+  "nome_versao": "A Arte dos Mortos",
   "categorias": [
     {
       "id": "personagens",
@@ -14,7 +14,7 @@
       "id": "armas",
       "titulo": "Armas",
       "icone": "A",
-      "descricao": "60 armas, 14 comportamentos reutilizáveis e 33 passivas."
+      "descricao": "76 armas, 18 comportamentos reutilizáveis e 37 passivas."
     },
     {
       "id": "melhorias",
@@ -26,13 +26,13 @@
       "id": "inimigos",
       "titulo": "Inimigos",
       "icone": "I",
-      "descricao": "30 inimigos, comportamentos, resistências e variantes por bioma."
+      "descricao": "36 inimigos, comportamentos, resistências e variantes por bioma."
     },
     {
       "id": "chefes",
       "titulo": "Chefes",
       "icone": "C",
-      "descricao": "Cinco variantes de chefe e a Sentinela do Eco."
+      "descricao": "Seis chefes: a Sentinela do Eco, quatro chefes regionais e o Rei sem túmulo."
     },
     {
       "id": "itens",
@@ -44,13 +44,13 @@
       "id": "mapas",
       "titulo": "Mapas e ambientes",
       "icone": "Q",
-      "descricao": "Seis biomas publicados, com eventos regionais no Brejo Sombrio, Picos Gélidos e Caldeira de Cinzas."
+      "descricao": "Seis biomas publicados, com eventos regionais no Brejo Sombrio, Picos Gélidos, Caldeira de Cinzas e Necrópole Silente."
     },
     {
       "id": "combate",
       "titulo": "Sistemas de combate",
       "icone": "S",
-      "descricao": "12 elementos, 13 estados, 12 reações, habilidades e defesa."
+      "descricao": "12 elementos, 13 estados, 12 reações, lacaios, habilidades e defesa."
     },
     {
       "id": "progressao",
