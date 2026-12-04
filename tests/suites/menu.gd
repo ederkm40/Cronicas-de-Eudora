@@ -102,14 +102,14 @@ func test_telas_mostram_personagem_e_missao_atuais() -> void:
 	var menu := await _open_menu()
 	menu.nav_button(MainMenu.CHARACTERS).pressed.emit()
 	_check(_has_text(menu, MainMenu.CHARACTER_NAME), "mostra o personagem atual")
-	_check(_has_text(menu, "Vida: 100"), "vida do código (100)")
+	_check(_has_text(menu, "Vida inicial: 100"), "vida do código (100)")
 	_check(_has_text(menu, "Velocidade: 5,0 m/s"), "velocidade do código (5,0 m/s)")
 	_check(_has_text(menu, "Arma inicial: Raio arcano"), "arma inicial do código")
 	menu.back()
 	menu.nav_button(MainMenu.MISSIONS).pressed.emit()
 	_check(_has_text(menu, MainMenu.MISSION_NAME), "mostra a missão atual")
-	_check(_has_text(menu, "Aos 10:00 surge a Sentinela do Eco."), "hora do chefe do código")
-	_check(_has_text(menu, MainMenu.COMING_SOON), "mostra a dica de escolha")
+	_check(_has_text(menu, "Chefe: Sentinela do Eco, aos 10:00"), "hora do chefe do código")
+	_check(_has_text(menu, "Objetivo: Derrotar o chefe do bioma."), "mostra o objetivo")
 
 
 func test_configuracoes_do_menu_valem_na_partida() -> void:

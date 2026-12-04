@@ -24,6 +24,18 @@ A versão oficial publicada é **0.7-alpha — Vertical slice e HUD mobile respo
 
 A publicação da 0.7 foi confirmada pelo workflow #47254078083. A validação humana em celulares físicos continua pendente e não foi tratada como requisito para publicação.
 
+### 0.8-alpha em revisão (não publicada)
+
+A 0.8-alpha está no PR [#28](https://github.com/ederkm40/Cronicas-de-Eudora/pull/28), com prévia em https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-28/. **Não está publicada:** a versão oficial continua 0.7-alpha até o merge autorizado e o deploy.
+
+- Seleção de personagem e de missão corrigida: o resumo segue a escolha, mostra vida e velocidade reais, bloqueio, preço, requisito e conclusões.
+- Menu revisado em 7 resoluções de celular, tablet e computador.
+- Eventos regionais nos Picos Gélidos e na Caldeira de Cinzas, com relíquias próprias.
+- 3ª fase dos chefes regionais com a Onda de choque.
+- Baú do desafio.
+
+Mecânicas novas `PROPOSTO_NAO_APROVADO`. Relatório: `docs/versoes/0.8-alpha/RELATORIO.md`.
+
 ### Conteúdo da versão 0.6-alpha
 
 A versão 0.6-alpha, publicada em 04/12/2026, ampliou a identidade das classes e as possibilidades de builds. Ela inclui recursos e habilidades próprios para 12 classes, especializações mecânicas para 36 subclasses, 22 sinergias e seis essências de elite, além de baús de elite com escolhas e recompensas por risco.

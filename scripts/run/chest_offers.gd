@@ -128,6 +128,8 @@ func title() -> String:
 			return "Baú da Fenda · %s" % name
 		"regiao":
 			return "Baú regional · %s" % name
+		"desafio":
+			return "Baú do desafio · %s" % name
 	return "Baú %s" % name.to_lower()
 
 

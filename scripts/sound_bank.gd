@@ -17,6 +17,8 @@ const MIN_GAP := {
 	&"dano": 0.25,
 	&"explosao": 0.12,
 	&"bolha": 0.1,
+	&"gelo_quebra": 0.1,
+	&"magma": 0.1,
 }
 const VOLUME_DB := {
 	&"golpe": -16.0,
@@ -34,6 +36,11 @@ const VOLUME_DB := {
 	&"sapo": -18.0,
 	&"bolha": -14.0,
 	&"lirio": -9.0,
+	&"cristal": -9.0,
+	&"brasa": -9.0,
+	&"gelo_quebra": -13.0,
+	&"magma": -12.0,
+	&"fase": -6.0,
 }
 
 ## Duração de cada som (s). A forma da onda vem da função `_wave_<nome>`.
@@ -53,6 +60,11 @@ const LENGTHS := {
 	&"sapo": 0.28,
 	&"bolha": 0.18,
 	&"lirio": 0.42,
+	&"cristal": 0.4,
+	&"brasa": 0.35,
+	&"gelo_quebra": 0.2,
+	&"magma": 0.32,
+	&"fase": 0.9,
 }
 ## Som ambiente contínuo de cada região (0.7-alpha), em laço. Gerado só quando a região usa.
 const AMBIENCE_SECONDS := 4.0
@@ -214,6 +226,42 @@ func _wave_bolha(t: float, n: float) -> float:
 func _wave_lirio(t: float, _n: float) -> float:
 	var chime := _sine(t, 880.0) + _sine(t, 1318.5) * 0.6 + _sine(t, 1760.0) * 0.3
 	return chime * 0.3 * _decay(t, 0.42)
+
+
+## 0.8-alpha: sons dos eventos dos Picos e da Caldeira e da mudança de fase do chefe.
+func _wave_cristal(t: float, _n: float) -> float:
+	var chime := _sine(t, 1567.98) + _sine(t, 2349.3) * 0.5 + _sine(t, 3135.96) * 0.25
+	return chime * 0.28 * _decay(t, 0.4)
+
+
+func _wave_brasa(t: float, n: float) -> float:
+	return (_sine(t, 330.0 + 200.0 * t) * 0.5 + n * 0.25) * _decay(t, 0.35)
+
+
+func _wave_gelo_quebra(t: float, n: float) -> float:
+	return (n * 0.6 + _sine(t, 2200.0) * 0.3) * _decay(t, 0.2)
+
+
+func _wave_magma(t: float, n: float) -> float:
+	return (_sine(t, lerpf(90.0, 50.0, t / 0.32)) * 0.6 + n * 0.3) * _decay(t, 0.32)
+
+
+func _wave_fase(t: float, _n: float) -> float:
+	var tone := _sine(t, 55.0 + 30.0 * t) + _sine(t, 110.0 + 60.0 * t) * 0.5
+	return tone * 0.5 * _decay(t, 0.9)
+
+
+## Picos: vento alto e assobiado, que sobe e desce em 4 s.
+func _ambience_picos(t: float, n: float) -> float:
+	var gust := 0.5 + 0.5 * sin(TAU * t / AMBIENCE_SECONDS)
+	return n * 0.18 * gust + _sine(t, 880.0) * 0.03 * gust
+
+
+## Caldeira: ronco grave de lava e estalos de brasa.
+func _ambience_caldeira(t: float, n: float) -> float:
+	var rumble := _sine(t, 41.0) * (0.6 + 0.4 * sin(TAU * t * 2.0 / AMBIENCE_SECONDS))
+	var crackle := n * 0.3 if fmod(t * 7.0, 1.0) < 0.04 else 0.0
+	return rumble * 0.4 + n * 0.06 + crackle
 
 
 ## Brejo: vento baixo (ruído suave) e um zumbido grave que sobe e desce; o laço fecha sem

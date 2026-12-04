@@ -1,6 +1,6 @@
 # Estado atual do projeto
 
-*Atualizado em 04/12/2026 após os PRs #23, #24 e #25. A 0.7-alpha está publicada; a atualização documental final está em revisão.*
+*Atualizado em 04/12/2026 pelo PR #28 (0.8-alpha em revisão). A versão oficial continua 0.7-alpha.*
 
 | | |
 |---|---|
@@ -8,10 +8,24 @@
 | **Commit de documentação na `main`** | `fd6062e` (PR #25); workflow documental #47258389454 em validação |
 | **Publicado** | jogo e Wiki oficiais (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). Build de produção **sem** a ponte de testes (decisão 0011) |
 | **Proteção da `main`** | checks obrigatórios: `Testar e exportar` e `Publicar` |
-| **Em revisão** | Nenhuma versão de gameplay. Próxima etapa depende de planejamento/aprovação do proprietário. |
+| **Em revisão** | **0.8-alpha**, PR [#28](https://github.com/ederkm40/Cronicas-de-Eudora/pull/28) (branch `claude/bold-clarke-aixtws`), prévia `/previews/pr-28/`. **Não publicada:** sem merge nem deploy. |
 | **Fase** | 1, protótipo |
 
-## PR desta etapa
+## Em revisão: 0.8-alpha (PR #28, não publicada)
+
+Tudo `implementado e testado` (testes automáticos). Design novo `PROPOSTO_NAO_APROVADO`. Sem classe, a partida continua idêntica ao `main` (simulações de referência). Relatório: `docs/versoes/0.8-alpha/RELATORIO.md`. Decisão 0020.
+
+| Sistema | Arquivos | Situação |
+|---|---|---|
+| Resumo de personagem e missão com fonte única; estados escolhido, disponível, concluído e bloqueado; vida e velocidade reais; ver ≠ escolher | `ui/selection_info.gd`, `ui/summary_card.gd`, `ui/class_panel.gd`, `ui/run_options_panel.gd`, `ui/menu_list.gd`, `main_menu.gd`, `player.gd` | testado (`selecao`, Playwright `selecao.spec.js`) |
+| Menu por largura: coluna de 500 em pé, resumo ao lado em tela larga | `main_menu.gd` | testado em 7 telas × 7 resoluções (`telas_menu`) |
+| Conclusões por missão (`missao_<id>`, save v3 sem migração) | `profile/run_rewards.gd` | testado |
+| Eventos Cristais de geada (Picos) e Núcleos de cinza (Caldeira); lentidão e queimadura no jogador; relíquias Coração de geada e Brasa eterna | `run/region_event.gd`, `player.gd`, `data/biomas.json`, `data/reliquias.json`, `sound_bank.gd` | testado (`regioes_e_desafios`, smoke); som não ouvido por pessoa |
+| Fases dos chefes em dados; 3ª fase com Onda de choque e reforços | `boss_controller.gd`, `data/chefes.json`, `main.gd` | testado |
+| Baú do desafio (só com classe) | `run/challenge_chest.gd`, `run/run_expansion.gd` | testado (suíte e smoke) |
+| Validador: fases, regiões, referências de personagem e relíquia | `content/content_validator.gd` | testado |
+
+## PR da 0.7 (publicada)
 
 - PR da 0.7-alpha: https://github.com/ederkm40/Cronicas-de-Eudora/pull/23 (integrado em `0aeaebf342af2854b6df56187516d9dad36715db`).
 - Prévia: https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-23/ (Wiki candidata: `/previews/pr-23/wiki/`). Confira no comentário automático do workflow se ela foi verificada no ar.
@@ -113,11 +127,13 @@ Mecânicas novas: **propostas experimentais** até o proprietário dizer que fic
 - `EnemyManager`: 848 linhas e 19 de 20 métodos públicos (não mudou na 0.6).
 - Não testado em celular físico nem por pessoas; FPS no celular não medido.
 - Ações contextuais (mobile) continuam não implementadas.
-- 0.7: só o Brejo tem evento regional; a Coleção do menu não mostra as relíquias regionais liberadas; área segura da Web nas margens mínimas (a página não usa `viewport-fit=cover`).
+- 0.8 (em revisão): Planície e Santuário sem evento regional; equilíbrio dos eventos, da 3ª fase e do Baú do desafio medido só por testes e smoke.
+- 0.7: área segura da Web nas margens mínimas (a página não usa `viewport-fit=cover`).
 - Sem arte final (as habilidades usam os efeitos das armas); som provisório.
 
 ## Estado dos testes
 
+- 0.8-alpha (local): **261 testes, 7.340 verificações, 0 falhas, 0 pulados**. Smoke sem classe e com Mago/Brejo, Guerreiro/Picos e Arqueiro/Caldeira OK. Detalhes, equilíbrio, desempenho e CI no relatório da 0.8.
 - 0.7-alpha (local): **230 testes, 6.606 verificações, 0 falhas**. Smoke sem classe, `--classe=mago --bioma=brejo` (com o evento regional) e `--classe=guerreiro` OK. Simulação longa de 300 s OK (sem classe, Mago no Brejo e pior caso). Equilíbrio sem classe idêntico ao `main` `fec7a3e`. Desempenho igual ao da 0.6 dentro da variação. `gdlint`/`gdformat` OK; Wiki, site e catálogos OK. Playwright no CI (commit `8b72feb`): QA 40 aprovados e 5 pulados, produção 14 aprovados e 1 pulado, três perfis, WebGL 2 em Mesa/llvmpipe; prévia verificada no ar.
 
 - 0.6-alpha (local): **199 testes, 5.700 verificações, 0 falhas**; smoke sem classe e com `--classe=mago --bioma=brejo` OK; simulação longa sem classe e com `--classe=druida` OK; equilíbrio sem classe idêntico ao `main` `52ecb6e` (dps, partida, chefe); `gdlint`/`gdformat` OK; Wiki, site e catálogos OK. Playwright no CI: QA 33/3 pulados, produção 11/1 pulado.

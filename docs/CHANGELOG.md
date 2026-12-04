@@ -8,6 +8,36 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 
 ---
 
+## 0.8-alpha — Seleção corrigida, menu no celular e regiões (em revisão, não publicada)
+
+**Data:** 04/12/2026 · **PR:** [#28](https://github.com/ederkm40/Cronicas-de-Eudora/pull/28) (aberto, sem merge) · **Prévia:** https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-28/ · **Relatório:** `docs/versoes/0.8-alpha/RELATORIO.md`.
+
+*Entrada técnica provisória do Claude Code; a redação final é do ChatGPT depois da integração.*
+
+- **Correção:**
+  - o resumo de personagem e de missão segue a escolha;
+  - "Vida 0" e "Velocidade 0,0" no jogo exportado corrigidos;
+  - tocar numa classe bloqueada mostra o preço em vez de comprar;
+  - missões com requisito ficam bloqueadas;
+  - a escolha se mantém ao navegar e chega à partida.
+- **Interface:**
+  - estados escolhido, disponível, concluído e bloqueado com símbolo e cor;
+  - coluna mais estreita no celular em pé (texto maior);
+  - resumo ao lado da lista em tela larga;
+  - Coleção mostra a região das relíquias regionais.
+- **Jogabilidade (`PROPOSTO_NAO_APROVADO`):**
+  - eventos Cristais de geada (Picos) e Núcleos de cinza (Caldeira), com lentidão e queimadura;
+  - relíquias Coração de geada e Brasa eterna;
+  - 3ª fase dos chefes regionais com Onda de choque e reforços;
+  - Baú do desafio com classe.
+- **Progressão:** conclusões por missão no save v3, sem migração.
+- **Testes:**
+  - 261 testes, 7.340 verificações, 0 falhas;
+  - suítes novas `selecao`, `telas_menu` (7 telas × 7 resoluções) e `regioes_e_desafios`;
+  - Playwright `selecao.spec.js`.
+
+---
+
 ## 0.7-alpha — Vertical slice e HUD mobile responsivo (publicada)
 
 **Data:** 04/12/2026 · **PR:** [#23](https://github.com/ederkm40/Cronicas-de-Eudora/pull/23) · **Merge:** [0aeaebf](https://github.com/ederkm40/Cronicas-de-Eudora/commit/0aeaebf342af2854b6df56187516d9dad36715db) · **Deploy confirmado:** workflow [#47254078083](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47254078083) · **Relatório:** `docs/versoes/0.7-alpha/RELATORIO.md`.

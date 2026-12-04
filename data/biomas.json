@@ -1,6 +1,6 @@
 {
 	"versao": 1,
-	"descricao": "Biomas: cores do chão, inimigos extras (somados aos 8 tipos originais), perigo, obstáculos, chefe e desbloqueio. 0.7-alpha: ambiente (cores da luz e neblina), som ambiente, evento regional e relíquia regional (Brejo).",
+	"descricao": "Biomas: cores do chão, inimigos extras (somados aos 8 tipos originais), perigo, obstáculos, chefe e desbloqueio. 0.7-alpha: ambiente (cores da luz e neblina), som ambiente, evento regional e relíquia regional (Brejo). 0.8-alpha: eventos regionais nos Picos e na Caldeira (coleta, perigo com lentidão ou queimadura, frases), ambiente e som.",
 	"biomas": [
 		{
 			"id": "planicie",
@@ -106,7 +106,58 @@
 				"bioma": "brejo"
 			},
 			"obstaculo": "cristal",
-			"densidade_obstaculos": 0.8
+			"densidade_obstaculos": 0.8,
+			"ambiente": {
+				"fundo": "#0c121a",
+				"luz": "#a8c4e0",
+				"energia_luz": 0.65,
+				"sol": "#e4f0ff",
+				"neblina": "#2a3a4c",
+				"densidade_neblina": 0.02
+			},
+			"som_ambiente": "picos",
+			"evento_regional": {
+				"id": "cristais_de_geada",
+				"nome": "Cristais de geada",
+				"aviso": "Cristais de geada brotaram nos picos! Colete todos antes que derretam.",
+				"sucesso": "Cristais de geada coletados!",
+				"falha": "Os cristais de geada derreteram.",
+				"inicio": 75,
+				"intervalo": 150,
+				"duracao": 22,
+				"quantidade": 5,
+				"distancia": [
+					8,
+					14
+				],
+				"coleta": {
+					"nome": "Cristal",
+					"cor": "#e6f6ff",
+					"brilho": "#7fd4ff",
+					"forma": "cristal",
+					"som": "cristal",
+					"plural": "cristais"
+				},
+				"som_pontual": "",
+				"bolhas": {
+					"nome": "Estalactite",
+					"intervalo": 1.4,
+					"raio": 1.8,
+					"atraso": 1.0,
+					"dano": 10,
+					"cor": "#a8d8ff",
+					"som": "gelo_quebra",
+					"lento": {
+						"fator": 0.55,
+						"duracao": 1.5
+					}
+				},
+				"recompensa": {
+					"raridade_minima": 1,
+					"ecos_primeira_vez": 20
+				}
+			},
+			"reliquia_regional": "coracao_de_geada"
 		},
 		{
 			"id": "caldeira",
@@ -133,7 +184,57 @@
 				"bioma": "picos"
 			},
 			"obstaculo": "rocha",
-			"densidade_obstaculos": 0.8
+			"densidade_obstaculos": 0.8,
+			"ambiente": {
+				"fundo": "#160a06",
+				"luz": "#e0a080",
+				"energia_luz": 0.6,
+				"sol": "#ffc890",
+				"neblina": "#3a1a10",
+				"densidade_neblina": 0.025
+			},
+			"som_ambiente": "caldeira",
+			"evento_regional": {
+				"id": "nucleos_de_cinza",
+				"nome": "Núcleos de cinza",
+				"aviso": "Núcleos de cinza afloraram na caldeira! Colete todos antes que se apaguem.",
+				"sucesso": "Núcleos de cinza coletados!",
+				"falha": "Os núcleos de cinza se apagaram.",
+				"inicio": 75,
+				"intervalo": 150,
+				"duracao": 24,
+				"quantidade": 4,
+				"distancia": [
+					7,
+					12
+				],
+				"coleta": {
+					"nome": "Núcleo",
+					"cor": "#ffd0a0",
+					"brilho": "#ff7a30",
+					"som": "brasa",
+					"plural": "núcleos"
+				},
+				"som_pontual": "",
+				"bolhas": {
+					"nome": "Gêiser de magma",
+					"intervalo": 1.7,
+					"raio": 2.4,
+					"atraso": 1.2,
+					"dano": 9,
+					"cor": "#ff6a2a",
+					"som": "magma",
+					"queimadura": {
+						"dps": 4,
+						"duracao": 3
+					}
+				},
+				"recompensa": {
+					"raridade_minima": 1,
+					"ecos_primeira_vez": 20
+				}
+			},
+			"reliquia_regional": "brasa_eterna"
 		},
 		{
 			"id": "santuario",

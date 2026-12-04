@@ -1,135 +1,120 @@
 # Entrega para o ChatGPT
 
-> **Atualização pós-merge (04/12/2026):** o conteúdo abaixo registra o pacote original preparado para o PR #23. Desde então, o PR #23 foi integrado e publicado (workflow #47254078083). O PR #25 sincronizou README e metadados de versão; o workflow #47258389454 está validando a republicação documental. A versão oficial atual é 0.7-alpha. Os trechos históricos abaixo descrevem o estado no momento da entrega original e não devem ser usados como estado atual.
-
-
-*Pacote de fatos técnicos da última entrega do Claude Code. Serve para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md`. Não é um artigo: são dados. Os pacotes anteriores estão no histórico do git e nos relatórios em `docs/versoes/`. O pacote da 0.6-alpha é o deste arquivo no commit `fec7a3e`.*
+*Pacote de fatos técnicos da última entrega do Claude Code. Serve para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md` **depois da integração**. Não é um artigo: são dados. Os pacotes anteriores estão no histórico do git e nos relatórios em `docs/versoes/`. O pacote da 0.7-alpha é o deste arquivo no commit `a7b4913`.*
 
 ## Identificação
 
 | | |
 |---|---|
-| **Etapa** | 0.7-alpha: vertical slice (Mago e Brejo Sombrio) e HUD mobile responsivo |
-| **Versão oficial** | 0.6-alpha (`main` `fec7a3e`, publicada pelo workflow do `main`). Nada da 0.7 é PUBLICADO até o merge e o deploy |
-| **Branch** | `claude/bold-clarke-aixtws`, a partir do `main` `fec7a3e` |
-| **Pull Request / prévia** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/23 · https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-23/ (Wiki candidata: `/previews/pr-23/wiki/`) |
-| **Relatório** | `docs/versoes/0.7-alpha/RELATORIO.md` |
-| **Decisão** | 0019 |
+| **Etapa** | 0.8-alpha: seleção corrigida, menu no celular, regiões e chefes em fases |
+| **Versão oficial** | 0.7-alpha (`main` `a7b4913`). **Nada da 0.8 é PUBLICADO até o merge e o deploy.** O `wiki-src/site.json` continua com `versao_oficial` 0.7-alpha por isso |
+| **Branch** | `claude/bold-clarke-aixtws`, a partir do `main` `a7b4913` |
+| **Pull Request / prévia** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/28 · https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-28/ (Wiki candidata: `/previews/pr-28/wiki/`) |
+| **Relatório** | `docs/versoes/0.8-alpha/RELATORIO.md` |
+| **Decisão** | 0020 |
+| **Design** | Tudo de jogabilidade novo é `PROPOSTO_NAO_APROVADO` |
 
 ## O que mudou no jogo
 
-### Interface (vale para todas as partidas, com ou sem classe)
+### Correções no menu (vale para todos)
 
-1. **HUD por modo de tela.**
-   - Modos: celular em pé, celular deitado, tablet e computador.
-   - O texto fica maior no celular estreito. Num 320×568, a largura lógica é 560 em vez de 720.
-   - **Topo:** pausa, vida com números ("90 / 90"), nível, XP, tempo e abates.
-   - **Chefe:** nome, barra e porcentagem. Deitado, o chefe e os avisos ficam na barra do topo e não cobrem o personagem.
-   - **Evento:** barra de progresso (Fenda do Eco, Lírios do eco).
-2. **Arsenal em ícones.**
-   - Cada ícone mostra a sigla da arma, o nível "3/5" ou "EVO", e tem a borda na cor do elemento.
-   - O último ícone é "Build".
-   - Tocar num ícone (ou em "Ver build e armas", na pausa) abre o **painel de detalhes**: armas (nível, elemento, dano, evolução e o que falta), classe, passivas, sinergias e relíquias. O painel pausa o jogo.
-3. **Avisos:** até 3 juntos. Cada um fica pelo menos 2 s (3,5 s com "avisos longos").
-4. **FPS e número de inimigos:** só com a opção "FPS e inimigos".
-5. **Telas estreitas e deitadas:** pausa, level-up, baú e resultados cabem nelas, com rolagem vertical. Deitado, os 3 cartões ficam lado a lado.
-6. **Baú:** o título diz origem e raridade ("Baú de elite · Raro", "Baú regional · Épico"); o subtítulo diz o que a raridade garante; a borda tem a cor da raridade.
-7. **Configurações novas (Acessibilidade):**
+1. **Personagens:** o cartão de resumo no alto (ou à esquerda, em tela larga) mostra o que está escolhido ou sendo visto:
+   - nome, classe e estado;
+   - vida inicial e velocidade (os números reais da partida, com Loja, equipamento e maldições);
+   - atributos, recurso e habilidade da classe, passiva e subclasses.
 
-   | Opção | Valores |
+   Antes, ficava parado em "Personagem padrão" e, no jogo publicado, mostrava "Vida: 0" e "Velocidade: 0,0 m/s".
+2. **Classe bloqueada:** tocar mostra o preço em Ecos e o botão "Desbloquear (N Ecos)". Antes, o toque comprava na hora.
+3. **Missões:** o resumo mostra:
+   - objetivo;
+   - progresso ("Concluída N vezes" ou "Ainda não concluída");
+   - condições: bioma, dificuldade, chefe do bioma às 10:00, aviso se a escolha atual não serve à missão, maldições;
+   - recompensa.
+
+   "Vencer a Lenda" fica bloqueada até liberar a dificuldade Lenda. "Vencer no Santuário" fica bloqueada até liberar o bioma.
+4. **Estados com símbolo, não só cor:**
+
+   | Estado | Símbolo |
    |---|---|
-   | Tamanho da interface | pequeno, normal, grande, máximo |
-   | Alto contraste | sim / não |
-   | Efeitos reduzidos | menos anéis e estouros; tremor pela metade; avisos de perigo nunca reduzidos |
-   | Avisos na tela | normais / longos |
-   | FPS e inimigos (depuração) | sim / não |
+   | escolhido | ✔ |
+   | disponível | (nenhum) |
+   | concluída | ★ |
+   | bloqueado | × |
 
-   As configurações antigas continuam valendo.
-8. **Controles iguais:**
-   - joystick de um dedo;
-   - ataque automático;
-   - esquiva com duplo toque;
-   - mão esquerda ou direita;
-   - ajuste do joystick.
+5. **A escolha se mantém** ao trocar de tela e chega à partida.
+6. **Celular em pé:** texto do menu cerca de 14% maior. **Deitado e no computador:** Personagens e Missões em duas colunas.
+7. **Coleção:** cada relíquia regional diz a região e se já sai em todos os baús ou só no baú da região.
 
-   Tocar nos ícones do arsenal não move nem esquiva.
-9. **Menu inicial deitado:** JOGAR à esquerda e os 6 botões à direita (em pé, continua uma coluna).
-10. **Correção:** o aviso do chefe agora usa o nome do chefe do bioma, e não sempre "Sentinela do Eco".
+### Regiões (só nas partidas com classe, como o Brejo)
 
-### Vertical slice (só nas partidas com classe)
+| Região | Evento | Objetivo | Perigo | Recompensa |
+|---|---|---|---|---|
+| Picos Gélidos | Cristais de geada | 5 cristais em 22 s | Estalactite (aviso de 1,3 s): 10 de dano e 45% mais lento por 1,5 s | baú regional com **Coração de geada** |
+| Caldeira de Cinzas | Núcleos de cinza | 4 núcleos em 24 s | Gêiser de magma (aviso de 1,2 s): 9 de dano e queimadura de 4/s por 3 s | baú regional com **Brasa eterna** |
 
-1. **Mago, ressonância elemental.**
-   - Cada golpe das armas conta para o elemento da arma.
-   - Quando a Ruptura arcana dispara, solta também o eco do elemento que mais acertou desde a última vez. Sem golpes, o eco é Arcano.
+- **Coração de geada:** −5% de dano recebido; a esquiva solta uma nova de gelo (recarga 3 s).
+- **Brasa eterna:** +8% de dano de fogo; ao abater, 15% de chance de uma explosão de fogo (14 de dano, raio 2,2 m).
+- **Regras iguais às do Brejo:**
+  - Ecos na primeira conclusão do evento;
+  - a relíquia sai só no baú da região até vencer o chefe de lá, e depois em todos os baús.
+- **Ambiente:** luz, neblina e som ambiente próprios (gerados por código).
+- **Total de relíquias:** 20.
 
-   | Eco | Efeito |
-   |---|---|
-   | Fogo (brasas) | aura de 9 de dano, raio 3,2 m, a cada 0,6 s, 5 vezes, queimadura |
-   | Gelo (geada) | onda de 14 de dano, raio 5 m, resfriado |
-   | Raio (descarga) | cadeia de 20 de dano, 5 saltos, eletrizado |
-   | Arcano (refluxo) | devolve 30% da Sobrecarga |
+### Chefes
 
-   O rodapé e o painel da build dizem o próximo eco em texto.
-2. **Subclasses do Mago:**
-   - **Piromante:** a ressonância fica presa no fogo, com brasas 10 vezes;
-   - **Criomante:** a habilidade dispara na esquiva;
-   - **Tempestário:** recarga de 6 s (era 10).
-3. **Sinergia Convergência:** Mago com 3 elementos distintos nas armas. Dá +5% de potência dos estados e solta 2 ecos (os 2 elementos com mais golpes).
-4. **Relíquia Grimório ressonante** (rara, só para o Mago): +5% de área, ecos +50% de dano, o Refluxo devolve 45%.
-5. **Brejo Sombrio, região de referência.**
-   - **Evento Lírios do eco:** aos 75 s e depois a cada 150 s brotam 4 lírios a 7–13 m. Coletar todos em 25 s deixa um **baú regional**.
-   - **Risco:** enquanto o evento dura, bolhas de lodo (raio 2,2 m, 12 de dano) são avisadas no chão 1,1 s antes de estourar.
-   - **Falha:** se o tempo acaba, os lírios murcham, sem baú.
-   - **Relíquia Lírio do brejo** (rara, regional): +0,6 de vida/s. Ao receber dano, solta esporos venenosos (16 de dano, raio 3 m, recarga 4 s).
-   - **Ambiente:** neblina, luz e fundo esverdeados; som contínuo do brejo; sapos.
-   - **Encontro final:** o evento para.
-6. **Progressão permanente** (save versão 3):
-   - a primeira vez que o evento é completado dá **+20 Ecos**;
-   - **vencer o chefe do Brejo** libera o Lírio do brejo para todos os baús (antes, só sai do baú regional);
-   - os resultados mostram o evento e as recompensas;
-   - saves antigos migram sem perder nada.
+- **Sentinela do Eco** (Planície): igual à 0.7, com 2 fases.
+- **Chefes regionais** (Brejo, Picos, Caldeira, Santuário): 3ª fase com 25% da vida, chamada "desespero".
+  - Avisos mais curtos.
+  - 4 reforços.
+  - Ataque novo **Onda de choque**: aviso de 1,2 s (disco no chão, chefe brilhando). Depois, um anel que se espalha até 12 m e causa 24 de dano uma vez. A esquiva atravessa.
+  - Mensagem "entra em desespero! Cuidado com a onda de choque." e barra "· desespero".
 
-**Sem classe:** nada mudou na jogabilidade. A interface é a nova. As três simulações de referência são idênticas à 0.6:
-- dps: Coroa 311/s;
-- partida: derrota aos 10:38, nível 20, 2.008 abates;
-- chefe: derrotado em 263,5 s.
+### Baú do desafio (só com classe)
+
+- Aos 4:00, e depois a cada 3:00, aparece um baú selado e vermelho a 9 m. É opcional: some em 45 s.
+- Encostar chama 3 elites. Derrotar os 3 em 25 s dá um **baú épico**; senão, um **comum**.
+- HUD: "Baú do desafio: elites 1/3 · 18 s".
+- Não aparece durante o chefe final.
+
+### Save
+
+Continua na **versão 3**. Conclusões por missão contam a partir da 0.8. Saves antigos abrem sem mudança.
 
 ## Wiki (o Claude Code atualizou só o que é gerado dos dados)
 
-- **Gerador `tools/catalogo/gerar_catalogos.py`:** marca o que é novo da 0.7 com "({TESTADO}, 0.7-alpha, só na prévia)". As constantes são `VERSAO_07`, `NOVOS_07` e `MARCA_07`.
-- **Páginas geradas que mudaram:**
-  - `personagens/classe-mago`: seção "Ressonância elemental" e as descrições novas das subclasses;
-  - `mapas/biomas`: seção "Evento regional: Lírios do eco";
-  - `itens/reliquias`: Grimório ressonante e Lírio do brejo;
-  - `progressao/sinergias`: Convergência.
-- **Nenhum artigo editorial nem o changelog foram escritos à mão.**
+**Páginas regeneradas** por `tools/catalogo/gerar_catalogos.py`:
+- `wiki-src/mapas/biomas.md`;
+- `itens/reliquias.md`;
+- `chefes/chefes-por-bioma.md`;
+- `docs/design/catalogos/40-expansao-dados.md`.
 
-**Para o ChatGPT:**
-- **Artigo de interface:** HUD por modo de tela, arsenal em ícones, painel de detalhes, opções de acessibilidade. Os dados estão acima.
-- **`desenvolvimento/testes`:** seção da 0.7 (dados abaixo).
-- **Changelog:** entrada da 0.7-alpha "em revisão".
-- **Depois do merge e do deploy:** trocar os `{TESTADO}` da 0.7 por `{PUBLICADO}`. Nas páginas geradas, a troca é feita pelo gerador, em `MARCA_07`.
+Os itens novos estão marcados "(implementado e testado, 0.8-alpha, só na prévia)". **Depois do merge e do deploy,** trocar essa marca e atualizar `site.json`.
+
+**Para o ChatGPT revisar depois da integração:**
+- páginas de menu, personagens e missões (resumo, estados, bloqueio e compra pelo botão);
+- eventos da partida (Baú do desafio);
+- chefes (3ª fase, Onda de choque);
+- biomas (Picos e Caldeira);
+- relíquias;
+- testes e problemas conhecidos.
 
 ## Testes (locais, nesta sessão)
 
-| Verificação | Resultado |
-|---|---|
-| `run_tests.gd` | 230 testes, 6.606 verificações, 0 falhas |
-| Suítes novas | `hud_responsivo` (13 testes, 7 resoluções: 320×568, 360×640, 390×844, 412×915, 720×1280, 915×412, 1366×768); `vertical_slice` (17) |
-| Smoke | sem classe OK; `--classe=mago --bioma=brejo` OK (evento completo, bolhas, ecos); `--classe=guerreiro` OK |
-| Simulação longa 300 s | OK sem classe, com Mago no Brejo e no pior caso (invulnerável, armas máximas) |
-| Desempenho comparado com a 0.6 (CPU por quadro, média) | sem classe 1,88 → 1,93 ms; pior caso 3,46 → 3,45 ms; cerca de 90 nós fixos a mais (HUD) |
-| Equilíbrio sem classe | idêntico ao `main` (dps, partida, chefe) |
-| `gdlint` / `gdformat` | OK |
-| Wiki / site / catálogos | OK (140 páginas; 49 arquivos gerados, 0 desatualizados) |
-| Playwright (CI, commit `8b72feb`) | QA 40 aprovados e 5 pulados; produção 14 aprovados e 1 pulado; três perfis; WebGL 2 em Mesa/llvmpipe |
+- **Suítes:** 261 testes, 7.340 verificações, 0 falhas, 0 pulados.
+- **Suítes novas:**
+  - `selecao`: 11 testes;
+  - `telas_menu`: 6 testes, 7 telas × 7 resoluções;
+  - `regioes_e_desafios`: 14 testes.
+- **Smoke:** OK sem classe e com Mago/Brejo, Guerreiro/Picos e Arqueiro/Caldeira (eventos concluídos e Baú do desafio vencido).
+- **Equilíbrio sem classe:** igual ao da 0.7.
+- **Wiki e site:** 14 e 7 testes OK. **Catálogos:** 0 desatualizados.
+- **Playwright** (`selecao.spec.js` novo): só no CI. Resultado no relatório.
 
 ## Limitações (para a Wiki não prometer demais)
 
-- **Sem teste em celular físico** nem com pessoas. FPS no celular não medido.
-- **Equilíbrio** do Mago, do evento e das relíquias medido só pelo piloto automático.
-- **Só o Brejo tem evento regional.**
-- **A Coleção do menu não mostra as relíquias regionais liberadas.**
-- **Som ambiente gerado por código,** não ouvido por uma pessoa. Sem arte própria para lírios e bolhas.
-- **Na Web, a área segura usa as margens mínimas** (a página não usa `viewport-fit=cover`).
-- **Design `PROPOSTO_NAO_APROVADO`:** ressonância, subclasses, Convergência, relíquias, evento e números.
+- Sem teste em celular físico nem com pessoas.
+- Sons e ambientes novos não foram ouvidos por pessoa.
+- Sem arte própria (formas simples que brilham).
+- Planície e Santuário sem evento regional.
+- Equilíbrio dos eventos novos, da 3ª fase e do Baú do desafio não medido com muitas partidas.
+- Todo o design novo é `PROPOSTO_NAO_APROVADO`.

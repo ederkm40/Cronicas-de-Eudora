@@ -1,11 +1,12 @@
 {
 	"versao": 1,
-	"descricao": "Variantes do chefe por bioma: o mesmo controlador modular (scripts/boss_controller.gd) com outra ordem de ataques, vida, cor e resistências. Fase 2 abaixo de 50% de vida acelera e soma ataques.",
+	"descricao": "Variantes do chefe por bioma: o mesmo controlador modular (scripts/boss_controller.gd) com outra ordem de ataques, vida, cor e resistências. Fase 2 abaixo de 50% de vida acelera e soma ataques. 0.8-alpha: \"fases\" é lido pelo jogo (limite = fração da vida; tempo = multiplicador de avisos e pausas; numa 3ª fase, ataque novo e reforços). Antes, \"velocidade\" não era usado.",
 	"ataques": [
 		"investida",
 		"erupcao",
 		"rajada",
-		"prisao"
+		"prisao",
+		"onda"
 	],
 	"chefes": [
 		{
@@ -26,11 +27,11 @@
 			"fases": [
 				{
 					"limite": 1.0,
-					"velocidade": 1.0
+					"tempo": 1.0
 				},
 				{
 					"limite": 0.5,
-					"velocidade": 1.35
+					"tempo": 0.75
 				}
 			]
 		},
@@ -57,11 +58,17 @@
 			"fases": [
 				{
 					"limite": 1.0,
-					"velocidade": 1.0
+					"tempo": 1.0
 				},
 				{
 					"limite": 0.5,
-					"velocidade": 1.35
+					"tempo": 0.75
+				},
+				{
+					"limite": 0.25,
+					"tempo": 0.65,
+					"ataque": "onda",
+					"reforcos": 4
 				}
 			]
 		},
@@ -87,11 +94,17 @@
 			"fases": [
 				{
 					"limite": 1.0,
-					"velocidade": 1.0
+					"tempo": 1.0
 				},
 				{
 					"limite": 0.5,
-					"velocidade": 1.35
+					"tempo": 0.75
+				},
+				{
+					"limite": 0.25,
+					"tempo": 0.65,
+					"ataque": "onda",
+					"reforcos": 4
 				}
 			]
 		},
@@ -118,11 +131,17 @@
 			"fases": [
 				{
 					"limite": 1.0,
-					"velocidade": 1.0
+					"tempo": 1.0
 				},
 				{
 					"limite": 0.5,
-					"velocidade": 1.35
+					"tempo": 0.75
+				},
+				{
+					"limite": 0.25,
+					"tempo": 0.65,
+					"ataque": "onda",
+					"reforcos": 4
 				}
 			]
 		},
@@ -149,11 +168,17 @@
 			"fases": [
 				{
 					"limite": 1.0,
-					"velocidade": 1.0
+					"tempo": 1.0
 				},
 				{
 					"limite": 0.5,
-					"velocidade": 1.35
+					"tempo": 0.75
+				},
+				{
+					"limite": 0.25,
+					"tempo": 0.65,
+					"ataque": "onda",
+					"reforcos": 4
 				}
 			]
 		}

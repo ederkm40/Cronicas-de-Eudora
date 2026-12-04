@@ -9,6 +9,12 @@ signal option_pressed(group: String, id: String)
 const SELECTED := Color(0.2, 0.16, 0.1, 0.95)
 const NORMAL := Color(0.1, 0.09, 0.14, 0.95)
 const LOCKED := Color(0.08, 0.08, 0.1, 0.9)
+const MARKS := {"escolhido": "✔ ", "concluido": "★ ", "bloqueado": "× ", "bloqueado_foco": "× "}
+const BORDERS := {
+	"escolhido": UiStyle.GOLD,
+	"concluido": Color(0.55, 0.9, 0.55, 0.7),
+	"bloqueado_foco": UiStyle.ACCENT,
+}
 
 var _buttons := {}  ## "grupo:id" -> Button
 
@@ -35,21 +41,22 @@ func section(title: String, note: String = "") -> void:
 		add_child(hint)
 
 
-## Linha que pode ser tocada. `state`: "escolhido", "normal" ou "bloqueado".
+## Linha que pode ser tocada. `state`: "escolhido", "normal", "concluido", "bloqueado" ou
+## "bloqueado_foco" (bloqueado, mas é o que o resumo mostra agora). Na 0.8-alpha, os estados
+## também mudam a borda e a marca do título, não só a cor do fundo.
 func option(group: String, id: String, title: String, detail: String, state: String) -> Button:
 	var button := Button.new()
 	button.custom_minimum_size = Vector2(0, 88)
-	button.text = "%s%s\n%s" % ["✔ " if state == "escolhido" else "", title, detail]
+	button.text = "%s%s\n%s" % [MARKS.get(state, ""), title, detail]
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button.add_theme_font_size_override("font_size", 22)
-	var color := SELECTED if state == "escolhido" else (LOCKED if state == "bloqueado" else NORMAL)
-	var border := UiStyle.GOLD if state == "escolhido" else Color(1, 1, 1, 0.18)
+	var locked := state.begins_with("bloqueado")
+	var color := SELECTED if state == "escolhido" else (LOCKED if locked else NORMAL)
+	var border: Color = BORDERS.get(state, Color(1, 1, 1, 0.18))
 	for style_name in ["normal", "hover", "pressed", "focus"]:
 		button.add_theme_stylebox_override(style_name, UiStyle.box(color, border, 2))
-	button.add_theme_color_override(
-		"font_color", UiStyle.MUTED if state == "bloqueado" else UiStyle.TEXT
-	)
+	button.add_theme_color_override("font_color", UiStyle.MUTED if locked else UiStyle.TEXT)
 	button.pressed.connect(func() -> void: option_pressed.emit(group, id))
 	add_child(button)
 	_buttons["%s:%s" % [group, id]] = button

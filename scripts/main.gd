@@ -14,8 +14,9 @@ const GROUND_SIZE := 120.0
 const GRID_CELL := 2.0
 const QA_BRIDGE_PATH := "res://scripts/web_bridge.gd"
 const MENU_SCENE := "res://scenes/menu.tscn"
+const ENCOUNTER_TIME := 600.0  ## Hora padrão do chefe (lida pelo menu, ver Player.BASE_SPEED).
 
-@export var encounter_time := 600.0  ## Segundos de partida até o chefe aparecer.
+@export var encounter_time := ENCOUNTER_TIME  ## Segundos de partida até o chefe aparecer.
 @export var encounter_spawn_rate := 0.3  ## Ritmo das hordas durante o encontro final.
 @export var encounter_warning := 10.0  ## Segundos de aviso antes do encontro.
 @export var level_up_heal := 0.12  ## Fração da vida máxima recuperada a cada nível ganho.
@@ -376,6 +377,8 @@ func _update_hud() -> void:
 		progress = director.rift_progress / maxf(0.01, director.rift_channel)
 	elif expansion and expansion.region and expansion.region.active:
 		progress = expansion.region.progress()
+	elif expansion and expansion.challenge and expansion.challenge.is_active():
+		progress = expansion.challenge.progress()
 	hud.set_event(_event_text(), progress)
 	joystick.blocked_rects = hud.touch_blocked_rects()
 	var index := enemies.boss_index()
@@ -383,6 +386,8 @@ func _update_hud() -> void:
 		var title := EnemyTypes.display_name(EnemyTypes.CHEFE)
 		if boss.phase == 2:
 			title += " · fúria"
+		elif boss.phase >= 3:
+			title += " · desespero"
 		hud.set_boss(true, enemies.hp_of(index) / enemies.max_hp_of(index), title)
 	elif hud.boss_bar_visible():
 		hud.set_boss(false)
@@ -400,6 +405,8 @@ func _event_text() -> String:
 		return text.replace(".", ",")
 	if expansion and expansion.region and expansion.region.active:
 		return expansion.region.hud_text()
+	if expansion and expansion.challenge and expansion.challenge.is_active():
+		return expansion.challenge.hud_text()
 	match director.tide:
 		EventDirector.Tide.MARE:
 			return "Maré da horda"
@@ -467,6 +474,7 @@ func start_encounter() -> void:
 	director.stop()
 	director.base_rate = encounter_spawn_rate
 	expansion.region.stop()  # no encontro final, nada de lírios
+	expansion.challenge.stop()
 	sounds.play(&"chefe")
 	camera_rig.shake(0.35, 0.6)
 	enemies.excluded_kinds = [EnemyTypes.ATIRADOR]
@@ -475,8 +483,12 @@ func start_encounter() -> void:
 	hud.show_banner("%s despertou! Derrote-o para vencer." % boss_name, 4.0)
 
 
-func _on_boss_phase(_phase: int) -> void:
-	hud.show_banner("%s se enfurece!" % EnemyTypes.display_name(EnemyTypes.CHEFE), 2.5)
+func _on_boss_phase(phase: int) -> void:
+	var boss_name := EnemyTypes.display_name(EnemyTypes.CHEFE)
+	if phase >= 3:
+		hud.show_banner("%s entra em desespero! Cuidado com a onda de choque." % boss_name, 3.0)
+		return
+	hud.show_banner("%s se enfurece!" % boss_name, 2.5)
 
 
 func _on_boss_died(where: Vector3) -> void:

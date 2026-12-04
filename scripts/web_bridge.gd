@@ -18,6 +18,7 @@ const INTERVAL := 0.1
 var _game: Node
 var _timer := 0.0
 var _active := false
+var _target: Button  ## Último cartão do menu pedido com "ver:grupo:id".
 
 
 func _ready() -> void:
@@ -60,9 +61,7 @@ func execute(command: String) -> void:
 	var parts := command.split(":")
 	var value := parts[1] if parts.size() > 1 else ""
 	if _game is MainMenu:
-		if parts[0] == "ecos":
-			_game.meta.ecos = int(value)
-			_game.show_screen(_game.current_screen())
+		_menu_command(parts)
 		return
 	var enemies: EnemyManager = _game.enemies
 	match parts[0]:
@@ -96,6 +95,28 @@ func execute(command: String) -> void:
 				enemies.spawn_at(_game.player.global_position + offset)
 
 
+## Menu: "ecos:N" e "ver:grupo:id" (rola até o cartão; o toque é do Playwright, de verdade).
+func _menu_command(parts: PackedStringArray) -> void:
+	var menu: MainMenu = _game
+	if parts[0] == "ecos":
+		menu.meta.ecos = int(parts[1])
+		menu.show_screen(menu.current_screen())
+	elif parts[0] == "ver" and parts.size() == 3:
+		var list: MenuList = (
+			menu.class_panel() if parts[1] == "classe" else menu.run_options_panel()
+		)
+		_target = list.button_for(parts[1], parts[2])
+		if _target:
+			menu.scroll_to(_target)
+	elif parts[0] == "topo":
+		var card: Control = (
+			menu.character_summary()
+			if menu.current_screen() == MainMenu.CHARACTERS
+			else menu.mission_summary()
+		)
+		menu.scroll_to(card)
+
+
 func snapshot() -> Dictionary:
 	if _game is MainMenu:
 		return menu_snapshot()
@@ -116,6 +137,8 @@ func snapshot() -> Dictionary:
 		"z": player.global_position.z,
 		"vida": player.hp,
 		"vida_max": player.max_hp,
+		"classe": String(_game.setup.class_id),
+		"missao": String(_game.setup.mission_id),
 		"vivo": player.alive,
 		"nivel": _game.progression.level,
 		"xp_total": _game.progression.total_xp,
@@ -204,6 +227,15 @@ func menu_snapshot() -> Dictionary:
 			"canhoto": menu.settings.left_handed(),
 			"comprar_vigor": _rect(menu.shop_panel().buy_button(MetaProgress.VIGOR)),
 			"vigor": menu.meta.level_of(MetaProgress.VIGOR),
+			"classe": String(menu.setup.class_id),
+			"missao": String(menu.setup.mission_id),
+			"selecao": menu._selection.text,
+			"resumo_personagem": menu.character_summary().text(),
+			"resumo_missao": menu.mission_summary().text(),
+			"acao": _rect(menu.character_summary().action_button()),
+			"alvo": _rect(_target) if is_instance_valid(_target) else [],
+			"cartao_personagem": _rect(menu.character_summary()),
+			"cartao_missao": _rect(menu.mission_summary()),
 		},
 	}
 

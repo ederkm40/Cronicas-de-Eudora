@@ -69,10 +69,16 @@ func test_classe_bloqueada_pede_ecos() -> void:
 	var panel: ClassPanel = menu._classes
 	_check(panel.button_for("classe", "necromante").text.contains("80 Ecos"), "mostra o preço")
 	panel.button_for("classe", "necromante").pressed.emit()
+	# 0.8-alpha: o toque só mostra a classe no resumo; a compra é no botão do resumo.
+	_check(menu.meta.ecos == 100 and menu.setup.class_id == &"", "o toque não compra")
+	var card := menu.character_summary()
+	_check(card.text().contains("BLOQUEADO") and card.text().contains("80 Ecos"), "resumo")
+	card.action_button().pressed.emit()
 	_check(menu.meta.ecos == 20, "pagou 80 Ecos")
 	_check(menu.meta.profile.is_unlocked("classes", "necromante"), "desbloqueou")
 	_check(menu.setup.class_id == &"necromante", "e escolheu")
 	panel.button_for("classe", "paladino").pressed.emit()
+	card.action_button().pressed.emit()
 	_check(menu.setup.class_id == &"necromante", "sem Ecos, não troca para o Paladino")
 	var saved := MetaProgress.load_from(TEST_SAVE)
 	_check(
@@ -174,12 +180,16 @@ func test_colecao_mostra_conquistas_e_bestiario() -> void:
 	var seed_profile := func(m: MetaProgress) -> void:
 		m.profile.record_enemy("errante", 5)
 		m.profile.unlock("conquistas", "primeiros_passos")
+		m.profile.unlock("reliquias_liberadas", "coracao_de_geada")
 	var menu := await _open_menu(seed_profile)
 	menu.nav_button(MainMenu.COLLECTION).pressed.emit()
 	_check(_has_text(menu, "Conquistas (1/30)"), "contagem de conquistas")
 	_check(_has_text(menu, "Errante — 5 abates"), "bestiário")
 	_check(_has_text(menu, "Arsenal (63 armas)"), "arsenal completo")
 	_check(_has_text(menu, "Bestiário (1/38)"), "contagem do bestiário")
+	# 0.8-alpha: relíquias de região dizem de onde vêm e se já foram liberadas.
+	_check(_has_text(menu, "Picos Gélidos · liberada em todos os baús"), "regional liberada")
+	_check(_has_text(menu, "Brejo Sombrio · só no baú da região"), "regional ainda presa")
 
 
 func test_hud_nao_ganha_elementos_novos() -> void:

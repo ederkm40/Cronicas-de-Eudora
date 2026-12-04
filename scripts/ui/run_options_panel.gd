@@ -4,9 +4,12 @@ extends MenuList
 ## são liberados vencendo; as maldições somam recompensa.
 
 signal changed
+signal shown(id: String)  ## O resumo deve mostrar outra missão (escolhida ou só vista).
 
 var meta: MetaProgress
 var setup: RunSetup
+var shown_mission := ""  ## Missão mostrada no resumo (0.8-alpha).
+var _synced := false
 
 
 func _ready() -> void:
@@ -17,12 +20,18 @@ func refresh() -> void:
 	clear()
 	if meta == null or setup == null:
 		return
-	section("Missão")
+	if not _synced:
+		shown_mission = String(setup.mission_id)
+		_synced = true
+	section("Missão", "Toque numa missão para escolher e ver os detalhes no resumo.")
 	for m: Dictionary in ContentDB.list("missoes"):
-		var state := "escolhido" if String(setup.mission_id) == m.id else "normal"
-		var reward := " · +%d Ecos" % int(m.recompensa) if int(m.recompensa) > 0 else ""
-		var title := MainMenu.MISSION_NAME if m.id == "padrao" else String(m.nome)
-		option("missao", String(m.id), title, String(m.descricao) + reward, state)
+		option(
+			"missao",
+			String(m.id),
+			SelectionInfo.mission_title(m),
+			_mission_detail(m),
+			_mission_state(m)
+		)
 	section("Bioma")
 	for b: Dictionary in ContentDB.list("biomas"):
 		var unlocked := meta.profile.is_unlocked("biomas", String(b.id))
@@ -49,6 +58,29 @@ func refresh() -> void:
 		option("maldicao", String(c.id), String(c.nome), detail, "escolhido" if on else "normal")
 
 
+func _mission_state(m: Dictionary) -> String:
+	if SelectionInfo.mission_lock(meta, m) != "":
+		return "bloqueado_foco" if shown_mission == m.id else "bloqueado"
+	if String(setup.mission_id) == m.id:
+		return "escolhido"
+	return "concluido" if meta.profile.counter("missao_" + String(m.id)) > 0 else "normal"
+
+
+func _mission_detail(m: Dictionary) -> String:
+	var lock := SelectionInfo.mission_lock(meta, m)
+	if lock != "":
+		return "Bloqueada: %s" % lock
+	var reward := " · +%d Ecos" % int(m.recompensa) if int(m.recompensa) > 0 else ""
+	var done := " · concluída" if meta.profile.counter("missao_" + String(m.id)) > 0 else ""
+	return String(m.descricao) + reward + done
+
+
+## Volta o resumo para a escolha atual (ao entrar na tela).
+func sync_with_setup() -> void:
+	_synced = false
+	refresh()
+
+
 func is_difficulty_unlocked(id: String) -> bool:
 	var rule: Dictionary = ContentDB.entry("dificuldades", id).get("desbloqueio", {})
 	return rule.get("tipo", "livre") == "livre" or meta.victories >= int(rule.get("quantidade", 1))
@@ -57,7 +89,9 @@ func is_difficulty_unlocked(id: String) -> bool:
 func _on_pressed(group: String, id: String) -> void:
 	match group:
 		"missao":
-			setup.mission_id = StringName(id)
+			shown_mission = id
+			if SelectionInfo.mission_lock(meta, ContentDB.entry("missoes", id)) == "":
+				setup.mission_id = StringName(id)
 		"bioma":
 			if not meta.profile.is_unlocked("biomas", id):
 				return
@@ -74,14 +108,11 @@ func _on_pressed(group: String, id: String) -> void:
 				setup.curses.append(curse)
 	refresh()
 	changed.emit()
+	if group == "missao":
+		shown.emit(id)
 
 
 static func selection_name(p_setup: RunSetup) -> String:
 	var mission := ContentDB.entry("missoes", String(p_setup.mission_id))
 	var biome := ContentDB.entry("biomas", String(p_setup.biome_id))
-	var title := (
-		MainMenu.MISSION_NAME
-		if p_setup.mission_id == &"padrao"
-		else String(mission.get("nome", ""))
-	)
-	return "%s · %s" % [title, biome.get("nome", "")]
+	return "%s · %s" % [SelectionInfo.mission_title(mission), biome.get("nome", "")]

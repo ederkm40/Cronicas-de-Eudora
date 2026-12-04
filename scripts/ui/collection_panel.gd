@@ -6,6 +6,17 @@ extends MenuList
 var meta: MetaProgress
 
 
+## Relíquia de região (0.8-alpha): diz de onde vem e se já sai em todos os baús.
+func region_note(r: Dictionary) -> String:
+	var region := String(r.get("regiao", ""))
+	if region == "":
+		return ""
+	var biome := String(ContentDB.entry("biomas", region).get("nome", region))
+	if meta.profile.is_unlocked("reliquias_liberadas", String(r.id)):
+		return " · Região: %s · liberada em todos os baús" % biome
+	return " · Região: %s · só no baú da região até vencer o chefe de lá" % biome
+
+
 func refresh() -> void:
 	clear()
 	if meta == null:
@@ -47,7 +58,11 @@ func refresh() -> void:
 	for r: Dictionary in ContentDB.list("reliquias"):
 		var seen := profile.is_unlocked("reliquias_vistas", String(r.id))
 		line(
-			"%s — %s" % [r.nome, r.descricao] if seen else "??? (%s)" % r.raridade,
+			(
+				"%s — %s%s" % [r.nome, r.descricao, region_note(r)]
+				if seen
+				else "??? (%s)%s" % [r.raridade, region_note(r)]
+			),
 			UiStyle.TEXT if seen else UiStyle.MUTED
 		)
 	section("Arsenal (%d armas)" % (WeaponCatalog.data_ids().size() + 3))

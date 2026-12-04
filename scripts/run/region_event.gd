@@ -10,6 +10,11 @@ extends Node3D
 ##
 ## Os lírios são desenhados por um único MultiMesh (no máximo `MAX_LILIES`), sem um nó por
 ## lírio. Pausável como o resto da partida. Também toca o som ambiente da região.
+##
+## 0.8-alpha: o mesmo evento serve a outras regiões só com dados. Chaves opcionais (os padrões
+## são os do Brejo, que não mudou): "coleta" (nome, cor, brilho, forma, som), e em "bolhas":
+## nome, cor, som, "lento" {fator, duracao} e "queimadura" {dps, duracao} em quem for atingido;
+## "som_pontual" (som de fundo de tempos em tempos; "" = nenhum), "sucesso" e "falha".
 
 signal started
 signal finished(success: bool, where: Vector3)
@@ -47,12 +52,15 @@ func setup(region: Dictionary, seed_value: int) -> void:
 	var multimesh := MultiMeshInstance3D.new()
 	_mesh = MultiMesh.new()
 	_mesh.transform_format = MultiMesh.TRANSFORM_3D
+	var look: Dictionary = data.get("coleta", {})
 	var prism := PrismMesh.new()
-	prism.size = Vector3(0.7, 0.9, 0.7)
+	prism.size = (
+		Vector3(0.5, 1.3, 0.5) if look.get("forma", "") == "cristal" else Vector3(0.7, 0.9, 0.7)
+	)
 	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.85, 1.0, 0.9)
+	material.albedo_color = Color.html(String(look.get("cor", "#d9ffe6")))
 	material.emission_enabled = true
-	material.emission = Color(0.4, 1.0, 0.75)
+	material.emission = Color.html(String(look.get("brilho", "#66ffbf")))
 	material.emission_energy_multiplier = 1.4
 	prism.material = material
 	_mesh.mesh = prism
@@ -69,6 +77,18 @@ func is_enabled() -> bool:
 
 func name_text() -> String:
 	return String(data.get("nome", ""))
+
+
+## Nome de cada item coletado ("Lírio", "Cristal"...).
+func item_name() -> String:
+	return String(data.get("coleta", {}).get("nome", "Lírio"))
+
+
+## Frase do fim do evento (sucesso ou falha), dos dados ou a padrão.
+func end_text(success: bool) -> String:
+	if success:
+		return String(data.get("sucesso", "%s completos!" % name_text()))
+	return String(data.get("falha", "Os %s murcharam." % name_text()))
 
 
 ## Começa o evento agora (testes e o temporizador).
@@ -120,7 +140,7 @@ func _pick_lilies() -> void:
 			if effects:
 				effects.burst(p, 0.3, 1.6, 0.4, Color(0.6, 1.0, 0.8, 0.9))
 			if sounds:
-				sounds.play(&"lirio")
+				sounds.play(StringName(data.get("coleta", {}).get("som", "lirio")))
 		i -= 1
 	_draw_lilies()
 	if collected >= total:
@@ -138,7 +158,9 @@ func _update_bubbles(delta: float) -> void:
 		)
 		var warn := float(cfg.get("atraso", 1.1))
 		if effects:
-			effects.warn_disc(spot, float(cfg.get("raio", 2.0)), warn, Color(0.55, 0.85, 0.3, 0.6))
+			var tint := Color.html(String(cfg.get("cor", "#8cd94d")))
+			tint.a = 0.6
+			effects.warn_disc(spot, float(cfg.get("raio", 2.0)), warn, tint)
 		_bubbles.append({"pos": spot, "time": warn})
 	for k in range(_bubbles.size() - 1, -1, -1):
 		_bubbles[k].time = float(_bubbles[k].time) - delta
@@ -151,14 +173,23 @@ func _pop(where: Vector3, cfg: Dictionary) -> void:
 	bubbles_popped += 1
 	var radius := float(cfg.get("raio", 2.0))
 	if effects:
-		effects.burst(where, 0.4, radius, 0.35, Color(0.5, 0.8, 0.25, 0.9))
+		var tint := Color.html(String(cfg.get("cor", "#80cc40")))
+		tint.a = 0.9
+		effects.burst(where, 0.4, radius, 0.35, tint)
 	if sounds:
-		sounds.play(&"bolha")
+		sounds.play(StringName(cfg.get("som", "bolha")))
 	var flat := player.global_position - where
 	flat.y = 0.0
 	if flat.length() <= radius:
 		bubble_hits += 1
-		player.take_damage(float(cfg.get("dano", 10.0)), "Bolha de lodo")
+		var source := String(cfg.get("nome", "Bolha de lodo"))
+		player.take_damage(float(cfg.get("dano", 10.0)), source)
+		var slow: Dictionary = cfg.get("lento", {})
+		if not slow.is_empty():
+			player.apply_slow(float(slow.get("fator", 0.6)), float(slow.get("duracao", 1.5)))
+		var burn: Dictionary = cfg.get("queimadura", {})
+		if not burn.is_empty():
+			player.apply_burn(float(burn.get("dps", 4.0)), float(burn.get("duracao", 3.0)), source)
 
 
 func _finish(success: bool) -> void:
@@ -206,11 +237,12 @@ func _draw_lilies() -> void:
 		_mesh.set_instance_transform(i, bob)
 
 
-## Som ambiente: coaxar de vez em quando (o som contínuo fica no SoundBank).
+## Som pontual de fundo: coaxar no Brejo (o som contínuo fica no SoundBank).
 func _ambience(delta: float) -> void:
-	if sounds == null:
+	var sound := String(data.get("som_pontual", "sapo"))
+	if sounds == null or sound == "":
 		return
 	_croak_timer -= delta
 	if _croak_timer <= 0.0:
 		_croak_timer = _rng.randf_range(3.5, 8.0)
-		sounds.play(&"sapo", _rng.randf_range(0.8, 1.2))
+		sounds.play(StringName(sound), _rng.randf_range(0.8, 1.2))

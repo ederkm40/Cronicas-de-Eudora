@@ -29,6 +29,11 @@ VERSAO_07 = "0.7-alpha"
 # Ids novos da 0.7-alpha (vertical slice): marcados como {PUBLICADO} após deploy oficial.
 NOVOS_07 = {"convergencia", "grimorio_ressonante", "lirio_do_brejo"}
 MARCA_07 = " ({PUBLICADO}, 0.7-alpha)"
+VERSAO_08 = "0.8-alpha"
+# Ids novos da 0.8-alpha: {TESTADO} e "só na prévia" até o merge e o deploy oficial; depois,
+# trocar a marca para {PUBLICADO} (como MARCA_07).
+NOVOS_08 = {"coracao_de_geada", "brasa_eterna", "cristais_de_geada", "nucleos_de_cinza"}
+MARCA_08 = " ({TESTADO}, 0.8-alpha, só na prévia)"
 AVISO = (
     "<!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. "
     "Não edite à mão: mude os dados e rode o script. -->"
@@ -727,7 +732,7 @@ def pagina_sinergias(c: Contexto) -> str:
         ["Sinergia", "Requisitos", "Bônus", "Descrição"],
         [
             [
-                x["nome"] + (MARCA_07 if x["id"] in NOVOS_07 else ""),
+                x["nome"] + (MARCA_07 if x["id"] in NOVOS_07 else "") + (MARCA_08 if x["id"] in NOVOS_08 else ""),
                 requisitos_sinergia(c, x["requisitos"]),
                 " ".join(
                     [c.atributos(x.get("atributos", {}))] + [c.efeito(e) for e in x.get("efeitos", [])]
@@ -808,7 +813,7 @@ def paginas_itens(c: Contexto) -> dict[str, str]:
     t += tabela(
         ["Relíquia", "Raridade", "Atributos", "Efeitos", "Descrição"],
         [
-            [r["nome"] + (MARCA_07 if r["id"] in NOVOS_07 else ""), r["raridade"], c.atributos(r.get("atributos", {})), " ".join(c.efeito(e) for e in r.get("efeitos", [])) or "—", r["descricao"]]
+            [r["nome"] + (MARCA_07 if r["id"] in NOVOS_07 else "") + (MARCA_08 if r["id"] in NOVOS_08 else ""), r["raridade"], c.atributos(r.get("atributos", {})), " ".join(c.efeito(e) for e in r.get("efeitos", [])) or "—", r["descricao"]]
             for r in c.reliquias
         ],
     )
@@ -871,17 +876,33 @@ def paginas_mundo(c: Contexto) -> dict[str, str]:
     out["inimigos/inimigos-da-expansao.md"] = t
     t = cabecalho("Chefes por bioma", "As 5 variantes do chefe, uma por bioma.", 20)
     t += NOTA_ESTADO
-    nomes = {"investida": "Investida", "erupcao": "Erupção", "rajada": "Rajada", "prisao": "Prisão"}
+    nomes = {"investida": "Investida", "erupcao": "Erupção", "rajada": "Rajada", "prisao": "Prisão", "onda": "Onda de choque"}
     t += (
         "Cada bioma troca o chefe do fim da partida por uma variante: o mesmo controlador modular "
         "(`BossController`), com outro nome, cor, vida, ordem de ataques, resistências e "
         "vulnerabilidades. Abaixo de 50% de vida, todos entram na fase 2 (mais rápidos). "
         "Teste: `test_todos_os_biomas_montam_a_partida`.\n\n"
+        f"**3ª fase{MARCA_08}:** os chefes regionais (todos menos a Sentinela do Eco) entram numa "
+        "3ª fase com 25% de vida: avisos ainda mais curtos, reforços e a **Onda de choque** no "
+        "rodízio (o chefe brilha e um anel se espalha pelo chão; quem está na borda quando ela passa "
+        "leva dano, e a esquiva atravessa a onda). Teste: `tests/suites/regioes_e_desafios.gd`.\n\n"
     )
+
+    def fases(x: dict) -> str:
+        partes = []
+        for i, f in enumerate(x.get("fases", []), start=1):
+            texto = f"{i}: {pct(f.get('limite', 1))} da vida, tempo ×{num(f.get('tempo', 1))}"
+            if f.get("ataque"):
+                texto += f", + {nomes.get(f['ataque'], f['ataque'])}"
+            if f.get("reforcos"):
+                texto += f", {f['reforcos']} reforços"
+            partes.append(texto)
+        return "; ".join(partes) or "—"
+
     t += tabela(
-        ["Chefe", "Bioma", "Vida", "Ataques (ordem)", "Resistências", "Vulnerabilidades"],
+        ["Chefe", "Bioma", "Vida", "Ataques (ordem)", "Fases", "Resistências", "Vulnerabilidades"],
         [
-            [x["nome"], x["bioma"], f"{num(x['vida'])}×", " → ".join(nomes.get(a, a) for a in x["ataques"]), mapa(x["resistencias"]), mapa(x["vulnerabilidades"])]
+            [x["nome"], x["bioma"], f"{num(x['vida'])}×", " → ".join(nomes.get(a, a) for a in x["ataques"]), fases(x), mapa(x["resistencias"]), mapa(x["vulnerabilidades"])]
             for x in c.chefes["chefes"]
         ],
     )
@@ -919,19 +940,36 @@ def paginas_mundo(c: Contexto) -> dict[str, str]:
         if not ev:
             continue
         bolhas = ev.get("bolhas", {})
+        coleta = ev.get("coleta", {})
+        item = coleta.get("plural", coleta.get("nome", "Lírio").lower() + "s")
+        perigo = bolhas.get("nome", "Bolha de lodo")
+        marca = MARCA_08 if ev["id"] in NOVOS_08 else MARCA_07
+        efeito = ""
+        if bolhas.get("lento"):
+            lento = bolhas["lento"]
+            efeito = (
+                f" e deixa {pct(1 - float(lento.get('fator', 0.6))).lstrip('+')} mais lento por "
+                f"{num(lento.get('duracao', 1.5))} s"
+            )
+        if bolhas.get("queimadura"):
+            q = bolhas["queimadura"]
+            efeito = f" e queima ({num(q.get('dps', 4))} de dano/s por {num(q.get('duracao', 3))} s)"
         rel = next((r["nome"] for r in c.reliquias if r["id"] == b.get("reliquia_regional")), "—")
+        teste = (
+            "`tests/suites/regioes_e_desafios.gd`" if ev["id"] in NOVOS_08 else "`tests/suites/vertical_slice.gd`"
+        )
         t += (
-            f"\n## Evento regional: {ev['nome']} ({b['nome']}){MARCA_07}\n\n"
-            f"Só nas partidas com classe no {b['nome']}. Aos {num(ev.get('inicio', 75))} s e depois a cada "
-            f"{num(ev.get('intervalo', 150))} s, brotam {ev.get('quantidade', 4)} lírios a "
+            f"\n## Evento regional: {ev['nome']} ({b['nome']}){marca}\n\n"
+            f"Só nas partidas com classe no bioma {b['nome']}. Aos {num(ev.get('inicio', 75))} s e depois a cada "
+            f"{num(ev.get('intervalo', 150))} s, aparecem {ev.get('quantidade', 4)} {item} a "
             f"{num(ev['distancia'][0])}–{num(ev['distancia'][1])} m do jogador. Coletar todos em "
             f"{num(ev.get('duracao', 25))} s deixa um **baú regional**, que traz a relíquia **{rel}**. "
-            f"Enquanto os lírios estão abertos, bolhas de lodo (raio {num(bolhas.get('raio', 2))} m, "
-            f"{num(bolhas.get('dano', 10))} de dano) são avisadas no chão {num(bolhas.get('atraso', 1.1))} s "
-            "antes de estourar. A primeira vez que o evento é completado dá "
+            f"Enquanto o evento dura, o perigo **{perigo}** (raio {num(bolhas.get('raio', 2))} m, "
+            f"{num(bolhas.get('dano', 10))} de dano{efeito}) é avisado no chão {num(bolhas.get('atraso', 1.1))} s "
+            "antes. A primeira vez que o evento é completado dá "
             f"{ev.get('recompensa', {}).get('ecos_primeira_vez', 0)} Ecos; vencer o chefe do bioma libera "
             "a relíquia da região para os baús comuns. O bioma também tem neblina, luz e som ambiente "
-            "próprios. Testes: `tests/suites/vertical_slice.gd`.\n"
+            f"próprios. Testes: {teste}.\n"
         )
     out["mapas/biomas.md"] = t
     return out
