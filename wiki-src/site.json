@@ -1,8 +1,8 @@
 {
   "nome": "Crônicas de Eudora",
-  "descricao": "Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, builds, classes e progressão roguelite. Versão oficial 0.7-alpha, com HUD mobile responsivo e vertical slice do Mago e Brejo Sombrio.",
-  "versao_oficial": "0.7-alpha",
-  "nome_versao": "Vertical slice e HUD mobile responsivo",
+  "descricao": "Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, builds, classes e progressão roguelite. Versão oficial 0.8-alpha, com seleção corrigida, menu responsivo, eventos regionais nos Picos Gélidos e na Caldeira de Cinzas e baú do desafio.",
+  "versao_oficial": "0.8-alpha",
+  "nome_versao": "Seleção corrigida, menu no celular e regiões",
   "categorias": [
     {
       "id": "personagens",
@@ -44,7 +44,7 @@
       "id": "mapas",
       "titulo": "Mapas e ambientes",
       "icone": "Q",
-      "descricao": "Seis biomas publicados, incluindo o Brejo Sombrio e seu evento regional."
+      "descricao": "Seis biomas publicados, com eventos regionais no Brejo Sombrio, Picos Gélidos e Caldeira de Cinzas."
     },
     {
       "id": "combate",

@@ -4,7 +4,7 @@ RPG de ação isométrico para navegador e celular, com partidas de hordas, comb
 
 | | |
 |---|---|
-| **Jogar (versão oficial; 0.7-alpha)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
+| **Jogar (versão oficial; 0.8-alpha)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
 | **Wiki oficial** | https://ederkm40.github.io/Cronicas-de-Eudora/wiki/ |
 | **Prévias em teste** | https://ederkm40.github.io/Cronicas-de-Eudora/previews/ |
 
@@ -12,7 +12,7 @@ A versão oficial acompanha o branch `main` e é publicada pelo GitHub Actions a
 
 ## Estado atual
 
-A versão oficial publicada é **0.7-alpha — Vertical slice e HUD mobile responsivo**. Ela foi integrada à `main` pelo PR #23 e publicada após a validação pós-merge bem-sucedida (workflow [#47254078083](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47254078083)). Os PRs #25 e #26 concluíram a sincronização editorial e dos metadados da Wiki. O PR #26 foi integrado e a publicação documental foi concluída com sucesso pelo workflow [#47259587322](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47259587322).
+A versão oficial publicada é **0.8-alpha — Seleção corrigida, menu no celular e regiões**. Foi integrada pelo PR [#28](https://github.com/ederkm40/Cronicas-de-Eudora/pull/28), no commit `a427fdd`, e publicada com sucesso pelo workflow [#47321123103](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47321123103).
 
 ### 0.7-alpha publicada
 
@@ -24,9 +24,9 @@ A versão oficial publicada é **0.7-alpha — Vertical slice e HUD mobile respo
 
 A publicação da 0.7 foi confirmada pelo workflow #47254078083. A validação humana em celulares físicos continua pendente e não foi tratada como requisito para publicação.
 
-### 0.8-alpha em revisão (não publicada)
+### 0.8-alpha publicada
 
-A 0.8-alpha está no PR [#28](https://github.com/ederkm40/Cronicas-de-Eudora/pull/28), com prévia em https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-28/. **Não está publicada:** a versão oficial continua 0.7-alpha até o merge autorizado e o deploy.
+A 0.8-alpha foi integrada pelo PR [#28](https://github.com/ederkm40/Cronicas-de-Eudora/pull/28) no commit `a427fdd` e publicada após o workflow pós-merge [#47321123103](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47321123103).
 
 - Seleção de personagem e de missão corrigida: o resumo segue a escolha, mostra vida e velocidade reais, bloqueio, preço, requisito e conclusões.
 - Menu revisado em 7 resoluções de celular, tablet e computador.
@@ -34,7 +34,7 @@ A 0.8-alpha está no PR [#28](https://github.com/ederkm40/Cronicas-de-Eudora/pul
 - 3ª fase dos chefes regionais com a Onda de choque.
 - Baú do desafio.
 
-Mecânicas novas `PROPOSTO_NAO_APROVADO`. Relatório: `docs/versoes/0.8-alpha/RELATORIO.md`.
+As mecânicas novas continuam `PROPOSTO_NAO_APROVADO` no eixo de design até aprovação explícita. Relatório: `docs/versoes/0.8-alpha/RELATORIO.md`.
 
 ### Conteúdo da versão 0.6-alpha
 

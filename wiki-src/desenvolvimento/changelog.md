@@ -4,6 +4,20 @@ resumo: Histórico editorial das atualizações publicadas do jogo.
 ordem: 95
 ---
 
+## 0.8-alpha — Seleção corrigida, menu no celular e regiões (publicada)
+
+**Publicada em 04/12/2026 · PR [#28](https://github.com/ederkm40/Cronicas-de-Eudora/pull/28) · Merge `a427fdd` · Deploy confirmado:** workflow [#47321123103](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47321123103).
+
+- **Correção:** resumos de personagem e missão acompanham a seleção; atributos de vida e velocidade usam valores reais também na exportação; classes bloqueadas exibem preço antes do desbloqueio; missões bloqueadas informam requisitos; seleção é preservada e aplicada à partida.
+- **Interface:** auditoria do menu em sete resoluções, com reorganização por largura, resumo em coluna própria em telas largas e melhor legibilidade em celulares.
+- **Regiões e combate:** eventos regionais nos Picos Gélidos e na Caldeira de Cinzas, relíquias Coração de geada e Brasa eterna, terceira fase dos chefes regionais com Onda de choque e reforços, e Baú do desafio.
+- **Coleção e progressão:** região das relíquias regionais exibida na coleção; contadores de conclusão por missão armazenados no save v3, sem migração de versão.
+- **Arquitetura:** seleção centralizada por `SelectionInfo` e `SummaryCard`; fases de chefes e eventos regionais orientados a dados.
+- **Testes registrados no PR:** 261 testes, 7.340 verificações e zero falhas; Playwright QA 44 aprovados/7 pulados e produção 14 aprovados/1 pulado; simulações de 300 s e suíte de menus em sete resoluções.
+- **Limites:** testes de tela são emulações de navegador, não validação em aparelhos físicos. Mecânicas novas permanecem `PROPOSTO_NAO_APROVADO` até aprovação de design.
+
+---
+
 ## 0.7-alpha — Vertical slice e HUD mobile responsivo
 
 **Publicada em 04/12/2026 · PR [#23](https://github.com/ederkm40/Cronicas-de-Eudora/pull/23) · Commit `0aeaebf`.** O workflow pós-merge [#47254078083](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47254078083) concluiu os testes e confirmou o deploy do jogo.
