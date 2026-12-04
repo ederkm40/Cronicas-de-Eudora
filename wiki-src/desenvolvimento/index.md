@@ -8,13 +8,13 @@ Esta área acompanha o desenvolvimento. A enciclopédia descreve o que existe no
 
 | | |
 |---|---|
-| **Versão oficial publicada** | 0.5-alpha — Expansão integrada {PUBLICADO}
-| **Última integração de gameplay** | PR #21 — 0.6-alpha, integrada; publicação pós-merge em validação |
+| **Versão oficial publicada** | 0.7-alpha — Vertical slice e HUD mobile responsivo {PUBLICADO} |
+| **Última integração de gameplay** | PR #23 — 0.7-alpha, integrada e publicada |
 | **Branch principal** | main |
-| **Última integração de gameplay** | PR #21 — 0.6-alpha, em 03/12/2026 |
-| **Última integração documental** | PR #21 trouxe documentação técnica da 0.6; atualização editorial completa em PR separado |
+
+| **Última integração documental** | PR #25 — README e metadados da Wiki sincronizados; republicação em validação |
 | **Fase** | 1, protótipo |
-| **Próxima prioridade** | Continuar a expansão de sistemas e conteúdo antes da validação externa, adiada pelo proprietário |
+| **Próxima prioridade** | Próxima etapa de gameplay a definir pelo proprietário; validação externa segue adiada |
 
 ## Etapas integradas
 
