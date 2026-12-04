@@ -4,11 +4,14 @@ extends RefCounted
 ## Controles para um dedo: mão (destro/canhoto, espelha a interface e o joystick fixo),
 ## modo do joystick (flutuante ou fixo), tamanho e altura do joystick fixo dentro de limites
 ## seguros. Também som, tremor de tela e números de dano.
+## Versão 2 (0.7-alpha): acessibilidade. Escala da interface, alto contraste, efeitos
+## reduzidos, mensagens longas e a linha de depuração (FPS e inimigos). Um arquivo da versão 1
+## é lido normalmente: as chaves novas entram com o padrão e o resto é mantido.
 ##
 ## O arquivo tem versão. Valores desconhecidos ou inválidos voltam ao padrão (o resto é
 ## mantido) e o motivo fica em `load_issues`; um JSON inválido é copiado como `.corrompido`.
 
-const VERSION := 1
+const VERSION := 2
 const DEFAULT_PATH := "user://configuracoes.json"
 const HANDS := ["destro", "canhoto"]
 const MODES := ["flutuante", "fixo"]
@@ -17,6 +20,10 @@ const SIZE_ORDER := ["pequeno", "medio", "grande"]
 ## Altura do joystick fixo, em fração da tela (0 = topo). Limites seguros: longe das bordas.
 const HEIGHTS := {"baixa": 0.84, "media": 0.76, "alta": 0.66}
 const HEIGHT_ORDER := ["baixa", "media", "alta"]
+const UI_SCALES := {"pequena": 0.9, "normal": 1.0, "grande": 1.15, "maxima": 1.3}
+const UI_SCALE_ORDER := ["normal", "grande", "maxima", "pequena"]
+const MESSAGES := {"normais": 1.0, "longas": 1.75}
+const MESSAGE_ORDER := ["normais", "longas"]
 const DEFAULTS := {
 	"mao": "destro",
 	"joystick_modo": "flutuante",
@@ -25,12 +32,18 @@ const DEFAULTS := {
 	"som": true,
 	"tremor": true,
 	"numeros_dano": true,
+	"escala_interface": "normal",
+	"alto_contraste": false,
+	"efeitos_reduzidos": false,
+	"mensagens": "normais",
+	"depuracao": false,
 }
 
 static var path := DEFAULT_PATH
 
 var values := DEFAULTS.duplicate()
 var load_issues: Array[String] = []
+var loaded_version := 0  ## Versão do arquivo lido (0 = não havia arquivo).
 var _path := DEFAULT_PATH
 
 
@@ -46,6 +59,7 @@ static func load_from(file_path: String = "") -> GameSettings:
 		settings.load_issues.append("arquivo inválido: configurações padrão")
 		return settings
 	var data: Dictionary = json.data
+	settings.loaded_version = int(data.get("versao", 1))
 	for key in DEFAULTS:
 		if data.has(key):
 			settings.set_value(key, data[key])
@@ -62,15 +76,16 @@ func set_value(key: String, value: Variant) -> bool:
 
 
 func _is_valid(key: String, value: Variant) -> bool:
-	match key:
-		"mao":
-			return value is String and HANDS.has(value)
-		"joystick_modo":
-			return value is String and MODES.has(value)
-		"joystick_tamanho":
-			return value is String and SIZES.has(value)
-		"joystick_altura":
-			return value is String and HEIGHTS.has(value)
+	var options := {
+		"mao": HANDS,
+		"joystick_modo": MODES,
+		"joystick_tamanho": SIZES.keys(),
+		"joystick_altura": HEIGHTS.keys(),
+		"escala_interface": UI_SCALES.keys(),
+		"mensagens": MESSAGES.keys(),
+	}
+	if options.has(key):
+		return value is String and (options[key] as Array).has(value)
 	return value is bool
 
 
@@ -86,6 +101,10 @@ func cycle(key: String) -> void:
 			options = SIZE_ORDER
 		"joystick_altura":
 			options = HEIGHT_ORDER
+		"escala_interface":
+			options = UI_SCALE_ORDER
+		"mensagens":
+			options = MESSAGE_ORDER
 		_:
 			values[key] = not bool(values[key])
 			return
@@ -115,3 +134,16 @@ func joystick_scale() -> float:
 ## Centro do joystick fixo em frações da tela: do lado do polegar.
 func fixed_anchor() -> Vector2:
 	return Vector2(0.28 if left_handed() else 0.72, HEIGHTS[values.joystick_altura])
+
+
+func ui_scale() -> float:
+	return UI_SCALES[values.escala_interface]
+
+
+## Opções para o HUD: contraste, depuração e o multiplicador do tempo dos avisos.
+func accessibility() -> Dictionary:
+	return {
+		"contraste": values.alto_contraste,
+		"depuracao": values.depuracao,
+		"mensagens": MESSAGES[values.mensagens],
+	}

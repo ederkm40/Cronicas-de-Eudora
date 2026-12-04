@@ -72,7 +72,12 @@
 | `upgrades.gd` | `Upgrades` (RefCounted) | `Player`, armas | `LevelUpOffers`, `main.gd` |
 | `level_up_offers.gd` | `LevelUpOffers` (RefCounted) | `Upgrades`, `Arsenal`, `WeaponCatalog` | `LevelUpPanel`, `main.gd` |
 | `level_up_panel.gd` | `LevelUpPanel` | `LevelUpOffers` | `main.gd` (sinais `chosen`, `reroll_requested`, `banish_requested`) |
-| `hud.gd` | `Hud` | — | `main.gd` |
+| `hud.gd` | `Hud` (0.7: blocos por modo de tela, avisos, acessibilidade) | `UiLayout`, `ArsenalStrip` | `main.gd` |
+| `ui/ui_layout.gd` | `UiLayout` (0.7: modo de tela, fator de conteúdo, margens) | `Window` | `main.gd`, `MainMenu` |
+| `ui/arsenal_strip.gd` | `ArsenalStrip` (0.7: ícones das armas) | `UiStyle` | `Hud` (sinal `details_requested`) |
+| `ui/build_details_panel.gd` | `BuildDetailsPanel` (0.7: detalhes da build) | — | `main.gd` (`open_details`) |
+| `run/build_report.gd` | `BuildReport` (0.7: dados do arsenal e das seções de detalhes) | `Arsenal`, `Upgrades`, `RunStats`, `RunExpansion` | `main.gd` |
+| `run/region_event.gd` | `RegionEvent` (0.7: evento regional, lírios e bolhas) | `Player`, `GroundEffects`, `SoundBank` | `RunExpansion` |
 | `results_screen.gd` | `ResultsScreen` | `MetaProgress`, `Hud.format_time` | `main.gd` (sinal `restart_requested`) |
 | `run_stats.gd` | `RunStats` (RefCounted) | `EnemyTypes` | `EnemyManager`, `main.gd`, tela de resultados |
 | `meta_progress.gd` | `MetaProgress` (RefCounted) | arquivo `user://progresso.json` | `main.gd`, `ResultsScreen` |
@@ -99,6 +104,9 @@ Fluxo de uma partida: `EnemyManager.damage(índice, dano, arma)` → `RunStats` 
 | `tests/suites/inimigos_e_chefe.gd` | (pelo executor) | 7 testes: mistura por tempo, velocidades e resistência, Lançador, Volátil, chefe |
 | `tests/suites/esquiva_e_encerramento.gd` | (pelo executor) | 9 testes: esquiva, duplo toque, derrota, reinício após vitória, progresso salvo |
 | `tests/suites/save_e_joystick.gd` | (pelo executor) | 10 testes: save com estrutura/campos inválidos, versão futura, retomada do joystick após a pausa |
+| `tests/suites/hud_responsivo.gd` | (pelo executor) | 13 testes da 0.7: HUD em 7 resoluções numa partida real (combate, chefe, level-up, baú, pausa, detalhes, resultados), escala máxima, contraste, avisos, configurações v2, efeitos reduzidos |
+| `tests/suites/vertical_slice.gd` | (pelo executor) | 17 testes da 0.7: ressonância do Mago, subclasses, Convergência, Grimório, Lírios do eco, bolhas, ambiente, relíquia regional, recompensas, save v3 |
+| `tests/captura_telas.gd` | Godot `--script` com `xvfb-run` (fora do CI) | captura de tela de uma partida num tamanho de janela |
 | `tests/suites/despertar.gd` | (pelo executor) | 20 testes da 0.4: evoluções, Pacto, elites, Tecelão, Semeador, chefe atordoado e prisão, fenda, maré, configurações, canhoto, joystick fixo, pausa, sons, números |
 | `tests/smoke_test.gd` | Godot `--script` | partida de 60 s de ponta a ponta (joystick, D, Espaço, ofertas; 0.4: elite, fenda, pausa por Esc, sons) |
 | `tests/long_simulation.gd` | Godot `--script -- --segundos=N [--invulneravel] [--armas-maximas]` | estabilidade, desempenho, memória, reinícios |
@@ -109,7 +117,8 @@ Fluxo de uma partida: `EnemyManager.damage(índice, dano, arma)` → `RunStats` 
 | `tools/ci/verificar_gdscript.sh lint` / `formato <base>` | gdtoolkit 4.5.0 (CI) | `gdlint`; `gdformat --check` nos `.gd` alterados (mostra o diff se falhar) |
 | `tools/e2e/testes/jogo.spec.js` | Playwright 1.65.1 + Chromium (CI, `xvfb-run`) | jogo exportado abre e roda nos 3 perfis |
 | `tools/e2e/testes/jogabilidade.spec.js` | idem, na build Web QA | controles reais: joystick, duplo toque, Espaço, level-up, vitória, derrota, retomada do joystick |
-| `tools/e2e/testes/producao.spec.js` | idem, na build de produção | sem ponte de testes, com e sem `?teste=1` |
+| `tools/e2e/testes/producao.spec.js` | idem, na build de produção | sem ponte de testes, com e sem `?teste=1`; tela de 320×568 (0.7) |
+| `tools/e2e/testes/hud.spec.js` | idem, na build Web QA (0.7) | HUD dentro da tela e sem sobreposição nos 3 perfis e em 320×568, 360×640, 390×844, 720×1280; arsenal abre os detalhes |
 | `tools/ci/construir_qa.sh` / `verificar_producao.sh` | bash (CI) | exporta a build Web QA; confere que o `.pck` de produção não tem a ponte |
 
 Ganchos de teste no código: `EnemyManager.spawning_enabled`, `spawn_at()`; `Player.invulnerable`, `scripted_input`; `AutoWeapon.shots_fired`; `Main.start_encounter()`, `apply_offer()`, `encounter_time`; `MetaProgress.path`; ponte `web_bridge.gd` (só na build Web QA).

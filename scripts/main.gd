@@ -47,6 +47,7 @@ var sounds: SoundBank
 var feedback: CombatFeedback
 var feel: GameFeel
 var pause_menu: PauseMenu
+var details: BuildDetailsPanel  ## Detalhes da build (toque no arsenal ou "Ver build" na pausa).
 var setup: RunSetup  ## Personagem e missão escolhidos no menu (RunSetup.take()).
 var back_navigation: BackNavigation
 var expansion: RunExpansion  ## Classe, armas de dados, baús, bioma, perfil (scripts/run).
@@ -61,6 +62,7 @@ var _won := false
 var _quit := false  ## Partida encerrada pela pausa.
 var _encounter_started := false
 var _warned := false
+var _details_from_pause_menu := false
 var _xp_fraction := 0.0  ## Sobras de XP do Pacto do eco (acumulam até virar 1 ponto).
 
 
@@ -178,6 +180,11 @@ func _ready() -> void:
 	pause_menu.settings_changed.connect(_apply_settings)
 	pause_menu.quit_requested.connect(quit_run)
 	hud.pause_requested.connect(open_pause)
+	details = BuildDetailsPanel.new()
+	ui.add_child(details)
+	hud.details_requested.connect(open_details)
+	pause_menu.details_requested.connect(_details_from_pause)
+	details.closed.connect(_on_details_closed)
 	expansion = RunExpansion.new()
 	expansion.name = "Expansao"
 	add_child(expansion)
@@ -207,6 +214,7 @@ func _ready() -> void:
 	feel.connect_to(self)
 	director.announced.connect(_on_announced)
 	_apply_settings()
+	get_viewport().size_changed.connect(_on_screen_resized)
 	_sync_weapons()
 	player.hp = player.max_hp  # começa com a vida cheia, já com o bônus permanente
 	_update_hud()
@@ -241,10 +249,36 @@ func open_pause() -> void:
 	pause_menu.open()
 
 
+## Abre os detalhes da build (pausa o jogo). Não abre por cima de outra tela.
+func open_details() -> void:
+	if _over or get_tree().paused or level_up_panel.is_open():
+		return
+	get_tree().paused = true
+	joystick.set_enabled(false)
+	details.open(BuildReport.sections(self))
+
+
+func _details_from_pause() -> void:
+	_details_from_pause_menu = true
+	pause_menu.visible = false
+	details.open(BuildReport.sections(self))
+
+
+## Fechar os detalhes volta para onde estava: a pausa ou o jogo.
+func _on_details_closed() -> void:
+	if _details_from_pause_menu:
+		_details_from_pause_menu = false
+		pause_menu.open()
+		return
+	_on_resume()
+
+
 ## Voltar do celular: abre a pausa ou, com ela aberta, continua. No level-up e nos resultados
 ## não faz nada, para um toque sem querer não pular uma escolha.
 func _on_back() -> void:
-	if pause_menu.is_open():
+	if details.is_open():
+		details.close()
+	elif pause_menu.is_open():
 		pause_menu.close()
 	else:
 		open_pause()
@@ -267,8 +301,13 @@ func _on_resume() -> void:
 	joystick.set_enabled(true)
 
 
-## Aplica as configurações salvas: joystick, espelhamento, som, tremor e números de dano.
+## Aplica as configurações salvas: joystick, espelhamento, som, tremor, números de dano,
+## escala da interface e acessibilidade (contraste, efeitos reduzidos, mensagens, depuração).
 func _apply_settings() -> void:
+	UiLayout.apply(get_window(), settings.ui_scale())
+	hud.set_accessibility(settings.accessibility())
+	effects.reduced = settings.values.efeitos_reduzidos
+	camera_rig.shake_scale = 0.5 if settings.values.efeitos_reduzidos else 1.0
 	joystick.configure(
 		settings.joystick_scale(), settings.values.joystick_modo == "fixo", settings.fixed_anchor()
 	)
@@ -276,6 +315,11 @@ func _apply_settings() -> void:
 	camera_rig.shake_enabled = settings.values.tremor
 	sounds.enabled = settings.values.som
 	feedback.enabled = settings.values.numeros_dano
+
+
+## Girar o celular ou mudar a janela: refaz a escala da interface (o HUD se reorganiza sozinho).
+func _on_screen_resized() -> void:
+	UiLayout.apply(get_window(), settings.ui_scale())
 
 
 func _process(delta: float) -> void:
@@ -327,8 +371,13 @@ func _update_hud() -> void:
 		progression.xp_to_next()
 	)
 	hud.set_dodge(player.dodge_charge())
-	hud.set_event(_event_text())
-	joystick.blocked_rects = [hud.pause_button().get_global_rect()]
+	var progress := -1.0
+	if director.rift_active:
+		progress = director.rift_progress / maxf(0.01, director.rift_channel)
+	elif expansion and expansion.region and expansion.region.active:
+		progress = expansion.region.progress()
+	hud.set_event(_event_text(), progress)
+	joystick.blocked_rects = hud.touch_blocked_rects()
 	var index := enemies.boss_index()
 	if index != -1:
 		var title := EnemyTypes.display_name(EnemyTypes.CHEFE)
@@ -345,10 +394,12 @@ func _update_hud() -> void:
 func _event_text() -> String:
 	if director.rift_active:
 		var text := (
-			"Fenda do Eco: %.1f/%.0f s dentro · %d s restantes"
+			"Fenda do Eco: %.1f/%.0f s · %d s"
 			% [director.rift_progress, director.rift_channel, ceili(director.rift_time_left())]
 		)
 		return text.replace(".", ",")
+	if expansion and expansion.region and expansion.region.active:
+		return expansion.region.hud_text()
 	match director.tide:
 		EventDirector.Tide.MARE:
 			return "Maré da horda"
@@ -415,15 +466,17 @@ func start_encounter() -> void:
 	enemies.spawn_rate_multiplier = encounter_spawn_rate
 	director.stop()
 	director.base_rate = encounter_spawn_rate
+	expansion.region.stop()  # no encontro final, nada de lírios
 	sounds.play(&"chefe")
 	camera_rig.shake(0.35, 0.6)
 	enemies.excluded_kinds = [EnemyTypes.ATIRADOR]
 	stats.boss_spawned_at = _elapsed
-	hud.show_banner("O Sentinela do Eco despertou!\nDerrote-o para vencer.", 4.0)
+	var boss_name := EnemyTypes.display_name(EnemyTypes.CHEFE)
+	hud.show_banner("%s despertou! Derrote-o para vencer." % boss_name, 4.0)
 
 
 func _on_boss_phase(_phase: int) -> void:
-	hud.show_banner("O Sentinela se enfurece!", 2.5)
+	hud.show_banner("%s se enfurece!" % EnemyTypes.display_name(EnemyTypes.CHEFE), 2.5)
 
 
 func _on_boss_died(where: Vector3) -> void:
@@ -515,15 +568,7 @@ func _sync_weapons() -> void:
 	if expansion:
 		expansion.sync_weapons()
 	upgrades.refresh(player, weapon)
-	var names: Array[String] = []
-	for id in arsenal.owned_ids():
-		var label: String = WeaponCatalog.definition(id).name
-		if arsenal.is_evolved(id):
-			label = "★ " + WeaponCatalog.evolution_of_weapon(id).name
-		elif WeaponCatalog.max_level(id) > 1:
-			label += " %d" % arsenal.level(id)
-		names.append(label)
-	hud.set_weapons(" · ".join(names))
+	hud.set_weapons(BuildReport.weapon_entries(arsenal))
 
 
 # ---------------------------------------------------------------- fim de partida

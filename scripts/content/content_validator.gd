@@ -179,6 +179,7 @@ static func _check_mechanics(issues: Array[String]) -> void:
 			if not GAIN_SOURCES.has(source):
 				issues.append("%s: fonte desconhecida %s" % [where, source])
 		_ability(issues, where, m.get("habilidade", {}))
+		_resonance(issues, where, m.get("ressonancia", {}))
 		_effects(issues, "classe " + String(c.id), c.get("efeitos", []))
 		for s: Dictionary in c.subclasses:
 			var sub_where := "especialização de " + String(s.id)
@@ -189,8 +190,28 @@ static func _check_mechanics(issues: Array[String]) -> void:
 				if not GAIN_SOURCES.has(source):
 					issues.append("%s: fonte desconhecida %s" % [sub_where, source])
 			var combined := ClassMechanics.combined(String(c.id), String(s.id))
+			var fixed := String(combined.get("ressonancia_fixa", ""))
+			if fixed != "" and not combined.get("ressonancia", {}).get("ecos", {}).has(fixed):
+				issues.append("%s: ressonância fixa sem eco %s" % [sub_where, fixed])
 			_ability(issues, sub_where, combined.get("habilidade", {}))
 			_effects(issues, "subclasse " + String(s.id), s.get("efeitos", []))
+
+
+## Ressonância (0.7-alpha): cada eco é de um elemento existente e tem habilidade ou devolução.
+static func _resonance(issues: Array[String], where: String, r: Dictionary) -> void:
+	if r.is_empty():
+		return
+	var ecos: Dictionary = r.get("ecos", {})
+	if ecos.is_empty():
+		issues.append(where + ": ressonância sem ecos")
+	for element: String in ecos:
+		_element(issues, where, element)
+		var eco: Dictionary = ecos[element]
+		if eco.has("habilidade"):
+			_ability(issues, "%s (eco %s)" % [where, element], eco.habilidade)
+		elif not eco.has("devolve"):
+			issues.append("%s: eco %s sem efeito" % [where, element])
+	_element(issues, where, String(r.get("padrao", "arcano")))
 
 
 static func _check_builds(issues: Array[String]) -> void:

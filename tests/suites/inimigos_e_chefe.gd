@@ -177,7 +177,7 @@ func test_chefe_surge_aos_dez_minutos() -> void:
 	_check(game.enemies.boss_index() != -1, "o chefe deveria existir")
 	_check(_near(game.stats.boss_spawned_at, 600.0, 0.05), "surgiu aos 600 s")
 	_check(game.hud.boss_bar_visible(), "a barra de vida do chefe aparece")
-	_check(_near(game.hud.boss_bar_ratio(), 1.0), "a barra começa cheia")
+	_check(_near(game.hud.bar_ratio("chefe"), 1.0), "a barra começa cheia")
 	await _frames(300)
 	_check(not game.is_over(), "com o chefe vivo, a partida não termina sozinha")
 	var rate: float = game.encounter_spawn_rate
@@ -226,7 +226,7 @@ func test_chefe_fase_dois_e_vitoria() -> void:
 	await _frames(2)
 	_check(game.boss.phase == 2, "abaixo de 50% o chefe entra na fase 2")
 	_check(game.enemies.count >= 7, "a fase 2 traz reforços (%d inimigos)" % game.enemies.count)
-	_check(_near(game.hud.boss_bar_ratio(), 0.4, 0.01), "a barra acompanha o dano")
+	_check(_near(game.hud.bar_ratio("chefe"), 0.4, 0.01), "a barra acompanha o dano")
 	_check(not game.is_over(), "com o chefe vivo não há vitória")
 	game.enemies.damage(game.enemies.boss_index(), 1.0e6, &"teste")
 	await _frames(2)

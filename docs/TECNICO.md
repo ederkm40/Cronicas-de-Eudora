@@ -525,11 +525,93 @@ python3 tools/balanco/resumo_classes.py saida*.txt
 - No modo `classes` (o modo `partida`, referência sem classe, não mudou), o piloto busca orbes até 30 m, com peso 2,5. Com o piloto original, as habilidades abatiam longe e o XP ficava no chão: o Mago chegou ao nível 5 com 2.248 abates.
 - Partida presa na pausa: registra o estado dos painéis e segue para a próxima.
 
+## 0.7-alpha: vertical slice e HUD mobile responsivo (em revisão)
+
+- Relatório: `docs/versoes/0.7-alpha/RELATORIO.md`. Decisão técnica: 0019.
+
+### Layout por modo de tela (`UiLayout`, `scripts/ui/ui_layout.gd`)
+
+```
+modo              celular_retrato | celular_paisagem (toque e lado curto CSS < 600) | tablet | computador
+fator             em pé: largura lógica = clamp(largura_css × 1,55, 560, 720)
+                  deitado: altura lógica 720 (celular) ou 860 (tablet/computador)
+                  × escala do jogador (0,9 / 1 / 1,15 / 1,3) → Window.content_scale_factor
+margens           safe_margins(): área segura do sistema só no Android/iOS; mínimo 16
+quem chama        Main._apply_settings e _on_screen_resized; MainMenu._apply_scale (coluna mínima)
+```
+
+### HUD (`Hud`, reescrito)
+
+- **Blocos** (`key_controls()`): `topo` (pausa 88×72, vida "atual / máximo", "Nv N", XP, tempo e abates), `chefe`, `evento`, `arsenal`, `aviso`, `rodape` e `depuracao`.
+- **`wide`** (celular deitado, tablet, computador): o chefe e os avisos vão para `_boss_slot`, no meio da barra do topo.
+- **`relayout()`** roda ao mudar a janela ou a escala e reposiciona os blocos na área visível.
+- **`touch_blocked_rects()`:** o joystick ignora toques nesses retângulos.
+- **Avisos:** no máximo 3 (`BANNER_MAX`); cada um dura pelo menos `BANNER_MIN_SECONDS` (2 s) × `message_multiplier`; 0 = fixo.
+- **`set_accessibility({contraste, depuracao, mensagens})`.**
+- **`bar_ratio("xp"|"chefe")`** substitui `xp_bar_ratio` e `boss_bar_ratio`.
+- **`ArsenalStrip`:** ícone de 48 a 64 px (`fit_width`), sigla `short_name`, "n/m" ou "EVO", borda na cor do elemento e o último ícone "Build". O sinal `details_requested` chama `Main.open_details()`.
+- **`BuildReport`:** `weapon_entries(arsenal)` alimenta o arsenal; `sections(game)` alimenta o `BuildDetailsPanel` (Armas, Classe, Passivas, Sinergias e relíquias); `evolution_text` diz a evolução e o que falta.
+- **Painéis** (`PauseMenu`, `LevelUpPanel`, `ResultsScreen`, `BuildDetailsPanel`): medem a área visível em `_fit()`, usam rolagem vertical e trocam para lado a lado quando a tela é larga.
+
+### Configurações v2 (`GameSettings.VERSION` = 2)
+
+- **Chaves novas:** `escala_interface`, `alto_contraste`, `efeitos_reduzidos`, `mensagens` e `depuracao`. A v1 recebe os padrões.
+- **`ui_scale()`** e **`accessibility()`** alimentam o `UiLayout` e o HUD.
+- **Efeitos reduzidos:**
+  - `GroundEffects.reduced` limita a 12 anéis (`reduced_rings`); o resto é pulado e o alfa cai pela metade; avisos de perigo nunca;
+  - `GameFeel`: 2 estouros por quadro;
+  - `CameraRig.shake_scale` = 0,5.
+
+### Ressonância (`ClassMechanics`, `mecanica.ressonancia` em `data/classes.json`)
+
+```
+on_struck(id)      golpe de arma (não ids com ":", que são habilidade/ecos/efeitos) → resonance[elemento] += 1
+resonant_elements  [ressonancia_fixa] + elementos por contagem; vazio → padrao ("arcano"); 1 + ecos_extras
+fire()             habilidade + _resonate(): cada eco é a habilidade virtual "res:<elemento>"
+                   ("devolve" → recurso += fração × máximo, até 90%); repeticoes/intervalo → _repeats
+efeito             tipo "ressonancia": ecos_extras, potencia (dano × (1 + p)), devolve (soma)
+especialização     ressonancia_fixa, ressonancia_repeticoes, disparo, recarga
+```
+
+### Evento regional (`RegionEvent`, `evento_regional` em `data/biomas.json`)
+
+- **Ciclo:** `setup(dados, semente)`; começa aos `inicio` s e depois a cada `intervalo` s (`start()` direto nos testes).
+- **Lírios:** `quantidade` lírios a `distancia` m do jogador, num único MultiMesh (`MAX_LILIES` = 8). Coleta a 1,3 m. Coletar todos em `duracao` s emite `finished(true)`.
+- **Bolhas:** a cada `bolhas.intervalo` s, uma bolha a até 5 m do jogador, com `warn_disc` por `atraso` s; depois estoura (`raio`, `dano`).
+- **`stop()`** no encontro final.
+- **`hud_text()`, `progress()`** vão para o HUD.
+- **`RunExpansion`:**
+  - `_on_region_finished`: com sucesso, baú `regiao` (raridade ≥ `recompensa.raridade_minima`);
+  - `_apply_ambience(ambiente)`: neblina, luz e fundo do `WorldEnvironment`;
+  - `SoundBank.play_ambience(som_ambiente)`: laço de 4 s gerado e guardado em cache, −26 dB.
+- **Sem `evento_regional`** (outros biomas, partida sem classe), o nó fica parado.
+
+### Relíquias regionais, de classe e save v3
+
+- **`data/reliquias.json`:** `regiao` (só no baú da região até ser liberada) e `classes` (`RunLoadout.can_add_relic`).
+- **`ChestOffers.unlocked_relics`** vem do perfil.
+- **`MetaProgress.VERSION` = 3:** migração 2 → 3 cria `perfil.reliquias_liberadas`.
+- **`RunRewards._region_rewards`:**
+  - contador `regiao_<bioma>`;
+  - `ecos_primeira_vez` na primeira conclusão;
+  - vitória com `region_relic` → libera no perfil.
+- **Relatório:** `region_first`, `region_ecos`, `region_unlock`.
+
+### Testes e ferramentas
+
+- **`tests/suites/hud_responsivo.gd`** (13) e **`tests/suites/vertical_slice.gd`** (17).
+- **`tests/captura_telas.gd`:** captura com `xvfb-run` e `--rendering-driver opengl3`; estados `combate`, `lirios`, `chefe`, `levelup`, `bau`, `pausa`, `detalhes`, `resultados`.
+- **Ponte de QA:**
+  - `hud` no estado: `modo`, `largo`, `blocos`, `armas` e `detalhes`;
+  - comandos `armas`, `horda:N` e `fenda`.
+- **Playwright:** `hud.spec.js` (QA) e o teste de 320×568 em `producao.spec.js`.
+- **Smoke com classe num bioma com evento:** começa o evento aos 35 s e coleta os lírios depois de 39 s.
+
 ## Limitações conhecidas
 
 - **Sem teste em celular físico.** Os testes de navegador emulam toque e tela de Pixel 7 num Chromium de computador.
 - **Equilíbrio medido só com piloto automático:** os números da versão vêm de simulações. Falta testar com pessoas (critério da fase 1).
-- **Tela deitada:** na 0.4 a câmera passa a mostrar 11 m na vertical (antes, uma faixa fina); as interfaces continuam numa coluna central. Não testado em aparelho.
+- **Tela deitada:** na 0.4 a câmera passa a mostrar 11 m na vertical (antes, uma faixa fina). Na 0.7, o HUD e os painéis se reorganizam deitado (chefe e avisos no topo, cartões lado a lado). Não testado em aparelho.
 - **Destro/canhoto e ajuste do joystick:** implementados na 0.4 (PR #10); não testados em celular físico.
 - **Orbes distantes** ficam no chão até o jogador passar perto.
 - **Expansão (0.5–0.6-alpha):** equilíbrio das classes provisório, medido só pelo piloto automático (modo `classes`). Com classe, a horda é destruída muito mais depressa que na partida original. Inimigos de dados têm formas simples.

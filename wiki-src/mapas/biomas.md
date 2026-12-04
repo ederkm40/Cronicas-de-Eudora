@@ -26,3 +26,7 @@ Na **Planície sem classe**, a arena é a original: sem obstáculos, perigos nem
 - **Obstáculo**: bloqueia e empurra o jogador.
 - **Perigo**: lama e gelo deixam o jogador 30% mais lento; fogo e sombra causam 5 de dano por segundo.
 - **Altar**: ao encostar, cura 30% da vida (uma vez).
+
+## Evento regional: Lírios do eco (Brejo Sombrio) ({TESTADO}, 0.7-alpha, só na prévia)
+
+Só nas partidas com classe no Brejo Sombrio. Aos 75 s e depois a cada 150 s, brotam 4 lírios a 7–13 m do jogador. Coletar todos em 25 s deixa um **baú regional**, que traz a relíquia **Lírio do brejo**. Enquanto os lírios estão abertos, bolhas de lodo (raio 2,2 m, 12 de dano) são avisadas no chão 1,1 s antes de estourar. A primeira vez que o evento é completado dá 20 Ecos; vencer o chefe do bioma libera a relíquia da região para os baús comuns. O bioma também tem neblina, luz e som ambiente próprios. Testes: `tests/suites/vertical_slice.gd`.

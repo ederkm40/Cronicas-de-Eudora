@@ -23,7 +23,8 @@
 		{"id": "evoluido", "nome": "Arma lendária", "descricao": "Uma arma evoluída: +10% de dano.", "requisitos": {"evolucoes": 1}, "atributos": {"dano": 0.1}},
 		{"id": "arsenal_lendario", "nome": "Arsenal lendário", "descricao": "Duas armas evoluídas: +10% de dano e de área.", "requisitos": {"evolucoes": 2}, "atributos": {"dano": 0.1, "area": 0.1}},
 		{"id": "colecionador", "nome": "Colecionador", "descricao": "Três relíquias: sorte maior nos baús.", "requisitos": {"reliquias": 3}, "atributos": {"sorte": 0.2}},
-		{"id": "cacador_de_elites", "nome": "Caçador de elites", "descricao": "Três essências de elite: velocidade e crítico.", "requisitos": {"essencias": 3}, "atributos": {"velocidade": 0.05, "critico": 0.05}}
+		{"id": "cacador_de_elites", "nome": "Caçador de elites", "descricao": "Três essências de elite: velocidade e crítico.", "requisitos": {"essencias": 3}, "atributos": {"velocidade": 0.05, "critico": 0.05}},
+		{"id": "convergencia", "nome": "Convergência", "descricao": "Mago com armas de três elementos diferentes: a Ruptura solta os ecos dos dois elementos com mais ressonância.", "requisitos": {"classe": ["mago"], "elementos_distintos": 3}, "atributos": {"potencia_estado": 0.05}, "efeitos": [{"tipo": "ressonancia", "ecos_extras": 1}]}
 	],
 	"essencias": [
 		{"id": "essencia_da_pressa", "nome": "Essência da pressa", "elite": "veloz", "descricao": "Velocidade e cadência maiores.", "atributos": {"velocidade": 0.1, "cadencia": 0.06}},

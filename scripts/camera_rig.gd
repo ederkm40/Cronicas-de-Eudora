@@ -16,6 +16,7 @@ extends Node3D
 var target: Node3D
 var camera: Camera3D
 var shake_enabled := true  ## Configuração "Tremor de tela".
+var shake_scale := 1.0  ## 0,5 com "Efeitos reduzidos" (0.7-alpha).
 
 var _shake := 0.0
 var _shake_strength := 0.0
@@ -60,7 +61,7 @@ func shake(strength: float, seconds: float) -> void:
 		return
 	if _shake <= 0.0:
 		_shake_strength = 0.0
-	_shake_strength = maxf(_shake_strength, strength)
+	_shake_strength = maxf(_shake_strength, strength * shake_scale)
 	_shake = maxf(_shake, seconds)
 
 

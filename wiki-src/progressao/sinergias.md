@@ -1,6 +1,6 @@
 ---
 titulo: Sinergias de build
-resumo: As 22 sinergias entre classe, subclasse, armas, elementos e itens (0.6-alpha).
+resumo: As 23 sinergias entre classe, subclasse, armas, elementos e itens (0.6-alpha).
 estado: TESTADO
 versao: 0.6-alpha
 ordem: 45
@@ -35,3 +35,4 @@ Nas partidas **com classe**, a composição da build ativa **sinergias**: bônus
 | Arsenal lendário | 2 arma(s) evoluída(s) | +10% de dano; +10% de área | Duas armas evoluídas: +10% de dano e de área. |
 | Colecionador | 3 relíquias | +20% de sorte | Três relíquias: sorte maior nos baús. |
 | Caçador de elites | 3 essências de elite | +5% de velocidade; +5% de chance de crítico | Três essências de elite: velocidade e crítico. |
+| Convergência ({TESTADO}, 0.7-alpha, só na prévia) | classe Mago; 3 elementos diferentes nas armas | +5% de potência dos estados {"tipo": "ressonancia", "ecos_extras": 1} | Mago com armas de três elementos diferentes: a Ruptura solta os ecos dos dois elementos com mais ressonância. |

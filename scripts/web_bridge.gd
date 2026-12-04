@@ -10,7 +10,8 @@ extends Node
 ## esquivas, tela de level-up, tela de resultados, chefe) e a posição dos botões na tela,
 ## em frações da tela (0 a 1). Assim os testes do Playwright tocam nos botões de verdade.
 ## Também lê comandos de `window.__eudoraComandos` para preparar situações (dar XP, chamar
-## o chefe), sem atalhos no caminho que está sendo testado (toque, gesto, botão).
+## o chefe, armas, horda, fenda), sem atalhos no caminho que está sendo testado (toque,
+## gesto, botão).
 
 const INTERVAL := 0.1
 
@@ -82,6 +83,17 @@ func execute(command: String) -> void:
 		"morrer":
 			_game.player.invulnerable = false
 			_game.player.take_damage(1.0e9, "teste")
+		"armas":
+			for id: StringName in [&"lamina_orbital", &"aura_de_brasas"]:
+				_game.arsenal.acquire(id)
+			_game._sync_weapons()
+		"fenda":
+			_game.director.start_rift()
+		"horda":
+			for k in int(value):
+				var angle := TAU * k / maxf(1.0, float(value))
+				var offset := Vector3(cos(angle), 0.0, sin(angle)) * (6.0 + k % 7)
+				enemies.spawn_at(_game.player.global_position + offset)
 
 
 func snapshot() -> Dictionary:
@@ -145,6 +157,30 @@ func snapshot() -> Dictionary:
 			"canhoto": _game.settings.left_handed(),
 		},
 		"joystick_ativo": _game.joystick.is_active(),
+		"hud": _hud_snapshot(),
+	}
+
+
+## HUD responsivo (0.7-alpha): modo do layout, blocos na tela, ícones do arsenal e o painel
+## de detalhes da build, para os testes de tela estreita no navegador.
+func _hud_snapshot() -> Dictionary:
+	var hud: Hud = _game.hud
+	var blocks := {}
+	var controls := hud.key_controls()
+	for key: String in controls:
+		blocks[key] = _rect(controls[key])
+	var details: BuildDetailsPanel = _game.details
+	return {
+		"modo": UiLayout.MODE_NAMES[hud.mode],
+		"largo": hud.wide,
+		"blocos": blocks,
+		"armas": hud.arsenal.chips().map(_rect),
+		"detalhes":
+		{
+			"aberto": details.is_open(),
+			"fechar": _rect(details.close_button()),
+			"texto": details.text().left(600),
+		},
 	}
 
 

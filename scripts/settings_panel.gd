@@ -14,6 +14,11 @@ const LABELS := {
 	"som": "Som",
 	"tremor": "Tremor de tela",
 	"numeros_dano": "Números de dano",
+	"escala_interface": "Tamanho da interface",
+	"alto_contraste": "Alto contraste",
+	"efeitos_reduzidos": "Efeitos reduzidos",
+	"mensagens": "Avisos na tela",
+	"depuracao": "FPS e inimigos",
 }
 const VALUE_NAMES := {
 	"destro": "Destro",
@@ -26,6 +31,11 @@ const VALUE_NAMES := {
 	"baixa": "Baixa",
 	"media": "Média",
 	"alta": "Alta",
+	"pequena": "Pequena",
+	"normal": "Normal",
+	"maxima": "Máxima",
+	"normais": "Normais",
+	"longas": "Mais longos",
 }
 
 var settings: GameSettings:
@@ -33,23 +43,38 @@ var settings: GameSettings:
 		settings = value
 		refresh()
 var _buttons := {}  ## chave -> botão
+var _grid: GridContainer
 
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 12)
+	_grid = GridContainer.new()
+	_grid.columns = 1
+	_grid.add_theme_constant_override("h_separation", 28)
+	_grid.add_theme_constant_override("v_separation", 12)
+	_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	add_child(_grid)
 	for key in LABELS:
 		var row := HBoxContainer.new()
+		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var name_label := UiStyle.label(26)
 		name_label.text = LABELS[key]
 		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		row.add_child(name_label)
-		var button := UiStyle.button("", 26, 72)
-		button.custom_minimum_size.x = 210
+		var button := UiStyle.button("", 24, 72)
+		button.custom_minimum_size.x = 180
 		button.pressed.connect(_toggle.bind(key))
 		row.add_child(button)
-		add_child(row)
+		_grid.add_child(row)
 		_buttons[key] = button
 	refresh()
+
+
+## Duas colunas na tela deitada (0.7-alpha): as opções cabem sem rolar tanto.
+func set_columns(count: int) -> void:
+	if _grid:
+		_grid.columns = maxi(1, count)
 
 
 func option_button(key: String) -> Button:

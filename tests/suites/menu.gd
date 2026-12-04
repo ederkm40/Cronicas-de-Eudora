@@ -18,6 +18,7 @@ const TESTS := [
 	"test_voltar_do_celular_na_partida",
 	"test_botao_de_pausa_visivel",
 	"test_menu_cabe_em_pe",
+	"test_menu_cabe_em_todas_as_telas",
 ]
 
 
@@ -243,6 +244,32 @@ func test_menu_cabe_em_pe() -> void:
 	menu.nav_button(MainMenu.SETTINGS).pressed.emit()
 	var back := menu.back_button()
 	_check(back.get_global_rect().position.y >= 0.0, "Voltar dentro da tela")
+
+
+## 0.7-alpha: com a escala do UiLayout, deitado a altura lógica é 720 (celular) ou 860; a
+## tela inicial passa a duas colunas e todos os botões ficam dentro da tela.
+func test_menu_cabe_em_todas_as_telas() -> void:
+	var menu := await _open_menu()
+	for size: Vector2i in [
+		Vector2i(320, 568),
+		Vector2i(390, 844),
+		Vector2i(720, 1280),
+		Vector2i(915, 412),
+		Vector2i(1366, 768),
+	]:
+		runner.root.size = size
+		await _frames(4)
+		var area := Rect2(Vector2.ZERO, runner.root.get_visible_rect().size).grow(1.0)
+		var buttons: Array[Control] = [menu.play_button()]
+		for screen: StringName in [MainMenu.CHARACTERS, MainMenu.MISSIONS, MainMenu.SHOP]:
+			buttons.append(menu.nav_button(screen))
+		buttons.append(menu.nav_button(MainMenu.SETTINGS))
+		for button in buttons:
+			var r := button.get_global_rect()
+			_check(area.encloses(r), "%s: botão %s dentro da tela (%s)" % [size, button.text, r])
+	runner.root.size = Vector2i(64, 64)
+	runner.root.content_scale_factor = 1.0
+	await _frames(2)
 
 
 ## Algum Label visível do nó contém o texto?

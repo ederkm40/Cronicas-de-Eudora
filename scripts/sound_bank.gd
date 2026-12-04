@@ -16,6 +16,7 @@ const MIN_GAP := {
 	&"orbe": 0.06,
 	&"dano": 0.25,
 	&"explosao": 0.12,
+	&"bolha": 0.1,
 }
 const VOLUME_DB := {
 	&"golpe": -16.0,
@@ -30,6 +31,9 @@ const VOLUME_DB := {
 	&"fenda": -9.0,
 	&"chefe": -5.0,
 	&"vitoria": -6.0,
+	&"sapo": -18.0,
+	&"bolha": -14.0,
+	&"lirio": -9.0,
 }
 
 ## Duração de cada som (s). A forma da onda vem da função `_wave_<nome>`.
@@ -46,19 +50,27 @@ const LENGTHS := {
 	&"fenda": 0.45,
 	&"chefe": 0.8,
 	&"vitoria": 0.7,
+	&"sapo": 0.28,
+	&"bolha": 0.18,
+	&"lirio": 0.42,
 }
+## Som ambiente contínuo de cada região (0.7-alpha), em laço. Gerado só quando a região usa.
+const AMBIENCE_SECONDS := 4.0
+const AMBIENCE_DB := -26.0
 
 ## Sons já gerados, guardados entre partidas: "Jogar de novo" não sintetiza tudo de novo.
 static var _cache := {}
 
 var enabled := true  ## Configuração "Som".
 var played := {}  ## Som -> vezes tocado (usado pelos testes).
+var ambience := &""  ## Som ambiente tocando agora (testes).
 
 var _streams := {}
 var _players: Array[AudioStreamPlayer] = []
 var _next := 0
 var _last := {}
 var _clock := 0.0
+var _ambience_player: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -72,6 +84,12 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_clock += delta
+	# "Som" desligado na pausa também cala o ambiente; religado, ele volta.
+	if _ambience_player and ambience != &"":
+		if not enabled and _ambience_player.playing:
+			_ambience_player.stop()
+		elif enabled and not _ambience_player.playing:
+			play_ambience(ambience)
 
 
 ## Toca um som pelo nome. Retorna false se o som não existe, está desligado ou repetiu cedo.
@@ -90,6 +108,26 @@ func play(sound: StringName, pitch: float = 1.0) -> bool:
 	player.pitch_scale = pitch
 	player.play()
 	return true
+
+
+## Começa o som ambiente da região em laço (ou para, com &""). Respeita "Som".
+func play_ambience(name: StringName) -> void:
+	ambience = name
+	if _ambience_player == null:
+		_ambience_player = AudioStreamPlayer.new()
+		_ambience_player.volume_db = AMBIENCE_DB
+		add_child(_ambience_player)
+	_ambience_player.stop()
+	if name == &"" or not enabled or not has_method("_ambience_" + String(name)):
+		return
+	var key := StringName("ambiente_" + String(name))
+	if not _cache.has(key):
+		var stream := _make(AMBIENCE_SECONDS, Callable(self, "_ambience_" + String(name)))
+		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		stream.loop_end = int(AMBIENCE_SECONDS * RATE)
+		_cache[key] = stream
+	_ambience_player.stream = _cache[key]
+	_ambience_player.play()
 
 
 func has_sound(sound: StringName) -> bool:
@@ -161,6 +199,29 @@ func _wave_chefe(t: float, _n: float) -> float:
 func _wave_vitoria(t: float, _n: float) -> float:
 	var note := 523.25 if t < 0.18 else (659.25 if t < 0.36 else 1046.5)
 	return _sine(t, note) * 0.6 * _decay(fmod(t, 0.18) + 0.02, 0.3)
+
+
+func _wave_sapo(t: float, _n: float) -> float:
+	# Dois pulsos graves com vibrato: um coaxar curto.
+	var pulse := 1.0 if fmod(t, 0.14) < 0.1 else 0.0
+	return _sine(t, 110.0 + 25.0 * sin(t * 90.0)) * pulse * _decay(t, 0.28) * 0.7
+
+
+func _wave_bolha(t: float, n: float) -> float:
+	return (_sine(t, lerpf(180.0, 520.0, t / 0.18)) * 0.7 + n * 0.15) * _decay(t, 0.18)
+
+
+func _wave_lirio(t: float, _n: float) -> float:
+	var chime := _sine(t, 880.0) + _sine(t, 1318.5) * 0.6 + _sine(t, 1760.0) * 0.3
+	return chime * 0.3 * _decay(t, 0.42)
+
+
+## Brejo: vento baixo (ruído suave) e um zumbido grave que sobe e desce; o laço fecha sem
+## estalo porque as ondas completam ciclos inteiros em 4 s.
+func _ambience_brejo(t: float, n: float) -> float:
+	var hum := _sine(t, 55.0) * (0.5 + 0.5 * sin(TAU * t / AMBIENCE_SECONDS))
+	var insects := _sine(t, 2750.0) * 0.06 * maxf(0.0, sin(TAU * t * 2.0))
+	return hum * 0.35 + n * 0.12 + insects
 
 
 ## Gera `seconds` de áudio a partir de f(tempo, ruído) -> amostra em -1..1.

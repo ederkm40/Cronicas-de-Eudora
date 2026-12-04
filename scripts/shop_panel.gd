@@ -54,6 +54,7 @@ func refresh() -> void:
 		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var name_label := UiStyle.label(28)
 		name_label.text = "%s  %d/%d" % [definition.name, meta.level_of(id), meta.max_level_of(id)]
+		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		text.add_child(name_label)
 		var description := UiStyle.label(22, UiStyle.MUTED)
 		description.text = definition.description
@@ -62,7 +63,7 @@ func refresh() -> void:
 		row.add_child(text)
 		var cost := meta.cost_of(id)
 		var buy := UiStyle.button("Máximo" if cost < 0 else "%d Ecos" % cost, 24, 76)
-		buy.custom_minimum_size.x = 170
+		buy.custom_minimum_size.x = 150
 		buy.disabled = not meta.can_buy(id)
 		buy.pressed.connect(_buy.bind(id))
 		row.add_child(buy)

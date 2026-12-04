@@ -42,7 +42,8 @@ func test_migracao_v1_para_v2_mantem_dados() -> void:
 	_check(meta.profile.is_unlocked("classes", "mago"), "classes livres no perfil novo")
 	_check(meta.save(), "salvou")
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TEST_SAVE))
-	_check(int(data.versao) == 2 and data.perfil is Dictionary, "versão 2 com perfil")
+	var current := int(data.versao) == MetaProgress.VERSION
+	_check(current and data.perfil is Dictionary, "versão atual com perfil")
 	_check(int(data.extra) == 5, "campo desconhecido mantido")
 
 
@@ -75,7 +76,7 @@ func test_perfil_invalido_vira_seguro() -> void:
 	_delete_save()
 	_write(
 		(
-			'{"versao": 2, "ecos": 9, "perfil": {"classes": "x",'
+			'{"versao": 3, "ecos": 9, "perfil": {"classes": "x",'
 			+ ' "inventario": [1, {"uid": 1, "espaco": "anel"}], "maestria": []}}'
 		)
 	)
@@ -83,7 +84,7 @@ func test_perfil_invalido_vira_seguro() -> void:
 	_check(meta.ecos == 9, "Ecos mantidos")
 	_check(meta.profile.is_unlocked("classes", "mago"), "classes recompostas")
 	_check(meta.profile.items().size() == 1, "item inválido descartado")
-	_write('{"versao": 2, "ecos": 9, "perfil": [1]}')
+	_write('{"versao": 3, "ecos": 9, "perfil": [1]}')
 	meta = MetaProgress.load_from(TEST_SAVE)
 	_check(meta.load_note == "ajustado" and meta.ecos == 9, "perfil não-objeto: ajustado")
 

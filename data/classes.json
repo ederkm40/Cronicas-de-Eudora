@@ -86,7 +86,7 @@
 					},
 					"especializacao": {
 						"nome": "Chuva de cinzas",
-						"descricao": "A Ruptura vira uma chuva de meteoros que incendeia os alvos.",
+						"descricao": "A Ruptura vira uma chuva de meteoros que incendeia os alvos; a ressonância fica presa no Fogo e as brasas duram o dobro.",
 						"mecanica": {
 							"ganho": {
 								"abate": 0.35
@@ -110,7 +110,9 @@
 									"chance": 1.0,
 									"estado": "queimadura"
 								}
-							}
+							},
+							"ressonancia_fixa": "fogo",
+							"ressonancia_repeticoes": 10
 						}
 					}
 				},
@@ -161,7 +163,7 @@
 					},
 					"especializacao": {
 						"nome": "Inverno eterno",
-						"descricao": "A Ruptura congela tudo ao redor e ergue uma barreira de gelo.",
+						"descricao": "A Ruptura congela tudo ao redor e ergue uma barreira de gelo, mas só sai na próxima esquiva, no ponto de chegada: esquive para dentro da horda.",
 						"mecanica": {
 							"habilidade": {
 								"nome": "Nova glacial",
@@ -179,7 +181,8 @@
 									"chance": 1.0,
 									"estado": "resfriado"
 								}
-							}
+							},
+							"disparo": "esquiva"
 						}
 					}
 				},
@@ -231,7 +234,7 @@
 					},
 					"especializacao": {
 						"nome": "Tempestade viva",
-						"descricao": "A Ruptura vira um raio que salta por até 8 inimigos; reações soltam faíscas extras.",
+						"descricao": "A Ruptura vira um raio que salta por até 8 inimigos e recarrega em 6 s em vez de 10: golpes enchem a Sobrecarga, então muitas armas rápidas giram o ciclo.",
 						"mecanica": {
 							"ganho": {
 								"acerto": 0.03
@@ -253,7 +256,8 @@
 									"chance": 1.0,
 									"estado": "eletrizado"
 								}
-							}
+							},
+							"recarga": 6
 						}
 					}
 				}
@@ -270,7 +274,7 @@
 			"mecanica": {
 				"nome": "Sobrecarga elemental",
 				"recurso": "Sobrecarga",
-				"descricao": "Reações elementais e abates enchem a Sobrecarga. Cheia, ela explode sozinha numa Ruptura arcana ao redor.",
+				"descricao": "Reações elementais e abates enchem a Sobrecarga. Cheia, ela explode sozinha numa Ruptura arcana ao redor. Ressonância: cada golpe das armas de Fogo, Gelo, Raio e Arcano soma ressonância ao elemento da arma; a Ruptura sai junto com o eco do elemento dominante.",
 				"maximo": 24,
 				"ganho": {
 					"reacao": 1.2,
@@ -293,7 +297,78 @@
 						"estado": "marca_arcana"
 					}
 				},
-				"recarga": 10
+				"recarga": 10,
+				"ressonancia": {
+					"descricao": "O elemento com mais golpes desde a última Ruptura decide o eco. Sem golpes elementais, o eco é Arcano.",
+					"padrao": "arcano",
+					"ecos": {
+						"fogo": {
+							"descricao": "Brasas: o chão em volta queima por 3 s.",
+							"habilidade": {
+								"nome": "Eco de brasas",
+								"comportamento": "aura",
+								"elemento": "fogo",
+								"base": {
+									"dano": 9,
+									"raio": 3.2,
+									"intervalo": 0.6
+								},
+								"crescimento": {
+									"dano": 0.3
+								},
+								"estado_extra": {
+									"chance": 1.0,
+									"estado": "queimadura"
+								}
+							},
+							"repeticoes": 5,
+							"intervalo": 0.6
+						},
+						"gelo": {
+							"descricao": "Geada: uma segunda onda resfria tudo ao redor.",
+							"habilidade": {
+								"nome": "Eco de geada",
+								"comportamento": "nova",
+								"elemento": "gelo",
+								"base": {
+									"dano": 14,
+									"raio": 5.0
+								},
+								"crescimento": {
+									"dano": 0.3
+								},
+								"estado_extra": {
+									"chance": 1.0,
+									"estado": "resfriado"
+								}
+							}
+						},
+						"raio": {
+							"descricao": "Descarga: um raio salta por 5 inimigos.",
+							"habilidade": {
+								"nome": "Eco de descarga",
+								"comportamento": "cadeia",
+								"elemento": "raio",
+								"base": {
+									"dano": 20,
+									"saltos": 5,
+									"alcance": 7
+								},
+								"crescimento": {
+									"dano": 0.3
+								},
+								"estado_extra": {
+									"chance": 1.0,
+									"estado": "eletrizado"
+								}
+							}
+						},
+						"arcano": {
+							"descricao": "Refluxo: devolve 30% da Sobrecarga.",
+							"devolve": 0.3
+						}
+					}
+				}
 			}
 		},
 		{

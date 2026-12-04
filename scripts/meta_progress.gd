@@ -24,8 +24,12 @@ extends RefCounted
 ## Versão 2: acrescenta a seção "perfil" (PlayerProfile: desbloqueios, maestria, conquistas,
 ## bestiário, inventário e equipamento persistentes). A migração 1 -> 2 só cria a seção vazia;
 ## nada da versão 1 é apagado.
+##
+## Versão 3 (0.7-alpha): o perfil ganha "reliquias_liberadas" (relíquias de região liberadas
+## para todos os baús) e os contadores "regiao_<bioma>" (eventos regionais completados).
+## A migração 2 -> 3 só cria a lista vazia; nada da versão 2 é apagado.
 
-const VERSION := 2
+const VERSION := 3
 const DEFAULT_PATH := "user://progresso.json"
 
 const VIGOR := &"vigor_ancestral"
@@ -158,6 +162,12 @@ static func migrate(data: Dictionary) -> Dictionary:
 		if not (migrated.get("perfil") is Dictionary):
 			migrated["perfil"] = {}
 		migrated["versao"] = 2
+	if int(migrated.get("versao", 0)) < 3:
+		if migrated.get("perfil") is Dictionary:
+			var profile: Dictionary = migrated.perfil
+			if not (profile.get("reliquias_liberadas") is Array):
+				profile["reliquias_liberadas"] = []
+		migrated["versao"] = 3
 	return migrated
 
 

@@ -129,7 +129,9 @@ func test_bau_de_elite_tem_tres_escolhas_diferentes() -> void:
 	for id in ids:
 		kinds.append(String(offers.option(id).tipo))
 	_check(ids.size() == 3, "três escolhas")
-	_check(kinds == ["essencia", "arma", "equipamento"], "essência, arma e equipamento: %s" % kinds)
+	_check(
+		kinds == ["essencia", "arma", "equipamento"], "essência, arma e equipamento: %s" % [kinds]
+	)
 	var essence := String(offers.option(ids[0]).valor)
 	_check(ContentDB.entry("essencias", essence).elite == "blindado", "essência do tipo do elite")
 	_check(offers.tag_of(ids[0]).begins_with("BAÚ DE ELITE"), "cartão identifica o baú de elite")

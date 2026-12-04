@@ -70,7 +70,7 @@ func test_save_estrutura_invalida_recomeca_com_copia() -> void:
 
 func test_save_campos_invalidos_sao_ajustados() -> void:
 	var text := (
-		'{"versao": 2, "ecos": -40, "estatisticas": {"partidas": "três", "vitorias": 2.5,'
+		'{"versao": 3, "ecos": -40, "estatisticas": {"partidas": "três", "vitorias": 2.5,'
 		+ ' "abates": -1, "melhor_tempo": "x"}, "melhorias": {"vigor_ancestral": 9,'
 		+ ' "furia_latente": -2, "atracao_do_eco": true, "renovacao": 1}}'
 	)

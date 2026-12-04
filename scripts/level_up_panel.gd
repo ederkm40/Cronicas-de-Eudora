@@ -7,7 +7,10 @@ extends Control
 ## fáceis de tocar com o polegar. Cada cartão diz se é uma arma nova, a evolução de uma
 ## arma ou uma melhoria. Ao lado de cada cartão há o botão de bloquear, e embaixo o de
 ## trocar as opções. No computador: teclas 1, 2 e 3 escolhem; R troca.
-## Na tela deitada, a coluna fica centralizada com largura fixa.
+## 0.7-alpha: cabe em qualquer tela. Em pé, os cartões ficam um embaixo do outro, com a
+## largura da tela; deitado, lado a lado (três colunas). A lista rola na vertical se precisar.
+## Aberto por um baú (ChestOffers), o título e as bordas mostram a raridade, com nome em texto
+## (não só a cor).
 
 signal chosen(id: StringName)
 signal reroll_requested
@@ -21,12 +24,24 @@ const EVOLUTION_BORDER := Color(1.0, 0.9, 0.35)
 const ACCENT := Color(0.45, 0.95, 1.0)
 const WEAPON_ACCENT := Color(1.0, 0.75, 0.4)
 const COLUMN_WIDTH := 640
+const WIDE_WIDTH := 1320.0
+const RARITY_COLORS := {
+	"comum": Color(0.78, 0.78, 0.82),
+	"raro": Color(0.35, 0.65, 1.0),
+	"epico": Color(0.75, 0.45, 1.0),
+	"lendario": Color(1.0, 0.78, 0.3),
+}
 
 ## Segundos com os cartões travados, para um toque do joystick não escolher sem querer.
 @export var input_delay := 0.35
 
 var _title: Label
-var _cards_box: VBoxContainer
+var _cards_box: BoxContainer
+var _column: VBoxContainer
+var _scroll: ScrollContainer
+var _subtitle: Label
+var _accent := Color(0, 0, 0, 0)  ## Cor da raridade do baú (transparente no level-up).
+var _wide := false
 var _reroll_button: Button
 var _banish_info: Label
 var _buttons: Array[Button] = []
@@ -55,30 +70,38 @@ func _ready() -> void:
 
 	var column := VBoxContainer.new()
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.custom_minimum_size = Vector2(COLUMN_WIDTH, 0)
-	column.add_theme_constant_override("separation", 18)
+	column.add_theme_constant_override("separation", 14)
 	center.add_child(column)
+	_column = column
 
-	_title = _label(52, Color.WHITE)
+	_title = _label(46, Color.WHITE)
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(_title)
 
-	var subtitle := _label(28, Color(1, 1, 1, 0.7))
-	subtitle.text = "Escolha uma opção"
-	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	column.add_child(subtitle)
+	_subtitle = _label(24, Color(1, 1, 1, 0.75))
+	_subtitle.text = "Escolha uma opção"
+	_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(_subtitle)
 
-	_cards_box = VBoxContainer.new()
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.mouse_filter = Control.MOUSE_FILTER_PASS
+	column.add_child(_scroll)
+	_cards_box = BoxContainer.new()
+	_cards_box.vertical = true
 	_cards_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_cards_box.add_theme_constant_override("separation", 16)
-	column.add_child(_cards_box)
+	_cards_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_cards_box.add_theme_constant_override("separation", 14)
+	_scroll.add_child(_cards_box)
 
 	var footer := HBoxContainer.new()
 	footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	footer.add_theme_constant_override("separation", 16)
 	column.add_child(footer)
 	_reroll_button = Button.new()
-	_reroll_button.custom_minimum_size = Vector2(300, 84)
+	_reroll_button.custom_minimum_size = Vector2(260, 80)
 	_reroll_button.focus_mode = Control.FOCUS_NONE
 	_reroll_button.add_theme_font_size_override("font_size", 28)
 	_reroll_button.pressed.connect(reroll)
@@ -88,6 +111,34 @@ func _ready() -> void:
 	_banish_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_banish_info.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	footer.add_child(_banish_info)
+	get_viewport().size_changed.connect(_fit)
+	_fit()
+
+
+## Largura e arranjo pela tela: coluna em pé, três cartões lado a lado deitado.
+func _fit() -> void:
+	var area := get_viewport().get_visible_rect().size
+	_wide = area.x > area.y * 1.05 and area.x >= 1000.0
+	var width := minf(WIDE_WIDTH if _wide else float(COLUMN_WIDTH), area.x - 32.0)
+	_column.custom_minimum_size = Vector2(width, 0)
+	_cards_box.vertical = not _wide
+	# Título, subtítulo, rodapé e espaços ocupam ~230; o resto é dos cartões.
+	var free := area.y - 230.0 - 40.0
+	for row in _cards_box.get_children():
+		(row as BoxContainer).vertical = _wide
+	_grow_cards()
+	var wanted := _cards_box.get_combined_minimum_size().y
+	_scroll.custom_minimum_size = Vector2(width, clampf(wanted, 120.0, maxf(free, 120.0)))
+
+
+## O texto dos cartões quebra em linhas: o cartão cresce para caber tudo (nada cortado).
+func _grow_cards() -> void:
+	var base := 260.0 if _wide else 150.0
+	for card in _buttons:
+		if card.get_child_count() == 0:
+			continue
+		var inner := (card.get_child(0) as Control).get_combined_minimum_size().y
+		card.custom_minimum_size.y = maxf(base, inner)
 
 
 func is_open() -> bool:
@@ -105,6 +156,14 @@ func is_locked() -> bool:
 ## Mostra os cartões das ofertas sorteadas.
 func open(level: int, ids: Array[StringName], offers: LevelUpOffers) -> void:
 	_title.text = "Nível %d!" % level
+	_subtitle.text = "Escolha uma opção"
+	_accent = Color(0, 0, 0, 0)
+	var chest := offers as ChestOffers
+	if chest:
+		_accent = RARITY_COLORS.get(chest.rarity, Color.WHITE)
+		_title.text = chest.title()
+		_subtitle.text = chest.subtitle()
+	_title.add_theme_color_override("font_color", _accent if chest else Color.WHITE)
 	_offers = offers
 	show_choices(ids)
 	_unlock_timer = input_delay
@@ -121,7 +180,9 @@ func show_choices(ids: Array[StringName]) -> void:
 	_lock_buttons.clear()
 	_ids = ids.duplicate()
 	for i in _ids.size():
-		var row := HBoxContainer.new()
+		var row := BoxContainer.new()
+		row.vertical = _wide
+		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_theme_constant_override("separation", 12)
 		var card := _make_card(i, _ids[i])
@@ -134,6 +195,16 @@ func show_choices(ids: Array[StringName]) -> void:
 		_lock_buttons.append(lock)
 	_refresh_footer()
 	_set_buttons_disabled(is_locked())
+	_fit()
+	_refit_later()
+
+
+## A quebra de linha só é conhecida depois do primeiro arranjo: refaz em dois quadros.
+func _refit_later() -> void:
+	await get_tree().process_frame
+	_fit()
+	await get_tree().process_frame
+	_fit()
 
 
 func _refresh_footer() -> void:
@@ -223,8 +294,11 @@ func _make_card(index: int, id: StringName) -> Button:
 	var border := WEAPON_BORDER if is_weapon else CARD_BORDER
 	if is_evolution:
 		border = EVOLUTION_BORDER
+	if _accent.a > 0.0:
+		border = _accent
 	var button := Button.new()
-	button.custom_minimum_size = Vector2(0, 176)
+	button.custom_minimum_size = Vector2(0, 260 if _wide else 150)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.focus_mode = Control.FOCUS_NONE
 	button.add_theme_stylebox_override("normal", _card_style(CARD_COLOR, 2, border))
 	button.add_theme_stylebox_override("hover", _card_style(CARD_HOVER, 3, border))
@@ -247,13 +321,15 @@ func _make_card(index: int, id: StringName) -> Button:
 	lines.add_theme_constant_override("separation", 4)
 	margin.add_child(lines)
 
-	var tag := _label(20, border)
+	var tag := _label(19, border)
+	tag.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tag.text = _offers.tag_of(id) if _offers else ""
 	lines.add_child(tag)
-	var name_label := _label(32, Color.WHITE)
+	var name_label := _label(30, Color.WHITE)
+	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	name_label.text = _offers.name_of(id) if _offers else String(id)
 	lines.add_child(name_label)
-	var description := _label(23, Color(1, 1, 1, 0.86))
+	var description := _label(22, Color(1, 1, 1, 0.88))
 	description.text = _offers.description_of(id) if _offers else ""
 	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lines.add_child(description)
@@ -268,7 +344,7 @@ func _make_card(index: int, id: StringName) -> Button:
 func _make_lock_button(index: int) -> Button:
 	var lock := Button.new()
 	lock.text = "Bloquear"
-	lock.custom_minimum_size = Vector2(118, 0)
+	lock.custom_minimum_size = Vector2(104, 64)
 	lock.focus_mode = Control.FOCUS_NONE
 	lock.add_theme_font_size_override("font_size", 20)
 	lock.add_theme_stylebox_override("normal", _card_style(Color(0.1, 0.08, 0.13, 0.95), 1))
