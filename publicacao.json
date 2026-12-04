@@ -3,12 +3,5 @@
     "commit": "c2151ade43f7731f29d2ad7610e6854a873d468d",
     "publicado_em": "2026-12-04T22:42:38Z"
   },
-  "previas": {
-    "36": {
-      "branch": "fix/wiki-09-smoke-esc-2026-12-04",
-      "commit": "197fe8a14ec1fa9dc70c8e09b260985601f9aae9",
-      "publicado_em": "2026-12-04T22:42:38Z",
-      "titulo": "Corrigir Wiki inicial e estabilizar smoke test da pausa"
-    }
-  }
+  "previas": {}
 }
