@@ -24,7 +24,7 @@ Estudioso dos ecos elementais. Frágil, mas com o maior dano em área do grupo.
 
 ## Mecânica da classe: Sobrecarga elemental
 
-Novidade da 0.6-alpha, {TESTADO} e só na prévia do Pull Request.
+Novidade da 0.6-alpha, publicada no jogo oficial.
 
 Reações elementais e abates enchem a Sobrecarga. Cheia, ela explode sozinha numa Ruptura arcana ao redor. Ressonância: cada golpe das armas de Fogo, Gelo, Raio e Arcano soma ressonância ao elemento da arma; a Ruptura sai junto com o eco do elemento dominante.
 
@@ -35,7 +35,7 @@ Reações elementais e abates enchem a Sobrecarga. Cheia, ela explode sozinha nu
 - Posto da habilidade: sobe nos níveis 1, 6, 12, 18 e 24 da partida
 - Abater um elite enche metade do recurso
 
-## Ressonância elemental ({TESTADO}, 0.7-alpha, só na prévia)
+## Ressonância elemental ({PUBLICADO}, 0.7-alpha)
 
 Cada golpe das armas conta para o elemento da arma. Quando a habilidade dispara, solta também o **eco** do elemento que mais acertou desde a última vez (a contagem zera). Sem golpes, o eco é Arcano. O rodapé e o painel da build dizem, em texto, qual é o próximo eco. Testes: `tests/suites/vertical_slice.gd`.
 
