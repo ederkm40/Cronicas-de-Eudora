@@ -1,6 +1,6 @@
 ---
 titulo: Pausa e configurações
-resumo: Pausa manual e personalização dos controles e feedback no celular.
+resumo: Pausa manual, controles mobile e opções de acessibilidade e escala do HUD.
 ---
 A versão 0.4-alpha acrescenta uma pausa manual acessível pelo botão **II**, no alto da tela. No computador, Esc ou P também pausam e retomam a partida.
 
@@ -33,3 +33,22 @@ As configurações ficam salvas no navegador em um arquivo separado do progresso
 ## Limite conhecido
 
 Os controles foram verificados por testes automatizados em navegador com emulação de celular. Ainda não foram testados em aparelhos físicos, incluindo telas com recortes de câmera e diferentes áreas seguras.
+
+
+## Acessibilidade e HUD (0.7-alpha)
+
+A versão 0.7-alpha acrescenta opções persistentes para adaptar a interface e reduzir estímulos:
+
+- **Tamanho da interface:** pequena, normal, grande ou máxima.
+- **Alto contraste:** fundos mais opacos e bordas mais fortes.
+- **Efeitos reduzidos:** reduz anéis e estouros e diminui o tremor da câmera pela metade. Avisos de perigo permanecem intactos.
+- **Avisos:** duração normal ou prolongada (1,75×).
+- **FPS e inimigos:** opção de depuração, desligada por padrão.
+
+As configurações anteriores continuam válidas. A versão 2 do arquivo de configurações migra as preferências antigas e acrescenta os novos campos sem apagar escolhas já salvas.
+
+## Painel de detalhes da build
+
+Durante a partida, tocar em um ícone do arsenal abre o painel de detalhes e pausa o jogo. O mesmo painel pode ser aberto pela pausa. Ele apresenta nível, elemento, dano e evolução das armas, requisitos restantes, classe, mecânica, ressonância, passivas, sinergias, essências e relíquias. Ao fechar, retorna ao estado anterior da pausa.
+
+O painel usa rolagem vertical em telas estreitas. Tocar nos ícones não move o personagem nem executa esquiva.
