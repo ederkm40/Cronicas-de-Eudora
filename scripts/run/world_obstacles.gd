@@ -19,6 +19,7 @@ var density := 0.6
 var hazard := ""
 var hazard_dps := 0.0
 var in_hazard := false
+var decor: BiomeDecor  ## Decoração do chão (0.10-alpha); nulo se o bioma não tem.
 var _chunks := {}  ## Vector2i -> Array de {node, pos, raio, tipo}
 var _color := Color(0.4, 0.4, 0.4)
 var _base_speed := 1.0
@@ -32,6 +33,12 @@ func setup(p_biome: Dictionary, p_seed: int) -> void:
 	var floor_colors: Array = biome.get("chao", ["#333333", "#555555"])
 	_color = Color.html(String(floor_colors[1])).lightened(0.15)
 	hazard_dps = 5.0 if hazard in ["fogo", "sombra"] else 0.0
+	var entries: Array = biome.get("decoracao", [])
+	if not entries.is_empty():
+		decor = BiomeDecor.new()
+		decor.name = "Decoracao"
+		decor.setup(entries, seed_value + 7919)
+		add_child(decor)
 
 
 func _process(delta: float) -> void:
@@ -50,6 +57,8 @@ func _process(delta: float) -> void:
 			for o: Dictionary in _chunks[key]:
 				o.node.queue_free()
 			_chunks.erase(key)
+	if decor:
+		decor.update_around(player.global_position)
 	_collide(here, delta)
 
 

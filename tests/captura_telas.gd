@@ -61,8 +61,12 @@ func _run(args: Dictionary) -> void:
 		game.enemies.spawn_at(where, -1.0, kind, k / 7 + 1 if k < 21 and k % 7 == 0 else 0)
 	await _frames(90)
 	game.orbs.collected.disconnect(game._on_xp_collected)  # sem level-up no meio da captura
-	while game.level_up_panel.is_open():
-		game.level_up_panel.choose(0)
+	while game.level_up_panel.is_open() or game.expansion.chest_panel.is_open():
+		var aberto: LevelUpPanel = game.level_up_panel
+		if game.expansion.chest_panel.is_open():
+			aberto = game.expansion.chest_panel  # baú de elite que caiu durante a espera
+		aberto._unlock_timer = 0.0
+		aberto.choose(0)
 		await _frames(2)
 	match String(args.estado):
 		"combate":
@@ -86,6 +90,10 @@ func _run(args: Dictionary) -> void:
 	while String(args.estado) != "levelup" and game.level_up_panel.is_open():
 		game.level_up_panel._unlock_timer = 0.0
 		game.level_up_panel.choose(0)
+		await _frames(30)
+	while String(args.estado) != "bau" and game.expansion.chest_panel.is_open():
+		game.expansion.chest_panel._unlock_timer = 0.0
+		game.expansion.chest_panel.choose(0)
 		await _frames(30)
 	var image := root.get_texture().get_image()
 	image.save_png(String(args.saida))

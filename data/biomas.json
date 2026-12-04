@@ -1,6 +1,6 @@
 {
 	"versao": 1,
-	"descricao": "Biomas: cores do chão, inimigos extras (somados aos 8 tipos originais), perigo, obstáculos, chefe e desbloqueio. 0.7-alpha: ambiente (cores da luz e neblina), som ambiente, evento regional e relíquia regional (Brejo). 0.8-alpha: eventos regionais nos Picos e na Caldeira (coleta, perigo com lentidão ou queimadura, frases), ambiente e som.",
+	"descricao": "Biomas: cores do chão, inimigos extras (somados aos 8 tipos originais), perigo, obstáculos, chefe e desbloqueio. 0.7-alpha: ambiente (cores da luz e neblina), som ambiente, evento regional e relíquia regional (Brejo). 0.8-alpha: eventos regionais nos Picos e na Caldeira (coleta, perigo com lentidão ou queimadura, frases), ambiente e som. 0.10-alpha: decoração do chão (peças pequenas sem colisão, um MultiMesh por peça).",
 	"biomas": [
 		{
 			"id": "planicie",
@@ -18,7 +18,24 @@
 				"tipo": "livre"
 			},
 			"obstaculo": "pedra",
-			"densidade_obstaculos": 0.6
+			"densidade_obstaculos": 0.6,
+			"decoracao": [
+				{
+					"peca": "tufo",
+					"por_bloco": 26,
+					"cor": "#55703f"
+				},
+				{
+					"peca": "flor",
+					"por_bloco": 8,
+					"cor": "#c9bd72"
+				},
+				{
+					"peca": "pedrinha",
+					"por_bloco": 6,
+					"cor": "#6f7468"
+				}
+			]
 		},
 		{
 			"id": "brejo",
@@ -79,7 +96,24 @@
 					"ecos_primeira_vez": 20
 				}
 			},
-			"reliquia_regional": "lirio_do_brejo"
+			"reliquia_regional": "lirio_do_brejo",
+			"decoracao": [
+				{
+					"peca": "junco",
+					"por_bloco": 16,
+					"cor": "#3f5634"
+				},
+				{
+					"peca": "cogumelo",
+					"por_bloco": 6,
+					"cor": "#7d6e52"
+				},
+				{
+					"peca": "tufo",
+					"por_bloco": 10,
+					"cor": "#2c4630"
+				}
+			]
 		},
 		{
 			"id": "picos",
@@ -157,7 +191,19 @@
 					"ecos_primeira_vez": 20
 				}
 			},
-			"reliquia_regional": "coracao_de_geada"
+			"reliquia_regional": "coracao_de_geada",
+			"decoracao": [
+				{
+					"peca": "cristal_pequeno",
+					"por_bloco": 9,
+					"cor": "#a6c8de"
+				},
+				{
+					"peca": "pedrinha",
+					"por_bloco": 12,
+					"cor": "#c9d6e2"
+				}
+			]
 		},
 		{
 			"id": "caldeira",
@@ -234,7 +280,20 @@
 					"ecos_primeira_vez": 20
 				}
 			},
-			"reliquia_regional": "brasa_eterna"
+			"reliquia_regional": "brasa_eterna",
+			"decoracao": [
+				{
+					"peca": "pedrinha",
+					"por_bloco": 14,
+					"cor": "#33221e"
+				},
+				{
+					"peca": "brasa",
+					"por_bloco": 7,
+					"cor": "#5a2412",
+					"brilho": "#a8380c"
+				}
+			]
 		},
 		{
 			"id": "santuario",
@@ -261,7 +320,25 @@
 				"bioma": "caldeira"
 			},
 			"obstaculo": "pilar",
-			"densidade_obstaculos": 0.9
+			"densidade_obstaculos": 0.9,
+			"decoracao": [
+				{
+					"peca": "runa",
+					"por_bloco": 5,
+					"cor": "#4a3c72",
+					"brilho": "#3e2a80"
+				},
+				{
+					"peca": "pedrinha",
+					"por_bloco": 8,
+					"cor": "#4c4664"
+				},
+				{
+					"peca": "cristal_pequeno",
+					"por_bloco": 4,
+					"cor": "#6a5a9a"
+				}
+			]
 		},
 		{
 			"id": "necropole",
@@ -337,7 +414,30 @@
 					"ecos_primeira_vez": 20
 				}
 			},
-			"reliquia_regional": "lanterna_do_coveiro"
+			"reliquia_regional": "lanterna_do_coveiro",
+			"decoracao": [
+				{
+					"peca": "tufo",
+					"por_bloco": 14,
+					"cor": "#4b4a3a"
+				},
+				{
+					"peca": "ossos",
+					"por_bloco": 6,
+					"cor": "#b8b2a0"
+				},
+				{
+					"peca": "cruz_pequena",
+					"por_bloco": 5,
+					"cor": "#55555e"
+				},
+				{
+					"peca": "vela",
+					"por_bloco": 3,
+					"cor": "#cfc6aa",
+					"brilho": "#ffb050"
+				}
+			]
 		}
 	]
 }

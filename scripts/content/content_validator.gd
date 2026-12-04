@@ -177,6 +177,7 @@ static func _check_regions(issues: Array[String]) -> void:
 			var r := ContentDB.entry("reliquias", relic)
 			if r.is_empty() or String(r.get("regiao", "")) != String(b.id):
 				issues.append("bioma %s: relíquia regional inválida %s" % [b.id, relic])
+		_check_decor(issues, b)
 		var event: Dictionary = b.get("evento_regional", {})
 		if event.is_empty():
 			continue
@@ -186,6 +187,15 @@ static func _check_regions(issues: Array[String]) -> void:
 		var hazard: Dictionary = event.get("bolhas", {})
 		if float(hazard.get("atraso", 1.0)) <= 0.0:
 			issues.append("bioma %s: perigo sem aviso antes" % b.id)
+
+
+## 0.10-alpha: peças de decoração do chão conhecidas e dentro do teto por bloco.
+static func _check_decor(issues: Array[String], b: Dictionary) -> void:
+	for decor: Dictionary in b.get("decoracao", []):
+		if not BiomeDecor.PIECES.has(String(decor.get("peca", ""))):
+			issues.append("bioma %s: peça de decoração desconhecida %s" % [b.id, decor.get("peca")])
+		if int(decor.get("por_bloco", 0)) > BiomeDecor.MAX_PER_CHUNK:
+			issues.append("bioma %s: decoração acima do teto por bloco" % b.id)
 
 
 ## Referências entre tabelas: personagem -> classe, relíquia -> classes e região.

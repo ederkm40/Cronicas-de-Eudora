@@ -399,6 +399,12 @@ func _challenge_step() -> void:
 ## Expansão: confere a classe, as armas de dados, o baú e o relatório de fim.
 func _report_expansion() -> void:
 	var expansion: RunExpansion = _main.expansion
+	# 0.10-alpha: decoração do chão do bioma numa partida real (peças em volta do jogador).
+	var decor: BiomeDecor = expansion.obstacles.decor
+	_check(decor != null, "o bioma da partida deveria ter decoração no chão")
+	if decor:
+		print("Decoração: %d peças em %d MultiMesh" % [decor.instance_total(), decor.layer_count()])
+		_check(decor.instance_total() > 0, "a decoração deveria acompanhar o jogador")
 	var data_damage := 0.0
 	for id: Variant in expansion.skills.damage_by_weapon:
 		data_damage += float(expansion.skills.damage_by_weapon[id])

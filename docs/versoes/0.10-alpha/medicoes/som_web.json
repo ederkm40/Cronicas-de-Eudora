@@ -1,0 +1,428 @@
+{
+ "computador": {
+  "audiocontext_antes_do_toque": [
+   "running"
+  ],
+  "bateria_antes_do_toque": "",
+  "audiocontext_depois_do_toque": [
+   "running"
+  ],
+  "fim": true,
+  "erros": [],
+  "resultados": [
+   {
+    "1_musica_e_ambiente": [
+     0
+    ],
+    "2_interface_tocando": 3,
+    "3_combate_custo_us_por_pedido": 70.8,
+    "3_combate_pico_players": 22,
+    "3_combate_pico_tocando": 12,
+    "4_habilidades_tocando": 9,
+    "6_faixa_tocando_no_fim": [
+     "calma"
+    ],
+    "6_transicao_fim_db": [
+     0
+    ],
+    "6_transicao_meio_db": [
+     0
+    ],
+    "7_volumes_db": {
+     "Master": 0,
+     "Music": -10.5,
+     "SFX": -4.4,
+     "UI": 0
+    },
+    "8_parar": {
+     "tem_funcao": true,
+     "tocando_antes": 1,
+     "tocando_depois": 0
+    },
+    "acumulo_players_apos_rajadas": [
+     19,
+     19,
+     19,
+     19,
+     19
+    ],
+    "memoria_extra_mb": 0,
+    "motor": "sm",
+    "players_inicio": 19,
+    "web": true
+   },
+   {
+    "1_musica_e_ambiente": [
+     0
+    ],
+    "2_interface_tocando": 3,
+    "3_combate_custo_us_por_pedido": 66.7,
+    "3_combate_pico_players": 23,
+    "3_combate_pico_tocando": 13,
+    "4_habilidades_tocando": 10,
+    "6_faixa_tocando_no_fim": [
+     "combate",
+     "calma"
+    ],
+    "6_transicao_fim_db": [
+     0,
+     -19.2
+    ],
+    "6_transicao_meio_db": [
+     -20.6,
+     -2.5
+    ],
+    "7_volumes_db": {
+     "Master": 0,
+     "Music": -10.5,
+     "SFX": -4.4,
+     "UI": 0
+    },
+    "8_parar": {
+     "tem_funcao": true,
+     "tocando_antes": 1,
+     "tocando_depois": 0
+    },
+    "acumulo_players_apos_rajadas": [
+     19,
+     19,
+     19,
+     19,
+     19
+    ],
+    "memoria_extra_mb": 0,
+    "motor": "sm_caminho",
+    "players_inicio": 19,
+    "web": true
+   },
+   {
+    "1_musica_e_ambiente": [
+     -80,
+     0
+    ],
+    "2_interface_tocando": 2,
+    "3_combate_custo_us_por_pedido": 170.8,
+    "3_combate_pico_players": 11,
+    "3_combate_pico_tocando": 6,
+    "4_habilidades_tocando": 7,
+    "6_faixa_tocando_no_fim": [
+     "combate"
+    ],
+    "6_transicao_fim_db": [
+     0,
+     -80
+    ],
+    "6_transicao_meio_db": [
+     -40.1888961791992,
+     -39.8111038208008
+    ],
+    "7_volumes_db": {
+     "Master": 0,
+     "Music": -10.5,
+     "SFX": -4.4,
+     "UI": 0
+    },
+    "8_parar": {
+     "tem_funcao": false,
+     "tocando_antes": 1,
+     "tocando_depois": 1
+    },
+    "acumulo_players_apos_rajadas": [
+     11,
+     11,
+     11,
+     11,
+     11
+    ],
+    "memoria_extra_mb": 0,
+    "motor": "atual",
+    "players_inicio": 10,
+    "web": true
+   }
+  ]
+ },
+ "celular-retrato": {
+  "audiocontext_antes_do_toque": [
+   "running"
+  ],
+  "bateria_antes_do_toque": "",
+  "audiocontext_depois_do_toque": [
+   "running"
+  ],
+  "fim": true,
+  "erros": [],
+  "resultados": [
+   {
+    "1_musica_e_ambiente": [
+     0
+    ],
+    "2_interface_tocando": 3,
+    "3_combate_custo_us_por_pedido": 67.5,
+    "3_combate_pico_players": 19,
+    "3_combate_pico_tocando": 9,
+    "4_habilidades_tocando": 7,
+    "6_faixa_tocando_no_fim": [
+     "calma"
+    ],
+    "6_transicao_fim_db": [
+     0
+    ],
+    "6_transicao_meio_db": [
+     0
+    ],
+    "7_volumes_db": {
+     "Master": 0,
+     "Music": -10.5,
+     "SFX": -4.4,
+     "UI": 0
+    },
+    "8_parar": {
+     "tem_funcao": true,
+     "tocando_antes": 1,
+     "tocando_depois": 0
+    },
+    "acumulo_players_apos_rajadas": [
+     19,
+     19,
+     19,
+     19,
+     19
+    ],
+    "memoria_extra_mb": 0,
+    "motor": "sm",
+    "players_inicio": 19,
+    "web": true
+   },
+   {
+    "1_musica_e_ambiente": [
+     0
+    ],
+    "2_interface_tocando": 3,
+    "3_combate_custo_us_por_pedido": 55.8,
+    "3_combate_pico_players": 19,
+    "3_combate_pico_tocando": 9,
+    "4_habilidades_tocando": 7,
+    "6_faixa_tocando_no_fim": [
+     "combate",
+     "calma"
+    ],
+    "6_transicao_fim_db": [
+     0,
+     -18.7
+    ],
+    "6_transicao_meio_db": [
+     -21.4,
+     -2.4
+    ],
+    "7_volumes_db": {
+     "Master": 0,
+     "Music": -10.5,
+     "SFX": -4.4,
+     "UI": 0
+    },
+    "8_parar": {
+     "tem_funcao": true,
+     "tocando_antes": 1,
+     "tocando_depois": 0
+    },
+    "acumulo_players_apos_rajadas": [
+     19,
+     19,
+     19,
+     19,
+     19
+    ],
+    "memoria_extra_mb": 0,
+    "motor": "sm_caminho",
+    "players_inicio": 19,
+    "web": true
+   },
+   {
+    "1_musica_e_ambiente": [
+     -80,
+     0
+    ],
+    "2_interface_tocando": 2,
+    "3_combate_custo_us_por_pedido": 169.2,
+    "3_combate_pico_players": 11,
+    "3_combate_pico_tocando": 5,
+    "4_habilidades_tocando": 6,
+    "6_faixa_tocando_no_fim": [
+     "combate"
+    ],
+    "6_transicao_fim_db": [
+     0,
+     -80
+    ],
+    "6_transicao_meio_db": [
+     -40.1666679382324,
+     -39.8333320617676
+    ],
+    "7_volumes_db": {
+     "Master": 0,
+     "Music": -10.5,
+     "SFX": -4.4,
+     "UI": 0
+    },
+    "8_parar": {
+     "tem_funcao": false,
+     "tocando_antes": 1,
+     "tocando_depois": 1
+    },
+    "acumulo_players_apos_rajadas": [
+     11,
+     11,
+     11,
+     11,
+     11
+    ],
+    "memoria_extra_mb": 0,
+    "motor": "atual",
+    "players_inicio": 10,
+    "web": true
+   }
+  ]
+ },
+ "celular-paisagem": {
+  "audiocontext_antes_do_toque": [
+   "running"
+  ],
+  "bateria_antes_do_toque": "",
+  "audiocontext_depois_do_toque": [
+   "running"
+  ],
+  "fim": true,
+  "erros": [],
+  "resultados": [
+   {
+    "1_musica_e_ambiente": [
+     0
+    ],
+    "2_interface_tocando": 3,
+    "3_combate_custo_us_por_pedido": 55,
+    "3_combate_pico_players": 19,
+    "3_combate_pico_tocando": 9,
+    "4_habilidades_tocando": 4,
+    "6_faixa_tocando_no_fim": [
+     "calma"
+    ],
+    "6_transicao_fim_db": [
+     0
+    ],
+    "6_transicao_meio_db": [
+     0
+    ],
+    "7_volumes_db": {
+     "Master": 0,
+     "Music": -10.5,
+     "SFX": -4.4,
+     "UI": 0
+    },
+    "8_parar": {
+     "tem_funcao": true,
+     "tocando_antes": 1,
+     "tocando_depois": 0
+    },
+    "acumulo_players_apos_rajadas": [
+     19,
+     19,
+     19,
+     19,
+     19
+    ],
+    "memoria_extra_mb": 0,
+    "motor": "sm",
+    "players_inicio": 19,
+    "web": true
+   },
+   {
+    "1_musica_e_ambiente": [
+     0
+    ],
+    "2_interface_tocando": 3,
+    "3_combate_custo_us_por_pedido": 56.7,
+    "3_combate_pico_players": 19,
+    "3_combate_pico_tocando": 9,
+    "4_habilidades_tocando": 6,
+    "6_faixa_tocando_no_fim": [
+     "combate",
+     "calma"
+    ],
+    "6_transicao_fim_db": [
+     0,
+     -19.5
+    ],
+    "6_transicao_meio_db": [
+     -20.3,
+     -2.5
+    ],
+    "7_volumes_db": {
+     "Master": 0,
+     "Music": -10.5,
+     "SFX": -4.4,
+     "UI": 0
+    },
+    "8_parar": {
+     "tem_funcao": true,
+     "tocando_antes": 1,
+     "tocando_depois": 0
+    },
+    "acumulo_players_apos_rajadas": [
+     19,
+     19,
+     19,
+     19,
+     19
+    ],
+    "memoria_extra_mb": 0,
+    "motor": "sm_caminho",
+    "players_inicio": 19,
+    "web": true
+   },
+   {
+    "1_musica_e_ambiente": [
+     -80,
+     0
+    ],
+    "2_interface_tocando": 2,
+    "3_combate_custo_us_por_pedido": 237.5,
+    "3_combate_pico_players": 11,
+    "3_combate_pico_tocando": 6,
+    "4_habilidades_tocando": 6,
+    "6_faixa_tocando_no_fim": [
+     "combate"
+    ],
+    "6_transicao_fim_db": [
+     0,
+     -80
+    ],
+    "6_transicao_meio_db": [
+     -40.4913940429688,
+     -39.5086059570312
+    ],
+    "7_volumes_db": {
+     "Master": 0,
+     "Music": -10.5,
+     "SFX": -4.4,
+     "UI": 0
+    },
+    "8_parar": {
+     "tem_funcao": false,
+     "tocando_antes": 1,
+     "tocando_depois": 1
+    },
+    "acumulo_players_apos_rajadas": [
+     11,
+     11,
+     11,
+     11,
+     11
+    ],
+    "memoria_extra_mb": 0,
+    "motor": "atual",
+    "players_inicio": 10,
+    "web": true
+   }
+  ]
+ }
+}

@@ -109,6 +109,10 @@ var attack_counts := {}  ## Nome do ataque -> vezes que foi usado (testes e tele
 var phases: Array = []  ## "fases" do chefe (vazio = as 2 fases originais).
 var wave_hits := 0  ## Vezes que a Onda de choque acertou o jogador (testes).
 var minions: MinionArmy  ## Lacaios do jogador (o Ritual os drena). Pode ser nulo.
+## Halo no chão sob o chefe (0.10-alpha): distingue o chefe no meio da horda, mesmo quando
+## ele tem a mesma forma dos inimigos do bioma. Pulsa devagar; não pulsa com efeitos reduzidos.
+var halo: MeshInstance3D
+var reduced_motion := false
 
 var _time := 0.0
 var _cycle := 0
@@ -141,6 +145,22 @@ func _ready() -> void:
 	_crown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_crown.visible = false
 	add_child(_crown)
+	var disc := TorusMesh.new()
+	disc.inner_radius = 1.35
+	disc.outer_radius = 1.6
+	disc.rings = 32
+	disc.ring_segments = 4
+	var glow := StandardMaterial3D.new()
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	glow.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glow.albedo_color = Color(1.0, 0.55, 0.9, 0.55)
+	disc.material = glow
+	halo = MeshInstance3D.new()
+	halo.mesh = disc
+	halo.scale = Vector3(1.0, 0.08, 1.0)
+	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	halo.visible = false
+	add_child(halo)
 
 
 ## Cria o chefe em `at` e começa o combate. Retorna o índice dele no EnemyManager.
@@ -150,6 +170,7 @@ func spawn(at: Vector3) -> int:
 	_cycle = 0
 	_enter(State.PERSEGUIR)
 	_crown.visible = true
+	halo.visible = true
 	_last_player_pos = player.global_position
 	if effects:
 		effects.burst(at, 0.5, 4.0, 0.8, Color(1.0, 0.4, 0.85, 0.9))
@@ -179,6 +200,9 @@ func _process(delta: float) -> void:
 	_last_player_pos = target
 	_crown.global_position = Vector3(pos.x, 2.9, pos.z)
 	_crown.rotate_y(delta * (2.0 if phase == 1 else 2.0 + 2.0 * float(phase - 1)))
+	var pulse := 1.0 if reduced_motion else 1.0 + 0.06 * sin(_time * 3.0)
+	halo.global_position = Vector3(pos.x, 0.05, pos.z)
+	halo.scale = Vector3(pulse, 0.08, pulse)
 	var ratio := enemies.hp_of(index) / maxf(enemies.max_hp_of(index), 1.0)
 	if phase == 1 and ratio <= _phase_limit(2, phase_two_ratio):
 		_enter_phase_two(pos)
@@ -525,6 +549,7 @@ func stop() -> void:
 	state = State.INATIVO
 	_set_vulnerable(false)
 	_crown.visible = false
+	halo.visible = false
 	enemies.boss_tint = Color(0, 0, 0, 0)
 	_second_ring = -1.0
 	if effects:

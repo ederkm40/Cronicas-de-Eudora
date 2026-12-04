@@ -1,0 +1,131 @@
+[
+  {
+    "1_musica_e_ambiente": [
+      0.0
+    ],
+    "2_interface_tocando": 3,
+    "3_combate_custo_us_por_pedido": 39.8,
+    "3_combate_pico_players": 33,
+    "3_combate_pico_tocando": 23,
+    "4_habilidades_tocando": 18,
+    "6_faixa_tocando_no_fim": [
+      "calma"
+    ],
+    "6_transicao_fim_db": [
+      0.0
+    ],
+    "6_transicao_meio_db": [
+      0.0
+    ],
+    "7_volumes_db": {
+      "Master": 0.0,
+      "Music": -10.5,
+      "SFX": -4.4,
+      "UI": 0.0
+    },
+    "8_parar": {
+      "tem_funcao": true,
+      "tocando_antes": 1,
+      "tocando_depois": 0
+    },
+    "acumulo_players_apos_rajadas": [
+      19,
+      19,
+      19,
+      19,
+      19
+    ],
+    "memoria_extra_mb": 0.11,
+    "motor": "sm",
+    "players_inicio": 19,
+    "web": false
+  },
+  {
+    "1_musica_e_ambiente": [
+      0.0
+    ],
+    "2_interface_tocando": 3,
+    "3_combate_custo_us_por_pedido": 41.1,
+    "3_combate_pico_players": 31,
+    "3_combate_pico_tocando": 21,
+    "4_habilidades_tocando": 8,
+    "6_faixa_tocando_no_fim": [
+      "combate",
+      "calma"
+    ],
+    "6_transicao_fim_db": [
+      0.0,
+      -19.2
+    ],
+    "6_transicao_meio_db": [
+      -20.4,
+      -2.5
+    ],
+    "7_volumes_db": {
+      "Master": 0.0,
+      "Music": -10.5,
+      "SFX": -4.4,
+      "UI": 0.0
+    },
+    "8_parar": {
+      "tem_funcao": true,
+      "tocando_antes": 1,
+      "tocando_depois": 0
+    },
+    "acumulo_players_apos_rajadas": [
+      19,
+      19,
+      19,
+      19,
+      19
+    ],
+    "memoria_extra_mb": 0.02,
+    "motor": "sm_caminho",
+    "players_inicio": 19,
+    "web": false
+  },
+  {
+    "1_musica_e_ambiente": [
+      -80.0,
+      0.0
+    ],
+    "2_interface_tocando": 2,
+    "3_combate_custo_us_por_pedido": 16.5,
+    "3_combate_pico_players": 11,
+    "3_combate_pico_tocando": 6,
+    "4_habilidades_tocando": 5,
+    "6_faixa_tocando_no_fim": [
+      "combate"
+    ],
+    "6_transicao_fim_db": [
+      0.0,
+      -80.0
+    ],
+    "6_transicao_meio_db": [
+      -40.1064147949219,
+      -39.8935852050781
+    ],
+    "7_volumes_db": {
+      "Master": 0.0,
+      "Music": -10.5,
+      "SFX": -4.4,
+      "UI": 0.0
+    },
+    "8_parar": {
+      "tem_funcao": false,
+      "tocando_antes": 1,
+      "tocando_depois": 1
+    },
+    "acumulo_players_apos_rajadas": [
+      11,
+      11,
+      11,
+      11,
+      11
+    ],
+    "memoria_extra_mb": 0.19,
+    "motor": "atual",
+    "players_inicio": 10,
+    "web": false
+  }
+]

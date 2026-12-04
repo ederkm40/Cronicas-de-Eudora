@@ -1,0 +1,5 @@
+# O addon e a cópia do SoundBank são preparados por preparar.sh; não ficam no repositório.
+addons/
+.godot/
+build/
+sound_bank.gd
