@@ -3,5 +3,12 @@
     "commit": "fec7a3ee04a036b364a5d4965cc1ac5d17dda61b",
     "publicado_em": "2026-12-04T00:06:38Z"
   },
-  "previas": {}
+  "previas": {
+    "23": {
+      "branch": "claude/bold-clarke-aixtws",
+      "commit": "8b72feb5cc249c09f7f54bff11fa24e54e7cdf6f",
+      "publicado_em": "2026-12-04T02:05:19Z",
+      "titulo": "0.7-alpha: vertical slice (Mago e Brejo Sombrio) e HUD mobile responsivo"
+    }
+  }
 }
