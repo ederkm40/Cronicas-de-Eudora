@@ -17,6 +17,7 @@ const TESTS := [
 	"test_desafio_perdido_da_bau_comum",
 	"test_desafio_ignorado_some",
 	"test_desafio_so_com_classe",
+	"test_validador_confere_fases_e_regioes",
 ]
 
 
@@ -245,3 +246,24 @@ func test_desafio_so_com_classe() -> void:
 	await _new_class_game("mago")
 	_check(game.expansion.challenge.enabled, "com classe, há")
 	_check(_near(game.expansion.challenge._timer, 240.0, 1.0), "o primeiro aos 4:00")
+
+
+## Auditoria dos dados (0.8-alpha): fases fora de ordem, ataque de fase desconhecido e relíquia
+## de região trocada são apontados; o catálogo atual não tem nenhum desses problemas.
+func test_validador_confere_fases_e_regioes() -> void:
+	ContentDB.reload()
+	_check(ContentValidator.validate().is_empty(), "catálogo atual válido")
+	var boss := ContentDB.entry("chefes", "rei_da_geada")
+	var saved: Array = boss.fases.duplicate(true)
+	boss.fases[2]["ataque"] = "meteoro"
+	boss.fases[2]["limite"] = 0.9
+	var biome := ContentDB.entry("biomas", "picos")
+	biome["reliquia_regional"] = "lirio_do_brejo"
+	var issues: Array[String] = []
+	ContentValidator._check_regions(issues)
+	var text := ", ".join(issues)
+	_check(text.contains("fora de ordem"), "limites fora de ordem: %s" % text)
+	_check(text.contains("meteoro"), "ataque desconhecido")
+	_check(text.contains("relíquia regional inválida"), "relíquia de outra região")
+	ContentDB.reload()
+	_check(ContentDB.entry("chefes", "rei_da_geada").fases == saved, "dados restaurados")

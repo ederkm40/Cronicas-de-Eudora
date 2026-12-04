@@ -180,12 +180,16 @@ func test_colecao_mostra_conquistas_e_bestiario() -> void:
 	var seed_profile := func(m: MetaProgress) -> void:
 		m.profile.record_enemy("errante", 5)
 		m.profile.unlock("conquistas", "primeiros_passos")
+		m.profile.unlock("reliquias_liberadas", "coracao_de_geada")
 	var menu := await _open_menu(seed_profile)
 	menu.nav_button(MainMenu.COLLECTION).pressed.emit()
 	_check(_has_text(menu, "Conquistas (1/30)"), "contagem de conquistas")
 	_check(_has_text(menu, "Errante — 5 abates"), "bestiário")
 	_check(_has_text(menu, "Arsenal (63 armas)"), "arsenal completo")
 	_check(_has_text(menu, "Bestiário (1/38)"), "contagem do bestiário")
+	# 0.8-alpha: relíquias de região dizem de onde vêm e se já foram liberadas.
+	_check(_has_text(menu, "Picos Gélidos · liberada em todos os baús"), "regional liberada")
+	_check(_has_text(menu, "Brejo Sombrio · só no baú da região"), "regional ainda presa")
 
 
 func test_hud_nao_ganha_elementos_novos() -> void:

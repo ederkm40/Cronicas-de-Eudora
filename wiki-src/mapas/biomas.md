@@ -29,4 +29,12 @@ Na **Planície sem classe**, a arena é a original: sem obstáculos, perigos nem
 
 ## Evento regional: Lírios do eco (Brejo Sombrio) ({PUBLICADO}, 0.7-alpha)
 
-Só nas partidas com classe no Brejo Sombrio. Aos 75 s e depois a cada 150 s, brotam 4 lírios a 7–13 m do jogador. Coletar todos em 25 s deixa um **baú regional**, que traz a relíquia **Lírio do brejo**. Enquanto os lírios estão abertos, bolhas de lodo (raio 2,2 m, 12 de dano) são avisadas no chão 1,1 s antes de estourar. A primeira vez que o evento é completado dá 20 Ecos; vencer o chefe do bioma libera a relíquia da região para os baús comuns. O bioma também tem neblina, luz e som ambiente próprios. Testes: `tests/suites/vertical_slice.gd`.
+Só nas partidas com classe no bioma Brejo Sombrio. Aos 75 s e depois a cada 150 s, aparecem 4 lírios a 7–13 m do jogador. Coletar todos em 25 s deixa um **baú regional**, que traz a relíquia **Lírio do brejo**. Enquanto o evento dura, o perigo **Bolha de lodo** (raio 2,2 m, 12 de dano) é avisado no chão 1,1 s antes. A primeira vez que o evento é completado dá 20 Ecos; vencer o chefe do bioma libera a relíquia da região para os baús comuns. O bioma também tem neblina, luz e som ambiente próprios. Testes: `tests/suites/vertical_slice.gd`.
+
+## Evento regional: Cristais de geada (Picos Gélidos) ({TESTADO}, 0.8-alpha, só na prévia)
+
+Só nas partidas com classe no bioma Picos Gélidos. Aos 75 s e depois a cada 150 s, aparecem 5 cristais a 8–14 m do jogador. Coletar todos em 22 s deixa um **baú regional**, que traz a relíquia **Coração de geada**. Enquanto o evento dura, o perigo **Estalactite** (raio 1,8 m, 10 de dano e deixa 45% mais lento por 1,5 s) é avisado no chão 1 s antes. A primeira vez que o evento é completado dá 20 Ecos; vencer o chefe do bioma libera a relíquia da região para os baús comuns. O bioma também tem neblina, luz e som ambiente próprios. Testes: `tests/suites/regioes_e_desafios.gd`.
+
+## Evento regional: Núcleos de cinza (Caldeira de Cinzas) ({TESTADO}, 0.8-alpha, só na prévia)
+
+Só nas partidas com classe no bioma Caldeira de Cinzas. Aos 75 s e depois a cada 150 s, aparecem 4 núcleos a 7–12 m do jogador. Coletar todos em 24 s deixa um **baú regional**, que traz a relíquia **Brasa eterna**. Enquanto o evento dura, o perigo **Gêiser de magma** (raio 2,4 m, 9 de dano e queima (4 de dano/s por 3 s)) é avisado no chão 1,2 s antes. A primeira vez que o evento é completado dá 20 Ecos; vencer o chefe do bioma libera a relíquia da região para os baús comuns. O bioma também tem neblina, luz e som ambiente próprios. Testes: `tests/suites/regioes_e_desafios.gd`.

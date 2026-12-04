@@ -39,6 +39,8 @@ static func validate() -> Array[String]:
 	_check_items(issues)
 	_check_mechanics(issues)
 	_check_builds(issues)
+	_check_regions(issues)
+	_check_references(issues)
 	return issues
 
 
@@ -135,6 +137,53 @@ static func _check_items(issues: Array[String]) -> void:
 	for s: Dictionary in ContentDB.list("conjuntos"):
 		for pieces: String in s.bonus:
 			_attrs(issues, "conjunto " + String(s.id), s.bonus[pieces])
+
+
+## 0.8-alpha: fases dos chefes, eventos regionais e relíquias de região.
+static func _check_regions(issues: Array[String]) -> void:
+	for c: Dictionary in ContentDB.list("chefes"):
+		var last := 2.0
+		for phase: Dictionary in c.get("fases", []):
+			var limit := float(phase.get("limite", -1.0))
+			if limit <= 0.0 or limit > 1.0 or limit >= last:
+				issues.append("chefe %s: limites de fase fora de ordem" % c.id)
+			last = limit
+			if float(phase.get("tempo", 1.0)) <= 0.0:
+				issues.append("chefe %s: tempo de fase inválido" % c.id)
+			var attack := String(phase.get("ataque", ""))
+			if attack != "" and not BossController.ATTACK_IDS.has(attack):
+				issues.append("chefe %s: ataque de fase desconhecido %s" % [c.id, attack])
+	for b: Dictionary in ContentDB.list("biomas"):
+		var relic := String(b.get("reliquia_regional", ""))
+		if relic != "":
+			var r := ContentDB.entry("reliquias", relic)
+			if r.is_empty() or String(r.get("regiao", "")) != String(b.id):
+				issues.append("bioma %s: relíquia regional inválida %s" % [b.id, relic])
+		var event: Dictionary = b.get("evento_regional", {})
+		if event.is_empty():
+			continue
+		var amount := int(event.get("quantidade", 4))
+		if amount < 1 or amount > RegionEvent.MAX_LILIES:
+			issues.append("bioma %s: quantidade do evento fora de 1..8" % b.id)
+		var hazard: Dictionary = event.get("bolhas", {})
+		if float(hazard.get("atraso", 1.0)) <= 0.0:
+			issues.append("bioma %s: perigo sem aviso antes" % b.id)
+
+
+## Referências entre tabelas: personagem -> classe, relíquia -> classes e região.
+static func _check_references(issues: Array[String]) -> void:
+	for p: Dictionary in ContentDB.list("personagens"):
+		var class_id := String(p.get("classe", ""))
+		if class_id != "" and not ContentDB.has_entry("classes", class_id):
+			issues.append("personagem %s: classe inexistente %s" % [p.id, class_id])
+		_attrs(issues, "personagem " + String(p.id), p.get("atributos", {}))
+	for r: Dictionary in ContentDB.list("reliquias"):
+		for class_id: String in r.get("classes", []):
+			if not ContentDB.has_entry("classes", class_id):
+				issues.append("relíquia %s: classe inexistente %s" % [r.id, class_id])
+		var region := String(r.get("regiao", ""))
+		if region != "" and not ContentDB.has_entry("biomas", region):
+			issues.append("relíquia %s: região inexistente %s" % [r.id, region])
 
 
 ## Uma habilidade no formato de arma: comportamento, elemento e estado extra existentes.

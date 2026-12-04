@@ -1,6 +1,6 @@
 {
 	"versao": 1,
-	"descricao": "Biomas: cores do chão, inimigos extras (somados aos 8 tipos originais), perigo, obstáculos, chefe e desbloqueio. 0.7-alpha: ambiente (cores da luz e neblina), som ambiente, evento regional e relíquia regional (Brejo).",
+	"descricao": "Biomas: cores do chão, inimigos extras (somados aos 8 tipos originais), perigo, obstáculos, chefe e desbloqueio. 0.7-alpha: ambiente (cores da luz e neblina), som ambiente, evento regional e relíquia regional (Brejo). 0.8-alpha: eventos regionais nos Picos e na Caldeira (coleta, perigo com lentidão ou queimadura, frases), ambiente e som.",
 	"biomas": [
 		{
 			"id": "planicie",
@@ -135,7 +135,8 @@
 					"cor": "#e6f6ff",
 					"brilho": "#7fd4ff",
 					"forma": "cristal",
-					"som": "cristal"
+					"som": "cristal",
+					"plural": "cristais"
 				},
 				"som_pontual": "",
 				"bolhas": {
@@ -211,7 +212,8 @@
 					"nome": "Núcleo",
 					"cor": "#ffd0a0",
 					"brilho": "#ff7a30",
-					"som": "brasa"
+					"som": "brasa",
+					"plural": "núcleos"
 				},
 				"som_pontual": "",
 				"bolhas": {

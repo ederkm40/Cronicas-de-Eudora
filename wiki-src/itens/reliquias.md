@@ -1,6 +1,6 @@
 ---
 titulo: Relíquias
-resumo: 18 relíquias de partida.
+resumo: 20 relíquias de partida.
 estado: PUBLICADO
 versao: 0.5-alpha
 ordem: 20
@@ -31,3 +31,5 @@ Encontradas em baús. Cabem **3** por partida. Teste: `test_reliquia_soma_atribu
 | Relógio da Vigília | lendario | +10% de cadência | {"tipo": "a_cada_abates", "n": 25, "cura": 8} | A cada 25 abates, cura 8 de vida. |
 | Grimório ressonante ({PUBLICADO}, 0.7-alpha) | raro | +5% de área | {"tipo": "ressonancia", "potencia": 0.5, "devolve": 0.15} | Os ecos da ressonância do Mago causam 50% mais dano; o Refluxo devolve 15% a mais. |
 | Lírio do brejo ({PUBLICADO}, 0.7-alpha) | raro | +0,6 de regeneração (vida/s) | Ao receber dano, no máximo a cada 4 s: **Esporos do lírio** — Nova (explosão ao redor) de Veneno — dano 16, raio (m) 3 — aplica Envenenado (100%). | Regenera 0,6 de vida por segundo; ao receber dano, solta esporos venenosos ao redor (recarga de 4 s). Vem do baú dos Lírios do eco; depois de derrotar a Matriarca do lodo, aparece em todos os baús. |
+| Coração de geada ({TESTADO}, 0.8-alpha, só na prévia) | raro | +5% de redução de dano | Ao esquivar, no máximo a cada 3 s: **Onda de geada** — Nova (explosão ao redor) de Gelo — dano 20, raio (m) 3,5 — aplica Resfriado (100%). | Reduz o dano recebido em 5%; esquivar solta uma onda de gelo que resfria os inimigos em volta (recarga de 3 s). Vem do baú dos Cristais de geada; depois de derrotar o Rei da geada, aparece em todos os baús. |
+| Brasa eterna ({TESTADO}, 0.8-alpha, só na prévia) | raro | +8% de dano de Fogo | Ao abater: 15% de chance, explosão de Fogo de 14 em 2,2 m. | +8% de dano de Fogo; abates têm 15% de chance de explodir em chamas que queimam os vizinhos. Vem do baú dos Núcleos de cinza; depois de derrotar o Colosso de magma, aparece em todos os baús. |

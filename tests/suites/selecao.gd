@@ -16,6 +16,7 @@ const TESTS := [
 	"test_condicoes_acompanham_bioma",
 	"test_vida_do_resumo_e_a_da_partida",
 	"test_partida_usa_a_missao_escolhida",
+	"test_save_guarda_conclusoes_sem_migrar",
 ]
 
 
@@ -230,3 +231,28 @@ func _play(menu: MainMenu) -> Node:
 			game = current_scene
 			return current_scene
 	return null
+
+
+## As conclusões por missão ficam em "contadores" (dicionário livre do perfil): o save
+## continua na versão 3, um save da 0.7 sem elas abre igual, e elas sobrevivem a salvar e abrir.
+func test_save_guarda_conclusoes_sem_migrar() -> void:
+	await _close_game()
+	_delete_save()
+	var old := {
+		"versao": 3,
+		"ecos": 12,
+		"perfil": {"contadores": {"missoes": 2}, "reliquias_liberadas": ["lirio_do_brejo"]},
+	}
+	var file := FileAccess.open(TEST_SAVE, FileAccess.WRITE)
+	file.store_string(JSON.stringify(old))
+	file.close()
+	var meta := MetaProgress.load_from(TEST_SAVE)
+	_check(meta.ecos == 12 and meta.profile.counter("missoes") == 2, "save da 0.7 abre igual")
+	_check(meta.profile.counter("missao_cacador") == 0, "sem conclusões por missão ainda")
+	RunRewards.apply(meta, {"mission": "cacador", "kills": 801, "seconds": 100.0})
+	_check(meta.save(), "salvou")
+	var again := MetaProgress.load_from(TEST_SAVE)
+	_check(again.profile.counter("missao_cacador") == 1, "conclusão guardada")
+	_check(again.profile.counter("missoes") == 3, "total antigo continua contando")
+	_check(int(again.to_dict().get("versao", 0)) == 3, "save continua v3")
+	_check(again.profile.is_unlocked("reliquias_liberadas", "lirio_do_brejo"), "nada se perdeu")

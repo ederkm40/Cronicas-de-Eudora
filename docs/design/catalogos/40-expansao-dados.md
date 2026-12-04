@@ -17,7 +17,7 @@ Fonte: `data/*.json`, lidos por `ContentDB` e validados por `ContentValidator` (
 | Comportamentos de arma | 14 |
 | Armas de dados (cada uma com evolução) | 60 |
 | Passivas de dados | 33 |
-| Relíquias | 18 |
+| Relíquias | 20 |
 | Raridades de equipamento | 5 |
 | Espaços de equipamento | 5 |
 | Afixos | 26 |
