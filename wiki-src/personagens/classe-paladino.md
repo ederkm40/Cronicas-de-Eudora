@@ -24,7 +24,7 @@ Juramentado da Vigília. Combina armadura pesada com fé.
 
 ## Mecânica da classe: Juramento
 
-Novidade da 0.6-alpha, {TESTADO} e só na prévia do Pull Request.
+Novidade da 0.6-alpha, publicada no jogo oficial.
 
 Golpes recebidos e abates fortalecem o Juramento. Cumprido, o chão sob o Paladino vira Consagração, que fere a horda.
 
@@ -56,7 +56,7 @@ Luz que expõe e queima os amaldiçoados.
 - Arma de assinatura: Julgamento
 - Desbloqueio: livre
 - Efeito: Ao acertar: 10% de chance de aplicar Vulnerável.
-- Especialização ({TESTADO}, 0.6-alpha): **Julgamento**. O Juramento vira colunas de fogo sagrado sobre os inimigos.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Julgamento**. O Juramento vira colunas de fogo sagrado sobre os inimigos.
   - Habilidade: **Julgamento** — Impacto avisado de Fogo — dano 48, raio (m) 2,2, quantidade 4, atraso (s) 0,5, alcance (m) 9 — aplica Queimadura (60%).
 - Sinergia: Eclipse.
 
@@ -69,7 +69,7 @@ Escudo enorme e redução de dano.
 - Atributos: +40 de escudo; +10% de redução de dano
 - Arma de assinatura: Muralha de pedra
 - Desbloqueio: maestria 2 em Paladino
-- Especialização ({TESTADO}, 0.6-alpha): **Bastião**. O Juramento vira um escudo enorme que repele a horda.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Bastião**. O Juramento vira um escudo enorme que repele a horda.
   - Habilidade: **Bastião** — Barreira de Luz — escudo 75, raio (m) 3,4, dano 25, empurrão 10.
   - Ganho do recurso: dano recebido (por ponto) +0,6
 - Sinergia: Égide.
@@ -84,7 +84,7 @@ Ataca com lâmina e luz, ganhando vida a cada abate.
 - Arma de assinatura: Espada rúnica
 - Desbloqueio: maestria 4 em Paladino
 - Efeito: {"tipo": "a_cada_abates", "n": 20, "cura": 5}
-- Especialização ({TESTADO}, 0.6-alpha): **Carga do cruzado**. Com o Juramento cumprido, a próxima esquiva vira uma carga que fere tudo no ponto de chegada.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Carga do cruzado**. Com o Juramento cumprido, a próxima esquiva vira uma carga que fere tudo no ponto de chegada.
   - Habilidade: **Carga do cruzado** — Nova (explosão ao redor) de Luz — dano 80, raio (m) 3,2.
 - Sinergia: Espinhos.
 
