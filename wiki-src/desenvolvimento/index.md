@@ -12,7 +12,7 @@ Esta área acompanha o desenvolvimento. A enciclopédia descreve o que existe no
 | **Última integração de gameplay** | PR #23 — 0.7-alpha, integrada e publicada |
 | **Branch principal** | main |
 
-| **Última integração documental** | PR #25 — README e metadados da Wiki sincronizados; republicação em validação |
+| **Última integração documental** | PR #25 — README e metadados; este PR conclui a sincronização editorial da 0.7 |
 | **Fase** | 1, protótipo |
 | **Próxima prioridade** | Próxima etapa de gameplay a definir pelo proprietário; validação externa segue adiada |
 
@@ -31,6 +31,10 @@ Esta é a linha do tempo oficial das entregas que chegaram à branch main. Manut
 | Arquivo histórico de prompts | Organização cronológica das solicitações de desenvolvimento | PR #9 · 26/11/2026 | {PUBLICADO} |
 | **ETAPA 3 — O Despertar de Eudora (0.4-alpha)** | Personalização mobile, impacto audiovisual, evoluções, Pacto do Eco, novos inimigos, elites, eventos e melhorias no chefe | **PR #10 · merge f51db236 · 26/11/2026** | {PUBLICADO} |
 | Manutenção pós-0.4-alpha | Correção do texto da Atração do eco, extração do desenho para EnemyRenderer, decisão técnica 0013 e atualização documental; sem mudança de gameplay | **PR #12 · 27/11/2026** | {PUBLICADO} |
+| 0.5-alpha — Expansão integrada | Classes, arsenal, combate elemental, baús, equipamento, biomas e progressão | PR #15 e correção #16 · 03/12/2026 | {PUBLICADO} |
+| 0.6-alpha — Identidade das classes | Recursos, habilidades, especializações, sinergias e essências | PR #21 · 03/12/2026 | {PUBLICADO} |
+| 0.7-alpha — Vertical slice e HUD mobile | HUD responsivo, acessibilidade, Mago, Brejo Sombrio, evento regional e save v3 | PR #23 · 04/12/2026 | {PUBLICADO} |
+| Documentação e metadados | README, versão oficial e metadados da Wiki | PRs #24 e #25 · 04/12/2026 | {PUBLICADO} |
 
 ## Manutenção pós-0.4-alpha (PR #12)
 
