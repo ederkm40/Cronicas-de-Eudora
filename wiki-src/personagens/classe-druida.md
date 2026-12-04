@@ -24,7 +24,7 @@ Guardião dos bosques que ainda ecoam vida.
 
 ## Mecânica da classe: Ciclo natural
 
-Novidade da 0.6-alpha, {TESTADO} e só na prévia do Pull Request.
+Novidade da 0.6-alpha, publicada no jogo oficial.
 
 O tempo e os abates fazem o Ciclo girar. Completo, a terra se abre sob o inimigo mais próximo e fere por alguns segundos.
 
@@ -55,7 +55,7 @@ A natureza protege: regeneração e espinhos.
 - Atributos: +0,8 de regeneração (vida/s); +0,3 de espinhos (dano)
 - Arma de assinatura: Pilar de terra
 - Desbloqueio: livre
-- Especialização ({TESTADO}, 0.6-alpha): **Casca de árvore**. O Ciclo vira uma casca que absorve dano e cura.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Casca de árvore**. O Ciclo vira uma casca que absorve dano e cura.
   - Habilidade: **Casca de árvore** — Barreira de Terra — escudo 50, raio (m) 3, dano 20, empurrão 6, cura 20.
 - Sinergia: Égide.
 
@@ -68,7 +68,7 @@ Transformações mais longas e fortes.
 - Atributos: +25% de duração; +10% de dano
 - Arma de assinatura: Forma bestial
 - Desbloqueio: maestria 2 em Druida
-- Especialização ({TESTADO}, 0.6-alpha): **Forma do urso**. O Ciclo transforma o Metamorfo num urso: dano, velocidade e proteção por 8 s.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Forma do urso**. O Ciclo transforma o Metamorfo num urso: dano, velocidade e proteção por 8 s.
   - Habilidade: **Forma do urso** — Transformação de Físico — duração (s) 8, bônus de dano 0,4, bônus de velocidade 0,15, redução de dano 0,2, dano 20, raio (m) 2,6.
 - Sinergia: Vigor.
 
@@ -83,7 +83,7 @@ Vento e água em tempestade.
 - Desbloqueio: maestria 4 em Druida
 - Efeito: Ao acertar: 10% de chance de aplicar Encharcado.
 - Efeito: Ao causar uma reação (25% de chance), no máximo a cada 0,8 s: **Rajada** — Nova (explosão ao redor) de Vento — dano 20, raio (m) 2,4.
-- Especialização ({TESTADO}, 0.6-alpha): **Olho do furacão**. O Ciclo vira um furacão que puxa a horda; reações soltam rajadas de vento.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Olho do furacão**. O Ciclo vira um furacão que puxa a horda; reações soltam rajadas de vento.
   - Habilidade: **Olho do furacão** — Zona persistente de Vento — dano 12, raio (m) 4,2, duração (s) 6, alcance (m) 9.
 - Sinergia: Eletrocução.
 
