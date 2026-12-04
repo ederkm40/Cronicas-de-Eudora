@@ -24,7 +24,7 @@ Cavaleiro errante das estradas do Eco.
 
 ## Mecânica da classe: Ímpeto
 
-Novidade da 0.6-alpha, {TESTADO} e só na prévia do Pull Request.
+Novidade da 0.6-alpha, publicada no jogo oficial.
 
 Andar acumula Ímpeto. Cheio, a próxima esquiva vira uma Investida que derruba tudo no ponto de chegada.
 
@@ -54,7 +54,7 @@ Escudos orbitais e armadura.
 - Atributos: +2 de armadura; +20% de dano de Físico
 - Arma de assinatura: Escudos orbitais
 - Desbloqueio: livre
-- Especialização ({TESTADO}, 0.6-alpha): **Muro de escudos**. A Investida termina com um escudo que empurra a horda.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Muro de escudos**. A Investida termina com um escudo que empurra a horda.
   - Habilidade: **Muro de escudos** — Barreira de Físico — escudo 45, raio (m) 3,4, dano 50, empurrão 10.
 - Sinergia: Couraça.
 
@@ -69,7 +69,7 @@ Lâminas fantasmas que amaldiçoam.
 - Desbloqueio: maestria 2 em Cavaleiro
 - Efeito: Ao acertar: 10% de chance de aplicar Amaldiçoado.
 - Efeito: Ao receber dano, no máximo a cada 4 s: **Onda espectral** — Nova (explosão ao redor) de Sombra — dano 24, raio (m) 3.
-- Especialização ({TESTADO}, 0.6-alpha): **Carga espectral**. A Investida é de sombra e maior; golpes recebidos soltam uma onda espectral.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Carga espectral**. A Investida é de sombra e maior; golpes recebidos soltam uma onda espectral.
   - Habilidade: **Carga espectral** — Nova (explosão ao redor) de Sombra — dano 60, raio (m) 4,2.
 - Sinergia: Eclipse.
 
@@ -82,7 +82,7 @@ Um dragonete o acompanha e cospe fogo.
 - Atributos: +25% de dano de Fogo; +1 de invocações
 - Arma de assinatura: Dragonete
 - Desbloqueio: maestria 4 em Cavaleiro
-- Especialização ({TESTADO}, 0.6-alpha): **Ninhada**. O Ímpeto chama dragonetes de fogo que lutam ao lado do Cavaleiro.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Ninhada**. O Ímpeto chama dragonetes de fogo que lutam ao lado do Cavaleiro.
   - Habilidade: **Ninhada** — Invocação de Fogo — dano 18, quantidade 2, duração (s) 12, intervalo (s) 0,7, velocidade 7 — aplica Queimadura (50%).
 - Sinergia: Incêndio.
 
