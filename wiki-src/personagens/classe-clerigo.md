@@ -24,7 +24,7 @@ Guardião da chama clara do Eco. Cura, protege e pune quem se aproxima.
 
 ## Mecânica da classe: Fé
 
-Novidade da 0.6-alpha, {TESTADO} e só na prévia do Pull Request.
+Novidade da 0.6-alpha, publicada no jogo oficial.
 
 Abates e golpes recebidos enchem a Fé. Cheia, ela vira uma Bênção: escudo, cura e um pulso de luz que afasta a horda.
 
@@ -57,7 +57,7 @@ A luz cura mais e o escudo se recompõe mais forte.
 - Desbloqueio: livre
 - Efeito: Ao receber dano: , onda de Luz de 20 em 2,6 m.
 - Efeito: Junto com a habilidade da classe: **Círculo sagrado** — Zona persistente de Luz — dano 12, raio (m) 3, duração (s) 6.
-- Especialização ({TESTADO}, 0.6-alpha): **Santuário**. A Bênção cura o dobro e deixa um círculo sagrado que fere quem entra.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Santuário**. A Bênção cura o dobro e deixa um círculo sagrado que fere quem entra.
   - Habilidade: **Bênção maior** — Barreira de Luz — escudo 45, raio (m) 3,5, dano 18, empurrão 7, cura 32.
 - Sinergia: Égide sagrada.
 
@@ -71,7 +71,7 @@ Golpes de luz amaldiçoam menos e punem mais.
 - Arma de assinatura: Julgamento
 - Desbloqueio: maestria 2 em Clérigo
 - Efeito: Ao acertar: 12% de chance de aplicar Vulnerável.
-- Especialização ({TESTADO}, 0.6-alpha): **Exorcismo**. A Fé enche também com reações e vira três feixes de luz que atravessam a horda.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Exorcismo**. A Fé enche também com reações e vira três feixes de luz que atravessam a horda.
   - Habilidade: **Exorcismo** — Feixe de Luz — dano 60, quantidade 3, alcance (m) 11, largura (m) 1,2.
   - Ganho do recurso: reação elemental +0,9
 - Sinergia: Eclipse com armas de Sombra.
@@ -86,7 +86,7 @@ Vê o caminho das recompensas: mais sorte e mais experiência.
 - Arma de assinatura: Feixe arcano
 - Desbloqueio: maestria 4 em Clérigo
 - Efeito: Postura parado: +10% de chance de crítico; +10% de experiência.
-- Especialização ({TESTADO}, 0.6-alpha): **Presságio**. Parado, o Oráculo enxerga mais longe: crítico e experiência maiores. A Bênção vira raios de destino.
+- Especialização ({PUBLICADO}, 0.6-alpha): **Presságio**. Parado, o Oráculo enxerga mais longe: crítico e experiência maiores. A Bênção vira raios de destino.
   - Habilidade: **Presságio** — Impacto avisado de Arcano — dano 45, raio (m) 2,2, quantidade 4, atraso (s) 0,5, alcance (m) 10.
   - Ganho do recurso: por segundo parado +1
 - Sinergia: Baús melhores com sorte.
