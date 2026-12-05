@@ -4,7 +4,7 @@ RPG de ação isométrico para navegador e celular, com partidas de hordas, comb
 
 | | |
 |---|---|
-| **Jogar (versão oficial; 0.10-alpha)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
+| **Jogar (versão oficial; 0.11-alpha)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
 | **Wiki oficial** | https://ederkm40.github.io/Cronicas-de-Eudora/wiki/ |
 | **Prévias em teste** | https://ederkm40.github.io/Cronicas-de-Eudora/previews/ |
 
@@ -12,11 +12,11 @@ A versão oficial acompanha o branch `main` e é publicada pelo GitHub Actions a
 
 ## Estado atual
 
-A versão oficial publicada é **0.10-alpha — Auditoria visual**: o jogo no ar vem do commit `e491cf8` da `main`, com a decoração do chão por bioma e o halo dos chefes (PR [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35)). Em desenvolvimento: **0.11-alpha — Fundação técnica** (licenças, medição de desempenho e sistema de áudio).
+A versão oficial publicada é **0.11-alpha — Fundação técnica**, integrada pelo PR [#38](https://github.com/ederkm40/Cronicas-de-Eudora/pull/38) no commit `cd37882`. O workflow pós-merge confirmou a publicação do jogo e da Wiki. A etapa inclui manifesto e tela de licenças, verificação automática de dependências, medição de desempenho com linha de base e sistema de áudio próprio com música adaptativa.
 
 A 0.9-alpha — A Arte dos Mortos, a última versão com gameplay novo, foi integrada pelo PR [#30](https://github.com/ederkm40/Cronicas-de-Eudora/pull/30), no commit `2118564`; a sincronização documental foi integrada pelo PR [#31](https://github.com/ederkm40/Cronicas-de-Eudora/pull/31), no commit `5f6655f`, e a publicação do jogo e da Wiki foi confirmada pelo workflow [#47373699180](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47373699180).
 
-### 0.11-alpha em desenvolvimento: como testar
+### 0.11-alpha publicada: como testar
 
 - **Licenças:** menu inicial → LICENÇAS. Mostra o jogo, a licença do Godot e os componentes do motor (lidos do próprio executável). A lista vem de `data/licencas.json`, conferida por `python3 tools/licencas/verificar_dependencias.py` (também no CI).
 - **Volumes:** menu inicial → CONFIGURAÇÕES → Música, Efeitos e Interface (0 a 100%, botões − e +). Valem na hora e ficam salvos.
@@ -107,7 +107,7 @@ A 0.9-alpha foi a versão oficial de 04/12/2026 até a publicação da 0.10-alph
 
 Relatório: [docs/versoes/0.9-alpha/RELATORIO.md](docs/versoes/0.9-alpha/RELATORIO.md). O design novo continua `PROPOSTO_NAO_APROVADO` até a avaliação do proprietário, e os valores de equilíbrio são provisórios.
 
-## 0.10-alpha: auditoria visual e provas de conceito (versão oficial)
+## 0.10-alpha: auditoria visual e provas de conceito (versão anterior)
 
 Etapa **sem gameplay novo**, integrada à `main` pelo PR [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35) e **no ar** (o jogo publicado vem do commit `e491cf8` da `main`):
 
@@ -115,7 +115,7 @@ Etapa **sem gameplay novo**, integrada à `main` pelo PR [#35](https://github.co
 - provas de conceito do **ProtonScatter** e do **Godot Sound Manager** em projetos separados (`prototipos/`), medidas no navegador. Veredito proposto: nenhum dos dois entra no jogo agora;
 - no jogo: **decoração do chão por bioma** (capim, flores, juncos, cristais, ossos, velas), sem colisão e leve, e um **halo no chão sob o chefe**.
 
-Relatório: [docs/versoes/0.10-alpha/RELATORIO.md](docs/versoes/0.10-alpha/RELATORIO.md). A falha do smoke test com classe foi corrigida no PR [#36](https://github.com/ederkm40/Cronicas-de-Eudora/pull/36). O CI completo do merge passou no workflow [#47440764048](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47440764048), incluindo os dois smoke tests, simulação de 5 minutos, Wiki/site e Playwright em QA e produção. A Wiki foi republicada e verificada. Correção da 0.11-alpha: o rótulo dizia "0.10 não publicada", mas o workflow publica a `main` a cada merge, então a 0.10 já estava no ar; o rótulo passou a 0.10-alpha. O ProtonScatter nunca foi usado na Necrópole do jogo: ficou só no protótipo. O design continua `PROPOSTO_NAO_APROVADO` até a avaliação do proprietário.
+Relatório: [docs/versoes/0.10-alpha/RELATORIO.md](docs/versoes/0.10-alpha/RELATORIO.md). A 0.10 foi publicada antes da 0.11 e permanece como versão anterior. O ProtonScatter nunca foi usado na Necrópole do jogo: ficou só no protótipo. A etapa não introduziu gameplay novo.
 
 ## Referências de inspiração
 
