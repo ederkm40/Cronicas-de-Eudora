@@ -132,6 +132,14 @@
 			"commit": "1c041582db806a0d0edad77111d1fb7a009346ef",
 			"licenca": "MIT",
 			"situacao": "DESCARTADO (0.10-alpha)"
+		},
+		{
+			"nome": "godot-debug-menu",
+			"pasta": "prototipos/debug_menu",
+			"repositorio": "https://github.com/godot-extended-libraries/godot-debug-menu",
+			"commit": "ff124615a7da981722b3927343b9965a6a156718",
+			"licenca": "MIT",
+			"situacao": "DESCARTADO (0.11-alpha)"
 		}
 	]
 }

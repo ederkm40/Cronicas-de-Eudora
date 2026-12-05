@@ -64,6 +64,9 @@ var _samples := {}  ## nome -> PackedFloat32Array (uma amostra por quadro)
 var _window_results: Array[Dictionary] = []
 var _old_paths := []
 var _label: Label
+## Só na prova isolada do godot-debug-menu (prototipos/debug_menu/): estilo do painel durante
+## a medição (0 escondido, 1 compacto, 2 detalhado). -1 = não mexe (o jogo não tem o addon).
+var _debug_menu_style := -1
 
 
 func _ready() -> void:
@@ -98,6 +101,10 @@ func _ready() -> void:
 	add_child(layer)
 	layer.add_child(_label)
 	_setup_run.call_deferred()
+	if _debug_menu_style >= 0:
+		var debug_menu := get_tree().root.get_node_or_null("DebugMenu")
+		if debug_menu != null:
+			debug_menu.set("style", _debug_menu_style)
 
 
 ## Pelo terminal (tools/desempenho/medir_local.sh): `-- --sair-ao-fim --janelas=3 --segundos=10`.
@@ -111,6 +118,8 @@ func _read_command_line() -> void:
 			window_seconds = maxf(1.0, float(arg.get_slice("=", 1)))
 		elif arg.begins_with("--aquecimento="):
 			warmup_seconds = maxf(0.0, float(arg.get_slice("=", 1)))
+		elif arg.begins_with("--debug-menu="):
+			_debug_menu_style = int(arg.get_slice("=", 1))
 
 
 func _exit_tree() -> void:
@@ -318,6 +327,7 @@ func environment() -> Dictionary:
 		"escala_conteudo": window.content_scale_factor,
 		"limite_fps": Engine.max_fps,
 		"vsync": DisplayServer.window_get_vsync_mode(),
+		"debug_menu": _debug_menu_style if get_tree().root.has_node("DebugMenu") else null,
 	}
 
 
