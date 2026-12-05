@@ -4,7 +4,7 @@
 |---|---|
 | **Data** | 05/12/2026 |
 | **Branch** | `claude/fundacao-tecnica-0.11` (a partir do `main` `e491cf8`) |
-| **Pull Request** | ver a seção "CI do PR" (preenchida depois da abertura) |
+| **Pull Request** | [#38](https://github.com/ederkm40/Cronicas-de-Eudora/pull/38) |
 | **Decisão** | 0023 |
 | **Save** | `GameSettings` passa à versão 3 (volumes), com migração automática das versões 1 e 2. O perfil do jogador não muda |
 | **Situação** | Técnica pronta. Música `PENDENTE_DE_APROVACAO` (aprovação de ouvido do proprietário, obrigatória) |
@@ -234,7 +234,7 @@ Instrumentos: pad, flauta, coro (formantes), cordas, baixo, harpa (Karplus-Stron
 | `smoke_test.gd` | passou; a música chegou a "combate_intenso" e usou ≤ 2 decks |
 | `long_simulation.gd` | passou (quadro médio 2,53 ms, P95 6,37 ms) |
 | `test_verificar_dependencias.py`, `verificar_dependencias.py` | OK; OK sem avisos |
-| `test_comparar_desempenho.py` | OK (1 pulado: o teste da linha de base versionada espera o arquivo do CI) |
+| `test_comparar_desempenho.py` | OK, 11 testes (com a linha de base versionada) |
 | `test_wiki.py`, `test_montar_site.py` | OK |
 | `gdlint`, `gdformat --check` | sem problemas |
 | Navegador local (Chrome, QA exportado, 3 perfis) | cena de estresse sem erros no console; números acima |
@@ -243,7 +243,24 @@ O resultado do CI do PR (Playwright QA e produção, medição nos 3 formatos) v
 
 ### CI do PR
 
-*Preenchido depois da execução do workflow.*
+PR [#38](https://github.com/ederkm40/Cronicas-de-Eudora/pull/38).
+
+| Rodada | Commit | Resultado |
+|---|---|---|
+| 1 | `9d723d3` | falhou: o teste de navegador da medição exigia a largura exata do canvas e, nos celulares (DPR 2,625), saiu 1 px menor. Corrigido com a folga de 2 px que `jogo.spec.js` já usa |
+| 2 | `daba211` | medição OK nos 3 formatos; falhou na comparação: a linha de base proposta, gravada na pasta das medições, era lida como medição. Corrigido no comparador, com teste novo |
+| 3 | `50f4883` | **passou**: "Testar e exportar" e "Publicar" |
+
+Na rodada 3:
+
+- **Licenças:** OK, 0 avisos.
+- **Testes do jogo:** 322 testes, 8.007 verificações, 0 falhas.
+- **Playwright QA:** 44 aprovados, 7 pulados.
+- **Playwright produção:** 14 aprovados, 1 pulado.
+- **Medição de desempenho:** 3 aprovados, com WebGL 2 em Mesa llvmpipe nos 3 perfis; comparação APROVADO, 0 avisos.
+- **Prévia:** **verificada no ar** pelo workflow (jogo e Wiki respondem com o commit `50f4883`): https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-38/
+
+A linha de base (`desempenho/linha_de_base.json`) foi tirada do log dessa rodada. A variação entre máquinas do CI está explicada em `desempenho/README.md`.
 
 ## Problemas encontrados e corrigidos
 
@@ -259,7 +276,7 @@ O resultado do CI do PR (Playwright QA e produção, medição nos 3 formatos) v
 - **Navegador:**
   - o áudio só começa depois do primeiro toque (regra dos navegadores);
   - a geração da música custa CPU nos primeiros segundos do menu. Num celular lento, a música da partida pode começar alguns segundos depois.
-- **Desempenho:** os números são de máquinas sem placa de vídeo (llvmpipe/SwiftShader). **Celular físico não foi validado.** A linha de base vale para o ambiente do CI.
+- **Desempenho:** os números são de máquinas sem placa de vídeo (llvmpipe/SwiftShader). **Celular físico não foi validado.** A linha de base vale para o ambiente do CI, cujas máquinas variam cerca de 20% entre rodadas.
 - **Memória:** as peças geradas ocupam cerca de 10 MB.
 
 ## Pendências do proprietário

@@ -1,0 +1,201 @@
+{
+ "versao": 1,
+ "origem": "CI do PR #38, workflow 47472929509 (branch no commit 50f4883; merge de teste 9361d09). QA exportado, Chrome com Mesa llvmpipe.",
+ "regras": {
+  "contagem": {
+   "draw_calls_mediana": [
+    0.1,
+    0.25
+   ],
+   "objetos_mediana": [
+    0.25,
+    0.6
+   ]
+  },
+  "tempo_aviso": 0.25,
+  "tempo_falha": 0.5,
+  "cenario_minimo": 0.9
+ },
+ "perfis": {
+  "celular-paisagem": {
+   "resultado": {
+    "cv_quadro": 0.0135,
+    "draw_calls_max": 110,
+    "draw_calls_mediana": 100,
+    "efeitos_mediana": 13,
+    "entidades_mediana": 432,
+    "estavel": true,
+    "fps_1pct_baixo": 9,
+    "fps_medio": 11.29,
+    "inimigos_mediana": 240,
+    "lacaios_mediana": 20,
+    "objetos_mediana": 423,
+    "primitivas_mediana": 83933,
+    "quadro_ms_medio": 88.54,
+    "quadro_ms_p50": 87.2,
+    "quadro_ms_p95": 100.6,
+    "quadro_ms_p99": 106.48
+   },
+   "ambiente": {
+    "placa": "WebKit WebGL",
+    "renderizador": "gl_compatibility",
+    "build": "release",
+    "web": true,
+    "janela": [
+     2401,
+     1081
+    ],
+    "godot": "4.7.2-stable (official)",
+    "area_logica": [
+     1598,
+     720
+    ]
+   },
+   "cenario": {
+    "aquecimento_s": 5,
+    "armas": [
+     "cripta_de_ossos",
+     "aljava_ossea",
+     "grimorio_espectral",
+     "estandarte_dos_mortos",
+     "ruptura_de_restos"
+    ],
+    "bioma": "necropole",
+    "classe": "necromante",
+    "horda_alvo": 240,
+    "janelas": 3,
+    "preparo_s": 0.08,
+    "segundos_por_janela": 10
+   },
+   "memoria": {
+    "estatica_mb": null,
+    "estatica_obs": "indisponível neste build (release não conta)",
+    "nos": 432,
+    "objetos": 2774,
+    "video_mb": 42.97,
+    "navegador_js_mb": 27.6,
+    "navegador_obs": "performance.memory do Chromium: aproximado, inclui a página toda"
+   }
+  },
+  "celular-retrato": {
+   "resultado": {
+    "cv_quadro": 0.0202,
+    "draw_calls_max": 111,
+    "draw_calls_mediana": 104,
+    "efeitos_mediana": 14,
+    "entidades_mediana": 432,
+    "estavel": true,
+    "fps_1pct_baixo": 6.77,
+    "fps_medio": 11.51,
+    "inimigos_mediana": 240,
+    "lacaios_mediana": 20,
+    "objetos_mediana": 425,
+    "primitivas_mediana": 83576,
+    "quadro_ms_medio": 86.844,
+    "quadro_ms_p50": 85.1,
+    "quadro_ms_p95": 96.775,
+    "quadro_ms_p99": 101.87
+   },
+   "ambiente": {
+    "placa": "WebKit WebGL",
+    "renderizador": "gl_compatibility",
+    "build": "release",
+    "web": true,
+    "janela": [
+     1081,
+     2401
+    ],
+    "godot": "4.7.2-stable (official)",
+    "area_logica": [
+     638,
+     1417
+    ]
+   },
+   "cenario": {
+    "aquecimento_s": 5,
+    "armas": [
+     "cripta_de_ossos",
+     "aljava_ossea",
+     "grimorio_espectral",
+     "estandarte_dos_mortos",
+     "ruptura_de_restos"
+    ],
+    "bioma": "necropole",
+    "classe": "necromante",
+    "horda_alvo": 240,
+    "janelas": 3,
+    "preparo_s": 0.23,
+    "segundos_por_janela": 10
+   },
+   "memoria": {
+    "estatica_mb": null,
+    "estatica_obs": "indisponível neste build (release não conta)",
+    "nos": 432,
+    "objetos": 2776,
+    "video_mb": 43.72,
+    "navegador_js_mb": 23.5,
+    "navegador_obs": "performance.memory do Chromium: aproximado, inclui a página toda"
+   }
+  },
+  "computador": {
+   "resultado": {
+    "cv_quadro": 0.0112,
+    "draw_calls_max": 111,
+    "draw_calls_mediana": 99,
+    "efeitos_mediana": 12,
+    "entidades_mediana": 420,
+    "estavel": true,
+    "fps_1pct_baixo": 14.83,
+    "fps_medio": 19.26,
+    "inimigos_mediana": 240,
+    "lacaios_mediana": 20,
+    "objetos_mediana": 422,
+    "primitivas_mediana": 82997,
+    "quadro_ms_medio": 51.928,
+    "quadro_ms_p50": 51.8,
+    "quadro_ms_p95": 59.82,
+    "quadro_ms_p99": 66.36
+   },
+   "ambiente": {
+    "placa": "WebKit WebGL",
+    "renderizador": "gl_compatibility",
+    "build": "release",
+    "web": true,
+    "janela": [
+     1366,
+     768
+    ],
+    "godot": "4.7.2-stable (official)",
+    "area_logica": [
+     1529,
+     860
+    ]
+   },
+   "cenario": {
+    "aquecimento_s": 5,
+    "armas": [
+     "cripta_de_ossos",
+     "aljava_ossea",
+     "grimorio_espectral",
+     "estandarte_dos_mortos",
+     "ruptura_de_restos"
+    ],
+    "bioma": "necropole",
+    "classe": "necromante",
+    "horda_alvo": 240,
+    "janelas": 3,
+    "preparo_s": 0.16,
+    "segundos_por_janela": 10
+   },
+   "memoria": {
+    "estatica_mb": null,
+    "estatica_obs": "indisponível neste build (release não conta)",
+    "nos": 432,
+    "objetos": 2769,
+    "video_mb": 22.92,
+    "navegador_js_mb": 16.7,
+    "navegador_obs": "performance.memory do Chromium: aproximado, inclui a página toda"
+   }
+  }
+ }
+}

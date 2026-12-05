@@ -16,7 +16,7 @@ Cena de estresse (`scenes/benchmark.tscn`), com as regras de `docs/versoes/0.11-
 |---|---|
 | `local/` | executável de desenvolvimento (build "debug"), Mesa llvmpipe, `opengl3`, xvfb; commit com o áudio da 0.11 (`tools/desempenho/medir_local.sh`) |
 | `web/` | QA exportado (build "release") no Chrome com SwiftShader (WebGL 2), sob xvfb; medido **antes** do bloco de áudio (commit `0c0db861`); um JSON por perfil. Capturas da cena em `../capturas/desempenho_web_<perfil>.png` |
-| `linha_de_base.json` | linha de base do **CI** (Mesa llvmpipe no GitHub Actions). Criada a partir da primeira rodada do workflow deste PR (`linha_de_base_proposta.json` do artefato "desempenho") |
+| `linha_de_base.json` | linha de base do **CI** (Mesa llvmpipe no GitHub Actions), tirada do log do workflow 47472929509 (commit `50f4883`) |
 
 ## Resultados
 
@@ -41,6 +41,23 @@ Todas as medições foram estáveis, com horda de 240 e 0 erros no console.
 | celular-paisagem | 2401×1081 | 14,7 | 78,6 ms | 100 |
 
 Nos perfis de celular, o navegador desenha 6,6 vezes mais pixels que no computador. Na renderização por software, esse é o custo dominante.
+
+### CI (GitHub Actions): linha de base
+
+Fonte: workflow 47472929509, commit `50f4883`, QA exportado, Chrome com WebGL 2 em Mesa llvmpipe (ANGLE). Todas as medições foram estáveis, com horda de 240.
+
+| Perfil | Janela real | FPS médio | 1% mais lentos | P95 | Draw calls | CV |
+|---|---|---|---|---|---|---|
+| computador | 1366×768 | 19,3 | 14,8 | 59,8 ms | 99 | 1,1% |
+| celular-retrato | 1081×2401 | 11,5 | 6,8 | 96,8 ms | 104 | 2,0% |
+| celular-paisagem | 2401×1081 | 11,3 | 9,0 | 100,6 ms | 100 | 1,4% |
+
+**Variação entre máquinas do CI:** na primeira rodada do PR (workflow 47470467743), o perfil computador deu **24,8 FPS**; na rodada da linha de base, **19,3 FPS** (−22%). Cada rodada era estável, mas a máquina do GitHub muda de uma rodada para outra. Por isso:
+
+- o aviso por tempo é dado a partir de 25% de piora, e a falha só a partir de 50%;
+- draw calls e objetos, que não dependem da máquina, são os limites mais justos (+10% e +25%).
+
+Se aparecerem avisos de tempo sem mudança no código, rode de novo antes de concluir algo.
 
 ## O áudio custou desempenho?
 

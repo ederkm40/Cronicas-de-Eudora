@@ -187,7 +187,7 @@ Mecânicas novas: **propostas experimentais** até o proprietário dizer que fic
 
 ## Estado dos testes
 
-- 0.11-alpha (local): **322 testes, 8.007 verificações, 0 falhas**. Smoke OK (música em "combate_intenso", ≤ 2 decks). Simulação longa OK. Licenças, comparador, Wiki e site OK. `gdlint`/`gdformat` OK. CI e prévia: ver o relatório.
+- 0.11-alpha (local): **322 testes, 8.007 verificações, 0 falhas**. Smoke OK (música em "combate_intenso", ≤ 2 decks). Simulação longa OK. Licenças, comparador, Wiki e site OK. `gdlint`/`gdformat` OK. CI do PR #38 (commit `50f4883`): Playwright QA 44 aprovados e 7 pulados, produção 14 e 1 pulado, medição 3 aprovados; prévia verificada no ar. Linha de base de desempenho versionada.
 - 0.8-alpha (local): **261 testes, 7.340 verificações, 0 falhas, 0 pulados**. Smoke sem classe e com Mago/Brejo, Guerreiro/Picos e Arqueiro/Caldeira OK. Detalhes, equilíbrio, desempenho e CI no relatório da 0.8.
 - 0.7-alpha (local): **230 testes, 6.606 verificações, 0 falhas**. Smoke sem classe, `--classe=mago --bioma=brejo` (com o evento regional) e `--classe=guerreiro` OK. Simulação longa de 300 s OK (sem classe, Mago no Brejo e pior caso). Equilíbrio sem classe idêntico ao `main` `fec7a3e`. Desempenho igual ao da 0.6 dentro da variação. `gdlint`/`gdformat` OK; Wiki, site e catálogos OK. Playwright no CI (commit `8b72feb`): QA 40 aprovados e 5 pulados, produção 14 aprovados e 1 pulado, três perfis, WebGL 2 em Mesa/llvmpipe; prévia verificada no ar.
 
