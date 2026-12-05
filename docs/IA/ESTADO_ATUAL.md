@@ -1,14 +1,14 @@
 # Estado atual do projeto
 
-*Atualizado em 05/12/2026 na entrega da 0.11-alpha (branch `claude/fundacao-tecnica-0.11`, PR aberto, não integrado).*
+*Atualizado em 05/12/2026 após a publicação da 0.11-alpha (PR #38, commit `cd37882`).*
 
 | | |
 |---|---|
-| **Versão oficial** | **0.10-alpha — Auditoria visual**: no ar desde o `main` `e491cf8` (PR [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35), `c2151ad`; correções nos PRs #36 e #37; workflow #47449311657 publicou o jogo). Sem gameplay novo em relação à 0.9 |
+| **Versão oficial** | **0.11-alpha — Fundação técnica**: publicada após o PR [#38](https://github.com/ederkm40/Cronicas-de-Eudora/pull/38), commit `cd37882`; workflow pós-merge confirmou jogo e Wiki oficiais. Inclui licenças, medição de desempenho e áudio próprio. |
 | **Versão anterior** | 0.9-alpha — A Arte dos Mortos (PR #30, commit `2118564`, workflow #47367514712) |
 | **Publicado** | jogo e Wiki oficiais (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). Build de produção **sem** a ponte de testes (decisão 0011) e sem a cena de medição (decisão 0023) |
 | **Proteção da `main`** | checks obrigatórios: `Testar e exportar` e `Publicar` |
-| **Em desenvolvimento** | **0.11-alpha — Fundação técnica**: licenças, medição de desempenho, sistema de áudio próprio. Branch `claude/fundacao-tecnica-0.11`. Música `PENDENTE_DE_APROVACAO` (escuta do proprietário) |
+| **Pendências de validação** | Música `PENDENTE_DE_APROVACAO` (escuta do proprietário); celular físico ainda não testado. A publicação não depende dessas validações. |
 | **Ferramentas** | `docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md` com as decisões aprovadas pelo proprietário; Wiki "Ferramentas avaliadas". Nenhum addon de terceiros no jogo |
 | **Fase** | 1, protótipo |
 
@@ -16,7 +16,7 @@
 
 Antes de planejar uma etapa de gameplay, leia `docs/design/REFERENCIAS_DE_INSPIRACAO.md` e `docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md`. São cinco referências: Vampire Survivors, Diablo IV, Path of Exile, Path of Exile 2 e Sobreviventes de Eldora (interna).
 
-## 0.11-alpha: em desenvolvimento (branch `claude/fundacao-tecnica-0.11`)
+## 0.11-alpha: publicada (PR #38, commit `cd37882`)
 
 Relatório: `docs/versoes/0.11-alpha/RELATORIO.md` (e `AUDIO.md`, `desempenho/README.md`). Decisão 0023. `GameSettings` v3 (volumes; migração automática). Perfil sem mudança. Gameplay sem mudança (só sons: baú, derrota, música).
 
@@ -32,7 +32,7 @@ Relatório: `docs/versoes/0.11-alpha/RELATORIO.md` (e `AUDIO.md`, `desempenho/RE
 | Música gerada e adaptativa | `audio/music_synth.gd`, `audio/music_director.gd`, `audio/music_cues.gd`, `data/musica.json` | testado (`audio`, smoke); **aguarda escuta do proprietário** |
 | Sala de música | `ui/music_room_panel.gd` | testado (`audio`, `telas_menu`) |
 
-## 0.10-alpha: publicada (versão oficial) (PR #35)
+## 0.10-alpha: publicada (versão anterior) (PR #35)
 
 Etapa sem gameplay novo. Relatório: `docs/versoes/0.10-alpha/RELATORIO.md` (e `ESTUDO_VISUAL.md`, `PROTONSCATTER.md`, `AUDIO.md`). Decisão 0022. Save sem mudança (versão 3). Sem classe, a partida continua idêntica à 0.9.
 

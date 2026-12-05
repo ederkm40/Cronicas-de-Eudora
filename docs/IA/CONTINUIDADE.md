@@ -1,6 +1,6 @@
 # Continuidade: como outra IA assume o projeto
 
-> Estado atualizado em 05/12/2026: a versão oficial é a **0.10-alpha — Auditoria visual** (no ar desde o `main` `e491cf8`; PR #35). A **0.11-alpha — Fundação técnica** está no PR da branch `claude/fundacao-tecnica-0.11`, não integrada; ver `docs/versoes/0.11-alpha/RELATORIO.md`.
+> Estado atualizado em 05/12/2026: a versão oficial é a **0.11-alpha — Fundação técnica**, integrada pelo PR #38 no commit `cd37882` e publicada no GitHub Pages. O jogo e a Wiki oficiais foram confirmados no ar. A música aguarda aprovação de ouvido do proprietário e o teste em celular físico continua pendente; essas pendências não bloqueiam a publicação. Ver `docs/versoes/0.11-alpha/RELATORIO.md`.
 >
 > **Antes de pesquisar, instalar ou propor qualquer addon**, leia `docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md`: o que já foi avaliado, a decisão e o gatilho para reabrir. Não refaça pesquisas nem reabra ferramentas descartadas sem argumento novo. A auditoria que originou a 0.11 está em `docs/ferramentas/AUDITORIA_E_PLANO_INFRAESTRUTURA.md`. Dependência nova = procedimento de 12 itens do registro + entrada em `data/licencas.json` **antes** de usar (o CI reprova o que não estiver lá).
 >
@@ -8,7 +8,7 @@
 
 ## Último estado validado
 
-- **0.11-alpha (PR aberto, não integrado).** Decisão 0023.
+- **0.11-alpha publicada (PR #38, commit `cd37882`).** Decisão 0023.
   - **Licenças:** tudo que vai para o jogo ou para o repositório e não é nosso entra em `data/licencas.json`. `python3 tools/licencas/verificar_dependencias.py` precisa dar OK. A tela Licenças lê o manifesto e o motor; não escreva licenças à mão na interface.
   - **Desempenho:** depois de mudar renderização, inimigos, efeitos ou lacaios, rode `GODOT=<godot> bash tools/desempenho/medir_local.sh <pasta>` e compare com `comparar_desempenho.py <linha_de_base> <pasta>`. No CI vale a linha de base `docs/versoes/0.11-alpha/desempenho/linha_de_base.json` (ambiente Mesa llvmpipe). Para atualizar a linha de base de propósito, copie `linha_de_base_proposta.json` do artefato "desempenho" e registre o motivo no relatório.
   - **A cena de estresse não tem `class_name`** e fica fora da produção (`exclude_filter`). Não a referencie de scripts do jogo.
@@ -17,7 +17,7 @@
   - **Arrays empacotados são copiados ao escrever:** em laços de síntese, tire o buffer do dicionário antes de escrever e devolva depois (ver `MusicSynth`); do contrário o custo explode.
   - **godot-debug-menu descartado;** não reabrir sem argumento novo (ver `prototipos/debug_menu/README.md`).
 
-- **0.10-alpha publicada, versão oficial (PR #35; smoke corrigido no PR #36).** Decisão 0022. Sem gameplay novo.
+- **0.10-alpha publicada, versão anterior (PR #35; smoke corrigido no PR #36).** Decisão 0022. Sem gameplay novo.
   - **Decoração do chão = dados.** Uma peça existente vai em `"decoracao"` do bioma (`data/biomas.json`). Uma peça nova entra em `BiomeDecor.PIECES` e `piece_mesh()`, com um teste em `tests/suites/ambiente_visual.gd`. Nunca use o gerador aleatório global na decoração: ela mudaria hordas e ofertas (há teste).
   - **Addon novo = protótipo isolado primeiro:**
     - `prototipos/<nome>/` como projeto separado;

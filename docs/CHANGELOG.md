@@ -9,9 +9,9 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 ---
 
 
-## 0.11-alpha — Fundação técnica (em desenvolvimento, PR aberto)
+## 0.11-alpha — Fundação técnica (publicada)
 
-**Data:** 05/12/2026 · **Branch:** `claude/fundacao-tecnica-0.11` · **Relatório:** `docs/versoes/0.11-alpha/RELATORIO.md` · **Decisão:** 0023. Não integrada e não publicada.
+**Data:** 05/12/2026 · **PR:** [#38](https://github.com/ederkm40/Cronicas-de-Eudora/pull/38) · **Merge:** `cd37882` · **Relatório:** `docs/versoes/0.11-alpha/RELATORIO.md` · **Decisão:** 0023. O workflow pós-merge confirmou o jogo e a Wiki oficiais no ar.
 
 *Entrada técnica do Claude Code. O ChatGPT pode revisar o texto editorial depois da integração.*
 
@@ -31,18 +31,18 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 - **Ferramentas:**
   - godot-debug-menu descartado depois de prova isolada (não funciona na Web sem threads, não abre por toque);
   - procedimento de 12 itens para qualquer dependência nova.
-- **Correção:**
-  - rótulos de versão: a versão oficial é a 0.10-alpha, no ar desde o `main` `e491cf8`;
-  - o ProtonScatter nunca foi utilizado na Necrópole do jogo.
+- **Validação pendente:** a música adaptativa aguarda aprovação de ouvido do proprietário (`PENDENTE_DE_APROVACAO`); o teste em celular físico não foi realizado e permanece pendente. Nenhuma dessas pendências bloqueou a publicação.
+- **Testes registrados:** 322 testes, 8.007 verificações e zero falhas; Playwright QA 44 aprovados/7 pulados, produção 14 aprovados/1 pulado; medição de desempenho aprovada nos três perfis.
+- **Correção documental:** rótulos sincronizados para indicar a 0.11 como versão oficial; o ProtonScatter nunca foi utilizado na Necrópole do jogo.
 - **Testes:** 322 testes, 8.007 verificações, 0 falhas; smoke e simulação longa OK.
 
-## 0.10-alpha — Auditoria visual (publicada)
+## 0.10-alpha — Auditoria visual (publicada, versão anterior)
 
 **PR:** [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35), integrado no commit `c2151ad`; correções nos PRs #36 e #37 · **Publicação:** o jogo no ar vem do `main` `e491cf8` (workflow #47449311657). **Relatório:** `docs/versoes/0.10-alpha/RELATORIO.md`.
 
 - **Ambiente:** decoração do chão por bioma (sem colisão, sem efeito no jogo) e halo dos chefes.
 - **Estudos:** auditoria visual com capturas reais em 3 perfis; protótipos isolados do ProtonScatter e do Godot Sound Manager, nenhum adotado no jogo.
-- **Correção desta entrada (0.11):** a 0.10 foi registrada antes como "integrada, mas não publicada". Ela está no ar desde o `main` `e491cf8`.
+- **Histórico:** a 0.10 foi a versão oficial imediatamente anterior à 0.11; publicada a partir do commit `e491cf8`.
 
 ## Manutenção: Wiki sincronizada e smoke test corrigido (concluída)
 

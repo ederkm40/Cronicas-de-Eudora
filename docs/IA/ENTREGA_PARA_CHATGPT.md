@@ -1,23 +1,22 @@
 # Entrega para o ChatGPT
 
-*Pacote de fatos técnicos da última entrega do Claude Code. Serve para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md` **depois da integração**. Não é um artigo: são dados. Os pacotes anteriores estão no histórico do git; o da 0.10-alpha é o deste arquivo no `main` `e491cf8`.*
+*Pacote de fatos técnicos da entrega 0.11-alpha. **Estado atualizado após integração e publicação pelo PR #38, commit `cd37882`.** Este arquivo preserva os dados técnicos fornecidos pelo Claude Code; os rótulos históricos abaixo descrevem o estado anterior à sincronização documental.*
 
 ## Identificação
 
 | | |
 |---|---|
 | **Etapa** | 0.11-alpha — Fundação técnica: licenças, desempenho e sistema de áudio |
-| **Versão oficial** | **0.10-alpha — Auditoria visual** (o `wiki-src/site.json` foi corrigido nesta etapa: antes dizia 0.9) |
-| **Estado da 0.11** | PR aberto na branch `claude/fundacao-tecnica-0.11`; **não integrado, não publicado** |
+| **Versão oficial atual** | **0.11-alpha — Fundação técnica**, PR #38, commit `cd37882`, jogo e Wiki publicados |
+| **Estado da 0.11** | **PUBLICADO**; música `PENDENTE_DE_APROVACAO` (escuta do proprietário); celular físico não validado |
 | **Relatório** | `docs/versoes/0.11-alpha/RELATORIO.md` (e `AUDIO.md`, `desempenho/README.md`) |
 | **Decisão** | 0023 |
-| **Aprovações pendentes** | música: `PENDENTE_DE_APROVACAO` (escuta do proprietário, obrigatória). Celular físico: não validado |
+| **Validações pendentes** | música: `PENDENTE_DE_APROVACAO` (escuta do proprietário, obrigatória). Celular físico: não validado; não bloqueia a publicação |
 
 ## Páginas da Wiki já atualizadas pelo Claude Code nesta etapa
 
-- `site.json`: versão oficial 0.10-alpha, nome "Auditoria visual".
-- `index.md`: 0.10 como oficial (commit `e491cf8`), linha da 0.10 nas atualizações, linha "em desenvolvimento" da 0.11.
-- `desenvolvimento/index.md` e `desenvolvimento/versoes.md`: 0.10 publicada, 0.11 em desenvolvimento.
+- Antes da sincronização documental, estas páginas ainda indicavam 0.10 como oficial e 0.11 em desenvolvimento.
+- Esta atualização corrige `site.json`, homepage, painel de desenvolvimento, histórico de versões e changelog para a 0.11 publicada (PR #38, commit `cd37882`).
 - **Nova:** `desenvolvimento/ferramentas.md` ("Ferramentas avaliadas"): situação de cada ferramenta pesquisada.
 - Catálogos gerados: sem mudança.
 
