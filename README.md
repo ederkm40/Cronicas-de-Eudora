@@ -14,7 +14,16 @@ A versão oficial acompanha o branch `main` e é publicada pelo GitHub Actions a
 
 A versão oficial publicada é **0.10-alpha — Auditoria visual**: o jogo no ar vem do commit `e491cf8` da `main`, com a decoração do chão por bioma e o halo dos chefes (PR [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35)). Em desenvolvimento: **0.11-alpha — Fundação técnica** (licenças, medição de desempenho e sistema de áudio).
 
-A 0.9-alpha — A Arte dos Mortos, a última versão com gameplay novo, foi integrada foi integrada pelo PR [#30](https://github.com/ederkm40/Cronicas-de-Eudora/pull/30), no commit `2118564`; a sincronização documental foi integrada pelo PR [#31](https://github.com/ederkm40/Cronicas-de-Eudora/pull/31), no commit `5f6655f`, e a publicação do jogo e da Wiki foi confirmada pelo workflow [#47373699180](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47373699180).
+A 0.9-alpha — A Arte dos Mortos, a última versão com gameplay novo, foi integrada pelo PR [#30](https://github.com/ederkm40/Cronicas-de-Eudora/pull/30), no commit `2118564`; a sincronização documental foi integrada pelo PR [#31](https://github.com/ederkm40/Cronicas-de-Eudora/pull/31), no commit `5f6655f`, e a publicação do jogo e da Wiki foi confirmada pelo workflow [#47373699180](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47373699180).
+
+### 0.11-alpha em desenvolvimento: como testar
+
+- **Licenças:** menu inicial → LICENÇAS. Mostra o jogo, a licença do Godot e os componentes do motor (lidos do próprio executável). A lista vem de `data/licencas.json`, conferida por `python3 tools/licencas/verificar_dependencias.py` (também no CI).
+- **Volumes:** menu inicial → CONFIGURAÇÕES → Música, Efeitos e Interface (0 a 100%, botões − e +). Valem na hora e ficam salvos.
+- **Sala de música (demonstração do áudio):** menu inicial → SALA DE MÚSICA. Toque num estado (exploração, combate, combate intenso, chefe, chefe em fúria, evento, vitória, derrota) e depois em outro para ouvir a transição. Também há um efeito sonoro de exemplo por categoria. No navegador, o som só começa depois do primeiro toque na página.
+- **Medição de desempenho:** `GODOT=<godot> bash tools/desempenho/medir_local.sh <pasta>` e `python3 tools/desempenho/comparar_desempenho.py`. A cena de estresse não vai para a build publicada.
+
+A música é composta para o jogo e gerada por código; aguarda a aprovação de ouvido do proprietário. Relatório: `docs/versoes/0.11-alpha/RELATORIO.md`.
 
 ### 0.7-alpha publicada
 

@@ -9,6 +9,41 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 ---
 
 
+## 0.11-alpha — Fundação técnica (em desenvolvimento, PR aberto)
+
+**Data:** 05/12/2026 · **Branch:** `claude/fundacao-tecnica-0.11` · **Relatório:** `docs/versoes/0.11-alpha/RELATORIO.md` · **Decisão:** 0023. Não integrada e não publicada.
+
+*Entrada técnica do Claude Code. O ChatGPT pode revisar o texto editorial depois da integração.*
+
+- **Interface:**
+  - tela Licenças no menu inicial;
+  - Sala de música (demonstração do áudio);
+  - volumes de música, efeitos e interface (0–100%) em Configurações, salvos e com botões para toque.
+- **Jogabilidade (só som):**
+  - música adaptativa composta para o jogo e gerada por código, com 8 estados: exploração, combate, combate intenso, chefe, chefe em fúria, evento, vitória e derrota;
+  - sons novos de baú, derrota, magia e interface.
+
+  Nenhum número de equilíbrio mudou. A música está `PENDENTE_DE_APROVACAO` (escuta do proprietário).
+- **Infraestrutura:**
+  - manifesto `data/licencas.json` e verificação automática de dependências no CI;
+  - cena de estresse fora da build publicada, medida no CI em 3 formatos de tela;
+  - comparação com linha de base (avisos e falhas).
+- **Ferramentas:**
+  - godot-debug-menu descartado depois de prova isolada (não funciona na Web sem threads, não abre por toque);
+  - procedimento de 12 itens para qualquer dependência nova.
+- **Correção:**
+  - rótulos de versão: a versão oficial é a 0.10-alpha, no ar desde o `main` `e491cf8`;
+  - o ProtonScatter nunca foi utilizado na Necrópole do jogo.
+- **Testes:** 322 testes, 8.007 verificações, 0 falhas; smoke e simulação longa OK.
+
+## 0.10-alpha — Auditoria visual (publicada)
+
+**PR:** [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35), integrado no commit `c2151ad`; correções nos PRs #36 e #37 · **Publicação:** o jogo no ar vem do `main` `e491cf8` (workflow #47449311657). **Relatório:** `docs/versoes/0.10-alpha/RELATORIO.md`.
+
+- **Ambiente:** decoração do chão por bioma (sem colisão, sem efeito no jogo) e halo dos chefes.
+- **Estudos:** auditoria visual com capturas reais em 3 perfis; protótipos isolados do ProtonScatter e do Godot Sound Manager, nenhum adotado no jogo.
+- **Correção desta entrada (0.11):** a 0.10 foi registrada antes como "integrada, mas não publicada". Ela está no ar desde o `main` `e491cf8`.
+
 ## Manutenção: Wiki sincronizada e smoke test corrigido (concluída)
 
 **Data:** 04/12/2026 · **PR:** [#36](https://github.com/ederkm40/Cronicas-de-Eudora/pull/36), integrado no commit `92aa8735` · **CI e publicação:** workflow pós-merge [#47440764048](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47440764048), concluído com sucesso. **Versão oficial:** 0.9-alpha.

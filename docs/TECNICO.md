@@ -795,7 +795,7 @@ Design `PROPOSTO_NAO_APROVADO`. Decisão 0021. Sem classe, a partida não mudou 
   - marcas da 0.9 (`PUBLICADO`, desde a sincronização da publicação);
   - textos das regras.
 
-## 0.10-alpha: decoração do chão, halo do chefe e protótipos (em desenvolvimento, PR #35)
+## 0.10-alpha: decoração do chão, halo do chefe e protótipos (publicada, PR #35)
 
 Decisão 0022. Relatório e medições em `docs/versoes/0.10-alpha/`.
 
@@ -836,6 +836,33 @@ Decisão 0022. Relatório e medições em `docs/versoes/0.10-alpha/`.
   - o halo aparece e some com o chefe.
 - O smoke com classe confere a decoração numa partida real.
 - O passo do desafio do smoke passou a seguir a regra de "Laços sobre inimigos com mortes em cadeia".
+
+## 0.11-alpha: licenças, medição de desempenho e áudio próprio (em desenvolvimento)
+
+Decisão 0023. Relatório: `docs/versoes/0.11-alpha/RELATORIO.md`; áudio em detalhe: `docs/versoes/0.11-alpha/AUDIO.md`.
+
+### Licenças
+
+- `data/licencas.json`: fonte única (jogo, motor, componentes, recursos próprios, ferramentas de desenvolvimento, protótipos).
+- `LicensesPanel` (`scripts/ui/licenses_panel.gd`): tela do menu; textos do motor por `Engine.get_license_text()`, `get_copyright_info()` e `get_license_info()`.
+- `tools/licencas/verificar_dependencias.py`: varre addons, plugins, `.gdextension`, mídia e pacotes; reprova o CI se algo não estiver no manifesto. Mídia sem origem = revisão manual.
+
+### Medição de desempenho
+
+- `scenes/benchmark.tscn` + `scripts/benchmark/stress_benchmark.gd` (sem `class_name`; fora da build de produção pelo `exclude_filter` do preset, conferido em `verificar_producao.sh`).
+- Cenário: Necromante na Necrópole, semente fixa, invulnerável em círculo, 5 armas, horda alvo 240, chefe imortal (`_hp = 2e6`). Fases: preparar (≤ 25 s), aquecer 5 s, 3 janelas de 10 s.
+- `BenchmarkStats`: média, P50/P95/P99, 1% pior, CV; `estavel` = ≥ 2 janelas e CV ≤ 0,15.
+- Saída: linha `BENCHMARK_RESULTADO <json>`; na Web, `window.__eudora_benchmark`. Argumentos: `--sair-ao-fim`, `--janelas=`, `--segundos=`, `--aquecimento=`.
+- `tools/desempenho/comparar_desempenho.py`: draw calls aviso +10%/falha +25%; objetos +25%/+60%; tempo 25%/50% pior (falha só com as duas medições estáveis e o mesmo ambiente); horda < 90% do alvo = falha.
+
+### Áudio
+
+- **Barramentos** (`AudioBuses`): Musica (reverb + `AudioEffectAmplify` para ducking), Efeitos, Ambiente (envia para Efeitos), Interface. `percent_to_db(p) = linear_to_db((p/100)²)`, 0 → −80 dB. "Som" desligado cala o Master.
+- **`GameSettings` v3:** `volume_musica` 60, `volume_efeitos` 100, `volume_interface` 80; inteiros 0–100, passo 10.
+- **`SoundBank` v2:** 13 categorias; 10 players de efeitos + 3 de interface + 1 de ambiente, fixos.
+- **`MusicSynth`:** 22.050 Hz; gera em fatias (`step(budget_usec)`); saída `AudioStreamSynchronized` (uma faixa WAV 16 bits por camada). Custo total ≈ 3 s de CPU; ≈ 10 MB.
+- **`MusicDirector`** (nó `DiretorDeMusica` na raiz, persistente): 2 decks; transição 2 s, camadas 1,5 s, entrada de vitória/derrota 0,4 s; prioridade 100 trava até `release()`; orçamento de geração 8 ms/quadro no menu, 2,5 ms na partida.
+- **`MusicCues`** (criado pelo `Main`): combate ≥ 25 inimigos, intenso ≥ 110, histerese 0,7, verificação a cada 0,25 s.
 
 ## Limitações conhecidas
 
