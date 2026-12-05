@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classes · Crônicas de Eudora Wiki</title>
+<meta name="description" content="As 12 classes e 36 subclasses jogáveis.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #39, branch <code>claude/auditoria-ferramentas-0.10</code>, commit <code>8bccee0</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Personagens</a></nav>
+<article>
+<h1>Classes</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (<code>tests/suites/</code>). Valores de equilíbrio são provisórios.</p>
+<p>A classe é escolhida no menu (<strong>Personagens</strong>). Sem classe, a partida é a original, com o Raio arcano. Com classe, a partida começa com a arma da classe, a ficha recebe os atributos e a passiva da classe, e o level-up passa a oferecer as 60 armas e 33 passivas do arsenal de dados, com mais chance para as afins à classe. No <strong>nível 8</strong> aparece a escolha da subclasse: ela dá uma arma de assinatura (num espaço extra), atributos e efeitos. A 2ª e a 3ª subclasse pedem maestria 2 e 4 na classe.</p>
+<p>Nenhuma arma ou elemento fica preso à classe: as afinidades só mudam a probabilidade das ofertas.</p>
+<p><strong>Na 0.6-alpha (<span class="selo selo-publicado">Publicado</span>):</strong> cada classe ganha um recurso próprio e uma habilidade que dispara sozinha quando o recurso enche, e cada subclasse ganha uma especialização que muda essa habilidade. Veja <a href="../mecanicas-das-classes/">Mecânicas das classes</a>.</p>
+<div class="tabela"><table><thead><tr><th>Classe</th><th>Papel</th><th>Elementos</th><th>Arma inicial</th><th>Desbloqueio</th></tr></thead><tbody><tr><td><a href="../classe-mago/">Mago</a></td><td>Dano à distância em área</td><td>Fogo, Gelo, Raio, Arcano</td><td>Cajado de brasas</td><td>livre</td></tr><tr><td><a href="../classe-clerigo/">Clérigo</a></td><td>Sustentação e dano sagrado</td><td>Luz, Água</td><td>Aura sagrada</td><td>livre</td></tr><tr><td><a href="../classe-assassino/">Assassino</a></td><td>Crítico, mobilidade e estados</td><td>Sombra, Veneno, Sangue</td><td>Adagas de arremesso</td><td>60 Ecos</td></tr><tr><td><a href="../classe-arqueiro/">Arqueiro</a></td><td>Distância e perfuração</td><td>Físico, Vento, Veneno</td><td>Arco longo</td><td>livre</td></tr><tr><td><a href="../classe-guerreiro/">Guerreiro</a></td><td>Corpo a corpo resistente</td><td>Físico, Terra</td><td>Espada rúnica</td><td>livre</td></tr><tr><td><a href="../classe-necromante/">Necromante</a></td><td>Invocações e drenagem</td><td>Sombra, Sangue, Gelo</td><td>Legião de ossos</td><td>80 Ecos</td></tr><tr><td><a href="../classe-paladino/">Paladino</a></td><td>Tanque sagrado</td><td>Luz, Físico</td><td>Raio de luz</td><td>90 Ecos</td></tr><tr><td><a href="../classe-engenheiro/">Engenheiro</a></td><td>Torres e construções</td><td>Fogo, Raio, Veneno</td><td>Torre balística</td><td>80 Ecos</td></tr><tr><td><a href="../classe-monge/">Monge</a></td><td>Corpo a corpo veloz</td><td>Vento, Água, Luz</td><td>Punhos elementais</td><td>70 Ecos</td></tr><tr><td><a href="../classe-barbaro/">Bárbaro</a></td><td>Fúria e área bruta</td><td>Físico, Sangue, Terra</td><td>Machado de guerra</td><td>70 Ecos</td></tr><tr><td><a href="../classe-cavaleiro/">Cavaleiro</a></td><td>Investidas e lança</td><td>Físico, Sombra, Fogo</td><td>Lança rúnica</td><td>90 Ecos</td></tr><tr><td><a href="../classe-druida/">Druida</a></td><td>Natureza e formas</td><td>Terra, Água, Vento, Veneno</td><td>Enxame de vespas</td><td>70 Ecos</td></tr></tbody></table></div>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.9-alpha “A Arte dos Mortos” · Wiki Prévia · commit 8bccee0</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/claude/auditoria-ferramentas-0.10/wiki-src/personagens/classes.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>

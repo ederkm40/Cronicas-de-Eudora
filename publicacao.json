@@ -9,6 +9,12 @@
       "commit": "50f4883fa11213dd7b4ccd8de8fd20b6324ceee8",
       "publicado_em": "2026-12-05T03:36:47Z",
       "titulo": "0.11-alpha: Fundação técnica (licenças, desempenho e sistema de áudio)"
+    },
+    "39": {
+      "branch": "claude/auditoria-ferramentas-0.10",
+      "commit": "8bccee066663af50ec293f50268e096dafeeacc7",
+      "publicado_em": "2026-12-05T03:43:24Z",
+      "titulo": "docs: auditoria das ferramentas pós-0.10 e plano da infraestrutura"
     }
   }
 }

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classe: Bárbaro · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Fúria e área bruta. Golpes enormes e transformação.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #39, branch <code>claude/auditoria-ferramentas-0.10</code>, commit <code>8bccee0</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../" aria-current=page>Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Personagens</a></nav>
+<article>
+<h1>Classe: Bárbaro</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#mecanica-da-classe-sede-de-sangue">Mecânica da classe: Sede de sangue</a></li><li><a href="#subclasses">Subclasses</a></li><li><a href="#nota-de-equilibrio">Nota de equilíbrio</a></li></ol></details>
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (<code>tests/suites/</code>). Valores de equilíbrio são provisórios.</p>
+<p>Filho das tempestades do norte. Força bruta sem freio.</p>
+<div class="tabela"><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>Papel</td><td>Fúria e área bruta</td></tr><tr><td>Estilo</td><td>Golpes enormes e transformação.</td></tr><tr><td>Elementos</td><td>Físico, Sangue, Terra</td></tr><tr><td>Atributos</td><td>+20% de vida máxima; +8% de dano; -4% de velocidade</td></tr><tr><td>Arma inicial</td><td>Machado de guerra</td></tr><tr><td>Armas afins</td><td>Machado de guerra, Martelo sísmico, Fúria berserker, Forma bestial, Garras ferais, Nova de sangue</td></tr><tr><td>Passiva</td><td><strong>Sangue quente</strong>: +8% de dano e +20% de vida, mas 4% mais lento.</td></tr><tr><td>Desbloqueio</td><td>70 Ecos no menu</td></tr></tbody></table></div>
+<h2 id="mecanica-da-classe-sede-de-sangue">Mecânica da classe: Sede de sangue</h2>
+<p>Novidade da 0.6-alpha, publicada no jogo oficial.</p>
+<p>Abates e golpes recebidos enchem a Sede. Cheia, o Bárbaro entra em Fúria: mais dano e menos dano recebido, ferindo em volta.</p>
+<ul><li>Recurso: <strong>Sede</strong> (máximo 20)</li><li>Ganho: abate +0,21; dano recebido (por ponto) +0,3</li><li>Cheio, dispara sozinha; recarga mínima de 10 s entre usos</li><li>Habilidade: <strong>Fúria</strong> — Transformação de Físico — duração (s) 6, bônus de dano 0,4, bônus de velocidade 0,1, redução de dano 0,2, dano 22, raio (m) 2,6.</li><li>Posto da habilidade: sobe nos níveis 1, 6, 12, 18 e 24 da partida</li><li>Abater um elite enche metade do recurso</li></ul>
+<p><strong>Efeitos da classe:</strong></p>
+<ul><li>Com vida abaixo de 40%: +20% de dano.</li></ul>
+<p><strong>Sinergias:</strong></p>
+<ul><li>Roubo de vida sustenta a fúria.</li></ul>
+<h2 id="subclasses">Subclasses</h2>
+<h3 id="furioso">Furioso</h3>
+<p>Golpes mais rápidos e roubo de vida.</p>
+<ul><li>Estilo: Frenesi</li><li>Elementos: Sangue</li><li>Atributos: +15% de cadência; +3% de roubo de vida</li><li>Arma de assinatura: Nova de sangue</li><li>Desbloqueio: livre</li><li>Efeito: Com vida abaixo de 50%: +20% de dano.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Fúria sem fim</strong>. A Fúria dura mais, e golpes recebidos enchem a Sede mais rápido.<ul><li>Habilidade: <strong>Fúria sem fim</strong> — Transformação de Físico — duração (s) 9, bônus de dano 0,45, bônus de velocidade 0,15, redução de dano 0,2, dano 24, raio (m) 2,8.</li><li>Ganho do recurso: dano recebido (por ponto) +0,5</li></ul></li><li>Sinergia: Sede de sangue.</li></ul>
+<h3 id="feral">Feral</h3>
+<p>Garras e transformação bestial.</p>
+<ul><li>Estilo: Fera</li><li>Elementos: Físico, Sangue</li><li>Atributos: +6% de chance de crítico; +8% de velocidade</li><li>Arma de assinatura: Forma bestial</li><li>Desbloqueio: maestria 2 em Bárbaro</li><li>Efeito: Ao acertar: 8% de chance de aplicar Sangramento.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Garras</strong>. A Sede vira uma sequência de três cortes em volta.<ul><li>Habilidade: <strong>Garras</strong> — Corte em arco de Físico — dano 40, alcance (m) 3, ângulo (graus) 360, golpes 3.</li></ul></li><li>Sinergia: Hemorragia.</li></ul>
+<h3 id="colosso">Colosso</h3>
+<p>Golpes pesados que abalam e atordoam.</p>
+<ul><li>Estilo: Terremoto</li><li>Elementos: Terra</li><li>Atributos: +20% de área; +25% de dano de Terra; +10% de vida máxima</li><li>Arma de assinatura: Pilar de terra</li><li>Desbloqueio: maestria 4 em Bárbaro</li><li>Efeito: Ao acertar: 5% de chance de aplicar Atordoado.</li><li>Especialização (<span class="selo selo-publicado">Publicado</span>, 0.6-alpha): <strong>Terremoto</strong>. A Sede vira um impacto enorme de terra no meio da horda.<ul><li>Habilidade: <strong>Terremoto</strong> — Impacto avisado de Terra — dano 130, raio (m) 4,6, quantidade 1, atraso (s) 0,6, alcance (m) 7.</li></ul></li><li>Sinergia: Lama com água.</li></ul>
+<h2 id="nota-de-equilibrio">Nota de equilíbrio</h2>
+<p>Lento; precisa de área para limpar. (vida relativa planejada: 1,2×).</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.9-alpha “A Arte dos Mortos” · Wiki Prévia · commit 8bccee0</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/claude/auditoria-ferramentas-0.10/wiki-src/personagens/classe-barbaro.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>
