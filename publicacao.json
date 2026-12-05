@@ -1,14 +1,7 @@
 {
   "oficial": {
-    "commit": "e491cf8ec30786458d4e210991450382574bdb02",
-    "publicado_em": "2026-12-04T23:57:44Z"
+    "commit": "cd37882dc030c1d4e426a41b1a7203bd462c1f72",
+    "publicado_em": "2026-12-05T04:29:56Z"
   },
-  "previas": {
-    "39": {
-      "branch": "claude/auditoria-ferramentas-0.10",
-      "commit": "8bccee066663af50ec293f50268e096dafeeacc7",
-      "publicado_em": "2026-12-05T03:43:24Z",
-      "titulo": "docs: auditoria das ferramentas pós-0.10 e plano da infraestrutura"
-    }
-  }
+  "previas": {}
 }
