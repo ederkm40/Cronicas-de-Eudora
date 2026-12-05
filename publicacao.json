@@ -3,12 +3,5 @@
     "commit": "cd37882dc030c1d4e426a41b1a7203bd462c1f72",
     "publicado_em": "2026-12-05T04:29:56Z"
   },
-  "previas": {
-    "40": {
-      "branch": "docs/sync-0.11-official-release",
-      "commit": "0e7b3276b0f839ef194d08ba7025d44ee3ab4d57",
-      "publicado_em": "2026-12-05T05:03:07Z",
-      "titulo": "Documentação: sincronizar publicação da 0.11-alpha"
-    }
-  }
+  "previas": {}
 }
