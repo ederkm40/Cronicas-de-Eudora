@@ -1,6 +1,6 @@
 # Continuidade: como outra IA assume o projeto
 
- > Estado atualizado em 05/12/2026: a versão oficial é a **0.11-alpha — Fundação técnica**, integrada pelo PR #38 no commit `cd37882` e publicada no GitHub Pages. O jogo e a Wiki oficiais foram confirmados no ar. A música aguarda aprovação de ouvido do proprietário e o teste em celular físico continua pendente; essas pendências não bloqueiam a publicação. Ver `docs/versoes/0.11-alpha/RELATORIO.md`.
+> Estado atualizado em 05/12/2026: a versão oficial é a **0.11-alpha — Fundação técnica**, integrada pelo PR #38 no commit `cd37882` e publicada no GitHub Pages. O jogo e a Wiki oficiais foram confirmados no ar. A música aguarda aprovação de ouvido do proprietário e o teste em celular físico continua pendente; essas pendências não bloqueiam a publicação. Ver `docs/versoes/0.11-alpha/RELATORIO.md`.
 >
 > **Antes de pesquisar, instalar ou propor qualquer addon**, leia `docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md`: o que já foi avaliado, a decisão e o gatilho para reabrir. Não refaça pesquisas nem reabra ferramentas descartadas sem argumento novo. A auditoria que originou a 0.11 está em `docs/ferramentas/AUDITORIA_E_PLANO_INFRAESTRUTURA.md`. Dependência nova = procedimento de 12 itens do registro + entrada em `data/licencas.json` **antes** de usar (o CI reprova o que não estiver lá).
 >
