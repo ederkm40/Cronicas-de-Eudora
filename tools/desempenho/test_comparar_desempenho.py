@@ -103,6 +103,16 @@ class ComparacaoDeDesempenho(unittest.TestCase):
         self.assertTrue(c["aprovado"])
         self.assertEqual(self.niveis(c, "linha de base"), ["AVISO"])
 
+    def test_pasta_com_linha_de_base_e_comparacao(self):
+        # No CI a linha de base proposta e a comparação ficam na pasta das medições.
+        base = os.path.join(self.pasta, "linha_de_base_proposta.json")
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(cd.main(["--criar-linha-de-base", self.pasta, "--saida", base]), 0)
+            comparacao = os.path.join(self.pasta, "comparacao.json")
+            self.assertEqual(cd.main(["--base", base, "--medicao", self.pasta, "--json", comparacao]), 0)
+            self.assertEqual(cd.main(["--base", base, "--medicao", self.pasta]), 0)
+        self.assertEqual(sorted(cd.carregar_medicao(self.pasta)), sorted(self.base["perfis"]))
+
     def test_linha_de_comando_relatorio_e_codigo(self):
         base = os.path.join(self.pasta, "..", os.path.basename(self.pasta) + "_base.json")
         saida = io.StringIO()

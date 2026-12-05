@@ -47,7 +47,10 @@ CHAVES_AMBIENTE = ("placa", "renderizador", "build", "web", "janela")
 
 
 def carregar_medicao(pasta: str) -> dict:
-    """Lê <pasta>/<perfil>.json. Perfis ausentes ficam de fora."""
+    """Lê <pasta>/<perfil>.json. Perfis ausentes ficam de fora.
+
+    Só conta como medição o JSON que tem "resultado": a pasta também pode guardar a linha de
+    base proposta e a comparação (o CI grava tudo na mesma pasta do artefato)."""
     medicao = {}
     for caminho in sorted(glob.glob(os.path.join(pasta, "*.json"))):
         perfil = os.path.splitext(os.path.basename(caminho))[0]
@@ -55,7 +58,9 @@ def carregar_medicao(pasta: str) -> dict:
             texto = f.read().strip()
         if not texto:
             continue
-        medicao[perfil] = json.loads(texto)
+        dados = json.loads(texto)
+        if isinstance(dados, dict) and "resultado" in dados:
+            medicao[perfil] = dados
     return medicao
 
 
