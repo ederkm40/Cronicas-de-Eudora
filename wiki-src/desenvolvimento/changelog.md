@@ -4,6 +4,18 @@ resumo: Histórico editorial das atualizações publicadas do jogo.
 ordem: 95
 ---
 
+## 0.11-alpha — Fundação técnica (publicada)
+
+**Publicada em 05/12/2026 · PR [#38](https://github.com/ederkm40/Cronicas-de-Eudora/pull/38) · Merge `cd37882`.** O workflow pós-merge confirmou que o jogo e a Wiki oficiais estão disponíveis.
+
+- **Licenças:** tela Licenças, manifesto `data/licencas.json` e verificação automática de dependências no CI.
+- **Desempenho:** cena de estresse fora da build publicada, medição automatizada nos três formatos de tela e comparação com linha de base. A prova isolada do godot-debug-menu foi descartada.
+- **Áudio:** barramentos e volumes separados, SoundBank v2 e música adaptativa original gerada por código, com oito estados e transições; Sala de música no menu.
+- **Testes registrados no PR:** 322 testes, 8.007 verificações e zero falhas; smoke e simulação longa OK; Playwright QA 44 aprovados/7 pulados, produção 14 aprovados/1 pulado; medição no navegador nos três perfis aprovada.
+- **Limitações:** a música aguarda aprovação de ouvido do proprietário. O teste em celular físico ainda não foi realizado. As medições usam renderização por software e não substituem testes em aparelho real.
+
+---
+
 ## 0.10-alpha — Auditoria visual (publicada)
 
 **No ar desde o `main` `e491cf8` · PR [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35) · Merge `c2151ad`; correções nos PRs #36 e #37.**
