@@ -8,13 +8,13 @@ Esta área acompanha o desenvolvimento. A enciclopédia descreve o que existe no
 
 | | |
 |---|---|
-| **Versão oficial publicada** | 0.10-alpha — Auditoria visual (commit `e491cf8` da `main`) {PUBLICADO} |
+| **Versão oficial publicada** | 0.11-alpha — Fundação técnica (PR #38, commit `cd37882`) {PUBLICADO} |
 | **Última integração de gameplay** | PR #30 — 0.9-alpha, integrada e publicada (a 0.10, PR #35, não trouxe gameplay novo) |
 | **Branch principal** | main |
 
 | **Última integração documental** | PR documental de sincronização da 0.9-alpha |
 | **Fase** | 1, protótipo |
-| **Em desenvolvimento** | 0.11-alpha — Fundação técnica: licenças, desempenho e sistema de áudio {EM_DESENVOLVIMENTO} |
+| **Em desenvolvimento** | Próxima etapa ainda não iniciada; aguarda revisão das entregas e definição de escopo. |
 | **Referências de inspiração** | [[desenvolvimento/referencias|Os cinco jogos que orientam o design]] (consulta obrigatória antes de cada etapa de gameplay) |
 | **Próxima prioridade** | Avaliação do design da 0.9-alpha (`PROPOSTO_NAO_APROVADO`) e equilíbrio do Necromante; validação externa segue adiada |
 
