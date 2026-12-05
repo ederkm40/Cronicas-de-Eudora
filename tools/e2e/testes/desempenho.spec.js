@@ -29,8 +29,10 @@ test("medição de desempenho na cena de estresse", async ({ page }, testInfo) =
   const canvas = page.locator("#canvas");
   const caixa = await canvas.boundingBox();
   const tela = page.viewportSize();
-  expect(Math.round(caixa.width), "a imagem do jogo ocupa a largura toda").toBe(tela.width);
-  expect(Math.round(caixa.height), "a imagem do jogo ocupa a altura toda").toBe(tela.height);
+  // Até 2 px de folga, como em jogo.spec.js: com DPR fracionário (2,625 no celular) o
+  // canvas arredonda para baixo um pixel físico e a caixa CSS sai 1 px menor.
+  expect(Math.abs(caixa.width - tela.width), "a imagem do jogo ocupa a largura toda").toBeLessThanOrEqual(2);
+  expect(Math.abs(caixa.height - tela.height), "a imagem do jogo ocupa a altura toda").toBeLessThanOrEqual(2);
   fs.mkdirSync(saida, { recursive: true });
   await page.screenshot({ path: path.join(saida, `${testInfo.project.name}.png`) });
 
