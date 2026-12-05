@@ -18,7 +18,14 @@ const SCREENS := [
 	Vector2i(1366, 768),
 ]
 const MENU_SCREENS := [
-	&"inicio", &"personagens", &"missoes", &"equipamento", &"colecao", &"loja", &"configuracoes"
+	&"inicio",
+	&"personagens",
+	&"missoes",
+	&"equipamento",
+	&"colecao",
+	&"loja",
+	&"configuracoes",
+	&"licencas",
 ]
 const MIN_FONT := 20  ## Tamanho mínimo de fonte, em unidades lógicas (como no HUD).
 const MIN_BUTTON := 64.0  ## Altura mínima de um botão tocável, em unidades lógicas.

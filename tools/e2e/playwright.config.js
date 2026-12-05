@@ -10,7 +10,8 @@
 //   E2E_CHROME        caminho de um Chrome já instalado (só para rodar fora do CI)
 //   E2E_MODO          "qa" (padrão): build "Web QA", com a ponte de testes → jogo.spec e
 //                     jogabilidade.spec, menu.spec, hud.spec e selecao.spec. "producao": build "Web" publicada → jogo.spec e
-//                     producao.spec (confere que a ponte de testes NÃO existe).
+//                     producao.spec (confere que a ponte de testes NÃO existe). "desempenho": build
+//                     "Web QA" → desempenho.spec (cena de estresse; JSON em E2E_SAIDA_DESEMPENHO).
 const path = require("path");
 const { defineConfig, devices } = require("@playwright/test");
 
@@ -18,9 +19,10 @@ const porta = Number(process.env.E2E_PORTA || 8060);
 const pasta = path.resolve(process.env.E2E_DIR || path.join(__dirname, "..", "..", "build", "parte"));
 const renderizador = process.env.E2E_RENDERIZADOR || "mesa";
 const modo = process.env.E2E_MODO || "qa";
-const arquivos = modo === "producao"
-  ? ["jogo.spec.js", "producao.spec.js"]
-  : ["jogo.spec.js", "jogabilidade.spec.js", "menu.spec.js", "hud.spec.js", "selecao.spec.js"];
+const arquivos = {
+  producao: ["jogo.spec.js", "producao.spec.js"],
+  desempenho: ["desempenho.spec.js"],
+}[modo] || ["jogo.spec.js", "jogabilidade.spec.js", "menu.spec.js", "hud.spec.js", "selecao.spec.js"];
 
 // SwiftShader (o padrão do Chromium sem placa de vídeo) não mostra atualizações de MultiMesh
 // do Godot (ver docs/IA/ESTADO_ATUAL.md). Mesa/llvmpipe pelo ANGLE-GL renderiza corretamente.

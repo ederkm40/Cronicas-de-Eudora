@@ -2,8 +2,9 @@
 
 *Registro permanente. Toda ferramenta externa (addon, biblioteca ou serviço) avaliada para Crônicas de Eudora entra aqui, com a decisão, a evidência e a condição para reabrir. **Antes de pesquisar uma ferramenta, procure-a aqui.** Não reabra uma ferramenta descartada sem um argumento novo que atenda à coluna "Reabrir se".*
 
-- **Última revisão:** 05/12/2026, na auditoria pós-0.10. O relatório completo está em `AUDITORIA_E_PLANO_INFRAESTRUTURA.md`.
-- **Estado das classificações:** `PROPOSTO_NAO_APROVADO` até a revisão do proprietário. A única exceção é o Phantom Camera, descartado pelo próprio proprietário.
+- **Última revisão:** 05/12/2026, na 0.11-alpha. A auditoria completa está em `AUDITORIA_E_PLANO_INFRAESTRUTURA.md`.
+- **Estado das classificações:** o proprietário **aprovou** na 0.11-alpha as decisões de Dialogue Manager, LimboAI, Dialogic 2, Gaea, Beehave, State Charts, QuestSystem, Questify, Resonate, Dialogue & Quest System, Gloot, Terrain3D, Phantom Camera (descartado definitivamente), inkgd, Spatial Gardener, Inventory System, gdUnit4, GUT, godot-debug-menu e a pesquisa permanente na Asset Library. As demais linhas (Dialogue Nodes, DialogueQuest, Panku Console, QuestManager, Debug Draw 3D) continuam `PROPOSTO_NAO_APROVADO`.
+- **Antes de qualquer dependência entrar no projeto**, siga o [procedimento obrigatório de entrada](#procedimento-obrigatório-de-entrada-de-dependências-012-itens) abaixo. A verificação automática (`tools/licencas/verificar_dependencias.py`) reprova no CI o que não estiver registrado.
 
 ## Classificações
 
@@ -32,7 +33,7 @@
 | [Gloot](https://github.com/peter-kish/gloot) | Inventário | MIT | `6b09b87` / 3.0.2 | Não | **DESCARTAR** | Duplica `Equipment`, `ContentDB` e o painel; não gera saque nem afixos | Inventário em grade ou com peso aprovado |
 | [Gaea](https://github.com/gaea-godot/gaea) | Geração procedural | MIT | `79461f6` / 2.0 | Não | **PESQUISAR FUTURAMENTE** | 2.0 "em desenvolvimento inicial"; saída 3D em GridMap; o mundo atual é plano e gerado por código | Mapas com salas e corredores (masmorras) aprovados |
 | [Terrain3D](https://github.com/TokisanGames/Terrain3D) | Terreno | MIT | `69699ff` / 1.2-dev | Não | **DESCARTAR** (alvo atual) | GDExtension; Web "muito experimental" segundo o autor; relevo invisível com câmera ortográfica de cima | Versão nativa (computador/Android) com relevo aprovado |
-| Phantom Camera | Câmera | — | — | — | **DESCARTAR** (decisão do proprietário) | `camera_rig.gd` atende; sem argumento novo | Justificativa técnica nova e concreta, apresentada ao proprietário |
+| Phantom Camera | Câmera | — | — | — | **DESCARTAR definitivamente** (decisão do proprietário, 0.11) | `camera_rig.gd` atende; sem argumento novo | Justificativa técnica nova e concreta, apresentada ao proprietário |
 | [godot-debug-menu](https://github.com/godot-extended-libraries/godot-debug-menu) | Desempenho | MIT | `ff12461` / 1.2.0 | Não | **REALIZAR PROVA ISOLADA** (bloco B da 0.11 proposta) | 503 linhas; declara funcionar no Compatibility e em exportados; tempo de quadro de CPU e GPU | (já agendada) |
 | [Beehave](https://github.com/bitbrain/beehave) | IA | MIT | `fe58915` / 2.9.4-dev | Não | **PESQUISAR FUTURAMENTE** | Árvores de comportamento em GDScript puro (sem GDExtension); não serve para a horda | Mesmo gatilho do LimboAI, quando GDExtension não for aceitável |
 | [Godot State Charts](https://github.com/derkork/godot-statecharts) | IA | MIT | `76d226a` / 0.22.5 | Não | **PESQUISAR FUTURAMENTE** | Máquinas de estado hierárquicas em GDScript; o `enum` + dados atual basta | `BossController` ficar grande demais para manter |
@@ -93,9 +94,59 @@ Fazer no começo de cada etapa de infraestrutura, ou quando uma etapa aprovada t
    - bateria `--auto`/`?auto=1` com JSON;
    - Playwright nos 3 perfis.
 7. **Integração** só com classificação APROVAR PARA INTEGRAÇÃO, aprovada pelo proprietário e com:
+   - o procedimento obrigatório de entrada abaixo preenchido;
    - addon em `addons/` no commit registrado;
-   - licença na tela de licenças (bloco A da 0.11 proposta);
+   - registro em `data/licencas.json` (a tela Licenças do jogo lê dali);
    - testes do efeito no jogo.
 8. **Atualize esta tabela** com a data, o commit, a evidência e o gatilho para reabrir.
 
 Nunca aprove uma ferramenta só porque funciona numa demonstração isolada, nem só porque é popular. Sem serviços pagos, cadastro ou chave de API.
+
+## Procedimento obrigatório de entrada de dependências (12 itens)
+
+*Vale desde a 0.11-alpha para **toda** dependência nova: addon, biblioteca, fonte, imagem, modelo, som, música, pacote do CI ou ferramenta de teste. Nada entra sem os 12 itens respondidos, com fonte, numa linha deste registro ou numa seção própria.*
+
+| # | Item | O que registrar |
+|---|---|---|
+| 1 | Nome e versão | Nome oficial e versão exata (tag ou versão do `plugin.cfg`/pacote) |
+| 2 | Autor e repositório | Autor e endereço do repositório original, com o commit lido |
+| 3 | Licença | Identificador (MIT, Apache-2.0, CC0, CC BY 4.0...) conferido no arquivo de licença do repositório, não na página da loja |
+| 4 | Uso comercial | Permitido ou não. Licenças "não comercial" (ex.: CC BY-NC) são recusadas |
+| 5 | Atribuição | Exigida ou não, e o texto exato do aviso que vai na tela Licenças |
+| 6 | Dependências adicionais | O que a dependência traz junto (outras bibliotecas, arte de demonstração com outra licença) |
+| 7 | Código nativo | GDExtension, `.cpp`, C# ou binários. Hoje a exportação Web não aceita GDExtension (`extensions_support=false`) |
+| 8 | Versão do Godot | Versão declarada pelo autor e se funciona no 4.7.2 |
+| 9 | Web, Android e iOS | O que o autor declara e o que **nós** testamos (3 perfis do Playwright) |
+| 10 | Atividade | Data do último commit e se há manutenção |
+| 11 | Tamanho na exportação | Aumento medido no `.pck`/`.wasm` exportado |
+| 12 | Benefício contra implementação própria | O que faz que o código próprio não faz, e o custo de manter cada opção |
+
+Depois dos 12 itens e da aprovação do proprietário:
+
+1. registre a dependência em `data/licencas.json`:
+   - addon ou recurso que vai no jogo: em `componentes`, com `nome`, `pasta`, `versao`, `licenca`, `origem` (o repositório, que também precisa estar neste registro), `uso_comercial`, `atribuicao` (`obrigatoria` ou `nao_exigida`) e `aviso`;
+   - pacote do CI: em `ferramentas_desenvolvimento`, com a mesma versão do `requirements-ci.txt` ou do `package.json`;
+   - protótipo: em `prototipos`, com o mesmo repositório e commit do `preparar.sh`;
+2. deixe o arquivo de licença original dentro da pasta do addon;
+3. rode a verificação:
+
+```bash
+python3 tools/licencas/verificar_dependencias.py
+```
+
+### O que a verificação automática faz
+
+`tools/licencas/verificar_dependencias.py` roda localmente e no CI (passo "Licenças e dependências"). Ela reprova (código de saída 1) quando:
+
+- há uma pasta em `addons/` sem registro, ou um addon registrado sem campos obrigatórios, sem uso comercial, sem aviso de atribuição exigida ou sem arquivo de licença;
+- a origem de um componente não aparece neste registro;
+- existe código nativo (`.gdextension`, `.so`, `.dll`, `.wasm` etc.) ou C# na parte do projeto que vai para o jogo;
+- `project.godot` usa um addon não registrado;
+- um pacote do CI é novo, mudou de versão ou sumiu sem o manifesto acompanhar;
+- o `preparar.sh` de um protótipo aponta para outro repositório ou commit;
+- a versão do Godot no manifesto difere do CI (`GODOT_VERSION`) ou do `project.godot`;
+- a exportação Web liga `extensions_support` ou `thread_support` sem decisão registrada.
+
+Arquivos de mídia (imagens, fontes, sons, modelos) que não estão em `recursos_proprios` nem dentro de um componente **não são aprovados nem reprovados automaticamente**: vão para **REVISÃO MANUAL**, que também reprova a verificação até alguém conferir a origem e registrá-los. A verificação não adivinha licença de arquivo e não dá garantia que não pode dar.
+
+Opções: `--json` (saída estruturada) e `--raiz <pasta>`. Os testes dela estão em `tools/licencas/test_verificar_dependencias.py`.

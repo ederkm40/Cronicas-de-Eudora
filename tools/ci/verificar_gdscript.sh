@@ -2,7 +2,8 @@
 # Verificação estática do GDScript com o GDScript Toolkit (gdtoolkit, versão em requirements-ci.txt).
 #
 # 1. gdlint em scripts/ e tests/ (todas as regras padrão do gdtoolkit; ver docs/decisoes/0009).
-# 2. gdformat --check SÓ nos arquivos .gd adicionados ou alterados em relação ao commit-base.
+# 2. gdformat --check SÓ nos arquivos .gd adicionados ou alterados em relação ao commit-base
+#    (fora de addons/, que é código de terceiros: ver docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md).
 #    O código antigo não é reformatado em massa: cada arquivo passa a seguir o gdformat quando é alterado.
 #
 # Uso: verificar_gdscript.sh lint
@@ -34,7 +35,8 @@ if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ] \
 fi
 
 PONTO=$(git merge-base "$BASE" HEAD)
-mapfile -t ALTERADOS < <(git diff --name-only --diff-filter=ACMR "$PONTO" HEAD -- '*.gd')
+# addons/ (código de terceiros, registrado em data/licencas.json) segue o estilo do autor.
+mapfile -t ALTERADOS < <(git diff --name-only --diff-filter=ACMR "$PONTO" HEAD -- '*.gd' ':(exclude)addons/**')
 if [ "${#ALTERADOS[@]}" -eq 0 ]; then
   echo "== gdformat: nenhum arquivo .gd alterado desde ${PONTO:0:7}."
   exit 0
