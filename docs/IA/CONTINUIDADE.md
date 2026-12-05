@@ -1,12 +1,14 @@
 # Continuidade: como outra IA assume o projeto
 
-> Estado atualizado em 04/12/2026 (0.10-alpha em desenvolvimento no PR #35): a versão oficial é **0.9-alpha — A Arte dos Mortos** (PR #30, commit `2118564`, workflow #47367514712); ver `docs/versoes/0.9-alpha/RELATORIO.md`. A anterior foi a 0.8-alpha (PR #28, commit `a427fdd`).
+> Estado atualizado em 05/12/2026: a 0.10-alpha foi integrada (PR #35, correção no PR #36) e o jogo no ar já a contém (`main` `e491cf8`), mas o rótulo oficial é **0.9-alpha — A Arte dos Mortos** (PR #30, commit `2118564`, workflow #47367514712); ver `docs/versoes/0.9-alpha/RELATORIO.md`. A anterior foi a 0.8-alpha (PR #28, commit `a427fdd`).
+>
+> **Antes de pesquisar, instalar ou propor qualquer addon**, leia `docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md`: o que já foi avaliado, a decisão e o gatilho para reabrir. Não refaça pesquisas nem reabra ferramentas descartadas sem argumento novo. A proposta da próxima etapa de infraestrutura (0.11, `PROPOSTO_NAO_APROVADO`) está em `docs/ferramentas/AUDITORIA_E_PLANO_INFRAESTRUTURA.md`.
 >
 > **Antes de planejar uma etapa de gameplay**, leia `docs/design/REFERENCIAS_DE_INSPIRACAO.md` e o estudo comparativo mais recente (`docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md`). As cinco referências fazem parte da filosofia do projeto.
 
 ## Último estado validado
 
-- **0.10-alpha em desenvolvimento (PR #35, sem merge).** Decisão 0022. Sem gameplay novo.
+- **0.10-alpha integrada e no ar (PR #35; smoke corrigido no PR #36).** Decisão 0022. Sem gameplay novo.
   - **Decoração do chão = dados.** Uma peça existente vai em `"decoracao"` do bioma (`data/biomas.json`). Uma peça nova entra em `BiomeDecor.PIECES` e `piece_mesh()`, com um teste em `tests/suites/ambiente_visual.gd`. Nunca use o gerador aleatório global na decoração: ela mudaria hordas e ofertas (há teste).
   - **Addon novo = protótipo isolado primeiro:**
     - `prototipos/<nome>/` como projeto separado;
@@ -14,7 +16,7 @@
     - bateria `--auto`/`?auto=1` com JSON;
     - relatório com veredito.
 
-    Não ponha addon de terceiros em `scripts/` nem em `addons/` do jogo: o CI passa `gdlint` e `gdformat` em todo `.gd` alterado, e a Web não tem threads nem GDExtension.
+    Não ponha addon de terceiros em `scripts/` nem em `addons/` do jogo sem aprovação: o CI passa `gdformat` em todo `.gd` alterado, e a nossa exportação Web está com `extensions_support=false` e `thread_support=false` (GDExtension na Web exigiria mudar a exportação do jogo inteiro).
   - **Vereditos propostos:**
     - ProtonScatter não entra no jogo (thread na Web, draw calls);
     - Sound Manager não agora (música gerada em código não troca, players sem teto).

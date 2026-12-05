@@ -107,3 +107,33 @@ Ficam em `prototipos/`, uma pasta que não entra no jogo publicado.
 - **Wiki publicada:** o mesmo workflow publicou o site e verificou a abertura. A homepage de `gh-pages` agora apresenta a versão oficial 0.9-alpha e o commit `92aa873`; a página do changelog também permanece atualizada.
 - **Estado oficial:** 0.9-alpha continua sendo a versão publicada. A 0.10-alpha está integrada na `main`, mas ainda não foi publicada. A próxima ação é revisar e aprovar seu conteúdo/design; não há mais pendência do smoke test que bloqueava o CI.
 - **Limites mantidos:** testes automatizados e emuladores não substituem validação humana em celulares físicos, que continua adiada.
+## Auditoria de ferramentas pós-0.10 (05/12/2026, só documentação)
+
+*Sem mudança no jogo. Nada instalado. Classificações e plano: `PROPOSTO_NAO_APROVADO`.*
+
+- **Documentos:** `docs/ferramentas/AUDITORIA_E_PLANO_INFRAESTRUTURA.md` (relatório) e `docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md` (registro permanente: decisão, evidência, gatilho para reabrir).
+- **Fato sobre a publicação:**
+  - o workflow publica o jogo oficial a partir do `main`, e o run #47449311657 registrou "Jogo e Wiki oficiais publicados (commit e491cf8)";
+  - portanto **o jogo no ar já contém a decoração e o halo da 0.10**, embora o rótulo diga 0.9-alpha;
+  - a frase "a 0.10-alpha ainda não foi publicada" (README, CHANGELOG, esta entrega) descreve o rótulo, não o jogo;
+  - decidir o rótulo é do proprietário.
+- **Classificações finais propostas:**
+
+  | Classificação | Ferramentas |
+  |---|---|
+  | **Aprovar para integração** | nenhuma |
+  | **Realizar prova isolada** | godot-debug-menu (já na 0.11 proposta); Dialogue & Quest System, só quando houver missões de NPC |
+  | **Manter em avaliação futura** | Dialogue Manager (candidato preferido para diálogos); LimboAI |
+  | **Pesquisar futuramente** | Dialogic 2 (rebaixado), Gaea, Beehave, Godot State Charts, QuestSystem, Questify, Dialogue Nodes, DialogueQuest, Resonate, Panku Console |
+  | **Descartar** | ProtonScatter, Godot Sound Manager, Gloot, Terrain3D, Phantom Camera (decisão do proprietário), inkgd, QuestManager, Spatial Gardener, Inventory System, Debug Draw 3D, gdUnit4, GUT |
+- **Pendência de licença encontrada:**
+  - o jogo publicado não mostra o aviso de licença do Godot (MIT);
+  - a proposta da 0.11 inclui uma tela "Licenças".
+- **0.11-alpha proposta, "Fundação técnica: licenças, desempenho e som"** (`PLANEJADO`):
+  - A) tela de licenças e política de addons;
+  - B) orçamento de desempenho medido nos 3 perfis e prova do godot-debug-menu;
+  - C) música gerada em código com transição, barramentos e três volumes no próprio `SoundBank`.
+- **Sugestões para a Wiki, depois da aprovação:**
+  - página de desenvolvimento "Ferramentas avaliadas" (uma linha por ferramenta);
+  - entrada de changelog "Documentação";
+  - `ROADMAP` sem a 0.10 em "Em desenvolvimento".

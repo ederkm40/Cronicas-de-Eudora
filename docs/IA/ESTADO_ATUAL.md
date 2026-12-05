@@ -1,6 +1,6 @@
 # Estado atual do projeto
 
-*Atualizado em 04/12/2026 pela 0.10-alpha (PR #35 aberto). A versão oficial continua a 0.9-alpha.*
+*Atualizado em 05/12/2026 pela auditoria de ferramentas pós-0.10. O rótulo oficial continua 0.9-alpha, mas o jogo no ar já contém a 0.10 (ver abaixo).*
 
 | | |
 |---|---|
@@ -8,14 +8,15 @@
 | **Versão anterior** | 0.8-alpha (PR #28, commit `a427fdd`, workflow #47321123103) |
 | **Publicado** | jogo e Wiki oficiais (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). Build de produção **sem** a ponte de testes (decisão 0011) |
 | **Proteção da `main`** | checks obrigatórios: `Testar e exportar` e `Publicar` |
-| **Em desenvolvimento** | **0.10-alpha** — auditoria visual e provas de conceito de ambiente e áudio (PR [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35), branch `claude/auditoria-visual-0.10-1796406491`, sem merge). Sem gameplay novo. |
+| **0.10-alpha** | integrada (PR [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35), `c2151ad`; correção do smoke no PR #36, `92aa873`) e **no ar**: o workflow #47449311657 publicou o jogo oficial a partir do `main` `e491cf8`. O rótulo oficial (`site.json`) ainda diz 0.9-alpha: decisão do proprietário. Sem gameplay novo. |
+| **Em análise** | Auditoria de ferramentas e plano da 0.11 proposta: `docs/ferramentas/AUDITORIA_E_PLANO_INFRAESTRUTURA.md` e `docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md` (`PROPOSTO_NAO_APROVADO`). Nada instalado. |
 | **Fase** | 1, protótipo |
 
 ## Referências de inspiração (diretriz permanente desde a 0.9)
 
 Antes de planejar uma etapa de gameplay, leia `docs/design/REFERENCIAS_DE_INSPIRACAO.md` e `docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md`. São cinco referências: Vampire Survivors, Diablo IV, Path of Exile, Path of Exile 2 e Sobreviventes de Eldora (interna).
 
-## Em desenvolvimento: 0.10-alpha (PR #35)
+## 0.10-alpha: integrada e no ar (PR #35)
 
 Etapa sem gameplay novo. Relatório: `docs/versoes/0.10-alpha/RELATORIO.md` (e `ESTUDO_VISUAL.md`, `PROTONSCATTER.md`, `AUDIO.md`). Decisão 0022. Save sem mudança (versão 3). Sem classe, a partida continua idêntica à 0.9.
 
@@ -26,7 +27,7 @@ Etapa sem gameplay novo. Relatório: `docs/versoes/0.10-alpha/RELATORIO.md` (e `
 | Halo do chefe (respeita "Efeitos reduzidos") | `boss_controller.gd`, `main.gd` | testado (`ambiente_visual`) |
 | Protótipo ProtonScatter (Necrópole) | `prototipos/protonscatter/` | executável; medido no computador e no Chromium (3 perfis). Veredito proposto: **não adotar** |
 | Protótipo Godot Sound Manager | `prototipos/sound_manager/` | executável; medido no computador e no Chromium (3 perfis). Veredito proposto: **não migrar agora** |
-| Dialogic 2 e LimboAI | — | não instalados (só observações) |
+| Dialogic 2 e LimboAI | — | não instalados; avaliados com as demais ferramentas no registro (`docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md`) |
 
 ## Publicada: 0.9-alpha (PR #30)
 
