@@ -95,7 +95,8 @@ func execute(command: String) -> void:
 				enemies.spawn_at(_game.player.global_position + offset)
 
 
-## Menu: "ecos:N" e "ver:grupo:id" (rola até o cartão; o toque é do Playwright, de verdade).
+## Menu: "ecos:N", "ver:grupo:id" (rola até o cartão; o toque é do Playwright, de verdade)
+## e "medir_desempenho" (abre a cena de medição de desempenho).
 func _menu_command(parts: PackedStringArray) -> void:
 	var menu: MainMenu = _game
 	if parts[0] == "ecos":
@@ -108,6 +109,9 @@ func _menu_command(parts: PackedStringArray) -> void:
 		_target = list.button_for(parts[1], parts[2])
 		if _target:
 			menu.scroll_to(_target)
+	elif parts[0] == "medir_desempenho":
+		# Cena de estresse da 0.11-alpha (só existe na build de QA): ver StressBenchmark.
+		get_tree().change_scene_to_file.call_deferred("res://scenes/benchmark.tscn")
 	elif parts[0] == "topo":
 		var card: Control = (
 			menu.character_summary()

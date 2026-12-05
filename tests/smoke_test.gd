@@ -297,6 +297,24 @@ func _report() -> void:
 		)
 	)
 	_check(played > 0, "os sons deveriam tocar")
+	# Música adaptativa (0.11-alpha): o diretor existe, gerou ou está gerando, e a partida
+	# pediu um estado (a geração começa no menu e continua aos poucos na partida).
+	var music := MusicDirector.find(self)
+	_check(music != null, "o diretor de música deveria existir")
+	if music != null:
+		print(
+			(
+				"Música: estado %s · peça %s · geração %d%% · decks tocando %d"
+				% [
+					music.state,
+					music.piece,
+					int(music.render_progress() * 100),
+					music.playing_decks()
+				]
+			)
+		)
+		_check(music.state != &"", "a partida deveria pedir um estado de música")
+		_check(music.playing_decks() <= 2, "a música nunca usa mais que 2 decks")
 	_check(_main.feel.pops > 0, "os abates deveriam ter estouro no chão")
 	_check(not paused or not player.alive, "a partida não deveria terminar presa na pausa")
 	if player.alive:

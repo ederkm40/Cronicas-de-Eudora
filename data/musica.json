@@ -1,0 +1,91 @@
+{
+	"versao": 1,
+	"descricao": "Partituras da música do jogo (0.11-alpha), compostas para Crônicas de Eudora e tocadas por síntese no próprio jogo (scripts/audio/music_synth.gd). Notas: nome+oitava:tempos (\"D5:1.5\"; \"-\" é pausa). Acordes: um por compasso. Padrões gerados dos acordes: sustentado, arpejo, baixo, ostinato, sinos. Ritmo: 16 semicolcheias por compasso (K/k bumbo, S/s caixa, T/t tom, H chocalho, . pausa).",
+	"pecas": {
+		"trilha": {
+			"nome": "Trilha da jornada",
+			"descricao": "Tema das partidas. Ré menor dórico, 96 bpm, 16 compassos em laço. Harpa e cordas suaves na exploração; flauta com a melodia; tambores e baixo no combate; ostinato e coro no combate intenso.",
+			"bpm": 96,
+			"tempos": 4,
+			"laco": true,
+			"acordes": "Dm Bb F C Dm Bb Gm A Gm Dm Bb F Gm Bb C A",
+			"faixas": [
+				{"camada": "base", "instrumento": "pad", "padrao": "sustentado", "oitava": 3, "volume": 0.35},
+				{"camada": "base", "instrumento": "harpa", "padrao": "arpejo", "oitava": 4, "volume": 0.4},
+				{"camada": "melodia", "instrumento": "flauta", "volume": 0.4, "notas": "D5:1.5 E5:0.5 F5:1 A5:1 G5:1.5 F5:0.5 D5:2 C5:1 F5:1 A5:1.5 G5:0.5 E5:2 C5:1 -:1 D5:1.5 E5:0.5 F5:1 A5:1 Bb5:1.5 A5:0.5 G5:1 F5:1 G5:1 F5:0.5 E5:0.5 D5:1 Bb4:1 C#5:2 A4:2 Bb4:1 D5:1 G5:2 F5:1.5 E5:0.5 D5:1 A4:1 D5:1 F5:1 Bb5:1.5 A5:0.5 A5:2 C6:1 A5:1 G5:1.5 A5:0.5 Bb5:1 G5:1 F5:1 D5:1 F5:1 Bb5:1 G5:1 E5:1 C5:1 E5:1 E5:1 C#5:1 A4:2"},
+				{"camada": "combate", "instrumento": "tambores", "ritmo": "K...s...K.k.S...", "ritmo_fim": "K...s...K.k.T.t.", "volume": 0.55},
+				{"camada": "combate", "instrumento": "baixo", "padrao": "baixo", "oitava": 2, "volume": 0.45},
+				{"camada": "intenso", "instrumento": "cordas", "padrao": "ostinato", "oitava": 3, "volume": 0.3},
+				{"camada": "intenso", "instrumento": "coro", "padrao": "sustentado", "oitava": 4, "volume": 0.22},
+				{"camada": "intenso", "instrumento": "tambores", "ritmo": "..H...H.T.H...H.", "volume": 0.35}
+			]
+		},
+		"chefe": {
+			"nome": "Rei sem túmulo",
+			"descricao": "Luta contra o chefe. Lá frígio, 128 bpm, 8 compassos em laço. Ostinato grave e tambores pesados; na fúria (2ª fase em diante) entram o coro e os sinos.",
+			"bpm": 128,
+			"tempos": 4,
+			"laco": true,
+			"acordes": "Am Bb Am G Am Bb F E",
+			"faixas": [
+				{"camada": "base", "instrumento": "cordas", "padrao": "ostinato", "oitava": 2, "volume": 0.45},
+				{"camada": "base", "instrumento": "pad", "padrao": "sustentado", "oitava": 3, "volume": 0.3},
+				{"camada": "ritmo", "instrumento": "tambores", "ritmo": "K..kS..kK.K.S..T", "ritmo_fim": "K..kS..kT.T.TtTt", "volume": 0.6},
+				{"camada": "ritmo", "instrumento": "baixo", "padrao": "baixo", "oitava": 1, "volume": 0.45},
+				{"camada": "furia", "instrumento": "coro", "padrao": "sustentado", "oitava": 4, "volume": 0.3},
+				{"camada": "furia", "instrumento": "sinos", "padrao": "sinos", "oitava": 4, "volume": 0.22}
+			]
+		},
+		"evento": {
+			"nome": "Véu entre mundos",
+			"descricao": "Eventos especiais (Fenda, maré de almas, desafios e eventos de região). Ré menor, 72 bpm, sinos e coro distantes.",
+			"bpm": 72,
+			"tempos": 4,
+			"laco": true,
+			"acordes": "Dm Gm Dm A Dm Bb Gm A",
+			"faixas": [
+				{"camada": "base", "instrumento": "pad", "padrao": "sustentado", "oitava": 3, "volume": 0.35},
+				{"camada": "base", "instrumento": "sinos", "padrao": "sinos", "oitava": 4, "volume": 0.3},
+				{"camada": "base", "instrumento": "coro", "padrao": "sustentado", "oitava": 4, "volume": 0.18},
+				{"camada": "base", "instrumento": "tambores", "ritmo": "T.......t.......", "volume": 0.3}
+			]
+		},
+		"vitoria": {
+			"nome": "Fanfarra da vitória",
+			"descricao": "Toca uma vez ao vencer. Ré maior, 100 bpm.",
+			"bpm": 100,
+			"tempos": 4,
+			"laco": false,
+			"acordes": "D G A D",
+			"faixas": [
+				{"camada": "base", "instrumento": "pad", "padrao": "sustentado", "oitava": 3, "volume": 0.35},
+				{"camada": "base", "instrumento": "harpa", "padrao": "arpejo", "oitava": 4, "volume": 0.35},
+				{"camada": "base", "instrumento": "flauta", "volume": 0.45, "notas": "D5:1 F#5:1 A5:2 B5:1 A5:1 G5:2 A5:1 B5:1 C#6:1 E6:1 D6:4"},
+				{"camada": "base", "instrumento": "tambores", "ritmo": "K.......K...S.S.", "volume": 0.4}
+			]
+		},
+		"derrota": {
+			"nome": "Lamento",
+			"descricao": "Toca uma vez ao cair. Ré menor, 70 bpm, flauta grave e coro.",
+			"bpm": 70,
+			"tempos": 4,
+			"laco": false,
+			"acordes": "Dm Bb Gm Dm",
+			"faixas": [
+				{"camada": "base", "instrumento": "pad", "padrao": "sustentado", "oitava": 3, "volume": 0.35},
+				{"camada": "base", "instrumento": "coro", "padrao": "sustentado", "oitava": 3, "volume": 0.2},
+				{"camada": "base", "instrumento": "flauta", "volume": 0.4, "notas": "A4:2 F4:2 F4:1.5 E4:0.5 D4:2 D4:1 Bb4:1 G4:2 F4:1 E4:1 D4:2"}
+			]
+		}
+	},
+	"estados": {
+		"exploracao": {"nome": "Exploração", "peca": "trilha", "camadas": ["base", "melodia"], "prioridade": 20},
+		"combate": {"nome": "Combate", "peca": "trilha", "camadas": ["base", "melodia", "combate"], "prioridade": 30},
+		"combate_intenso": {"nome": "Combate intenso", "peca": "trilha", "camadas": ["base", "melodia", "combate", "intenso"], "prioridade": 40},
+		"chefe": {"nome": "Chefe", "peca": "chefe", "camadas": ["base", "ritmo"], "prioridade": 80},
+		"chefe_furia": {"nome": "Chefe em fúria", "peca": "chefe", "camadas": ["base", "ritmo", "furia"], "prioridade": 80},
+		"evento": {"nome": "Evento especial", "peca": "evento", "camadas": ["base"], "prioridade": 60},
+		"vitoria": {"nome": "Vitória", "peca": "vitoria", "camadas": ["base"], "prioridade": 100},
+		"derrota": {"nome": "Derrota", "peca": "derrota", "camadas": ["base"], "prioridade": 100}
+	}
+}

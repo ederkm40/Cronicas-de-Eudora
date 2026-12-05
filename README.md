@@ -4,7 +4,7 @@ RPG de ação isométrico para navegador e celular, com partidas de hordas, comb
 
 | | |
 |---|---|
-| **Jogar (versão oficial; 0.9-alpha)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
+| **Jogar (versão oficial; 0.10-alpha)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
 | **Wiki oficial** | https://ederkm40.github.io/Cronicas-de-Eudora/wiki/ |
 | **Prévias em teste** | https://ederkm40.github.io/Cronicas-de-Eudora/previews/ |
 
@@ -12,7 +12,18 @@ A versão oficial acompanha o branch `main` e é publicada pelo GitHub Actions a
 
 ## Estado atual
 
-A versão oficial publicada é **0.9-alpha — A Arte dos Mortos**. A implementação foi integrada pelo PR [#30](https://github.com/ederkm40/Cronicas-de-Eudora/pull/30), no commit `2118564`; a sincronização documental foi integrada pelo PR [#31](https://github.com/ederkm40/Cronicas-de-Eudora/pull/31), no commit `5f6655f`, e a publicação do jogo e da Wiki foi confirmada pelo workflow [#47373699180](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47373699180).
+A versão oficial publicada é **0.10-alpha — Auditoria visual**: o jogo no ar vem do commit `e491cf8` da `main`, com a decoração do chão por bioma e o halo dos chefes (PR [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35)). Em desenvolvimento: **0.11-alpha — Fundação técnica** (licenças, medição de desempenho e sistema de áudio).
+
+A 0.9-alpha — A Arte dos Mortos, a última versão com gameplay novo, foi integrada pelo PR [#30](https://github.com/ederkm40/Cronicas-de-Eudora/pull/30), no commit `2118564`; a sincronização documental foi integrada pelo PR [#31](https://github.com/ederkm40/Cronicas-de-Eudora/pull/31), no commit `5f6655f`, e a publicação do jogo e da Wiki foi confirmada pelo workflow [#47373699180](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47373699180).
+
+### 0.11-alpha em desenvolvimento: como testar
+
+- **Licenças:** menu inicial → LICENÇAS. Mostra o jogo, a licença do Godot e os componentes do motor (lidos do próprio executável). A lista vem de `data/licencas.json`, conferida por `python3 tools/licencas/verificar_dependencias.py` (também no CI).
+- **Volumes:** menu inicial → CONFIGURAÇÕES → Música, Efeitos e Interface (0 a 100%, botões − e +). Valem na hora e ficam salvos.
+- **Sala de música (demonstração do áudio):** menu inicial → SALA DE MÚSICA. Toque num estado (exploração, combate, combate intenso, chefe, chefe em fúria, evento, vitória, derrota) e depois em outro para ouvir a transição. Também há um efeito sonoro de exemplo por categoria. No navegador, o som só começa depois do primeiro toque na página.
+- **Medição de desempenho:** `GODOT=<godot> bash tools/desempenho/medir_local.sh <pasta>` e `python3 tools/desempenho/comparar_desempenho.py`. A cena de estresse não vai para a build publicada.
+
+A música é composta para o jogo e gerada por código; aguarda a aprovação de ouvido do proprietário. Relatório: `docs/versoes/0.11-alpha/RELATORIO.md`.
 
 ### 0.7-alpha publicada
 
@@ -76,9 +87,9 @@ Os testes mobile usam emulação de navegador. **Ainda não houve validação em
 
 Detalhes, evidências e números: [relatório técnico da 0.5-alpha](docs/versoes/0.5-alpha-expansao/RELATORIO.md).
 
-## 0.9-alpha: A Arte dos Mortos (versão oficial)
+## 0.9-alpha: A Arte dos Mortos
 
-A 0.9-alpha é a **versão oficial publicada** desde 04/12/2026 (PR #30, commit `2118564`). Destaques:
+A 0.9-alpha foi a versão oficial de 04/12/2026 até a publicação da 0.10-alpha (PR #30, commit `2118564`). Destaques:
 
 - **Necromancia de verdade:**
   - 13 tipos de lacaio com vida, papel, alvo preferido e silhueta próprios;
@@ -96,15 +107,15 @@ A 0.9-alpha é a **versão oficial publicada** desde 04/12/2026 (PR #30, commit 
 
 Relatório: [docs/versoes/0.9-alpha/RELATORIO.md](docs/versoes/0.9-alpha/RELATORIO.md). O design novo continua `PROPOSTO_NAO_APROVADO` até a avaliação do proprietário, e os valores de equilíbrio são provisórios.
 
-## 0.10-alpha: auditoria visual e provas de conceito (em desenvolvimento)
+## 0.10-alpha: auditoria visual e provas de conceito (versão oficial)
 
-Etapa **sem gameplay novo**, integrada à `main` pelo PR [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35), ainda aguardando publicação oficial:
+Etapa **sem gameplay novo**, integrada à `main` pelo PR [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35) e **no ar** (o jogo publicado vem do commit `e491cf8` da `main`):
 
 - auditoria visual do jogo de verdade (computador, celular em pé e deitado), com capturas, respostas às 7 perguntas, matriz de prioridades e proposta de identidade;
 - provas de conceito do **ProtonScatter** e do **Godot Sound Manager** em projetos separados (`prototipos/`), medidas no navegador. Veredito proposto: nenhum dos dois entra no jogo agora;
 - no jogo: **decoração do chão por bioma** (capim, flores, juncos, cristais, ossos, velas), sem colisão e leve, e um **halo no chão sob o chefe**.
 
-Relatório: [docs/versoes/0.10-alpha/RELATORIO.md](docs/versoes/0.10-alpha/RELATORIO.md). A falha do smoke test com classe foi corrigida no PR [#36](https://github.com/ederkm40/Cronicas-de-Eudora/pull/36). O CI completo do merge passou no workflow [#47440764048](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47440764048), incluindo os dois smoke tests, simulação de 5 minutos, Wiki/site e Playwright em QA e produção. A Wiki foi republicada e verificada. A versão oficial continua 0.9-alpha; a 0.10-alpha ainda não foi publicada e aguarda revisão/aprovação de design. Tudo permanece `PROPOSTO_NAO_APROVADO` até a avaliação do proprietário.
+Relatório: [docs/versoes/0.10-alpha/RELATORIO.md](docs/versoes/0.10-alpha/RELATORIO.md). A falha do smoke test com classe foi corrigida no PR [#36](https://github.com/ederkm40/Cronicas-de-Eudora/pull/36). O CI completo do merge passou no workflow [#47440764048](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47440764048), incluindo os dois smoke tests, simulação de 5 minutos, Wiki/site e Playwright em QA e produção. A Wiki foi republicada e verificada. Correção da 0.11-alpha: o rótulo dizia "0.10 não publicada", mas o workflow publica a `main` a cada merge, então a 0.10 já estava no ar; o rótulo passou a 0.10-alpha. O ProtonScatter nunca foi usado na Necrópole do jogo: ficou só no protótipo. O design continua `PROPOSTO_NAO_APROVADO` até a avaliação do proprietário.
 
 ## Referências de inspiração
 

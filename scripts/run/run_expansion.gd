@@ -410,7 +410,7 @@ func _process(_delta: float) -> void:
 	game.get_tree().paused = true
 	game.joystick.set_enabled(false)
 	chest_panel.open(game.progression.level, ids, chest_offers)
-	game.sounds.play(&"evolucao")
+	game.sounds.play(&"bau")
 
 
 ## Baús já tocados que ainda esperam a vez de abrir (o level-up vem antes).

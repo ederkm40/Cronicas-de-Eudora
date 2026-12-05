@@ -1,12 +1,23 @@
 # Continuidade: como outra IA assume o projeto
 
-> Estado atualizado em 04/12/2026 (0.10-alpha em desenvolvimento no PR #35): a versão oficial é **0.9-alpha — A Arte dos Mortos** (PR #30, commit `2118564`, workflow #47367514712); ver `docs/versoes/0.9-alpha/RELATORIO.md`. A anterior foi a 0.8-alpha (PR #28, commit `a427fdd`).
+> Estado atualizado em 05/12/2026: a versão oficial é a **0.10-alpha — Auditoria visual** (no ar desde o `main` `e491cf8`; PR #35). A **0.11-alpha — Fundação técnica** está no PR da branch `claude/fundacao-tecnica-0.11`, não integrada; ver `docs/versoes/0.11-alpha/RELATORIO.md`.
+>
+> **Antes de pesquisar, instalar ou propor qualquer addon**, leia `docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md`: o que já foi avaliado, a decisão e o gatilho para reabrir. Não refaça pesquisas nem reabra ferramentas descartadas sem argumento novo. A auditoria que originou a 0.11 está em `docs/ferramentas/AUDITORIA_E_PLANO_INFRAESTRUTURA.md`. Dependência nova = procedimento de 12 itens do registro + entrada em `data/licencas.json` **antes** de usar (o CI reprova o que não estiver lá).
 >
 > **Antes de planejar uma etapa de gameplay**, leia `docs/design/REFERENCIAS_DE_INSPIRACAO.md` e o estudo comparativo mais recente (`docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md`). As cinco referências fazem parte da filosofia do projeto.
 
 ## Último estado validado
 
-- **0.10-alpha em desenvolvimento (PR #35, sem merge).** Decisão 0022. Sem gameplay novo.
+- **0.11-alpha (PR aberto, não integrado).** Decisão 0023.
+  - **Licenças:** tudo que vai para o jogo ou para o repositório e não é nosso entra em `data/licencas.json`. `python3 tools/licencas/verificar_dependencias.py` precisa dar OK. A tela Licenças lê o manifesto e o motor; não escreva licenças à mão na interface.
+  - **Desempenho:** depois de mudar renderização, inimigos, efeitos ou lacaios, rode `GODOT=<godot> bash tools/desempenho/medir_local.sh <pasta>` e compare com `comparar_desempenho.py <linha_de_base> <pasta>`. No CI vale a linha de base `docs/versoes/0.11-alpha/desempenho/linha_de_base.json` (ambiente Mesa llvmpipe). Para atualizar a linha de base de propósito, copie `linha_de_base_proposta.json` do artefato "desempenho" e registre o motivo no relatório.
+  - **A cena de estresse não tem `class_name`** e fica fora da produção (`exclude_filter`). Não a referencie de scripts do jogo.
+  - **Som novo:** entradas em `SoundBank.CATEGORY_OF`, `LENGTHS`, `VOLUME_DB` (e `MIN_GAP`, se precisar) e uma função `_wave_<nome>`, ou `register()` em tempo de execução. Nunca crie `AudioStreamPlayer` solto: use o banco (players fixos) e o barramento certo (`AudioBuses`).
+  - **Música:** composição só em `data/musica.json` (peças, camadas, estados, prioridades). Um estado novo = entrada em `estados` + regra em `MusicCues.desired_state()` + teste em `tests/suites/audio.gd`. Um instrumento novo = código em `MusicSynth`. A música aguarda a aprovação de ouvido do proprietário.
+  - **Arrays empacotados são copiados ao escrever:** em laços de síntese, tire o buffer do dicionário antes de escrever e devolva depois (ver `MusicSynth`); do contrário o custo explode.
+  - **godot-debug-menu descartado;** não reabrir sem argumento novo (ver `prototipos/debug_menu/README.md`).
+
+- **0.10-alpha publicada, versão oficial (PR #35; smoke corrigido no PR #36).** Decisão 0022. Sem gameplay novo.
   - **Decoração do chão = dados.** Uma peça existente vai em `"decoracao"` do bioma (`data/biomas.json`). Uma peça nova entra em `BiomeDecor.PIECES` e `piece_mesh()`, com um teste em `tests/suites/ambiente_visual.gd`. Nunca use o gerador aleatório global na decoração: ela mudaria hordas e ofertas (há teste).
   - **Addon novo = protótipo isolado primeiro:**
     - `prototipos/<nome>/` como projeto separado;
@@ -14,7 +25,7 @@
     - bateria `--auto`/`?auto=1` com JSON;
     - relatório com veredito.
 
-    Não ponha addon de terceiros em `scripts/` nem em `addons/` do jogo: o CI passa `gdlint` e `gdformat` em todo `.gd` alterado, e a Web não tem threads nem GDExtension.
+    Não ponha addon de terceiros em `scripts/` nem em `addons/` do jogo sem aprovação: o CI passa `gdformat` em todo `.gd` alterado, e a nossa exportação Web está com `extensions_support=false` e `thread_support=false` (GDExtension na Web exigiria mudar a exportação do jogo inteiro).
   - **Vereditos propostos:**
     - ProtonScatter não entra no jogo (thread na Web, draw calls);
     - Sound Manager não agora (música gerada em código não troca, players sem teto).

@@ -1,109 +1,128 @@
 # Entrega para o ChatGPT
 
-*Pacote de fatos técnicos da última entrega do Claude Code. Serve para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md` **depois da integração**. Não é um artigo: são dados. Os pacotes anteriores estão no histórico do git. O da 0.9-alpha é o deste arquivo no commit `16fd806`.*
+*Pacote de fatos técnicos da última entrega do Claude Code. Serve para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md` **depois da integração**. Não é um artigo: são dados. Os pacotes anteriores estão no histórico do git; o da 0.10-alpha é o deste arquivo no `main` `e491cf8`.*
 
 ## Identificação
 
 | | |
 |---|---|
-| **Etapa** | 0.10-alpha: auditoria visual e provas de conceito de ambiente e áudio |
-| **Versão oficial** | continua **0.9-alpha** (o `wiki-src/site.json` **não** muda nesta etapa) |
-| **Estado da 0.10** | Integrada na `main` pelo PR #35, commit `c2151ad`; ainda não publicada. A versão oficial continua 0.9-alpha |
-| **Branch** | `main`, após integração do PR #35 |
-| **Pull Request** | https://github.com/ederkm40/Cronicas-de-Eudora/pull/35 (integrado) |
-| **Relatório** | `docs/versoes/0.10-alpha/RELATORIO.md` (e `ESTUDO_VISUAL.md`, `PROTONSCATTER.md`, `AUDIO.md`) |
-| **Decisão** | 0022 |
-| **Design** | Decoração, halo e identidade visual: `PROPOSTO_NAO_APROVADO`. Vereditos dos addons: `PENDENTE_DE_APROVACAO` |
+| **Etapa** | 0.11-alpha — Fundação técnica: licenças, desempenho e sistema de áudio |
+| **Versão oficial** | **0.10-alpha — Auditoria visual** (o `wiki-src/site.json` foi corrigido nesta etapa: antes dizia 0.9) |
+| **Estado da 0.11** | PR aberto na branch `claude/fundacao-tecnica-0.11`; **não integrado, não publicado** |
+| **Relatório** | `docs/versoes/0.11-alpha/RELATORIO.md` (e `AUDIO.md`, `desempenho/README.md`) |
+| **Decisão** | 0023 |
+| **Aprovações pendentes** | música: `PENDENTE_DE_APROVACAO` (escuta do proprietário, obrigatória). Celular físico: não validado |
 
 ## Páginas da Wiki já atualizadas pelo Claude Code nesta etapa
 
-- `desenvolvimento/versoes.md`: linha da 0.10-alpha como `EM_DESENVOLVIMENTO`.
-- `desenvolvimento/index.md`: linha "Em desenvolvimento".
-- **Catálogos gerados: sem mudança.** O gerador não publica a chave nova `decoracao` dos biomas (`gerar_catalogos.py --verificar`: 54 arquivos, 0 desatualizados).
+- `site.json`: versão oficial 0.10-alpha, nome "Auditoria visual".
+- `index.md`: 0.10 como oficial (commit `e491cf8`), linha da 0.10 nas atualizações, linha "em desenvolvimento" da 0.11.
+- `desenvolvimento/index.md` e `desenvolvimento/versoes.md`: 0.10 publicada, 0.11 em desenvolvimento.
+- **Nova:** `desenvolvimento/ferramentas.md` ("Ferramentas avaliadas"): situação de cada ferramenta pesquisada.
+- Catálogos gerados: sem mudança.
+
+**Correção de fato que deve ficar em toda a Wiki:** o ProtonScatter **nunca foi utilizado na Necrópole do jogo**. Ele só existiu no protótipo isolado da 0.10 e não foi adotado.
 
 Depois da integração, o ChatGPT pode:
-- acrescentar a decoração na página de cada bioma (lista abaixo);
-- registrar o halo na página dos chefes;
-- criar uma página de desenvolvimento sobre os protótipos e os vereditos;
-- escrever a entrada do changelog.
 
-## O que mudou no jogo
+- escrever a entrada do changelog da Wiki (`desenvolvimento/changelog.md`);
+- criar uma página "Áudio e música" (fatos abaixo);
+- citar as telas novas do menu (Licenças, Sala de música) na página do menu ou das configurações.
 
-### Decoração do chão por bioma
+## O que muda para o jogador
 
-- **O que é:** peças pequenas que só enfeitam o chão. **Não bloqueiam, não ferem, não dão nada.**
-- **Onde aparece:** em todo bioma, numa partida com classe. Sem classe, na Planície (a arena original), não há decoração.
-- **Como se comporta:** o mesmo lugar do mapa sempre tem as mesmas peças na mesma partida, e outra partida tem outro arranjo. A decoração não muda hordas, ofertas nem baús.
-- **Leveza:** de 2 a 4 "draw calls" a mais por bioma (uma por tipo de peça) e cerca de 250 a 290 peças em volta do jogador.
+### Menu inicial: 2 telas novas (8 botões no total)
 
-| Bioma | Peças |
+- **LICENÇAS:**
+  - mostra o jogo, a licença do Godot (MIT) e os componentes de terceiros do próprio motor, com os textos completos;
+  - o jogo não usa nenhum arquivo de terceiros: imagens, sons, música e modelos são feitos por código.
+- **SALA DE MÚSICA** (demonstração do áudio):
+  - 8 estados para ouvir: Exploração, Combate, Combate intenso, Chefe, Chefe em fúria, Evento especial, Vitória e Derrota;
+  - trocar de estado faz a mesma transição da partida;
+  - botão Parar;
+  - um efeito sonoro de exemplo por categoria;
+  - uma linha mostra o que está tocando.
+
+### Configurações: 3 volumes novos
+
+| Volume | Padrão | Faixa |
+|---|---|---|
+| Música | 60% | 0–100%, passos de 10% |
+| Efeitos | 100% | idem |
+| Interface | 80% | idem |
+
+- Botões − e + grandes (bons para toque); os volumes valem na hora e ficam salvos.
+- "Som" desligado continua calando tudo.
+- Saves antigos recebem os padrões sozinhos; nada se perde.
+
+### Música adaptativa na partida
+
+A música é composta para o jogo e gerada por código (não há arquivos de áudio). Estilo: fantasia sombria.
+
+| Estado | Quando toca |
 |---|---|
-| Planície do Eco | capim, flores amarelas, pedrinhas |
-| Brejo Sombrio | juncos, cogumelos, capim escuro |
-| Picos | cristais pequenos, pedrinhas claras |
-| Caldeira | pedrinhas escuras, brasas com brilho fraco |
-| Santuário | runas no chão com brilho fraco, pedrinhas, cristais pequenos |
-| Necrópole Silente | capim seco, ossos, cruzes pequenas, velas acesas |
+| Exploração | poucos inimigos |
+| Combate | 25 inimigos ou mais |
+| Combate intenso | 110 inimigos ou mais |
+| Chefe | chefe vivo |
+| Chefe em fúria | chefe na 2ª fase ou depois |
+| Evento especial | Fenda, evento regional ou desafio |
+| Vitória / Derrota | fim da partida (toca uma vez) |
 
-### Halo do chefe
+- **Mesma peça, camadas a mais:** Exploração, Combate e Combate intenso são a mesma música; instrumentos entram e saem sem cortar.
+- **Peças diferentes:** transição cruzada de 2 s. Ao voltar, a peça continua de onde parou.
+- **Pausa:** a música abaixa, sem parar.
+- **Peças:**
+  - Trilha: ré menor, 96 bpm;
+  - Chefe: lá frígio, 128 bpm;
+  - Evento: 72 bpm, sinos e coro;
+  - Vitória: ré maior;
+  - Derrota.
+- **Instrumentos sintetizados:** pad, flauta, coro, cordas, baixo, harpa, sinos e percussão.
 
-- **O que é:** um anel magenta no chão, embaixo do chefe, enquanto ele está ativo. É o mesmo para os 6 chefes.
-- **Movimento:** pulsa devagar; com "Efeitos reduzidos" ligado, fica parado.
-- **Motivo:** na Necrópole, o Rei sem túmulo sumia no meio dos inimigos verdes do bioma.
+### Sons
 
-### Sem mudança
+- **13 categorias:** ataque, magia, impacto, inimigo, chefe, coleta, baú, evolução, evento, interface, vitória, derrota e região.
+- **Novos:** magia, baú (antes o baú usava o som de evolução), derrota, clique, voltar e confirmar.
 
-- Números de combate, inimigos, armas, classes, save (versão 3) e configurações.
-- A partida sem classe ficou idêntica à 0.9 nas simulações de equilíbrio (detalhes no relatório).
+## O que muda nos bastidores (página de desenvolvimento)
 
-## Protótipos (fora do jogo)
+- **Licenças:**
+  - manifesto `data/licencas.json`;
+  - verificação automática no CI ("Licenças e dependências");
+  - procedimento de 12 itens para qualquer ferramenta nova.
+- **Desempenho:**
+  - cena de estresse própria: Necromante na Necrópole, horda de 240, chefe e lacaios;
+  - medida no CI nos 3 formatos de tela;
+  - comparação com uma linha de base: avisos e falhas por draw calls, objetos e tempo de quadro;
+  - a cena não vai para o jogo publicado.
+- **godot-debug-menu: descartado.** Testado isolado:
+  - não funciona na Web sem threads (CPU e GPU ficam em 0);
+  - não abre por toque;
+  - custa de 7% a 14% de FPS.
 
-Ficam em `prototipos/`, uma pasta que não entra no jogo publicado.
+## Números da medição (para a página de desenvolvimento, sem prometer desempenho em celular)
 
-- **ProtonScatter** (addon MIT para espalhar cenário):
-  - funciona na Web **só sem thread**;
-  - com a configuração padrão, gera de 151 a 170 draw calls contra 25 da alternativa própria, e monta o cenário de 3 a 9 vezes mais devagar;
-  - **veredito proposto: não usar no jogo**. A decoração do jogo é a alternativa própria.
-- **Godot Sound Manager** (addon MIT de áudio):
-  - tem volumes separados, música com transição e parar um som;
-  - **a troca de música falha com os sons gerados em código do jogo**;
-  - os players crescem sem limite numa rajada;
-  - **veredito proposto: não migrar agora**. Quando o jogo ganhar música e volumes, fazer no próprio sistema (`SoundBank`).
-- **Dialogic 2 e LimboAI:** não instalados. Há só observações de compatibilidade.
+Máquina sem placa de vídeo, horda de 240, medições estáveis:
 
-## Auditoria visual: fatos para uma página de desenvolvimento
+| Onde | Computador | Celular (retrato) | Celular (paisagem) |
+|---|---|---|---|
+| Executável de desenvolvimento | 28,8 FPS, 99 draw calls | 45,5 FPS | 41,8 FPS |
+| Navegador (Chrome, software) | 24,1 FPS | 14,8 FPS | 14,7 FPS |
 
-- **Capturas:** 107 capturas reais em 3 perfis; seleção em `docs/versoes/0.10-alpha/capturas/`.
-- **Principais achados:**
-  - chefes com a mesma silhueta (cone);
-  - orbes de XP viram confete em massa;
-  - números de dano empilham sobre o chefe;
-  - avisos da partida aparecem por trás dos painéis de nível, pausa e resultado;
-  - ícones de arma são siglas;
-  - Planície e Brejo eram parecidos (resolvido pela decoração).
-- **Identidade proposta:** "Ecos sobre a penumbra":
-  - paleta reservada: inimigo em vermelho, coleta em ciano, aliado em verde-osso, aviso em magenta;
-  - fogo separado de sangue;
-  - silhueta por classe e por chefe.
+## Testes registrados
 
-  Ainda é `PROPOSTO_NAO_APROVADO`.
+- 322 testes, 8.007 verificações, 0 falhas.
+- Smoke e simulação longa OK.
+- Licenças, comparador, Wiki e site OK.
+- O resultado do CI e a prévia ficam no relatório e no PR.
 
-## Testes executados
+## Ferramentas (decisões do proprietário, para a página "Ferramentas avaliadas")
 
-- **Suítes:** 303 testes, 7.605 verificações, 0 falhas (8 novos na suíte `ambiente_visual`).
-- **Smoke:** sem classe, Mago no Brejo e Necromante na Necrópole: OK.
-- **Simulação longa** de 300 s: OK.
-- **Ferramentas:** Wiki, site e catálogos OK.
-- **Protótipos:** exportados para a Web e rodados no Chromium (3 perfis, emulação) sem erros no console.
-- **Não testado:** aparelho físico e Android.
-
-
-## Manutenção posterior à integração do PR #35
-
-- **Falha inicial:** o workflow pós-merge #47435430254 falhou no smoke test de expansão com Mago no Brejo, na verificação de abertura da pausa por Esc.
-- **Causa identificada:** o smoke test pressionava e soltava Esc no mesmo ciclo de processamento.
-- **Correção integrada:** PR [#36](https://github.com/ederkm40/Cronicas-de-Eudora/pull/36), merge commit `92aa8735ba6b6bca091898975c2e5d30a8654381`. O teste agora mantém a tecla pressionada entre quadros distintos.
-- **CI pós-merge:** workflow [#47440764048](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47440764048) concluído com sucesso. Testes automatizados, smoke sem classe, smoke com Mago no Brejo, simulação de 5 minutos, testes da Wiki/site e Playwright em QA e produção passaram.
-- **Wiki publicada:** o mesmo workflow publicou o site e verificou a abertura. A homepage de `gh-pages` agora apresenta a versão oficial 0.9-alpha e o commit `92aa873`; a página do changelog também permanece atualizada.
-- **Estado oficial:** 0.9-alpha continua sendo a versão publicada. A 0.10-alpha está integrada na `main`, mas ainda não foi publicada. A próxima ação é revisar e aprovar seu conteúdo/design; não há mais pendência do smoke test que bloqueava o CI.
-- **Limites mantidos:** testes automatizados e emuladores não substituem validação humana em celulares físicos, que continua adiada.
+| Situação | Ferramentas |
+|---|---|
+| Avaliação futura | Dialogue Manager, LimboAI |
+| Pesquisa futura | Dialogic 2, Gaea, Beehave, State Charts, QuestSystem, Questify, Resonate |
+| Prova isolada quando houver missões com NPC | Dialogue & Quest System |
+| Descartadas | Gloot, Terrain3D, Phantom Camera (definitivamente), inkgd, Spatial Gardener, Inventory System, gdUnit4, GUT, godot-debug-menu (depois da prova) |
+| Pesquisa permanente | Asset Library |

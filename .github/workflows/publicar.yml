@@ -88,6 +88,12 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: bash tools/ci/verificar_gdscript.sh formato "$BASE"
 
+      # 4b. Licenças e dependências (0.11-alpha): nada entra sem registro (data/licencas.json)
+      - name: Licenças e dependências
+        run: |
+          python3 tools/licencas/test_verificar_dependencias.py -v
+          python3 tools/licencas/verificar_dependencias.py
+
       # 5. Testes do jogo
       - name: Importar o projeto
         run: ~/godot/godot --headless --path . --import
@@ -162,6 +168,45 @@ jobs:
           E2E_MODO: producao
           E2E_RENDERIZADOR: mesa
         run: xvfb-run -a npx playwright test
+
+      # 8b. Desempenho (0.11-alpha): cena de estresse na build de QA, nos 3 formatos de tela,
+      # comparada com a linha de base versionada. Ver docs/versoes/0.11-alpha/desempenho/.
+      - name: Medição de desempenho (cena de estresse, 3 formatos)
+        working-directory: tools/e2e
+        env:
+          E2E_DIR: ${{ runner.temp }}/qa
+          E2E_PORTA: "8061"
+          E2E_MODO: desempenho
+          E2E_RENDERIZADOR: mesa
+          E2E_SAIDA_DESEMPENHO: ${{ runner.temp }}/desempenho
+        run: xvfb-run -a npx playwright test
+
+      - name: Comparar o desempenho com a linha de base
+        run: |
+          python3 tools/desempenho/test_comparar_desempenho.py
+          BASE=docs/versoes/0.11-alpha/desempenho/linha_de_base.json
+          if [ -f "$BASE" ]; then
+            python3 tools/desempenho/comparar_desempenho.py --base "$BASE" --medicao "$RUNNER_TEMP/desempenho" \
+              --relatorio "$RUNNER_TEMP/desempenho/comparacao.md" --json "$RUNNER_TEMP/desempenho/comparacao.json"
+          else
+            echo "Sem linha de base ainda: só a medição (para criar a linha de base)."
+            python3 tools/desempenho/comparar_desempenho.py --criar-linha-de-base "$RUNNER_TEMP/desempenho" \
+              --saida "$RUNNER_TEMP/desempenho/linha_de_base_proposta.json" --origem "CI ${{ github.sha }}"
+            python3 tools/desempenho/comparar_desempenho.py --base "$RUNNER_TEMP/desempenho/linha_de_base_proposta.json" \
+              --medicao "$RUNNER_TEMP/desempenho" --relatorio "$RUNNER_TEMP/desempenho/comparacao.md"
+            echo "== Linha de base proposta (JSON):"
+            cat "$RUNNER_TEMP/desempenho/linha_de_base_proposta.json"
+          fi
+          [ -f "$RUNNER_TEMP/desempenho/comparacao.md" ] && cat "$RUNNER_TEMP/desempenho/comparacao.md" >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Guardar a medição de desempenho (30 dias)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: desempenho
+          path: ${{ runner.temp }}/desempenho
+          retention-days: 30
+          if-no-files-found: ignore
 
       - name: Guardar relatório e evidências da falha (7 dias)
         if: failure()

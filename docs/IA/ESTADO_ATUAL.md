@@ -1,21 +1,38 @@
 # Estado atual do projeto
 
-*Atualizado em 04/12/2026 pela 0.10-alpha (PR #35 aberto). A versão oficial continua a 0.9-alpha.*
+*Atualizado em 05/12/2026 na entrega da 0.11-alpha (branch `claude/fundacao-tecnica-0.11`, PR aberto, não integrado).*
 
 | | |
 |---|---|
-| **Versão oficial** | **0.9-alpha — A Arte dos Mortos** (PR [#30](https://github.com/ederkm40/Cronicas-de-Eudora/pull/30), commit `2118564`; deploy confirmado pelo workflow [#47367514712](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47367514712)) |
-| **Versão anterior** | 0.8-alpha (PR #28, commit `a427fdd`, workflow #47321123103) |
-| **Publicado** | jogo e Wiki oficiais (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). Build de produção **sem** a ponte de testes (decisão 0011) |
+| **Versão oficial** | **0.10-alpha — Auditoria visual**: no ar desde o `main` `e491cf8` (PR [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35), `c2151ad`; correções nos PRs #36 e #37; workflow #47449311657 publicou o jogo). Sem gameplay novo em relação à 0.9 |
+| **Versão anterior** | 0.9-alpha — A Arte dos Mortos (PR #30, commit `2118564`, workflow #47367514712) |
+| **Publicado** | jogo e Wiki oficiais (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). Build de produção **sem** a ponte de testes (decisão 0011) e sem a cena de medição (decisão 0023) |
 | **Proteção da `main`** | checks obrigatórios: `Testar e exportar` e `Publicar` |
-| **Em desenvolvimento** | **0.10-alpha** — auditoria visual e provas de conceito de ambiente e áudio (PR [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35), branch `claude/auditoria-visual-0.10-1796406491`, sem merge). Sem gameplay novo. |
+| **Em desenvolvimento** | **0.11-alpha — Fundação técnica**: licenças, medição de desempenho, sistema de áudio próprio. Branch `claude/fundacao-tecnica-0.11`. Música `PENDENTE_DE_APROVACAO` (escuta do proprietário) |
+| **Ferramentas** | `docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md` com as decisões aprovadas pelo proprietário; Wiki "Ferramentas avaliadas". Nenhum addon de terceiros no jogo |
 | **Fase** | 1, protótipo |
 
 ## Referências de inspiração (diretriz permanente desde a 0.9)
 
 Antes de planejar uma etapa de gameplay, leia `docs/design/REFERENCIAS_DE_INSPIRACAO.md` e `docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md`. São cinco referências: Vampire Survivors, Diablo IV, Path of Exile, Path of Exile 2 e Sobreviventes de Eldora (interna).
 
-## Em desenvolvimento: 0.10-alpha (PR #35)
+## 0.11-alpha: em desenvolvimento (branch `claude/fundacao-tecnica-0.11`)
+
+Relatório: `docs/versoes/0.11-alpha/RELATORIO.md` (e `AUDIO.md`, `desempenho/README.md`). Decisão 0023. `GameSettings` v3 (volumes; migração automática). Perfil sem mudança. Gameplay sem mudança (só sons: baú, derrota, música).
+
+| Item | Arquivos | Situação |
+|---|---|---|
+| Manifesto de licenças e tela Licenças | `data/licencas.json`, `ui/licenses_panel.gd`, `main_menu.gd` | testado (`fundacao_tecnica`, `telas_menu`) |
+| Verificação de dependências (local e CI) | `tools/licencas/verificar_dependencias.py` | testado; OK sem avisos |
+| Cena de estresse e métricas | `scenes/benchmark.tscn`, `scripts/benchmark/` | testado; medida nativo e no Chrome (3 perfis) |
+| Comparação com linha de base | `tools/desempenho/comparar_desempenho.py`, `desempenho.spec.js`, workflow | testado; a linha de base sai do CI |
+| godot-debug-menu | `prototipos/debug_menu/` | **descartado** (prova isolada) |
+| Barramentos e volumes | `audio/audio_buses.gd`, `game_settings.gd`, `settings_panel.gd` | testado (`audio`) |
+| SoundBank v2 | `sound_bank.gd` | testado (`audio`) |
+| Música gerada e adaptativa | `audio/music_synth.gd`, `audio/music_director.gd`, `audio/music_cues.gd`, `data/musica.json` | testado (`audio`, smoke); **aguarda escuta do proprietário** |
+| Sala de música | `ui/music_room_panel.gd` | testado (`audio`, `telas_menu`) |
+
+## 0.10-alpha: publicada (versão oficial) (PR #35)
 
 Etapa sem gameplay novo. Relatório: `docs/versoes/0.10-alpha/RELATORIO.md` (e `ESTUDO_VISUAL.md`, `PROTONSCATTER.md`, `AUDIO.md`). Decisão 0022. Save sem mudança (versão 3). Sem classe, a partida continua idêntica à 0.9.
 
@@ -26,7 +43,7 @@ Etapa sem gameplay novo. Relatório: `docs/versoes/0.10-alpha/RELATORIO.md` (e `
 | Halo do chefe (respeita "Efeitos reduzidos") | `boss_controller.gd`, `main.gd` | testado (`ambiente_visual`) |
 | Protótipo ProtonScatter (Necrópole) | `prototipos/protonscatter/` | executável; medido no computador e no Chromium (3 perfis). Veredito proposto: **não adotar** |
 | Protótipo Godot Sound Manager | `prototipos/sound_manager/` | executável; medido no computador e no Chromium (3 perfis). Veredito proposto: **não migrar agora** |
-| Dialogic 2 e LimboAI | — | não instalados (só observações) |
+| Dialogic 2 e LimboAI | — | não instalados; avaliados com as demais ferramentas no registro (`docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md`) |
 
 ## Publicada: 0.9-alpha (PR #30)
 
@@ -170,6 +187,7 @@ Mecânicas novas: **propostas experimentais** até o proprietário dizer que fic
 
 ## Estado dos testes
 
+- 0.11-alpha (local): **322 testes, 8.007 verificações, 0 falhas**. Smoke OK (música em "combate_intenso", ≤ 2 decks). Simulação longa OK. Licenças, comparador, Wiki e site OK. `gdlint`/`gdformat` OK. CI do PR #38 (commit `50f4883`): Playwright QA 44 aprovados e 7 pulados, produção 14 e 1 pulado, medição 3 aprovados; prévia verificada no ar. Linha de base de desempenho versionada.
 - 0.8-alpha (local): **261 testes, 7.340 verificações, 0 falhas, 0 pulados**. Smoke sem classe e com Mago/Brejo, Guerreiro/Picos e Arqueiro/Caldeira OK. Detalhes, equilíbrio, desempenho e CI no relatório da 0.8.
 - 0.7-alpha (local): **230 testes, 6.606 verificações, 0 falhas**. Smoke sem classe, `--classe=mago --bioma=brejo` (com o evento regional) e `--classe=guerreiro` OK. Simulação longa de 300 s OK (sem classe, Mago no Brejo e pior caso). Equilíbrio sem classe idêntico ao `main` `fec7a3e`. Desempenho igual ao da 0.6 dentro da variação. `gdlint`/`gdformat` OK; Wiki, site e catálogos OK. Playwright no CI (commit `8b72feb`): QA 40 aprovados e 5 pulados, produção 14 aprovados e 1 pulado, três perfis, WebGL 2 em Mesa/llvmpipe; prévia verificada no ar.
 

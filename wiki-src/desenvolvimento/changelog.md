@@ -4,6 +4,16 @@ resumo: Histórico editorial das atualizações publicadas do jogo.
 ordem: 95
 ---
 
+## 0.10-alpha — Auditoria visual (publicada)
+
+**No ar desde o `main` `e491cf8` · PR [#35](https://github.com/ederkm40/Cronicas-de-Eudora/pull/35) · Merge `c2151ad`; correções nos PRs #36 e #37.**
+
+- **Ambiente:** cada bioma ganhou decoração no chão, que só enfeita (não bloqueia, não fere, não dá nada). Os chefes ganharam um halo, que respeita a opção "Efeitos reduzidos".
+- **Estudos:** auditoria visual com capturas reais em 3 formatos de tela. Protótipos isolados do ProtonScatter e do Godot Sound Manager: **nenhum dos dois entrou no jogo**. O ProtonScatter nunca foi utilizado na Necrópole do jogo.
+- **Sem gameplay novo:** sem classe, a partida é idêntica à 0.9.
+
+---
+
 ## 0.9-alpha — A Arte dos Mortos (publicada)
 
 **Publicada em 04/12/2026 · PR [#30](https://github.com/ederkm40/Cronicas-de-Eudora/pull/30) · Merge `2118564` · Deploy confirmado:** workflow [#47367514712](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47367514712).

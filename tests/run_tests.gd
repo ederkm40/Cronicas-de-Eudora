@@ -30,6 +30,8 @@ const SUITES := [
 	"res://tests/suites/necropole.gd",
 	"res://tests/suites/matriz_de_classes.gd",
 	"res://tests/suites/ambiente_visual.gd",
+	"res://tests/suites/fundacao_tecnica.gd",
+	"res://tests/suites/audio.gd",
 ]
 const TEST_SAVE := "user://teste_progresso.json"
 const TEST_SETTINGS := "user://teste_configuracoes.json"

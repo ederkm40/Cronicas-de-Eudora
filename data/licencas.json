@@ -1,0 +1,145 @@
+{
+	"versao": 1,
+	"descricao": "Manifesto de licenças e dependências (0.11-alpha). Fonte única da tela Licenças do jogo e da verificação automática tools/licencas/verificar_dependencias.py. Toda dependência externa nova entra aqui ANTES de ser usada, depois do procedimento de docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md.",
+	"jogo": {
+		"nome": "Crônicas de Eudora",
+		"autoria": "Projeto Crônicas de Eudora",
+		"conteudo": "Código, regras, interface, modelos 3D, efeitos sonoros e música feitos para o projeto. Os sons e a música são gerados por código no próprio jogo; não há arquivos de áudio, imagens, fontes ou modelos de terceiros.",
+		"licenca": "Sem licença pública definida. O repositório não traz um arquivo de licença; a escolha é do proprietário."
+	},
+	"motor": {
+		"nome": "Godot Engine",
+		"versao": "4.7.2",
+		"licenca": "MIT",
+		"origem": "https://godotengine.org",
+		"repositorio": "https://github.com/godotengine/godot",
+		"uso_comercial": true,
+		"atribuicao": "obrigatoria",
+		"como_atribuir": "A tela Licenças mostra o texto da licença MIT do Godot e a lista de componentes de terceiros do motor, com as licenças completas, lidos do próprio executável (Engine.get_license_text, Engine.get_copyright_info e Engine.get_license_info). Assim a lista corresponde exatamente ao motor que está rodando.",
+		"distribuido": true,
+		"inclui": "O motor traz componentes próprios de terceiros (por exemplo, a fonte padrão da interface). Eles aparecem na tela Licenças, lidos do motor; o jogo não carrega nenhuma fonte ou imagem própria de terceiros."
+	},
+	"componentes": [],
+	"recursos_proprios": [
+		{
+			"caminho": "icon.svg",
+			"descricao": "Ícone do jogo, desenhado em SVG para o projeto."
+		},
+		{
+			"caminho": "wiki-src/assets/logo.svg",
+			"descricao": "Logotipo da Wiki, desenhado em SVG para o projeto (não vai no jogo)."
+		},
+		{
+			"caminho": "docs/versoes/*/capturas*",
+			"descricao": "Capturas de tela do próprio jogo, usadas nos relatórios (pastas capturas/ e arquivos capturas_*.png; não vão no jogo). Conferidas à mão na 0.11-alpha."
+		}
+	],
+	"ferramentas_desenvolvimento": [
+		{
+			"nome": "GDScript Toolkit (gdtoolkit)",
+			"pacote": "gdtoolkit",
+			"versao": "4.5.0",
+			"licenca": "MIT",
+			"manifesto": "requirements-ci.txt",
+			"uso": "gdlint e gdformat no CI"
+		},
+		{
+			"nome": "lark",
+			"pacote": "lark",
+			"versao": "1.2.2",
+			"licenca": "MIT",
+			"manifesto": "requirements-ci.txt",
+			"uso": "dependência do gdtoolkit"
+		},
+		{
+			"nome": "regex",
+			"pacote": "regex",
+			"versao": "2026.11.25",
+			"licenca": "Apache-2.0 AND CNRI-Python",
+			"manifesto": "requirements-ci.txt",
+			"uso": "dependência do gdtoolkit"
+		},
+		{
+			"nome": "docopt-ng",
+			"pacote": "docopt-ng",
+			"versao": "0.9.0",
+			"licenca": "MIT",
+			"manifesto": "requirements-ci.txt",
+			"uso": "dependência do gdtoolkit"
+		},
+		{
+			"nome": "PyYAML",
+			"pacote": "PyYAML",
+			"versao": "6.0.4",
+			"licenca": "MIT",
+			"manifesto": "requirements-ci.txt",
+			"uso": "dependência do gdtoolkit"
+		},
+		{
+			"nome": "radon",
+			"pacote": "radon",
+			"versao": "6.0.1",
+			"licenca": "MIT",
+			"manifesto": "requirements-ci.txt",
+			"uso": "dependência do gdtoolkit"
+		},
+		{
+			"nome": "mando",
+			"pacote": "mando",
+			"versao": "0.7.1",
+			"licenca": "MIT",
+			"manifesto": "requirements-ci.txt",
+			"uso": "dependência do radon"
+		},
+		{
+			"nome": "colorama",
+			"pacote": "colorama",
+			"versao": "0.4.6",
+			"licenca": "BSD-3-Clause",
+			"manifesto": "requirements-ci.txt",
+			"uso": "dependência do radon"
+		},
+		{
+			"nome": "six",
+			"pacote": "six",
+			"versao": "1.17.0",
+			"licenca": "MIT",
+			"manifesto": "requirements-ci.txt",
+			"uso": "dependência do mando"
+		},
+		{
+			"nome": "Playwright Test",
+			"pacote": "@playwright/test",
+			"versao": "1.65.1",
+			"licenca": "Apache-2.0",
+			"manifesto": "tools/e2e/package.json",
+			"uso": "testes de navegador no CI"
+		}
+	],
+	"prototipos": [
+		{
+			"nome": "ProtonScatter",
+			"pasta": "prototipos/protonscatter",
+			"repositorio": "https://github.com/HungryProton/scatter",
+			"commit": "7198cc00078ebde61307578137c3f35223c6e438",
+			"licenca": "MIT",
+			"situacao": "DESCARTADO (0.10-alpha)"
+		},
+		{
+			"nome": "Godot Sound Manager",
+			"pasta": "prototipos/sound_manager",
+			"repositorio": "https://github.com/nathanhoad/godot_sound_manager",
+			"commit": "1c041582db806a0d0edad77111d1fb7a009346ef",
+			"licenca": "MIT",
+			"situacao": "DESCARTADO (0.10-alpha)"
+		},
+		{
+			"nome": "godot-debug-menu",
+			"pasta": "prototipos/debug_menu",
+			"repositorio": "https://github.com/godot-extended-libraries/godot-debug-menu",
+			"commit": "ff124615a7da981722b3927343b9965a6a156718",
+			"licenca": "MIT",
+			"situacao": "DESCARTADO (0.11-alpha)"
+		}
+	]
+}
