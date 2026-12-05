@@ -23,6 +23,7 @@ const SETTINGS := &"configuracoes"
 const EQUIPMENT := &"equipamento"
 const COLLECTION := &"colecao"
 const LICENSES := &"licencas"
+const MUSIC_ROOM := &"musica"
 const TITLES := {
 	CHARACTERS: "Personagens",
 	MISSIONS: "Missões",
@@ -31,6 +32,7 @@ const TITLES := {
 	SHOP: "Loja",
 	SETTINGS: "Configurações",
 	LICENSES: "Licenças",
+	MUSIC_ROOM: "Sala de música",
 }
 const CHARACTER_NAME := "Personagem padrão"
 const MISSION_NAME := "Partida padrão"
@@ -54,6 +56,7 @@ var _run_options: RunOptionsPanel
 var _equipment: EquipmentPanel
 var _collection: CollectionPanel
 var _licenses: LicensesPanel
+var _music_room: MusicRoomPanel
 var _home_box: BoxContainer  ## Tela inicial: coluna (em pé) ou duas colunas (deitado).
 var _character_card: SummaryCard
 var _mission_card: SummaryCard
@@ -110,6 +113,13 @@ func _ready() -> void:
 	_screens[SETTINGS] = _build_screen(SETTINGS, _settings_panel)
 	_settings_panel.settings = settings
 	_settings_panel.settings_changed.connect(_apply_scale)
+	_settings_panel.settings_changed.connect(_apply_audio)
+	_apply_audio()
+	# Música (0.11-alpha): o diretor começa a gerar as peças já no menu; a partida que
+	# terminou deixa de tocar.
+	MusicDirector.ensure(get_tree()).stop_music(1.0)
+	_music_room = MusicRoomPanel.new()
+	_screens[MUSIC_ROOM] = _build_screen(MUSIC_ROOM, _music_room)
 	_licenses = LicensesPanel.new()
 	_licenses.layout_changed.connect(func(focus: Control) -> void: scroll_to.call_deferred(focus))
 	_screens[LICENSES] = _build_screen(LICENSES, _licenses)
@@ -152,6 +162,7 @@ func show_screen(screen: StringName) -> void:
 		EQUIPMENT: _equipment,
 		COLLECTION: _collection,
 		LICENSES: _licenses,
+		MUSIC_ROOM: _music_room,
 	}
 	if screen == CHARACTERS or screen == MISSIONS:
 		panels[screen].sync_with_setup()
@@ -200,6 +211,17 @@ func shop_panel() -> ShopPanel:
 
 func settings_panel() -> SettingsPanel:
 	return _settings_panel
+
+
+func music_room() -> MusicRoomPanel:
+	return _music_room
+
+
+## Volumes e "Som" (0.11-alpha): barramentos de áudio, valem também para a sala de música.
+func _apply_audio() -> void:
+	AudioBuses.apply(settings)
+	if _music_room and _music_room.sounds:
+		_music_room.sounds.enabled = settings.values.som
 
 
 func licenses_panel() -> LicensesPanel:
@@ -253,7 +275,7 @@ func _build_home() -> Control:
 	grid.add_theme_constant_override("v_separation", 16)
 	_home_box.add_child(grid)
 	for screen: StringName in [
-		CHARACTERS, MISSIONS, EQUIPMENT, COLLECTION, SHOP, SETTINGS, LICENSES
+		CHARACTERS, MISSIONS, EQUIPMENT, COLLECTION, SHOP, SETTINGS, MUSIC_ROOM, LICENSES
 	]:
 		var button := UiStyle.button(TITLES[screen], 30, 96)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL

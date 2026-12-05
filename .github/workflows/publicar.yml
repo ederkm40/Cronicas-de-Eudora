@@ -194,6 +194,8 @@ jobs:
               --saida "$RUNNER_TEMP/desempenho/linha_de_base_proposta.json" --origem "CI ${{ github.sha }}"
             python3 tools/desempenho/comparar_desempenho.py --base "$RUNNER_TEMP/desempenho/linha_de_base_proposta.json" \
               --medicao "$RUNNER_TEMP/desempenho" --relatorio "$RUNNER_TEMP/desempenho/comparacao.md"
+            echo "== Linha de base proposta (JSON):"
+            cat "$RUNNER_TEMP/desempenho/linha_de_base_proposta.json"
           fi
           [ -f "$RUNNER_TEMP/desempenho/comparacao.md" ] && cat "$RUNNER_TEMP/desempenho/comparacao.md" >> "$GITHUB_STEP_SUMMARY" || true
 

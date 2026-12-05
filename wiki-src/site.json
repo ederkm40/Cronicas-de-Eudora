@@ -1,8 +1,8 @@
 {
   "nome": "Crônicas de Eudora",
-  "descricao": "Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, builds, classes e progressão roguelite. Versão oficial 0.9-alpha, com necromancia, lacaios, fragmentos de alma, a Necrópole Silente e o Rei sem túmulo.",
-  "versao_oficial": "0.9-alpha",
-  "nome_versao": "A Arte dos Mortos",
+  "descricao": "Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, builds, classes e progressão roguelite. Versão oficial 0.10-alpha, que acrescenta a decoração do chão por bioma e o halo dos chefes ao conteúdo da 0.9-alpha: necromancia, lacaios, fragmentos de alma, a Necrópole Silente e o Rei sem túmulo.",
+  "versao_oficial": "0.10-alpha",
+  "nome_versao": "Auditoria visual",
   "categorias": [
     {
       "id": "personagens",

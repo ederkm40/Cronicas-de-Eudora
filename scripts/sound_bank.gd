@@ -6,9 +6,54 @@ extends Node
 ## para uma horda inteira morrendo não virar ruído. Funciona também na pausa (sons de menu).
 ##
 ## No navegador, o áudio só começa depois do primeiro toque ou clique (regra dos navegadores).
+##
+## 0.11-alpha (SoundBank v2): cada som tem uma categoria (CATEGORY_OF) e toca no barramento
+## dela (AudioBuses): os efeitos no "Efeitos", os da interface no "Interface", com filas de
+## players separadas e de tamanho fixo (um clique de menu nunca rouba a voz de uma explosão e
+## nenhum player é criado durante o jogo). O som ambiente toca no barramento "Ambiente".
+## Sons novos podem ser registrados em tempo de execução com `register()`.
 
 const RATE := 22050
-const VOICES := 10
+const VOICES := 10  ## Players dos efeitos (fila circular).
+const UI_VOICES := 3  ## Players da interface.
+## Categorias de efeitos sonoros. A interface toca no barramento próprio; o resto, em Efeitos.
+const CATEGORIES := {
+	&"ataque": "Ataques e golpes",
+	&"magia": "Magias e habilidades",
+	&"impacto": "Impactos e explosões",
+	&"inimigo": "Inimigos",
+	&"chefe": "Chefes",
+	&"coleta": "Coletas",
+	&"bau": "Baús",
+	&"evolucao": "Evoluções e níveis",
+	&"evento": "Eventos e avisos",
+	&"interface": "Interface",
+	&"vitoria": "Vitória",
+	&"derrota": "Derrota",
+	&"regiao": "Sons das regiões",
+}
+const CATEGORY_OF := {
+	&"golpe": &"ataque",
+	&"esquiva": &"ataque",
+	&"magia": &"magia",
+	&"mao_da_cripta": &"magia",
+	&"explosao": &"impacto",
+	&"dano": &"impacto",
+	&"abate": &"inimigo",
+	&"chefe": &"chefe",
+	&"fase": &"chefe",
+	&"orbe": &"coleta",
+	&"bau": &"bau",
+	&"nivel": &"evolucao",
+	&"evolucao": &"evolucao",
+	&"alerta": &"evento",
+	&"fenda": &"evento",
+	&"vitoria": &"vitoria",
+	&"derrota": &"derrota",
+	&"ui_clique": &"interface",
+	&"ui_voltar": &"interface",
+	&"ui_confirmar": &"interface",
+}
 ## Intervalo mínimo (s) entre duas vezes o mesmo som.
 const MIN_GAP := {
 	&"golpe": 0.07,
@@ -44,6 +89,12 @@ const VOLUME_DB := {
 	&"fase": -6.0,
 	&"sino": -9.0,
 	&"mao_da_cripta": -12.0,
+	&"magia": -12.0,
+	&"bau": -8.0,
+	&"derrota": -6.0,
+	&"ui_clique": -14.0,
+	&"ui_voltar": -15.0,
+	&"ui_confirmar": -12.0,
 }
 
 ## Duração de cada som (s). A forma da onda vem da função `_wave_<nome>`.
@@ -70,6 +121,12 @@ const LENGTHS := {
 	&"fase": 0.9,
 	&"sino": 0.9,
 	&"mao_da_cripta": 0.28,
+	&"magia": 0.3,
+	&"bau": 0.55,
+	&"derrota": 1.4,
+	&"ui_clique": 0.04,
+	&"ui_voltar": 0.07,
+	&"ui_confirmar": 0.16,
 }
 ## Som ambiente contínuo de cada região (0.7-alpha), em laço. Gerado só quando a região usa.
 const AMBIENCE_SECONDS := 4.0
@@ -83,8 +140,11 @@ var played := {}  ## Som -> vezes tocado (usado pelos testes).
 var ambience := &""  ## Som ambiente tocando agora (testes).
 
 var _streams := {}
+var _registered := {}  ## som -> {stream, categoria, volume_db, intervalo} (register())
 var _players: Array[AudioStreamPlayer] = []
+var _ui_players: Array[AudioStreamPlayer] = []
 var _next := 0
+var _next_ui := 0
 var _last := {}
 var _clock := 0.0
 var _ambience_player: AudioStreamPlayer
@@ -92,11 +152,19 @@ var _ambience_player: AudioStreamPlayer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	AudioBuses.ensure()
 	_build()
 	for i in VOICES:
-		var player := AudioStreamPlayer.new()
-		add_child(player)
-		_players.append(player)
+		_players.append(_new_player(AudioBuses.SFX))
+	for i in UI_VOICES:
+		_ui_players.append(_new_player(AudioBuses.UI))
+
+
+func _new_player(bus: StringName) -> AudioStreamPlayer:
+	var player := AudioStreamPlayer.new()
+	player.bus = bus
+	add_child(player)
+	return player
 
 
 func _process(delta: float) -> void:
@@ -111,29 +179,88 @@ func _process(delta: float) -> void:
 
 ## Toca um som pelo nome. Retorna false se o som não existe, está desligado ou repetiu cedo.
 func play(sound: StringName, pitch: float = 1.0) -> bool:
-	if not enabled or not _streams.has(sound):
+	if not enabled or not has_sound(sound):
 		return false
-	var gap: float = MIN_GAP.get(sound, 0.0)
+	var extra: Dictionary = _registered.get(sound, {})
+	var gap: float = extra.get("intervalo", MIN_GAP.get(sound, 0.0))
 	if _clock - float(_last.get(sound, -100.0)) < gap:
 		return false
 	_last[sound] = _clock
 	played[sound] = int(played.get(sound, 0)) + 1
-	var player := _players[_next]
-	_next = (_next + 1) % _players.size()
-	player.stream = _streams[sound]
-	player.volume_db = VOLUME_DB.get(sound, -10.0)
+	var player: AudioStreamPlayer
+	if category_of(sound) == &"interface":
+		player = _ui_players[_next_ui]
+		_next_ui = (_next_ui + 1) % _ui_players.size()
+	else:
+		player = _players[_next]
+		_next = (_next + 1) % _players.size()
+	player.stream = extra.get("stream", _streams.get(sound))
+	player.volume_db = extra.get("volume_db", VOLUME_DB.get(sound, -10.0))
 	player.pitch_scale = pitch
 	player.play()
 	return true
+
+
+## Registra um som novo (gerado ou carregado) numa categoria. Substitui um registro anterior
+## com o mesmo nome; os sons de fábrica (LENGTHS) continuam como estão.
+func register(
+	sound: StringName,
+	stream: AudioStream,
+	category: StringName = &"impacto",
+	volume_db: float = -10.0,
+	min_gap: float = 0.0
+) -> void:
+	_registered[sound] = {
+		"stream": stream, "categoria": category, "volume_db": volume_db, "intervalo": min_gap
+	}
+
+
+## Categoria de um som (CATEGORIES). Sons sem categoria contam como efeitos de região.
+func category_of(sound: StringName) -> StringName:
+	if _registered.has(sound):
+		return _registered[sound].categoria
+	return CATEGORY_OF.get(sound, &"regiao")
+
+
+## Para um som que esteja tocando agora (em qualquer player).
+func stop(sound: StringName) -> void:
+	var stream: AudioStream = stream_of(sound)
+	for player in _players + _ui_players:
+		if player.stream == stream and player.playing:
+			player.stop()
+
+
+## Para todos os efeitos e o som ambiente (a música é do MusicDirector).
+func stop_all() -> void:
+	for player in _players + _ui_players:
+		player.stop()
+	if _ambience_player:
+		_ambience_player.stop()
+
+
+## Players criados por este banco (fixo: VOICES + UI_VOICES + 1 do ambiente).
+func player_count() -> int:
+	var total := 0
+	for child in get_children():
+		if child is AudioStreamPlayer:
+			total += 1
+	return total
+
+
+## Quantos players estão tocando agora (testes e a sala de música).
+func playing_count() -> int:
+	var total := 0
+	for player in _players + _ui_players:
+		total += int(player.playing)
+	return total
 
 
 ## Começa o som ambiente da região em laço (ou para, com &""). Respeita "Som".
 func play_ambience(name: StringName) -> void:
 	ambience = name
 	if _ambience_player == null:
-		_ambience_player = AudioStreamPlayer.new()
+		_ambience_player = _new_player(AudioBuses.AMBIENCE)
 		_ambience_player.volume_db = AMBIENCE_DB
-		add_child(_ambience_player)
 	_ambience_player.stop()
 	if name == &"" or not enabled or not has_method("_ambience_" + String(name)):
 		return
@@ -148,10 +275,12 @@ func play_ambience(name: StringName) -> void:
 
 
 func has_sound(sound: StringName) -> bool:
-	return _streams.has(sound)
+	return _streams.has(sound) or _registered.has(sound)
 
 
-func stream_of(sound: StringName) -> AudioStreamWAV:
+func stream_of(sound: StringName) -> AudioStream:
+	if _registered.has(sound):
+		return _registered[sound].stream
 	return _streams.get(sound)
 
 
@@ -267,6 +396,44 @@ func _wave_sino(t: float, _n: float) -> float:
 func _wave_mao_da_cripta(t: float, n: float) -> float:
 	var thud := _sine(t, lerpf(120.0, 60.0, t / 0.28)) * 0.6
 	return (thud + n * 0.35 * _decay(t, 0.12)) * _decay(t, 0.28)
+
+
+## 0.11-alpha: magia (brilho que sobe), baú (fecho e moedas), derrota (descida lenta em
+## menor) e os sons da interface (clique seco, voltar mais grave, confirmar em duas notas).
+func _wave_magia(t: float, n: float) -> float:
+	var shimmer := _sine(t, lerpf(600.0, 1400.0, t / 0.3)) + _sine(t, lerpf(900.0, 2100.0, t / 0.3))
+	return (shimmer * 0.3 + n * 0.08) * _decay(t, 0.3)
+
+
+func _wave_bau(t: float, n: float) -> float:
+	if t < 0.08:
+		return (n * 0.5 + _sine(t, 180.0) * 0.5) * _decay(t, 0.08)
+	var c := t - 0.08
+	var coins := _sine(c, 1975.5) * 0.3 + _sine(c, 2637.0) * 0.2 + _sine(c, 3135.9) * 0.15
+	return coins * _decay(fmod(c, 0.12) + 0.01, 0.16) * _decay(c, 0.47)
+
+
+func _wave_derrota(t: float, _n: float) -> float:
+	var notes := [293.66, 261.63, 233.08, 220.0]  # Ré, Dó, Si bemol, Lá: descida em Ré menor
+	var index := mini(int(t / 0.35), 3)
+	var local := t - index * 0.35
+	var tone: float = notes[index]
+	var voice := _sine(t, tone) + _sine(t, tone * 2.0) * 0.25 + _sine(t, tone * 0.5) * 0.4
+	var length := 1.05 if index == 3 else 0.35
+	return voice * 0.32 * _decay(local + 0.01, length + 0.02) * _decay(t, 1.4) * 1.0
+
+
+func _wave_ui_clique(t: float, n: float) -> float:
+	return (_sine(t, 1800.0) * 0.5 + n * 0.2) * _decay(t, 0.04)
+
+
+func _wave_ui_voltar(t: float, _n: float) -> float:
+	return _sine(t, lerpf(900.0, 520.0, t / 0.07)) * 0.6 * _decay(t, 0.07)
+
+
+func _wave_ui_confirmar(t: float, _n: float) -> float:
+	var tone := 659.25 if t < 0.07 else 987.77
+	return _sine(t, tone) * 0.5 * _decay(fmod(t, 0.07) + 0.005, 0.1)
 
 
 ## Necrópole: coro grave (duas notas em quinta que respiram) e vento fino entre as lápides.

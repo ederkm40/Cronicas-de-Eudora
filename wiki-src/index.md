@@ -4,18 +4,20 @@ resumo: Wiki oficial do RPG de ação isométrico de hordas, com combate automá
 ---
 **Crônicas de Eudora** é um RPG de ação isométrico com combate contínuo contra hordas. A experiência combina movimento controlado pelo jogador, ataques automáticos, escolhas de build durante a partida e progressão permanente entre partidas.
 
-A versão oficial **0.9-alpha — A Arte dos Mortos** reúne 12 classes, 36 subclasses, 13 personagens, 60 armas da expansão inicial e sistemas de combate elemental, baús, relíquias, equipamento persistente, missões e progressão permanente. A atualização 0.9 acrescenta necromancia com 13 tipos de lacaio, fragmentos de alma, restos de inimigos, sacrifício, 16 armas, 4 passivas, 9 relíquias e 6 sinergias novas. Também introduz a Necrópole Silente, seis inimigos e o chefe Rei sem túmulo. A partida original continua disponível quando nenhuma classe é selecionada.
+A versão oficial é a **0.10-alpha — Auditoria visual**, publicada a partir da `main` (commit `e491cf8`). Ela acrescenta a decoração do chão por bioma e o halo sob os chefes ao conteúdo da **0.9-alpha — A Arte dos Mortos**, que reúne 12 classes, 36 subclasses, 13 personagens, 60 armas da expansão inicial e sistemas de combate elemental, baús, relíquias, equipamento persistente, missões e progressão permanente. A atualização 0.9 acrescenta necromancia com 13 tipos de lacaio, fragmentos de alma, restos de inimigos, sacrifício, 16 armas, 4 passivas, 9 relíquias e 6 sinergias novas. Também introduz a Necrópole Silente, seis inimigos e o chefe Rei sem túmulo. A partida original continua disponível quando nenhuma classe é selecionada.
 
 {{jogar}}
 
-> **Versão oficial: 0.9-alpha — A Arte dos Mortos** {PUBLICADO}
-> O jogo continua na fase de **protótipo**. A versão 0.9-alpha está implementada, testada automaticamente e publicada. O equilíbrio permanece provisório e as mecânicas novas continuam `PROPOSTO_NAO_APROVADO` até aprovação de design. Ainda não houve testes com pessoas ou celulares físicos.
+> **Versão oficial: 0.10-alpha — Auditoria visual** {PUBLICADO}
+> O jogo continua na fase de **protótipo**. A versão 0.10-alpha está implementada, testada automaticamente e publicada (o jogo no ar vem do commit `e491cf8` da `main`). O equilíbrio permanece provisório e as mecânicas novas continuam `PROPOSTO_NAO_APROVADO` até aprovação de design. Ainda não houve testes com pessoas ou celulares físicos.
 
 ## Enciclopédia
 
 {{categorias}}
 
-## O que há na versão 0.9-alpha
+## O que há na versão 0.10-alpha
+
+- **Ambiente (0.10):** decoração do chão por bioma (capim, flores, juncos, cristais, ossos, velas), sem colisão, e um halo no chão sob o chefe.
 
 - **Classes e personagens:** 12 classes, 36 subclasses e 13 personagens; escolha de classe opcional.
 - **Arsenal e builds:** 60 armas da expansão inicial, 33 passivas, 14 comportamentos, evoluções, além de 16 armas e 4 passivas novas na expansão de necromancia.
@@ -31,6 +33,7 @@ A versão oficial **0.9-alpha — A Arte dos Mortos** reúne 12 classes, 36 subc
 
 | Data | Versão | O que mudou |
 |---|---|---|
+| 04/12/2026 | 0.10-alpha | Auditoria visual: decoração do chão por bioma e halo dos chefes; protótipos ProtonScatter e Godot Sound Manager descartados (PR #35; no ar a partir do commit `e491cf8`) |
 | 04/12/2026 | 0.9-alpha | Necromancia, 13 tipos de lacaio, fragmentos de alma, restos, 16 armas, 9 relíquias, Necrópole Silente e Rei sem túmulo (PR #30; deploy confirmado) |
 | 04/12/2026 | 0.8-alpha | Seleção de personagem e missão corrigida, menu revisto em 7 resoluções, eventos nos Picos e na Caldeira e Baú do desafio (PR #28) |
 | 04/12/2026 | 0.7-alpha | HUD mobile responsivo, acessibilidade, Mago, Brejo Sombrio, evento regional, relíquias e save v3 (PR #23; deploy confirmado) |
@@ -49,8 +52,8 @@ O histórico completo fica no [[desenvolvimento/changelog|Changelog]].
 ## Estado do desenvolvimento
 
 - **Fase atual:** fase 1, protótipo.
-- **Versão oficial:** 0.9-alpha — A Arte dos Mortos, integrada à `main` e publicada pelo workflow #47367514712.
-- **Em desenvolvimento:** 0.10-alpha, auditoria visual, decoração de biomas e halo dos chefes (PR #35 integrado; CI corrigido e aprovado após o PR #36; ainda não publicada).
-- **Próxima prioridade:** revisão e aprovação de design da 0.10-alpha antes de qualquer publicação; validação externa permanece adiada para etapa posterior.
+- **Versão oficial:** 0.10-alpha — Auditoria visual (PR #35; no ar a partir do commit `e491cf8` da `main`). Antes dela: 0.9-alpha — A Arte dos Mortos, publicada pelo workflow #47367514712.
+- **Em desenvolvimento:** 0.11-alpha — Fundação técnica: tela de licenças, medição de desempenho e sistema de áudio com música adaptativa {EM_DESENVOLVIMENTO}.
+- **Próxima prioridade:** aprovação da música pelo proprietário (escuta) e revisão de design da 0.10-alpha; validação externa permanece adiada para etapa posterior.
 - **Validação com pessoas:** a rodada de 5 a 10 jogadores em celulares físicos continua prevista, mas foi adiada pelo proprietário.
 - **Acompanhe:** [[desenvolvimento|Painel de desenvolvimento]] · [[desenvolvimento/roadmap|Roadmap]] · [[desenvolvimento/relatorios|Relatórios]]

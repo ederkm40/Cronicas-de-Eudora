@@ -45,6 +45,7 @@ var settings: GameSettings
 var hazards: HazardZones
 var director: EventDirector
 var sounds: SoundBank
+var music: MusicCues  ## Escolhe o estado da música (0.11-alpha).
 var feedback: CombatFeedback
 var feel: GameFeel
 var pause_menu: PauseMenu
@@ -198,6 +199,10 @@ func _ready() -> void:
 
 	sounds = SoundBank.new()
 	add_child(sounds)
+	# Música adaptativa (0.11-alpha): os gatilhos leem a partida e pedem ao MusicDirector.
+	music = MusicCues.new()
+	music.game = self
+	add_child(music)
 	feedback = CombatFeedback.new()
 	add_child(feedback)
 	feel = GameFeel.new()
@@ -316,6 +321,7 @@ func _apply_settings() -> void:
 	hud.set_left_handed(settings.left_handed())
 	camera_rig.shake_enabled = settings.values.tremor
 	sounds.enabled = settings.values.som
+	AudioBuses.apply(settings)  # volumes de música, efeitos e interface; "Som" cala tudo
 	feedback.enabled = settings.values.numeros_dano
 
 
@@ -606,6 +612,8 @@ func _finish(won: bool) -> void:
 	if won:
 		get_tree().paused = true  # congela a horda atrás da tela de vitória
 		sounds.play(&"vitoria")
+	else:
+		sounds.play(&"derrota")
 	ecos_earned = meta.record_run(_elapsed, _kills, stats.bosses_defeated, won)
 	expansion.finish(won, _elapsed, _kills)
 	meta.save()

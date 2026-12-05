@@ -26,6 +26,7 @@ const MENU_SCREENS := [
 	&"loja",
 	&"configuracoes",
 	&"licencas",
+	&"musica",
 ]
 const MIN_FONT := 20  ## Tamanho mínimo de fonte, em unidades lógicas (como no HUD).
 const MIN_BUTTON := 64.0  ## Altura mínima de um botão tocável, em unidades lógicas.

@@ -127,6 +127,10 @@ func _exit_tree() -> void:
 
 
 func _setup_run() -> void:
+	# A música é gerada inteira aqui, no preparo (que não é medido), e não durante a medição.
+	var director := MusicDirector.find(get_tree())
+	if director != null:
+		director.render_all_now()
 	game.player.invulnerable = true
 	game.orbs.magnet_radius = 8.0  # ímã de fim de partida: a quantidade de orbes não cresce sem parar
 	game.enemies.spawning_enabled = false
@@ -184,10 +188,8 @@ func _process(delta: float) -> void:
 ## A horda e o chefe estão em cena e a música já foi gerada (gerar a música custa CPU nos
 ## primeiros segundos e sujaria a medição).
 func _ready_to_measure() -> bool:
-	var music_ready := true
-	var director := get_tree().root.get_node_or_null("DiretorDeMusica")
-	if director != null and director.has_method("is_idle"):
-		music_ready = director.is_idle()
+	var director := MusicDirector.find(get_tree())
+	var music_ready := director == null or director.is_idle()
 	return (
 		music_ready
 		and game.enemies.boss_index() != -1
