@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0021: Lacaios como um exército próprio, fora do EnemyManager, com regras em dados · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, builds, classes e progressão roguelite. Versão oficial 0.11-alpha, com licenças verificáveis, medição de desempenho e sistema de áudio próprio com música adaptativa.">
+<link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/wiki.css">
+</head>
+<body data-raiz="../../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #40, branch <code>docs/sync-0.11-official-release</code>, commit <code>0e7b327</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../../"><img src="../../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../../personagens/">Personagens</a></li><li><a href="../../../armas/">Armas</a></li><li><a href="../../../melhorias/">Melhorias</a></li><li><a href="../../../inimigos/">Inimigos</a></li><li><a href="../../../chefes/">Chefes</a></li><li><a href="../../../itens/">Itens e equipamentos</a></li><li><a href="../../../mapas/">Mapas e ambientes</a></li><li><a href="../../../combate/">Sistemas de combate</a></li><li><a href="../../../progressao/">Progressão</a></li><li><a href="../../../controles/">Controles</a></li><li><a href="../../../estrategias/">Estratégias</a></li><li><a href="../../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../" aria-current=page>Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../../personagens/">Personagens</a></li><li><a href="../../../armas/">Armas</a></li><li><a href="../../../melhorias/">Melhorias</a></li><li><a href="../../../inimigos/">Inimigos</a></li><li><a href="../../../chefes/">Chefes</a></li><li><a href="../../../itens/">Itens e equipamentos</a></li><li><a href="../../../mapas/">Mapas e ambientes</a></li><li><a href="../../../combate/">Sistemas de combate</a></li><li><a href="../../../progressao/">Progressão</a></li><li><a href="../../../controles/">Controles</a></li><li><a href="../../../estrategias/">Estratégias</a></li><li><a href="../../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../" aria-current=page>Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../../">Wiki</a> › <a href="../../">Painel de desenvolvimento</a> › <a href="../">Decisões técnicas</a></nav>
+<article>
+<h1>0021: Lacaios como um exército próprio, fora do EnemyManager, com regras em dados</h1>
+
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#contexto">Contexto</a></li><li><a href="#decisao">Decisão</a></li><li><a href="#consequencias">Consequências</a></li></ol></details>
+<div class="tabela"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Situação</strong></td><td>Aceita (técnica). O design da necromancia, dos 13 tipos de lacaio, dos fragmentos, dos restos, das regras, da Necrópole, dos inimigos novos e do Rei sem túmulo é <code>PROPOSTO_NAO_APROVADO</code></td></tr><tr><td><strong>Data</strong></td><td>04/12/2026</td></tr></tbody></table></div>
+<h2 id="contexto">Contexto</h2>
+<p>Até a 0.8, "invocação" era só uma forma de dano. A habilidade do Necromante e algumas armas criavam entidades temporárias em <code>SkillEntities</code>. Essas entidades não tinham vida, não eram atacadas, não morriam e não tinham papel. A 0.9-alpha pediu necromancia de verdade:</p>
+<ul><li>lacaios variados, com vida e função;</li><li>um recurso de almas;</li><li>restos de inimigos;</li><li>reanimação, sacrifício e explosão;</li><li>ressurreição limitada, sem laço infinito;</li><li>inimigos e um chefe que respondem ao exército.</li></ul>
+<p>Tudo isso com desempenho no navegador do celular, sem threads e <strong>sem inchar o <code>EnemyManager</code></strong>, que já estava perto do limite de 20 métodos públicos do <code>gdlint</code>.</p>
+<h2 id="decisao">Decisão</h2>
+<ol><li><strong>Um exército próprio: <code>MinionArmy</code>.</strong> É um nó filho do <code>SkillRuntime</code>, chamado "Lacaios", e guarda os lacaios num array de dicionários. Cada lacaio tem tipo, posição, vida, alvo, arma de origem e marcas de temporário ou permanente.<ul><li><strong>Comportamentos em <code>MinionBehaviors</code></strong> (um <code>RefCounted</code>): corpo a corpo, atirador, conjurador, espectro, guardião, explosivo, lanterna, devorador e rastro. Ficam fora do exército para que cada arquivo caiba no limite de 1.000 linhas.</li><li><strong>Desenho em <code>MinionRenderer</code>:</strong> um <code>MultiMesh</code> por forma (15 formas), como os inimigos. Nenhum nó por lacaio.</li><li><strong>Teto global de 36 lacaios</strong> (<code>limite_total</code> nos dados). Com o teto cheio, uma invocação nova não acontece; nenhum lacaio existente é removido para abrir espaço.</li></ul></li><li><strong>Tipos e economia em dados.</strong> <code>data/invocacoes.json</code> guarda os 13 tipos (vida, dano, armadura, alvo, comportamento, limite, tempo para reerguer), os fragmentos de alma e os restos. O <code>ContentValidator</code> confere as referências: uma arma de lacaio sem tipo, um tipo inexistente ou uma regra desconhecida reprovam os dados.</li><li><strong>Quatro comportamentos de arma novos</strong> em <code>data/armas.json</code>, ligados por <code>SkillRuntime</code> e <code>SkillEntities</code>:<ul><li><code>lacaio</code>: mantém N lacaios permanentes, sincronizados com o nível da arma;</li><li><code>restos</code>: detona restos;</li><li><code>reanimar</code>: ergue revenantes temporários a partir dos restos;</li><li><code>sacrificio</code>: o lacaio mais ferido vira uma explosão.</li></ul></li></ol>
+<p>Uma habilidade de classe de comportamento <code>invocacao</code> com a chave <code>lacaio</code> passa a criar lacaios temporários de verdade.</p>
+<ol><li><strong>Regras em vez de números.</strong> Um efeito novo, <code>{&quot;tipo&quot;: &quot;lacaios&quot;, &quot;regra&quot;: ...}</code>, vale em relíquias, únicos, sinergias e subclasses. São 9 regras, aplicadas por <code>MinionArmy.set_rules()</code>, que o <code>RunExpansion</code> chama sempre que os efeitos mudam. Os únicos do equipamento persistente passaram a contribuir efeitos pela mesma via (<code>Equipment.equipped_effects</code>, <code>RunLoadout.equipment_effects</code>).</li><li><strong>Atributos novos na ficha:</strong> <code>dano_lacaio</code>, <code>vida_lacaio</code>, <code>velocidade_lacaio</code> e <code>fragmentos</code>. Passivas, afixos e conjuntos os alteram como qualquer outro atributo.</li><li><strong>Segurança contra laço infinito:</strong><ul><li>lacaios <strong>nunca</strong> deixam restos;</li><li>um revenante não gera revenante;</li><li>a explosão ao morrer não cria lacaio;</li><li>testes em <code>tests/suites/lacaios.gd</code> cobrem isso.</li></ul></li><li><strong>O <code>EnemyManager</code> só ganhou o mínimo.</strong> Três comportamentos de inimigo: <code>cacador</code>, <code>drenador</code> e <code>falange</code>. Também ganhou dados que o exército escreve e ele só lê: <code>decoys</code> (iscas) e <code>hunt_points</code> (onde estão os lacaios). O exército lê os inimigos pela interface pública que já existia (<code>indices_in_radius</code>, <code>damage</code>, <code>kind_of</code>). O único método público novo é <code>heal()</code>.</li><li><strong>Chefe:</strong> um estado novo, <code>RITUAL</code>, no <code>BossController</code>. Ele entra no rodízio só dos chefes cujos dados pedem (<code>ATTACK_IDS[&quot;ritual&quot;]</code>). A Sentinela do Eco continua com o rodízio original, e há um teste para isso.</li><li><strong>Save inalterado (versão 3).</strong> O contador <code>lacaios</code>, as missões e conquistas novas e o desbloqueio da Necrópole usam as estruturas existentes do perfil. Não houve migração, porque o formato não mudou.</li></ol>
+<h2 id="consequencias">Consequências</h2>
+<ul><li><strong>Desempenho medido</strong> (simulação longa de 300 s, Godot headless):<ul><li>Necromante na Necrópole: média de 2,55 ms por quadro, p95 de 6,85 ms, 445 nós;</li><li>sem classe: média de 2,09 a 2,47 ms e 345 nós (8 a mais que a 0.8: 6 MultiMesh de inimigos novos e 2 nós do exército; o desenho dos lacaios cria as formas só quando aparecem).</li><li>O exército não roda quando não há lacaios, restos nem fila.</li></ul></li><li><strong>A partida sem classe não mudou:</strong> as simulações de equilíbrio deram os mesmos números da 0.8.</li><li><strong>Custos que ficam:</strong><ul><li><code>MinionArmy</code> está com cerca de 930 linhas. Um comportamento novo deve ir para <code>MinionBehaviors</code> ou para uma classe auxiliar nova.</li><li>A colisão das lápides continua circular, embora o desenho seja uma placa.</li><li>O ganho de fragmentos pode estar generoso: 2 marés em 60 s no smoke do Necromante. Fica para balanceamento.</li></ul></li></ul>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.11-alpha “Fundação técnica” · Wiki Prévia · commit 0e7b327</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/sync-0.11-official-release/docs/decisoes/0021-lacaios-como-exercito-proprio.md" rel="noopener">Ver o documento de origem</a></p>
+</footer>
+<script src="../../../assets/busca.js" defer></script>
+</body>
+</html>
