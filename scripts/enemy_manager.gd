@@ -481,7 +481,7 @@ func hit_at(point: Vector3, radius: float) -> int:
 func indices_in_radius(center: Vector3, radius: float) -> PackedInt32Array:
 	var found := PackedInt32Array()
 	for i in range(count - 1, -1, -1):
-		var reach := radius + body_radius(i)
+		var reach := radius + _k_radius[_kind[i]]  # = body_radius(i), sem a chamada
 		var p := _positions[i]
 		if Vector2(p.x - center.x, p.z - center.z).length_squared() < reach * reach:
 			found.append(i)

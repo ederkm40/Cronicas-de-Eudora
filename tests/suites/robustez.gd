@@ -101,7 +101,7 @@ func test_geracao_em_passos_curtos() -> void:
 	var samples := synth.length * synth.layers.size()
 	_check(int(per_stage.get("notas", 0)) > 10, "notas em vários passos")
 	_check(
-		int(per_stage.get("volume", 0)) >= samples / (MusicSynth.CHUNK * 8),
+		int(per_stage.get("volume", 0)) >= synth.length / (MusicSynth.CHUNK * 3),
 		"volume em vários passos (%d)" % int(per_stage.get("volume", 0))
 	)
 	_check(
@@ -236,7 +236,7 @@ func test_grade_separacao_igual_a_conta_direta() -> void:
 	_check(grid._dense, "inimigos juntos: array denso")
 	var worst := 0.0
 	for i in positions.size():
-		var a := grid.separation(i, positions, positions.size(), 0.75)
+		var a := grid.separation(i, positions[i], positions, positions.size(), 0.75)
 		var b := _brute_separation(i, positions, positions.size(), 0.75)
 		worst = maxf(worst, (a - b).length())
 	_check(worst < 0.0001, "separação igual à conta com todos (diferença %.7f)" % worst)
@@ -252,7 +252,7 @@ func test_grade_espalhada_usa_dicionario() -> void:
 	grid.build(positions, positions.size())
 	_check(not grid._dense, "muito espalhados: dicionário (sem array gigante)")
 	for i in positions.size():
-		var a := grid.separation(i, positions, positions.size(), 0.75)
+		var a := grid.separation(i, positions[i], positions, positions.size(), 0.75)
 		var b := _brute_separation(i, positions, positions.size(), 0.75)
 		_check((a - b).length() < 0.0001, "separação certa no modo dicionário (%d)" % i)
 	_check(grid.first(-5000, -5000) == -1, "célula fora do retângulo: vazia")

@@ -66,7 +66,11 @@ var _damage_pool := 0.0  ## Dano acumulado para a regra "almas_por_dano".
 var _proxies := {}
 var _renderer: MinionRenderer
 var _acts := MinionBehaviors.new()
-var _guarding := false
+## Arquétipo e cor de cada tipo de lacaio, lidos uma vez (0.12): o laço do quadro não
+## consulta o ContentDB nem converte o texto da cor a cada lacaio. Mesmos dados.
+var _arch_by_id := {}
+var _color_by_id := {}
+var _targeting := MinionTargeting.new(self)  ## Alvos, dano sofrido e iscas (0.12).
 
 
 func _ready() -> void:
@@ -86,6 +90,23 @@ static func archetype(id: String) -> Dictionary:
 static func config(key: String) -> Variant:
 	var t: Variant = ContentDB.table(key)
 	return t if t != null else {}
+
+
+## O arquétipo do lacaio (o mesmo Dictionary do ContentDB, guardado na primeira consulta).
+func _arch(m: Dictionary) -> Dictionary:
+	var found: Variant = _arch_by_id.get(m.arch)
+	if found == null:
+		found = MinionArmy.archetype(String(m.arch))
+		_arch_by_id[m.arch] = found
+	return found
+
+
+func _base_color(m: Dictionary) -> Color:
+	var found: Variant = _color_by_id.get(m.arch)
+	if found == null:
+		found = Color(_arch(m).get("cor", "#ffffff"))
+		_color_by_id[m.arch] = found
+	return found
 
 
 func _cfg(key: String, fallback: float) -> float:
@@ -261,7 +282,7 @@ func _spawn(w: Dictionary, arch: Dictionary, temp: bool, duration: float, fx: bo
 
 
 func _rescale(m: Dictionary, w: Dictionary) -> void:
-	var arch := MinionArmy.archetype(String(m.arch))
+	var arch := _arch(m)
 	var life := float(w.s.get("vida", 40.0)) * float(arch.get("vida", 1.0))
 	life *= 1.0 + _v("vida_lacaio")
 	var strong := rule("poucos_e_fortes")
@@ -464,12 +485,12 @@ func damage_area(center: Vector3, radius: float, amount: float) -> int:
 
 
 func _untouchable(m: Dictionary) -> bool:
-	return bool(MinionArmy.archetype(String(m.arch)).get("intocavel", false))
+	return bool(_arch(m).get("intocavel", false))
 
 
 func _hurt(k: int, amount: float) -> void:
 	var m := minions[k]
-	var armor := float(MinionArmy.archetype(String(m.arch)).get("armadura", 0.0))
+	var armor := float(_arch(m).get("armadura", 0.0))
 	m.hp -= amount * (1.0 - armor)
 	m.flash = 0.12
 	if m.hp <= 0.0:
@@ -496,7 +517,7 @@ func _fall(k: int, killed: bool) -> void:
 			color.a = 0.75
 			runtime.effects.burst(m.pos, 0.2, radius, 0.35, color)
 	if not m.temp:
-		var arch := MinionArmy.archetype(String(m.arch))
+		var arch := _arch(m)
 		_queue.append({"weapon": m.weapon, "time": float(arch.get("reerguer", 8.0))})
 	minion_died.emit(m.arch, m.pos)
 
@@ -515,7 +536,7 @@ func _tick(delta: float) -> void:
 		return
 	if not active and minions.is_empty() and corpses.is_empty() and _queue.is_empty():
 		if not runtime.enemies.decoys.is_empty() or not runtime.enemies.hunt_points.is_empty():
-			_share_points()
+			_targeting.share_points()
 		return  # partida sem lacaios: nada a fazer (e nada muda na partida original)
 	if tide_left > 0.0:
 		tide_left -= delta
@@ -537,11 +558,11 @@ func _tick(delta: float) -> void:
 	_damage_timer -= delta
 	if _damage_timer <= 0.0:
 		_damage_timer = DAMAGE_TICK
-		_take_hits()
+		_targeting.take_hits()
 	_hunt_timer -= delta
 	if _hunt_timer <= 0.0:
 		_hunt_timer = 0.25
-		_share_points()
+		_targeting.share_points()
 	SystemTimings.end(&"lacaios.dano_sofrido", clock)
 	clock = SystemTimings.begin()
 	_renderer.draw(self)
@@ -578,7 +599,7 @@ func _banner_points() -> Array:
 	var out := []
 	for m in minions:
 		if String(m.arch) == "estandarte_osseo" or _behavior(m) == "estandarte":
-			var arch := MinionArmy.archetype(String(m.arch))
+			var arch := _arch(m)
 			out.append(
 				[
 					m.pos,
@@ -592,12 +613,12 @@ func _banner_points() -> Array:
 
 
 func _behavior(m: Dictionary) -> String:
-	return String(MinionArmy.archetype(String(m.arch)).get("comportamento", "corpo_a_corpo"))
+	return String(_arch(m).get("comportamento", "corpo_a_corpo"))
 
 
 func _tick_minion(k: int, delta: float, buffs: Array) -> void:
 	var m := minions[k]
-	var arch := MinionArmy.archetype(String(m.arch))
+	var arch := _arch(m)
 	if m.temp:
 		m.time -= delta
 		if m.time <= 0.0:
@@ -627,8 +648,8 @@ func _tick_minion(k: int, delta: float, buffs: Array) -> void:
 	m.rt -= delta
 	if m.rt <= 0.0:
 		m.rt = RETARGET
-		_retarget(m, arch)
-	var t := _valid_target(m)
+		_targeting.retarget(m, arch)
+	var t := _targeting.valid_target(m)
 	var speed := float(arch.get("velocidade", 5.0)) * (1.0 + _v("velocidade_lacaio"))
 	if tide_left > 0.0:
 		speed *= 1.3
@@ -654,66 +675,6 @@ func _tick_minion(k: int, delta: float, buffs: Array) -> void:
 	_acts.tick_trail(m, delta)
 
 
-func _valid_target(m: Dictionary) -> int:
-	var t := int(m.target)
-	var enemies := runtime.enemies
-	if t < 0 or t >= enemies.count or enemies.id_of(t) != int(m.tid):
-		m.target = -1
-		return -1
-	return t
-
-
-func _retarget(m: Dictionary, arch: Dictionary) -> void:
-	var enemies := runtime.enemies
-	var home := runtime.player.global_position
-	var pick := -1
-	match String(arch.get("alvo", "proximo")):
-		"ameaca":
-			pick = enemies.nearest(home, 9.0)
-		"elite":
-			var best := -1.0
-			for i in enemies.indices_in_radius(home, 10.0):
-				if enemies.hp_of(i) > best:
-					best = enemies.hp_of(i)
-					pick = i
-		"distante":
-			var reach := float(arch.get("alcance", 8.0))
-			var far := -1.0
-			for i in enemies.indices_in_radius(m.pos, reach):
-				var d := enemies.position_of(i).distance_to(m.pos)
-				if EnemyTypes.base_of(enemies.kind_of(i)) == EnemyTypes.ATIRADOR:
-					d += 50.0  # atiradores primeiro
-				if d > far:
-					far = d
-					pick = i
-		"denso":
-			pick = _densest(home)
-		_:
-			pick = enemies.nearest(m.pos, 9.0)
-	if pick >= 0 and enemies.position_of(pick).distance_to(home) > LEASH:
-		pick = -1
-	m.target = pick
-	m.tid = enemies.id_of(pick) if pick >= 0 else -1
-
-
-## O inimigo com mais vizinhos (amostra de até 10 perto do jogador).
-func _densest(home: Vector3) -> int:
-	var enemies := runtime.enemies
-	var near := enemies.indices_in_radius(home, 9.0)
-	var best := -1
-	var most := -1
-	var step := maxi(1, near.size() / 10)
-	var n := 0
-	while n < near.size():
-		var i := near[n]
-		var around := enemies.indices_in_radius(enemies.position_of(i), 2.0).size()
-		if around > most:
-			most = around
-			best = i
-		n += step
-	return best
-
-
 func _slot(m: Dictionary, radius: float) -> Vector3:
 	var home := runtime.player.global_position
 	var a := float(m.slot) + Time.get_ticks_msec() * 0.0002
@@ -734,7 +695,7 @@ func _move_to(m: Dictionary, goal: Vector3, speed: float, delta: float) -> float
 func _damage(m: Dictionary, w: Dictionary, power: float) -> Dictionary:
 	var key := "%s:%s" % [m.weapon, m.arch]
 	if not _proxies.has(key):
-		var arch := MinionArmy.archetype(String(m.arch))
+		var arch := _arch(m)
 		var element := int(w.get("element", 0))
 		var element_id := String(w.get("element_id", "fisico"))
 		var inherit := rule("elemento")
@@ -791,7 +752,7 @@ func _hit(i: int, m: Dictionary, attack: Dictionary, scale: float = 1.0) -> bool
 		_jump_bolt(where, attack, int(jump.get("saltos", 2)))
 	if killed:
 		stats.abates += 1
-		var arch := MinionArmy.archetype(String(m.arch))
+		var arch := _arch(m)
 		gain(_cfg("abate_lacaio", 0.35) + float(arch.get("fragmentos_por_abate", 0.0)))
 	return killed
 
@@ -863,66 +824,8 @@ func _tick_blasts(delta: float) -> void:
 # ---------------------------------------------------------------- dano sofrido e iscas
 
 
-func _take_hits() -> void:
-	var enemies := runtime.enemies
-	var share := rule("guarda_compartilhada")
-	var k := minions.size() - 1
-	while k >= 0:
-		var m := minions[k]
-		k -= 1
-		if _untouchable(m):
-			continue
-		var near := enemies.indices_in_radius(m.pos, 0.85)
-		var total := 0.0
-		var n := 0
-		for i in near:
-			if n >= MAX_ATTACKERS:
-				break
-			n += 1
-			var kind := enemies.kind_of(i)
-			var dps := float(EnemyTypes.info(kind).contact_dps) * MINION_CONTACT
-			if EnemyTypes.base_of(kind) == EnemyTypes.CACADOR:
-				dps *= 4.0  # caçadores de lacaios
-			total += dps * enemies.damage_multiplier
-		if total > 0.0:
-			_hurt(k + 1, total * DAMAGE_TICK)
-	var guarding := not share.is_empty() and count("guardiao_tumular") > 0
-	if runtime.sheet == null or guarding == _guarding:
-		return
-	_guarding = guarding  # só mexe na ficha quando muda (a ficha recalcula todas as armas)
-	if guarding:
-		runtime.sheet.set_source(
-			"guarda_tumular", {"reducao_dano": float(share.get("reducao", 0.2))}
-		)
-	else:
-		runtime.sheet.clear_source("guarda_tumular")
-
-
-## Passa ao EnemyManager onde ficam as iscas (guardiões) e os lacaios (para os caçadores).
-func _share_points() -> void:
-	var enemies := runtime.enemies
-	var decoys := PackedVector3Array()
-	var radii := PackedFloat32Array()
-	for m in minions:
-		var arch := MinionArmy.archetype(String(m.arch))
-		if float(arch.get("atrair", 0.0)) > 0.0 and decoys.size() < 3:
-			decoys.append(m.pos)
-			radii.append(float(arch.atrair))
-	enemies.decoys = decoys
-	enemies.decoy_radii = radii
-	var prey := PackedVector3Array()
-	for m in minions:
-		if not _untouchable(m):
-			prey.append(m.pos)
-	enemies.hunt_points = prey
-
-
 func _color(m: Dictionary, alpha: float) -> Color:
-	var color: Color = (
-		m.tint
-		if m.tint.a > 0.0
-		else Color(MinionArmy.archetype(String(m.arch)).get("cor", "#ffffff"))
-	)
+	var color: Color = m.tint if m.tint.a > 0.0 else _base_color(m)
 	var inherit := rule("elemento")
 	if not inherit.is_empty():
 		color = color.lerp(
