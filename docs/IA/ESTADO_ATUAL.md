@@ -1,6 +1,6 @@
 # Estado atual do projeto
 
-*Atualizado em 05/12/2026 após a publicação da 0.11-alpha (PR #38, commit `cd37882`).*
+*Atualizado em 06/12/2026: 0.12-alpha em PR (não publicada). Versão oficial: 0.11-alpha.*
 
 | | |
 |---|---|
@@ -11,11 +11,26 @@
 | **Pendências de validação** | Música `PENDENTE_DE_APROVACAO` (escuta do proprietário); celular físico ainda não testado. A publicação não depende dessas validações. |
 | **Ferramentas** | `docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md` (fonte principal) com as decisões aprovadas pelo proprietário; Wiki "Ferramentas avaliadas". Nenhum addon de terceiros no jogo |
 | **Em análise** | Auditoria técnica pós-0.11 (`docs/ferramentas/AUDITORIA_TECNICA_INFRAESTRUTURA.md`, branch `claude/auditoria-ferramentas-infraestrutura`): nenhuma ferramenta para adotar; FrameGauge proposto para observação; tempo de quadro do CI varia 1,68× entre rodadas idênticas. Propostas `PROPOSTO_NAO_APROVADO` |
+| **Em desenvolvimento** | **0.12-alpha — Robustez técnica e desempenho**: `TESTADO`, PR aberto, sem merge. Ver a seção abaixo |
 | **Fase** | 1, protótipo |
 
 ## Referências de inspiração (diretriz permanente desde a 0.9)
 
 Antes de planejar uma etapa de gameplay, leia `docs/design/REFERENCIAS_DE_INSPIRACAO.md` e `docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md`. São cinco referências: Vampire Survivors, Diablo IV, Path of Exile, Path of Exile 2 e Sobreviventes de Eldora (interna).
+
+## 0.12-alpha: em PR (TESTADO, não publicada)
+
+Relatório: `docs/versoes/0.12-alpha/RELATORIO.md` (números: `desempenho/README.md`). Decisão 0024. **Sem mudança de mecânica, equilíbrio, conteúdo ou save:** estado final idêntico bit a bit em partidas de sorteio fixo, código antigo contra novo.
+
+| Item | Arquivos | Situação |
+|---|---|---|
+| Música mais barata (−29% de CPU, maior passo ~76 → ~7 ms, −27 MB residuais), mesmo som | `audio/music_synth.gd`, `audio/music_director.gd` | TESTADO (`robustez`, `audio`) |
+| 7 cenários de estresse com cargas reais | `benchmark/stress_scenarios.gd`, `benchmark/stress_loads.gd`, `stress_benchmark.gd`, `tools/desempenho/medir_cenarios.sh`, `resumir_cenarios.py` | TESTADO; medidos |
+| Tempo por sistema | `system_timings.gd` (+ 29 scripts com `_tick`) | TESTADO |
+| Comparação que separa máquina de regressão (CPU, calibração, INCONCLUSIVO) | `tools/desempenho/comparar_desempenho.py`, `desempenho.spec.js`, workflow | TESTADO (15 testes); linha de base 0.12 a versionar |
+| `EnemyManager` dividido (927 → 676 linhas) | `enemy_manager.gd`, `combat/enemy_behaviors.gd`, `combat/enemy_grid.gd` | TESTADO |
+| `MinionArmy` dividido (947 → 864 linhas) | `combat/minion_army.gd`, `combat/minion_targeting.gd` | TESTADO |
+| Otimizações exatas (estados com máscara, caches por tipo, grade densa) | `combat/enemy_status.gd`, `enemy_manager.gd`, `combat/minion_army.gd`, `combat/minion_renderer.gd` | TESTADO; A/B intercalado |
 
 ## 0.11-alpha: publicada (PR #38, commit `cd37882`)
 

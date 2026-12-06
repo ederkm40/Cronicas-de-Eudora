@@ -70,6 +70,15 @@ Todas `PROPOSTO_NAO_APROVADO`. Análise completa e fontes em [`AUDITORIA_TECNICA
 6. **Prova "GDExtension na Web"** (sem ferramenta) antes de qualquer ferramenta nativa.
 7. **Filtro da Asset Library** em 3 etapas (eliminatórios, compatibilidade, valor): seção 3.10 da auditoria.
 
+## 0.12-alpha (06/12/2026): nenhuma dependência nova
+
+A etapa de robustez técnica foi feita só com GDScript e com o que o Godot 4.7.2 já traz. Nada foi instalado e nenhuma classificação acima mudou. Avaliados dentro do próprio motor, sem adotar:
+
+- **QOA e IMA-ADPCM** (`AudioStreamWAV`) para a música: a codificação é uma chamada única de ~66 ms por camada, e a decodificação ficaria na thread principal no Web sem threads;
+- **cache da música em disco** (`user://`): no Web, o IDBFS espelha os arquivos na memória.
+
+Para medir desempenho, a cena de estresse própria ganhou 7 cenários, tempo por sistema e calibração da CPU (decisão 0024). O FrameGauge continua como estava: `PROPOSTO_NAO_APROVADO`, em observação.
+
 ## Achado sobre a nossa exportação Web
 
 `export_presets.cfg` usa `variant/extensions_support=false` e `variant/thread_support=false`. Por isso:
