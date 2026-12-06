@@ -3,5 +3,12 @@
     "commit": "375e1088f363d74c0aff3901662b1a9e5f2f487e",
     "publicado_em": "2026-12-05T11:18:35Z"
   },
-  "previas": {}
+  "previas": {
+    "41": {
+      "branch": "claude/auditoria-ferramentas-infraestrutura",
+      "commit": "d66ed561c624f15d42e56265dd51e015f4948f5d",
+      "publicado_em": "2026-12-06T01:40:07Z",
+      "titulo": "docs: auditoria técnica pós-0.11 (ferramentas e infraestrutura)"
+    }
+  }
 }
