@@ -18,7 +18,7 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 - **Jogabilidade:** nenhuma mudança. Partidas de sorteio fixo deram estado idêntico bit a bit, código antigo contra novo.
 - **Desempenho:**
   - geração da música 29% mais barata, maior passo de ~76 para ~7 ms e 27 MB a menos de memória, com o mesmo som;
-  - inimigos −15% a −28% de tempo por quadro, desenho dos inimigos −30% a −35%, habilidades ~−53%, dano sofrido pelos lacaios ~−65% (A/B intercalado, sem tela).
+  - inimigos −15% a −28% de tempo por quadro, desenho dos inimigos −30% a −35%, habilidades ~−53%, dano sofrido pelos lacaios ~−65% e lacaios no total −18% a −20% numa 2ª rodada (A/B intercalado, sem tela).
 
   Não foi medido em celular.
 - **Testes:**

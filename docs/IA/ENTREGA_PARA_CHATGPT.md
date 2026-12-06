@@ -37,6 +37,7 @@ O changelog (`wiki-src/desenvolvimento/changelog.md` e `docs/CHANGELOG.md`) regi
   | Desenho dos inimigos | −30% a −35% |
   | Habilidades | cerca de −53% |
   | Dano sofrido pelos lacaios | cerca de −65% |
+  | Lacaios no total (2ª rodada) | −18% a −20% |
 
   O FPS na máquina de testes não muda de forma mensurável, porque ali a renderização é por software. **Não foi medido em celular.**
 - **Sete cenários de estresse** para medir o jogo:

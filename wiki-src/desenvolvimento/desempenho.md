@@ -27,6 +27,7 @@ Situação: **TESTADO**, ainda não publicado. Os números são da máquina de d
   | Desenho dos inimigos | −30% a −35% |
   | Habilidades | −53% |
   | Dano sofrido pelos lacaios | −65% |
+  | Lacaios no total (2ª rodada) | −18% a −20% |
 - **Música:** a geração custa 29% menos CPU, e o maior passo caiu de ~76 ms para ~7 ms, o que acaba com o engasgo. Sobram 27 MB a menos na memória. O som é o mesmo.
 - **Medição mais honesta:** a mesma máquina chegou a ficar 1,68 vez mais lenta de uma rodada para outra. A comparação agora registra a CPU e uma calibração, e marca **inconclusivo** quando o ambiente muda.
 
