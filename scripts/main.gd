@@ -331,6 +331,12 @@ func _on_screen_resized() -> void:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"partida", clock)
+
+
+func _tick(delta: float) -> void:
 	if not _over:
 		_elapsed += delta
 		_update_encounter()

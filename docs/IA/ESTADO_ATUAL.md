@@ -1,6 +1,6 @@
 # Estado atual do projeto
 
-*Atualizado em 05/12/2026 após a publicação da 0.11-alpha (PR #38, commit `cd37882`).*
+*Atualizado em 06/12/2026: 0.12-alpha em PR (não publicada). Versão oficial: 0.11-alpha.*
 
 | | |
 |---|---|
@@ -11,11 +11,26 @@
 | **Pendências de validação** | Música `PENDENTE_DE_APROVACAO` (escuta do proprietário); celular físico ainda não testado. A publicação não depende dessas validações. |
 | **Ferramentas** | `docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md` (fonte principal) com as decisões aprovadas pelo proprietário; Wiki "Ferramentas avaliadas". Nenhum addon de terceiros no jogo |
 | **Em análise** | Auditoria técnica pós-0.11 (`docs/ferramentas/AUDITORIA_TECNICA_INFRAESTRUTURA.md`, branch `claude/auditoria-ferramentas-infraestrutura`): nenhuma ferramenta para adotar; FrameGauge proposto para observação; tempo de quadro do CI varia 1,68× entre rodadas idênticas. Propostas `PROPOSTO_NAO_APROVADO` |
+| **Em desenvolvimento** | **0.12-alpha — Robustez técnica e desempenho**: `TESTADO`, PR aberto, sem merge. Ver a seção abaixo |
 | **Fase** | 1, protótipo |
 
 ## Referências de inspiração (diretriz permanente desde a 0.9)
 
 Antes de planejar uma etapa de gameplay, leia `docs/design/REFERENCIAS_DE_INSPIRACAO.md` e `docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md`. São cinco referências: Vampire Survivors, Diablo IV, Path of Exile, Path of Exile 2 e Sobreviventes de Eldora (interna).
+
+## 0.12-alpha: em PR (TESTADO, não publicada)
+
+Relatório: `docs/versoes/0.12-alpha/RELATORIO.md` (números: `desempenho/README.md`). Decisão 0024. **Sem mudança de mecânica, equilíbrio, conteúdo ou save:** estado final idêntico bit a bit em partidas de sorteio fixo, código antigo contra novo.
+
+| Item | Arquivos | Situação |
+|---|---|---|
+| Música mais barata (−29% de CPU, maior passo ~76 → ~7 ms, −27 MB residuais), mesmo som | `audio/music_synth.gd`, `audio/music_director.gd` | TESTADO (`robustez`, `audio`) |
+| 7 cenários de estresse com cargas reais | `benchmark/stress_scenarios.gd`, `benchmark/stress_loads.gd`, `stress_benchmark.gd`, `tools/desempenho/medir_cenarios.sh`, `resumir_cenarios.py` | TESTADO; medidos |
+| Tempo por sistema | `system_timings.gd` (+ 29 scripts com `_tick`) | TESTADO |
+| Comparação que separa máquina de regressão (CPU, calibração, INCONCLUSIVO) | `tools/desempenho/comparar_desempenho.py`, `desempenho.spec.js`, workflow | TESTADO (15 testes); linha de base 0.12 proposta (`linha_de_base_proposta.json`), à espera do proprietário |
+| `EnemyManager` dividido (927 → 676 linhas) | `enemy_manager.gd`, `combat/enemy_behaviors.gd`, `combat/enemy_grid.gd` | TESTADO |
+| `MinionArmy` dividido (947 → 864 linhas) | `combat/minion_army.gd`, `combat/minion_targeting.gd` | TESTADO |
+| Otimizações exatas (estados com máscara, caches por tipo, grade densa) | `combat/enemy_status.gd`, `enemy_manager.gd`, `combat/minion_army.gd`, `combat/minion_renderer.gd` | TESTADO; A/B intercalado |
 
 ## 0.11-alpha: publicada (PR #38, commit `cd37882`)
 
@@ -189,6 +204,7 @@ Mecânicas novas: **propostas experimentais** até o proprietário dizer que fic
 ## Estado dos testes
 
 - 0.11-alpha (local): **322 testes, 8.007 verificações, 0 falhas**. Smoke OK (música em "combate_intenso", ≤ 2 decks). Simulação longa OK. Licenças, comparador, Wiki e site OK. `gdlint`/`gdformat` OK. CI do PR #38 (commit `50f4883`): Playwright QA 44 aprovados e 7 pulados, produção 14 e 1 pulado, medição 3 aprovados; prévia verificada no ar. Linha de base de desempenho versionada.
+- 0.12-alpha (CI do PR #42, commit `ff05b35`): `gdlint`/`gdformat` OK; 335 testes, 8.356 verificações, 0 falhas; Playwright QA 44, produção 14 e medição 3 aprovados (WebGL 2 Mesa llvmpipe nos 3 perfis); prévia verificada no ar. Comparação com a base 0.11: tempos INCONCLUSIVO (a base não tem CPU), draw calls e objetos OK.
 - 0.8-alpha (local): **261 testes, 7.340 verificações, 0 falhas, 0 pulados**. Smoke sem classe e com Mago/Brejo, Guerreiro/Picos e Arqueiro/Caldeira OK. Detalhes, equilíbrio, desempenho e CI no relatório da 0.8.
 - 0.7-alpha (local): **230 testes, 6.606 verificações, 0 falhas**. Smoke sem classe, `--classe=mago --bioma=brejo` (com o evento regional) e `--classe=guerreiro` OK. Simulação longa de 300 s OK (sem classe, Mago no Brejo e pior caso). Equilíbrio sem classe idêntico ao `main` `fec7a3e`. Desempenho igual ao da 0.6 dentro da variação. `gdlint`/`gdformat` OK; Wiki, site e catálogos OK. Playwright no CI (commit `8b72feb`): QA 40 aprovados e 5 pulados, produção 14 aprovados e 1 pulado, três perfis, WebGL 2 em Mesa/llvmpipe; prévia verificada no ar.
 

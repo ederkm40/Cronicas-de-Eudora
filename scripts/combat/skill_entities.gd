@@ -206,6 +206,12 @@ func _targets(origin: Vector3, reach: float, amount: int) -> Array[Vector3]:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"habilidades", clock)
+
+
+func _tick(delta: float) -> void:
 	if runtime == null or runtime.player == null or not runtime.player.alive:
 		return
 	_move_projectiles(delta)

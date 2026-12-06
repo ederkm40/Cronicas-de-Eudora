@@ -10,8 +10,8 @@ extends Node3D
 signal collected(amount: int)
 
 @export var max_orbs := 400
-@export var magnet_radius := 3.0 ## Metros. A partir daqui o orbe voa até o jogador.
-@export var collect_radius := 0.6 ## Metros. A partir daqui o orbe é coletado.
+@export var magnet_radius := 3.0  ## Metros. A partir daqui o orbe voa até o jogador.
+@export var collect_radius := 0.6  ## Metros. A partir daqui o orbe é coletado.
 @export var magnet_speed_start := 4.0
 @export var magnet_acceleration := 30.0
 @export var orb_height := 0.35
@@ -21,11 +21,11 @@ var player: Player
 var count: int:
 	get:
 		return _positions.size()
-var total_collected := 0 ## Experiência coletada na partida (usado pelos testes).
+var total_collected := 0  ## Experiência coletada na partida (usado pelos testes).
 
 var _positions := PackedVector3Array()
 var _values := PackedInt32Array()
-var _speeds := PackedFloat32Array() ## 0 = parado; > 0 = sendo puxado pelo jogador.
+var _speeds := PackedFloat32Array()  ## 0 = parado; > 0 = sendo puxado pelo jogador.
 var _time := 0.0
 var _multimesh: MultiMesh
 var _buffer := PackedFloat32Array()
@@ -88,6 +88,12 @@ func pending_value() -> int:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"orbes", clock)
+
+
+func _tick(delta: float) -> void:
 	if player == null or not player.alive:
 		return
 	_time += delta

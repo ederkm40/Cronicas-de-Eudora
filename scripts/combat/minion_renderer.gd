@@ -185,7 +185,7 @@ func draw(army: MinionArmy) -> void:
 	var counts := {}
 	var bob := Time.get_ticks_msec() * 0.006
 	for m in army.minions:
-		var form := String(MinionArmy.archetype(String(m.arch)).get("forma", "esqueleto"))
+		var form := String(army._arch(m).get("forma", "esqueleto"))
 		if not form in FORMS:
 			form = "esqueleto"
 		var n := int(counts.get(form, 0))

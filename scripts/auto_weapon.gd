@@ -86,6 +86,12 @@ func active_projectiles() -> int:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"armas", clock)
+
+
+func _tick(delta: float) -> void:
 	if player == null or not player.alive:
 		return
 	_try_fire(delta)

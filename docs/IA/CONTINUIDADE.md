@@ -8,6 +8,20 @@
 
 ## Último estado validado
 
+- **0.12-alpha em PR (06/12/2026, `TESTADO`, sem merge).** Decisão 0024. Relatório `docs/versoes/0.12-alpha/RELATORIO.md`.
+  - **Otimização só se for exata.** Prove com `tests/suites/robustez.gd` (equivalência) e, se mexer em inimigos ou estados, com a partida de sorteio fixo (antes contra depois, mesmo hash; método no relatório, seção 4). Cenários com lacaios não se repetem bit a bit (`MinionArmy._slot` usa o relógio real).
+  - **Medir desempenho:**
+    - os 7 cenários: `GODOT=<godot> bash tools/desempenho/medir_cenarios.sh <pasta> 1366x768`, depois `python3 tools/desempenho/resumir_cenarios.py <pasta> --antes <outra>`;
+    - **para antes e depois, intercale** (antes, depois, antes…), sem tela, e olhe o tempo **por sistema** (`sistemas_ms`). A máquina chega a variar 1,68× entre rodadas; comparar em sequência mede a máquina.
+  - **Comparador:** INCONCLUSIVO quando a CPU, os núcleos ou a calibração (±15%) mudam. A linha de base 0.12 proposta (CI do PR #42, commit `ff05b35`) está em `docs/versoes/0.12-alpha/desempenho/linha_de_base_proposta.json`; para adotá-la, o proprietário a renomeia para `docs/versoes/0.12-alpha/desempenho/linha_de_base.json`; o workflow pega a mais recente sozinho.
+  - **Sistema novo com `_process`:** renomeie para `_tick` e envolva com `SystemTimings.begin()`/`end(&"<grupo>", clock)`.
+  - **Inimigos:**
+    - comportamento de tipo novo vai em `EnemyBehaviors`;
+    - a grade fica em `EnemyGrid`;
+    - atributos de tipo são lidos pelos caches `_k_*` do `EnemyManager` (preenchidos em `_append`). Se um tipo mudar de atributo no meio da partida, limpe o cache.
+  - **Lacaios:** alvos, dano sofrido e iscas ficam em `MinionTargeting`. Use `_arch(m)` e `_base_color(m)` em vez de `MinionArmy.archetype(...)` no laço do quadro.
+  - **Cenário "padrao"** (`stress_scenarios.gd`) é a linha de base do CI: não mude os números dele.
+
 - **Auditoria técnica pós-0.11 (06/12/2026, PR aberto, só documentação).**
   - **Tempo de quadro no CI não serve de orçamento rígido:** o mesmo jogo deu de 14,8 a 24,8 FPS no perfil computador em 5 rodadas. Para julgar mudança de desempenho, compare **na mesma rodada** (com e sem a mudança) ou use draw calls e objetos, que são estáveis.
   - **Música:** gerar custa ~1 s de CPU e 2 a 7 MB por peça (medido). Antes de criar trilhas por bioma, faça a geração sob demanda.

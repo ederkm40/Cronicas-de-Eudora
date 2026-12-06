@@ -327,6 +327,12 @@ func _run_effects(trigger: String) -> void:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"classe", clock)
+
+
+func _tick(delta: float) -> void:
 	if player == null or not player.alive or delta <= 0.0:
 		return
 	_flush_queue()

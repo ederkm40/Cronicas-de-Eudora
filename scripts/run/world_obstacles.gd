@@ -42,6 +42,12 @@ func setup(p_biome: Dictionary, p_seed: int) -> void:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"mundo", clock)
+
+
+func _tick(delta: float) -> void:
 	if player == null or biome.is_empty():
 		return
 	var here := Vector2i(

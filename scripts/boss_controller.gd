@@ -186,6 +186,12 @@ func state_name() -> String:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"chefe", clock)
+
+
+func _tick(delta: float) -> void:
 	if state == State.INATIVO:
 		return
 	var index := enemies.boss_index()

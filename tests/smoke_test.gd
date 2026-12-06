@@ -316,6 +316,13 @@ func _report() -> void:
 		_check(music.state != &"", "a partida deveria pedir um estado de música")
 		_check(music.playing_decks() <= 2, "a música nunca usa mais que 2 decks")
 	_check(_main.feel.pops > 0, "os abates deveriam ter estouro no chão")
+	# 0.12-alpha: EnemyManager dividido (comportamentos e grade) e estados com máscara de bits.
+	_check(enemies._b is EnemyBehaviors, "os comportamentos dos inimigos deveriam estar ligados")
+	var masked := 0
+	for i in enemies.count:
+		masked += int((enemies.status._mask[i] != 0) == (enemies.status.active_count(i) > 0))
+	_check(masked == enemies.count, "a máscara de estados deveria bater com os acúmulos")
+	_check(not SystemTimings.enabled, "a medição por sistema fica desligada na partida")
 	_check(not paused or not player.alive, "a partida não deveria terminar presa na pausa")
 	if player.alive:
 		print(

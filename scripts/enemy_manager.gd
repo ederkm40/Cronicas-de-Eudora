@@ -20,10 +20,7 @@ signal elite_killed(position: Vector3, kind: int, modifier: int)
 ## Golpe no chefe ou num elite (para os números de dano). `vulnerable` = chefe atordoado.
 signal important_hit(position: Vector3, amount: float, vulnerable: bool)
 
-const CELL := 1.5
-const INDEX_BITS := 16
-const INDEX_MASK := (1 << INDEX_BITS) - 1
-const CELL_OFFSET := 1 << 20  ## Deixa as coordenadas de célula sempre positivas.
+const CELL := EnemyGrid.CELL
 const FLASH_TIME := 0.1
 const BOSS_CAPACITY := 2
 ## Raio do inimigo comum: o alcance dos acertos é medido a partir dele.
@@ -126,9 +123,14 @@ var _last_player_pos := Vector3.ZERO
 var _player_velocity := Vector3.ZERO
 var _renderer: EnemyRenderer
 var _colors := PackedColorArray()  ## Cor de cada inimigo no quadro (reaproveitado).
-## (célula << 16) | índice, ordenado: inimigos agrupados por célula.
-var _sorted := PackedInt64Array()
-var _cell_start := {}  ## célula -> posição em _sorted onde ela começa.
+var _b := EnemyBehaviors.new(self)  ## Comportamento de cada tipo (0.12).
+var _grid := EnemyGrid.new()  ## Inimigos agrupados por célula, montada no início de _move.
+## Atributos fixos de cada tipo, copiados de EnemyTypes.info() na primeira vez que o tipo
+## aparece (0.12): o laço de cada quadro não consulta dicionários. Mesmos valores (64 bits).
+var _k_base := PackedInt32Array()
+var _k_radius := PackedFloat64Array()
+var _k_contact := PackedFloat64Array()
+var _k_color := PackedColorArray()
 
 
 func _init() -> void:
@@ -146,13 +148,21 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"inimigos", clock)
+
+
+func _tick(delta: float) -> void:
 	if player == null or not player.alive:
 		return
 	elapsed += delta
 	if spawning_enabled:
 		_spawn(delta)
 	_move(delta)
+	var clock := SystemTimings.begin()
 	_draw_instances()
+	SystemTimings.end(&"inimigos.desenho", clock)
 
 
 # ---------------------------------------------------------------- nascimento
@@ -229,12 +239,24 @@ func _append(point: Vector3, kind: int, hp: float, speed: float) -> int:
 	_slow.append(0.0)
 	_knock.append(Vector3.ZERO)
 	_shielded.append(0)
+	_cache_kind(kind)
 	_ids.append(_next_id)
 	_next_id += 1
 	status.append()
 	if kind == EnemyTypes.CHEFE:
 		_boss_index = count - 1
 	return count - 1
+
+
+func _cache_kind(kind: int) -> void:
+	if kind < _k_base.size():
+		return
+	for k in range(_k_base.size(), kind + 1):
+		var data := EnemyTypes.info(k)
+		_k_base.append(EnemyTypes.base_of(k))
+		_k_radius.append(float(data.radius))
+		_k_contact.append(float(data.contact_dps))
+		_k_color.append(data.color)
 
 
 ## Um ponto numa elipse logo fora da área visível, ao redor do jogador.
@@ -255,7 +277,9 @@ func _random_spawn_point() -> Vector3:
 
 func _move(delta: float) -> void:
 	_frame += 1
-	_build_grid()
+	var clock := SystemTimings.begin()
+	_grid.build(_positions, count)
+	SystemTimings.end(&"inimigos.grade", clock)
 	var target := player.global_position
 	if delta > 0.0:
 		_player_velocity = (target - _last_player_pos) / delta
@@ -264,10 +288,9 @@ func _move(delta: float) -> void:
 	_last_player_pos = target
 	var half := camera_rig.visible_ground_half_extent()
 	var too_far := (half.y + spawn_margin) * 2.0
-	var sep_sq := separation_radius * separation_radius
 	var hitters := 0
 	var contact_dps := 0.0
-	_update_weavers()
+	_b.update_weavers()
 
 	# De trás para a frente: se um Volátil explodir (e sair da lista), o último inimigo
 	# ocupa o lugar dele, e esse já foi processado neste quadro.
@@ -291,54 +314,54 @@ func _move(delta: float) -> void:
 		var dist := to_player.length()
 		if dist < _contact_reach(i) and hitters < max_contact_hitters:
 			hitters += 1
-			var hit := float(EnemyTypes.info(kind).contact_dps)
+			var hit := _k_contact[kind]
 			hit *= status.contact_factor(i) * damage_multiplier
-			if _state[i] == ACTIVE and EnemyTypes.base_of(kind) == EnemyTypes.FALANGE:
+			if _state[i] == ACTIVE and _k_base[kind] == EnemyTypes.FALANGE:
 				hit *= 1.5
 			contact_dps += hit * (EnemyTypes.ELITE_CONTACT if _elite[i] != 0 else 1.0)
 		if kind == EnemyTypes.CHEFE:
 			i -= 1
 			continue
 		if dist > too_far:
-			_reposition(i)
+			_b.reposition(i)
 			i -= 1
 			continue
 
 		# A separação é recalculada para metade dos inimigos a cada quadro (alternando).
 		# A outra metade reaproveita o empurrão anterior: quase não se nota e corta o custo.
 		if (i + _frame) % 2 == 0:
-			_push[i] = _separation(i, pos, sep_sq)
-		var base := EnemyTypes.base_of(kind)
+			_push[i] = _grid.separation(i, pos, _positions, count, separation_radius)
+		var base := _k_base[kind]
 		var weight := 0.3 if base == EnemyTypes.RESISTENTE else 1.0
 		var velocity := _push[i] * separation_strength * weight
 		var dir := to_player / dist if dist > 0.05 else Vector3.ZERO
 		if base == EnemyTypes.CACADOR:
-			dir = _hunt_dir(pos, dir)
+			dir = _b.hunt_dir(pos, dir)
 		elif not decoys.is_empty():
-			dir = _lure_dir(pos, dir)
+			dir = _b.lure_dir(pos, dir)
 		var slow := (SLOW_FACTOR if _slow[i] > 0.0 else 1.0) * status.speed_factor(i)
 		if _elite[i] == EnemyTypes.GERADOR:
-			_elite_spawner(i, pos, delta)
+			_b.elite_spawner(i, pos, delta)
 		match base:
 			EnemyTypes.RAPIDO:
-				velocity += _rapid_velocity(i, pos, target, dist) * slow
+				velocity += _b.rapid_velocity(i, pos, target, dist) * slow
 			EnemyTypes.ATIRADOR:
-				velocity += _shooter_velocity(i, pos, dir, dist, half, delta) * slow
+				velocity += _b.shooter_velocity(i, pos, dir, dist, half, delta) * slow
 			EnemyTypes.TECELAO:
-				velocity += _keep_distance(i, dir, dist, 7.0, 9.5) * slow
+				velocity += _b.keep_distance(i, dir, dist, 7.0, 9.5) * slow
 			EnemyTypes.SEMEADOR:
-				velocity += _sower_velocity(i, pos, dir, dist, delta) * slow
+				velocity += _b.sower_velocity(i, pos, dir, dist, delta) * slow
 			EnemyTypes.INVESTIDA:
-				velocity += _charge_velocity(i, dir, dist, delta) * slow
+				velocity += _b.charge_velocity(i, dir, dist, delta) * slow
 			EnemyTypes.FALANGE:
-				velocity += dir * _speed[i] * slow * _phalanx(i, pos, delta)
+				velocity += dir * _speed[i] * slow * _b.phalanx(i, pos, delta)
 			EnemyTypes.DRENADOR:
-				velocity += _drain(i, dir, dist, delta) * slow
+				velocity += _b.drain(i, dir, dist, delta) * slow
 			EnemyTypes.INVOCADOR:
-				velocity += _keep_distance(i, dir, dist, 6.0, 8.5) * slow
-				_summon_tick(i, pos, delta)
+				velocity += _b.keep_distance(i, dir, dist, 6.0, 8.5) * slow
+				_b.summon_tick(i, pos, delta)
 			EnemyTypes.EXPLOSIVO:
-				if _exploder_tick(i, pos, dist, delta):
+				if _b.exploder_tick(i, pos, dist, delta):
 					i -= 1
 					continue
 				if _state[i] == NORMAL:
@@ -371,281 +394,6 @@ func _tick_statuses(i: int, delta: float) -> bool:
 	return _hurt(i, _burn_dps[i] * delta, BURN_SOURCE, false)
 
 
-## Investida: ao chegar a 6 m, para e brilha (aviso) e então avança rápido em linha reta.
-func _charge_velocity(i: int, dir: Vector3, dist: float, delta: float) -> Vector3:
-	_timer[i] -= delta
-	if _state[i] == ACTIVE:
-		if _timer[i] > 0.6:
-			return Vector3.ZERO  # preparando
-		if _timer[i] > 0.0:
-			return _knock_dir(i) * _speed[i] * 3.2
-		_state[i] = NORMAL
-		_timer[i] = 2.5
-		return dir * _speed[i]
-	if dist < 6.0 and _timer[i] <= 0.0:
-		_state[i] = ACTIVE
-		_timer[i] = 1.2
-		_knock[i] = dir * 0.001  # guarda a direção da investida
-	return dir * _speed[i]
-
-
-func _knock_dir(i: int) -> Vector3:
-	return _knock[i].normalized() if _knock[i].length_squared() > 0.0 else Vector3.ZERO
-
-
-## Caçador (0.9-alpha): vai atrás do lacaio mais próximo (até 12 m); sem lacaio, do jogador.
-func _hunt_dir(pos: Vector3, fallback: Vector3) -> Vector3:
-	var best := 144.0
-	var goal := Vector3.ZERO
-	for p in hunt_points:
-		var d := pos.distance_squared_to(p)
-		if d < best:
-			best = d
-			goal = p
-	if best >= 144.0:
-		return fallback
-	var to := goal - pos
-	to.y = 0.0
-	return to.normalized() if to.length_squared() > 0.0025 else fallback
-
-
-## Isca: quem passa perto de um guardião vai até ele em vez de ir até o jogador.
-func _lure_dir(pos: Vector3, fallback: Vector3) -> Vector3:
-	for k in decoys.size():
-		var to := decoys[k] - pos
-		to.y = 0.0
-		if to.length() <= decoy_radii[k]:
-			return to.normalized() if to.length_squared() > 0.0025 else Vector3.ZERO
-	return fallback
-
-
-## Falange: com 3 ou mais da falange a até 2,5 m, anda 50% mais rápido e bate 50% mais forte.
-## Conferido a cada 0,5 s (o grupo muda devagar).
-func _phalanx(i: int, pos: Vector3, delta: float) -> float:
-	_timer[i] -= delta
-	if _timer[i] <= 0.0:
-		_timer[i] = 0.5
-		var allies := 0
-		for j in indices_in_radius(pos, 2.5):
-			if j != i and EnemyTypes.base_of(_kind[j]) == EnemyTypes.FALANGE:
-				allies += 1
-		_state[i] = ACTIVE if allies >= 2 else NORMAL
-	return 1.5 if _state[i] == ACTIVE else 1.0
-
-
-## Drenador: chega a 2,5 m e drena 4 de vida/s do jogador, curando a si mesmo; não encosta.
-func _drain(i: int, dir: Vector3, dist: float, delta: float) -> Vector3:
-	if dist < 3.0 and player.alive and not player.is_invulnerable():
-		var amount := 4.0 * damage_multiplier * delta
-		player.take_damage(amount, "Dreno")
-		drained += amount
-		_hp[i] = minf(_max_hp[i], _hp[i] + amount * 2.0)
-	if dist < 2.2:
-		return -dir * _speed[i] * 0.4
-	return dir * _speed[i]
-
-
-## Invocador: a cada 6 s chama dois Errantes ao lado.
-func _summon_tick(i: int, pos: Vector3, delta: float) -> void:
-	_timer[i] -= delta
-	if _timer[i] > 0.0:
-		return
-	_timer[i] = 6.0
-	for n in 2:
-		var angle := randf() * TAU
-		var hp := base_hp * time_hp_multiplier() * hp_multiplier * 0.8
-		spawn_at(pos + Vector3(cos(angle), 0.0, sin(angle)) * 1.4, hp, EnemyTypes.COMUM)
-	if effects:
-		effects.burst(pos, 0.4, 1.8, 0.4, Color(0.7, 0.4, 1.0, 0.8))
-
-
-## Tecelão: fica atrás, a 7–9,5 m, andando de lado. O perigo dele é proteger os outros.
-func _keep_distance(i: int, dir: Vector3, dist: float, near: float, far: float) -> Vector3:
-	if dist > far:
-		return dir * _speed[i]
-	if dist < near:
-		return -dir * _speed[i]
-	var side := 1.0 if _ids[i] % 2 == 0 else -1.0
-	return Vector3(-dir.z, 0.0, dir.x) * side * _speed[i] * 0.6
-
-
-## Semeador: chega a ~3,5 m, rodeia o jogador e deixa poças de cinzas no caminho.
-func _sower_velocity(i: int, pos: Vector3, dir: Vector3, dist: float, delta: float) -> Vector3:
-	_timer[i] -= delta
-	if _timer[i] <= 0.0 and dist < 9.0:
-		_timer[i] = sower_interval * randf_range(0.85, 1.15)
-		if hazards:
-			hazards.add(pos)
-	if dist > 4.5:
-		return dir * _speed[i]
-	var side := 1.0 if _ids[i] % 2 == 0 else -1.0
-	return (Vector3(-dir.z, 0.0, dir.x) * side + dir * (dist - 3.5) * 0.4) * _speed[i]
-
-
-## Elite gerador: chama dois Errantes ao redor de tempos em tempos.
-func _elite_spawner(i: int, pos: Vector3, delta: float) -> void:
-	_timer[i] -= delta
-	if _timer[i] > 0.0:
-		return
-	_timer[i] = elite_spawner_interval
-	for k in 2:
-		var angle := randf() * TAU
-		var hp := base_hp * time_hp_multiplier()
-		spawn_at(pos + Vector3(cos(angle), 0.0, sin(angle)) * 1.6, hp, EnemyTypes.COMUM)
-	if effects:
-		effects.burst(pos, 0.4, 2.0, 0.4, Color(1.0, 0.85, 0.3, 0.8))
-
-
-## Quem está perto de um Tecelão fica protegido neste quadro.
-func _update_weavers() -> void:
-	_weavers.resize(0)
-	for i in count:
-		if EnemyTypes.base_of(_kind[i]) == EnemyTypes.TECELAO:
-			_weavers.append(_positions[i])
-	var r_sq := weaver_radius * weaver_radius
-	for i in count:
-		var shielded := 0
-		# O chefe não recebe escudo: a luta contra ele fica previsível.
-		var kind := _kind[i]
-		if (
-			not _weavers.is_empty()
-			and EnemyTypes.base_of(kind) != EnemyTypes.TECELAO
-			and kind != EnemyTypes.CHEFE
-		):
-			var p := _positions[i]
-			for w in _weavers:
-				if Vector2(p.x - w.x, p.z - w.z).length_squared() < r_sq:
-					shielded = 1
-					break
-		_shielded[i] = shielded
-
-
-func _reposition(i: int) -> void:
-	_positions[i] = _random_spawn_point()
-	_state[i] = NORMAL
-	if _fx[i] != 0 and effects:
-		effects.cancel(_fx[i])
-	_fx[i] = 0
-	if EnemyTypes.base_of(_kind[i]) == EnemyTypes.ATIRADOR:
-		_timer[i] = shooter_interval * randf_range(0.4, 1.0)
-
-
-## Espreitador: mira um pouco à frente do jogador e acelera quando chega perto.
-func _rapid_velocity(i: int, pos: Vector3, target: Vector3, dist: float) -> Vector3:
-	var lead := minf(dist / maxf(_speed[i], 0.1), 0.6)
-	var aim := target + _player_velocity * lead - pos
-	aim.y = 0.0
-	if aim.length_squared() < 0.0025:
-		return Vector3.ZERO
-	var boost := 1.3 if dist < 4.0 else 1.0
-	return aim.normalized() * _speed[i] * boost
-
-
-## Lançador: fica entre 6 e 8,5 m, anda de lado e para para atirar (com aviso).
-## Só atira dentro da tela, para nunca acertar o jogador de um lugar que ele não vê.
-func _shooter_velocity(
-	i: int, pos: Vector3, dir: Vector3, dist: float, half: Vector2, delta: float
-) -> Vector3:
-	if _state[i] == ACTIVE:
-		_timer[i] -= delta
-		if _timer[i] <= 0.0:
-			_state[i] = NORMAL
-			_timer[i] = shooter_interval * randf_range(0.85, 1.15)
-			if projectiles:
-				projectiles.fire(
-					pos,
-					dir,
-					shooter_projectile_speed,
-					shooter_projectile_damage,
-					3.5,
-					EnemyTypes.ATIRADOR
-				)
-		return Vector3.ZERO
-	var on_screen := camera_rig.is_on_screen(pos, player.global_position, half, 0.6)
-	if on_screen and dist < shooter_max_distance + 2.5:
-		_timer[i] -= delta
-		if _timer[i] <= 0.0:
-			_state[i] = ACTIVE
-			_timer[i] = shooter_windup
-			return Vector3.ZERO
-	if dist > shooter_max_distance or not on_screen:
-		return dir * _speed[i]
-	if dist < shooter_min_distance:
-		return -dir * _speed[i]
-	var side := 1.0 if _ids[i] % 2 == 0 else -1.0
-	return Vector3(-dir.z, 0.0, dir.x) * side * _speed[i] * 0.5
-
-
-## Volátil: acende o pavio perto do jogador e explode depois do aviso.
-## Retorna true se explodiu (e saiu da lista).
-func _exploder_tick(i: int, pos: Vector3, dist: float, delta: float) -> bool:
-	if _state[i] == NORMAL:
-		if dist < exploder_trigger_distance:
-			_state[i] = ACTIVE
-			_timer[i] = exploder_fuse
-			if effects:
-				var warn := Color(1.0, 0.35, 0.1, 0.42)
-				_fx[i] = effects.warn_disc(pos, exploder_radius, exploder_fuse, warn)
-		return false
-	_timer[i] -= delta
-	if _timer[i] > 0.0:
-		return false
-	if dist <= exploder_radius:
-		player.take_damage(exploder_damage, "Volátil")
-	if effects:
-		effects.burst(pos, 0.4, exploder_radius, 0.35, Color(1.0, 0.65, 0.2, 0.9))
-	if stats:
-		stats.explosions += 1
-	_fx[i] = 0
-	_remove(i)
-	enemy_exploded.emit(pos)
-	return true
-
-
-func _separation(i: int, pos: Vector3, sep_sq: float) -> Vector3:
-	var push := Vector3.ZERO
-	var cx := floori(pos.x / CELL)
-	var cz := floori(pos.z / CELL)
-	for x in range(cx - 1, cx + 2):
-		for z in range(cz - 1, cz + 2):
-			var cell := _cell_key(x, z)
-			var k: int = _cell_start.get(cell, -1)
-			if k == -1:
-				continue
-			while k < _sorted.size() and (_sorted[k] >> INDEX_BITS) == cell:
-				var j := _sorted[k] & INDEX_MASK
-				k += 1
-				if j == i or j >= count:
-					continue
-				var other := _positions[j]
-				var away := Vector3(pos.x - other.x, 0.0, pos.z - other.z)
-				var d_sq := away.length_squared()
-				if d_sq < sep_sq and d_sq > 0.0001:
-					var d := sqrt(d_sq)
-					push += away / d * (separation_radius - d)
-	return push
-
-
-## Agrupa os inimigos por célula com uma ordenação nativa (rápida), sem criar arrays por célula.
-func _build_grid() -> void:
-	_sorted.resize(count)
-	for i in count:
-		var pos := _positions[i]
-		_sorted[i] = (_cell_key(floori(pos.x / CELL), floori(pos.z / CELL)) << INDEX_BITS) | i
-	_sorted.sort()
-	_cell_start.clear()
-	var previous := -1
-	for k in _sorted.size():
-		var cell := _sorted[k] >> INDEX_BITS
-		if cell != previous:
-			_cell_start[cell] = k
-			previous = cell
-
-
-static func _cell_key(x: int, z: int) -> int:
-	return ((x + CELL_OFFSET) << 21) | (z + CELL_OFFSET)
-
-
 # ---------------------------------------------------------------- desenho
 
 
@@ -659,8 +407,8 @@ func _draw_instances() -> void:
 
 ## Cor de cada inimigo neste quadro: pisca branco ao levar dano e brilha nos avisos.
 func _color_of(i: int, kind: int) -> Color:
-	var color: Color = EnemyTypes.info(kind).color
-	var base := EnemyTypes.base_of(kind)
+	var color := _k_color[kind]
+	var base := _k_base[kind]
 	if (base == EnemyTypes.ATIRADOR or base == EnemyTypes.INVESTIDA) and _state[i] == ACTIVE:
 		color = color.lerp(Color(1.0, 0.85, 1.0), 0.75)
 	elif base == EnemyTypes.EXPLOSIVO and _state[i] == ACTIVE:
@@ -709,14 +457,15 @@ func hit_at(point: Vector3, radius: float) -> int:
 			return _boss_index
 	var cx := floori(point.x / CELL)
 	var cz := floori(point.z / CELL)
+	var sorted := _grid.sorted
 	for x in range(cx - 1, cx + 2):
 		for z in range(cz - 1, cz + 2):
-			var cell := _cell_key(x, z)
-			var k: int = _cell_start.get(cell, -1)
+			var k := _grid.first(x, z)
 			if k == -1:
 				continue
-			while k < _sorted.size() and (_sorted[k] >> INDEX_BITS) == cell:
-				var j := _sorted[k] & INDEX_MASK
+			var cell := _grid.local(x, z)
+			while k < sorted.size() and (sorted[k] >> EnemyGrid.INDEX_BITS) == cell:
+				var j := sorted[k] & EnemyGrid.INDEX_MASK
 				k += 1
 				if j >= count or j == _boss_index:
 					continue
@@ -732,7 +481,7 @@ func hit_at(point: Vector3, radius: float) -> int:
 func indices_in_radius(center: Vector3, radius: float) -> PackedInt32Array:
 	var found := PackedInt32Array()
 	for i in range(count - 1, -1, -1):
-		var reach := radius + body_radius(i)
+		var reach := radius + _k_radius[_kind[i]]  # = body_radius(i), sem a chamada
 		var p := _positions[i]
 		if Vector2(p.x - center.x, p.z - center.z).length_squared() < reach * reach:
 			found.append(i)
@@ -740,7 +489,7 @@ func indices_in_radius(center: Vector3, radius: float) -> PackedInt32Array:
 
 
 func body_radius(index: int) -> float:
-	return float(EnemyTypes.info(_kind[index]).radius)
+	return _k_radius[_kind[index]]
 
 
 ## Distância em que o inimigo encosta no jogador e causa dano de contato.
@@ -854,7 +603,7 @@ func apply_effects(
 	if slow_seconds > 0.0 and _kind[index] != EnemyTypes.CHEFE:
 		_slow[index] = maxf(_slow[index], slow_seconds)
 	if knock != Vector3.ZERO and _kind[index] != EnemyTypes.CHEFE:
-		var heavy := EnemyTypes.base_of(_kind[index]) == EnemyTypes.RESISTENTE
+		var heavy := _k_base[_kind[index]] == EnemyTypes.RESISTENTE
 		var weight := 0.3 if heavy or _elite[index] != 0 else 1.0
 		_knock[index] += Vector3(knock.x, 0.0, knock.z) * weight
 

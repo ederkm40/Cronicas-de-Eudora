@@ -349,6 +349,12 @@ func key_controls() -> Dictionary:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"hud", clock)
+
+
+func _tick(delta: float) -> void:
 	if _banners.is_empty():
 		return
 	var changed := false

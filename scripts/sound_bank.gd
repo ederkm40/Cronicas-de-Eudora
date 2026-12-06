@@ -168,6 +168,12 @@ func _new_player(bus: StringName) -> AudioStreamPlayer:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"audio", clock)
+
+
+func _tick(delta: float) -> void:
 	_clock += delta
 	# "Som" desligado na pausa também cala o ambiente; religado, ele volta.
 	if _ambience_player and ambience != &"":

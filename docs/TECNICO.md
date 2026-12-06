@@ -101,6 +101,8 @@ Recalculadas a partir dos valores base em `Upgrades.refresh()`, que também apli
 
 Todos vivem nos mesmos arrays paralelos do `EnemyManager` (posição, vida, vida máxima, velocidade, empurrão, tipo, estado, temporizador, recarga da lâmina, piscada, aviso ligado e id estável). O desenho fica no `EnemyRenderer`, filho do `EnemyManager`: um `MultiMesh` por tipo, com tamanho (elites maiores) e cor por instância. A cada quadro, o `EnemyManager` calcula a cor de cada inimigo (piscada de dano, brilho dos avisos, estados) num `PackedColorArray` e chama `EnemyRenderer.draw()` uma vez, passando os arrays (só leitura, sem cópia). A forma de cada tipo está em `EnemyRenderer.make_mesh()`. Se um ponto está na tela: `CameraRig.is_on_screen(ponto, centro, metade, margem)`.
 
+Divisão (0.12): o `EnemyManager` fica com os dados, o laço do quadro (`_move`), o nascimento, as consultas e o dano. O comportamento de cada tipo (investida, falange, drenador, invocador, tecelão, semeador, lançador, volátil, elite gerador, reposição) está em `EnemyBehaviors` (`combat/enemy_behaviors.gd`). A grade está em `EnemyGrid` (`combat/enemy_grid.gd`). Os lacaios seguem o mesmo padrão: `MinionArmy` (estado e regras), `MinionBehaviors` (ações por comportamento), `MinionTargeting` (alvos, dano sofrido, iscas) e `MinionRenderer`.
+
 | Tipo | Vida | Velocidade | Contato | Comportamento |
 |---|---|---|---|---|
 | Errante (comum) | 1× | 2,2 m/s | 9/s | persegue |
@@ -153,7 +155,11 @@ Vida 3.800. Abaixo de 50%: fase 2 (aviso no HUD, avisos e pausas 25% mais curtos
 
 Nada repetido vira nó: inimigos, projéteis (do jogador e dos inimigos), orbes, lâminas e efeitos no chão ficam em `Packed*Array` e são desenhados por `MultiMesh`. A remoção troca com o último elemento (sem criar nem destruir objetos). Efeitos no chão têm limite de 160 (o mais antigo é substituído); projéteis inimigos, de 240.
 
-- **Grade espacial:** montada uma vez por quadro com ordenação nativa (células de 1,5 m). Usada na separação entre inimigos e na colisão dos projéteis do Raio (antes era uma busca em todos os inimigos para cada projétil).
+- **Grade espacial (`EnemyGrid`, 0.12):** montada uma vez por quadro com ordenação nativa (células de 1,5 m). O começo de cada célula fica num array denso que cobre só o retângulo ocupado, com volta a um dicionário se os inimigos estiverem espalhados demais. Usada na separação entre inimigos e na colisão dos projéteis (`hit_at`). `nearest` e `indices_in_radius` continuam lineares: a grade fica velha dentro do quadro (mortes trocam índices).
+- **Caches por tipo (0.12):** raio, dano de contato, cor e comportamento de cada tipo de inimigo; arquétipo e cor de cada tipo de lacaio. O laço do quadro não consulta dicionários de dados.
+- **Estados elementais (0.12):** máscara de bits por inimigo em `EnemyStatus`; quem não tem estado não percorre a lista.
+- **Tempo por sistema (`SystemTimings`, 0.12):** cada sistema chama `begin()`/`end()` no `_process`. Desligado no jogo (custa a leitura de uma variável); a cena de estresse liga.
+- **Regra das otimizações:** só entram as que não mudam resultado. A prova é a suíte `tests/suites/robustez.gd` e a equivalência bit a bit em partida de sorteio fixo (ver `docs/versoes/0.12-alpha/RELATORIO.md`).
 - **Aura:** uma passada pelos inimigos por pulso, não por quadro. **Lâmina:** uma passada por quadro para achar quem está perto do anel, e só esses são comparados com as lâminas.
 - **Ciclo de vida:** tudo é filho de `Main`; "Jogar de novo" recarrega a cena e libera tudo. Os testes conferem que a partida anterior é liberada e que a nova começa sem inimigos, projéteis, efeitos, chefe, armas extras ou estatísticas antigas.
 
@@ -837,7 +843,7 @@ Decisão 0022. Relatório e medições em `docs/versoes/0.10-alpha/`.
 - O smoke com classe confere a decoração numa partida real.
 - O passo do desafio do smoke passou a seguir a regra de "Laços sobre inimigos com mortes em cadeia".
 
-## 0.11-alpha: licenças, medição de desempenho e áudio próprio (em desenvolvimento)
+## 0.11-alpha: licenças, medição de desempenho e áudio próprio (publicada)
 
 Decisão 0023. Relatório: `docs/versoes/0.11-alpha/RELATORIO.md`; áudio em detalhe: `docs/versoes/0.11-alpha/AUDIO.md`.
 
@@ -863,6 +869,29 @@ Decisão 0023. Relatório: `docs/versoes/0.11-alpha/RELATORIO.md`; áudio em det
 - **`MusicSynth`:** 22.050 Hz; gera em fatias (`step(budget_usec)`); saída `AudioStreamSynchronized` (uma faixa WAV 16 bits por camada). Custo total ≈ 3 s de CPU; ≈ 10 MB.
 - **`MusicDirector`** (nó `DiretorDeMusica` na raiz, persistente): 2 decks; transição 2 s, camadas 1,5 s, entrada de vitória/derrota 0,4 s; prioridade 100 trava até `release()`; orçamento de geração 8 ms/quadro no menu, 2,5 ms na partida.
 - **`MusicCues`** (criado pelo `Main`): combate ≥ 25 inimigos, intenso ≥ 110, histerese 0,7, verificação a cada 0,25 s.
+
+## 0.12-alpha: robustez técnica e desempenho (em desenvolvimento)
+
+Decisão 0024. Relatório: `docs/versoes/0.12-alpha/RELATORIO.md`; números: `docs/versoes/0.12-alpha/desempenho/README.md`. Sem mudança de mecânica, equilíbrio ou save.
+
+### Música (`MusicSynth`, `MusicDirector`)
+
+- Etapas por passo: notas → volume (pico, em pedaços de `CHUNK × 3`) → converter (pedaços de `CONVERT_CHUNK` = 8.192 amostras, cada um por `to_wav(...).data`) → pronto. O WAV final é montado à mão (16 bits, 22.050 Hz, laço).
+- Tabelas de onda montadas aos poucos (`_table_step`, até 3 harmônicos por chamada). As notas em cache (`_notes`) são soltas quando a peça fica pronta (`cache_bytes()` mede).
+- `MusicDirector.GENERATION_ORDER`: trilha, derrota, vitória, evento, chefe. Peça esperada (`_pending`): orçamento `pending_budget_usec` = 6.000 µs.
+- Custo medido: 3,1 s de CPU (0,11: 4,4 s), maior passo com 2,5 ms de orçamento ≈ 7 ms (0,11: ≈ 76 ms), 11,5 MB residuais (0,11: 38,5 MB).
+
+### Cenários de estresse
+
+- `scripts/benchmark/stress_scenarios.gd`: `padrao` (o da 0.11, linha de base do CI: não mude) e 7 cenários (`suite()`). Campos documentados no topo do arquivo.
+- `scripts/benchmark/stress_loads.gd`: cargas provocadas no tempo do jogo com sorteio fixo (projéteis, poças, explosões, reações, estados, sons, elites, baús, música, Fenda, lacaios temporários).
+- `stress_benchmark.gd` (versão 2 do relatório): `--cenario=`; calibração da CPU (`BenchmarkStats.calibrate`, mínimo de 5 rodadas), `cpu` e `processadores` no ambiente; por janela: FPS mínimo, projéteis, `sistemas_ms` (média, P95, máximo), nós criados e removidos, contagens do motor; cenário de recuperação com fase calma, matança e volta ao normal.
+- `tools/desempenho/medir_cenarios.sh` (todos os cenários, com tela ou `headless`) e `resumir_cenarios.py` (tabela e `--antes`).
+
+### Comparação
+
+- `comparar_desempenho.py`: níveis OK, MELHORA, AVISO (> 25%), FALHA (> 50%, estável e mesmo ambiente) e INCONCLUSIVO (ambiente diferente ou não registrado, ou instável). Ruído = max(5%, 2·√(CVa² + CVb²)). Mesmo ambiente = mesmos placa, renderizador, build, Web ou não, janela, CPU e núcleos, e calibração a ±15%.
+- No CI (`desempenho.spec.js`), a CPU vem do Node (`os.cpus()`), porque o Godot não informa o modelo no Web. O workflow usa a linha de base mais recente em `docs/versoes/*/desempenho/` e sempre imprime a linha de base proposta.
 
 ## Limitações conhecidas
 

@@ -109,3 +109,23 @@ static func combine(windows: Array) -> Dictionary:
 		"cv_quadro": snappedf(cv, 0.0001),
 		"estavel": windows.size() >= 2 and cv <= STABLE_CV,
 	}
+
+
+## Calibração da CPU (0.12-alpha): tempo (ms) de uma conta fixa em GDScript, o menor de
+## `rounds` tentativas. Não mede o jogo: mede a máquina. Duas medições só são comparáveis
+## quando a calibração das duas ficou próxima (ver tools/desempenho/comparar_desempenho.py);
+## no CI, cada rodada pode cair numa máquina diferente.
+static func calibrate(rounds: int = 5) -> float:
+	var best := INF
+	for r in rounds:
+		var start := Time.get_ticks_usec()
+		var acc := Vector3.ZERO
+		var x := 0.5
+		for i in 60000:
+			x = fmod(x * 1.000037 + 0.123, 7.0)
+			acc += Vector3(sin(x), x * 0.5, float(i & 255)).normalized()
+		var elapsed := (Time.get_ticks_usec() - start) / 1000.0
+		if acc.x == 12345.0:  # nunca: só impede que a conta seja descartada
+			elapsed += 1.0
+		best = minf(best, elapsed)
+	return snappedf(best, 0.01)

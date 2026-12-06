@@ -41,6 +41,12 @@ func snap_to_target() -> void:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"camera", clock)
+
+
+func _tick(delta: float) -> void:
 	_fit_aspect()
 	if target:
 		var weight := 1.0 - exp(-follow_speed * delta)

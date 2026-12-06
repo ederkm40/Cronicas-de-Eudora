@@ -1,12 +1,12 @@
 class_name MusicSynth
 extends RefCounted
-## Gera uma peça musical inteira por código (0.11-alpha), a partir da partitura em
-## `data/musica.json`. Sem arquivos de áudio: cada nota é sintetizada (tabela de onda,
+## Gera uma peça musical inteira por código (0.11-alpha; mais rápida na 0.12), a partir da
+## partitura em `data/musica.json`. Sem arquivos de áudio: cada nota é sintetizada (tabela de onda,
 ## corda dedilhada Karplus-Strong, sinos, tambores) e misturada na camada dela.
 ##
 ## A geração é feita em fatias (`step(orçamento_em_µs)`): o MusicDirector chama um pouco a
-## cada quadro, sem travar o jogo. Cada nota diferente é gerada uma vez só (cache estático)
-## e reaproveitada sempre que se repete. Nas peças em laço, o final das notas que passa do
+## cada quadro, sem travar o jogo. Cada nota diferente é gerada uma vez só e reaproveitada
+## sempre que se repete na peça. Nas peças em laço, o final das notas que passa do
 ## fim volta para o começo: o laço fecha sem corte.
 ##
 ## Resultado: um AudioStreamSynchronized com uma faixa (AudioStreamWAV de 16 bits) por camada,
@@ -16,6 +16,8 @@ const RATE := 22050
 const TABLE_SIZE := 2048
 const TABLE_MASK := 2047
 const CHUNK := 4096  ## Amostras por passo (geração ou mistura) antes de olhar o relógio.
+const CONVERT_CHUNK := 8192  ## Amostras convertidas para 16 bits por passo (0.12).
+const TABLE_HARMONICS := 3  ## Harmônicos somados por passo ao montar uma tabela (0.12).
 const NOTE_NAMES := {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 ## Instrumentos de tabela de onda: ataque e soltura (s), desafinação do 2º oscilador,
 ## vibrato (profundidade), decaimento exponencial (1/s) e sopro (ruído).
@@ -48,9 +50,11 @@ const DRUMS := {
 }
 const DRUM_SECONDS := {"bumbo": 0.45, "caixa": 0.25, "tom": 0.5, "chocalho": 0.07}
 
-## Notas já geradas (instrumento:nota:duração -> amostras), compartilhadas entre peças.
+## Notas já geradas (instrumento:nota:duração -> amostras) da peça em geração. Esvaziado
+## quando uma peça fica pronta (0.12).
 static var _notes := {}
 static var _tables := {}
+static var _table_jobs := {}  ## Tabelas sendo montadas (chave -> estado).
 
 var id := ""
 var title := ""
@@ -73,6 +77,9 @@ var _nstate := {}
 var _stage := "notas"  ## notas -> volume -> converter -> pronto
 var _stage_index := 0
 var _gain := 1.0
+var _peak := 0.0
+var _scan := 0  ## Posição da varredura (volume) ou da conversão (camada atual).
+var _pcm := PackedByteArray()  ## Camada em conversão, já em 16 bits.
 
 
 func _init(piece_id: String, data: Dictionary) -> void:
@@ -265,13 +272,16 @@ func _step_notes() -> void:
 	var start: int = ev[0]
 	var size := out.size()
 	var stop := mini(src.size(), _mix_from + CHUNK)
-	for i in range(_mix_from, stop):
-		var j := start + i
-		if j >= size:
-			j -= length if loop else size
-			if j < 0 or j >= size:
-				continue
-		out[j] += src[i] * gain
+	# Dois trechos sem teste por amostra: até o fim do buffer e, nas peças em laço, o que
+	# passa do fim volta para o começo.
+	var direct_end := clampi(size - start, _mix_from, stop)
+	for i in range(_mix_from, direct_end):
+		out[start + i] += src[i] * gain
+	if direct_end < stop and loop:
+		var shift := start - length
+		var wrap_end := mini(stop, size - shift)
+		for i in range(maxi(direct_end, -shift), wrap_end):
+			out[shift + i] += src[i] * gain
 	_buffers[ev[1]] = out
 	_mix_from = stop
 	if _mix_from >= src.size():
@@ -291,6 +301,9 @@ func _start_note(ev: Array) -> void:
 
 
 func _render_chunk(ev: Array) -> void:
+	var inst_name: String = ev[3]
+	if WAVE.has(inst_name) and not _table_step(inst_name, int(ev[4])):
+		return  # a tabela de onda ainda está sendo montada (em fatias)
 	var buf := _nbuf
 	_nbuf = PackedFloat32Array()
 	var stop := mini(buf.size(), _npos + CHUNK)
@@ -312,6 +325,9 @@ func _render_chunk(ev: Array) -> void:
 
 
 ## Tabela de onda com 2 osciladores (desafinados), envelope, vibrato e decaimento.
+## Para gastar menos por amostra, o laço principal só tem o que cada instrumento usa
+## (vibrato, 2º oscilador, sopro, decaimento) e o envelope é aplicado depois, só no ataque
+## e na soltura (no meio da nota ele vale 1).
 func _wave(
 	buf: PackedFloat32Array, inst: String, note: int, total: int, from: int, to: int
 ) -> void:
@@ -330,29 +346,71 @@ func _wave(
 	var p1: float = _nstate.p1
 	var p2: float = _nstate.p2
 	var g: float = _nstate.g
-	var rng := RandomNumberGenerator.new()
-	rng.seed = int(_nstate.seed) + from
-	var vib_step := TAU * 5.1 / RATE
-	for i in range(from, to):
-		var mod := 1.0
-		if vib > 0.0:
-			mod += vib * sin(vib_step * i) * minf(1.0, i / (RATE * 0.3))
-		p1 += inc1 * mod
-		if p1 >= TABLE_SIZE:
-			p1 -= TABLE_SIZE
-		var s: float = table[int(p1) & TABLE_MASK]
-		if two:
+	if vib > 0.0 and two and breath <= 0.0:
+		# Coro: vibrato por recorrência (y[n+1] = c·y[n] − y[n−1] dá sin(passo·n)), começando
+		# pela fórmula exata em cada fatia.
+		var vib_step := TAU * 5.1 / RATE
+		var c := 2.0 * cos(vib_step)
+		var y_prev := sin(vib_step * (from - 1))
+		var y := sin(vib_step * from)
+		var ramp_end := RATE * 0.3
+		for i in range(from, to):
+			var mod := 1.0 + vib * y * minf(1.0, i / ramp_end)
+			var next := c * y - y_prev
+			y_prev = y
+			y = next
+			p1 += inc1 * mod
+			if p1 >= TABLE_SIZE:
+				p1 -= TABLE_SIZE
 			p2 += inc2 * mod
 			if p2 >= TABLE_SIZE:
 				p2 -= TABLE_SIZE
-			s = (s + table[int(p2) & TABLE_MASK]) * 0.5
-		if breath > 0.0:
-			s += rng.randf_range(-breath, breath)
-		var env := minf(1.0, i / attack)
-		if i > hold:
-			env *= maxf(0.0, 1.0 - (i - hold) / release)
-		buf[i] = s * env * g
-		g *= decay
+			buf[i] = (table[int(p1) & TABLE_MASK] + table[int(p2) & TABLE_MASK]) * 0.5 * g
+			g *= decay
+	elif vib > 0.0 or breath > 0.0:
+		# Flauta e coro: vibrato e sopro, amostra por amostra (como antes).
+		var rng := RandomNumberGenerator.new()
+		rng.seed = int(_nstate.seed) + from
+		var vib_step := TAU * 5.1 / RATE
+		for i in range(from, to):
+			var mod := 1.0
+			if vib > 0.0:
+				mod += vib * sin(vib_step * i) * minf(1.0, i / (RATE * 0.3))
+			p1 += inc1 * mod
+			if p1 >= TABLE_SIZE:
+				p1 -= TABLE_SIZE
+			var s: float = table[int(p1) & TABLE_MASK]
+			if two:
+				p2 += inc2 * mod
+				if p2 >= TABLE_SIZE:
+					p2 -= TABLE_SIZE
+				s = (s + table[int(p2) & TABLE_MASK]) * 0.5
+			if breath > 0.0:
+				s += rng.randf_range(-breath, breath)
+			buf[i] = s * g
+			g *= decay
+	elif two:
+		for i in range(from, to):
+			p1 += inc1
+			if p1 >= TABLE_SIZE:
+				p1 -= TABLE_SIZE
+			p2 += inc2
+			if p2 >= TABLE_SIZE:
+				p2 -= TABLE_SIZE
+			buf[i] = (table[int(p1) & TABLE_MASK] + table[int(p2) & TABLE_MASK]) * 0.5 * g
+			g *= decay
+	else:
+		for i in range(from, to):
+			p1 += inc1
+			if p1 >= TABLE_SIZE:
+				p1 -= TABLE_SIZE
+			buf[i] = table[int(p1) & TABLE_MASK] * g
+			g *= decay
+	# Envelope: subida no ataque, descida na soltura.
+	for i in range(from, mini(to, ceili(attack))):
+		buf[i] *= minf(1.0, i / attack)
+	for i in range(maxi(from, int(hold) + 1), to):
+		buf[i] *= maxf(0.0, 1.0 - (i - hold) / release)
 	_nstate.p1 = p1
 	_nstate.p2 = p2
 	_nstate.g = g
@@ -386,16 +444,33 @@ func _harp(buf: PackedFloat32Array, freq: float, from: int, to: int) -> void:
 
 
 ## Sino: parciais desafinados (como bronze), cada um com o próprio decaimento.
+## Cada parcial é uma senoide amortecida, calculada por recorrência (y[n+1] = c·y[n] − r²·y[n−1],
+## com c = 2·r·cos(ω)): duas multiplicações por amostra em vez de um seno e uma exponencial.
+## No começo de cada fatia, o estado é recalculado pela fórmula exata (sem acumular erro).
 func _bell(buf: PackedFloat32Array, freq: float, from: int, to: int) -> void:
+	if to <= from:
+		return
 	var ratios := [1.0, 2.01, 2.76, 4.07, 5.4]
 	var amps := [1.0, 0.55, 0.4, 0.22, 0.15]
 	var decays := [1.6, 2.4, 3.2, 4.5, 6.0]
+	var mix := PackedFloat32Array()
+	mix.resize(to - from)
+	for k in 5:
+		var w: float = TAU * freq * ratios[k] / RATE
+		var r: float = exp(-decays[k] / RATE)
+		var amp: float = amps[k]
+		var c := 2.0 * r * cos(w)
+		var r2 := r * r
+		# y[n] = amp · r^n · sin(ω·n), a partir de n = from - 1 e n = from.
+		var y_prev := amp * pow(r, from - 1) * sin(w * (from - 1))
+		var y := amp * pow(r, from) * sin(w * from)
+		for n in to - from:
+			mix[n] += y
+			var next := c * y - r2 * y_prev
+			y_prev = y
+			y = next
 	for i in range(from, to):
-		var t := float(i) / RATE
-		var s := 0.0
-		for k in 5:
-			s += sin(TAU * freq * ratios[k] * t) * amps[k] * exp(-decays[k] * t)
-		buf[i] = s * 0.45 * minf(1.0, i / 40.0)
+		buf[i] = mix[i - from] * 0.45 * minf(1.0, i / 40.0)
 
 
 func _drum(buf: PackedFloat32Array, kind: String, from: int, to: int) -> void:
@@ -428,9 +503,53 @@ func _drum(buf: PackedFloat32Array, kind: String, from: int, to: int) -> void:
 
 ## Uma volta da forma de onda do instrumento (harmônicos somados), normalizada.
 static func _table(inst: String, note: int) -> PackedFloat32Array:
-	var key := inst + (":%d" % note if inst == "coro" else "")
+	while not _table_step(inst, note):
+		pass
+	return _tables[_table_key(inst, note)]
+
+
+static func _table_key(inst: String, note: int) -> String:
+	return inst + (":%d" % note if inst == "coro" else "")
+
+
+## Monta a tabela de onda aos poucos: no máximo TABLE_HARMONICS harmônicos por chamada
+## (cada um são 2048 senos). Na 0.11 a tabela do coro era montada inteira num passo
+## (cerca de 9 ms). Retorna true quando a tabela está pronta.
+static func _table_step(inst: String, note: int) -> bool:
+	var key := _table_key(inst, note)
 	if _tables.has(key):
-		return _tables[key]
+		return true
+	if not _table_jobs.has(key):
+		var empty := PackedFloat32Array()
+		empty.resize(TABLE_SIZE)
+		_table_jobs[key] = {"amps": _harmonics(inst, note), "k": 0, "table": empty}
+	var job: Dictionary = _table_jobs[key]
+	var amps: Array = job.amps
+	var table: PackedFloat32Array = job.table
+	job.table = PackedFloat32Array()  # a cópia local fica sozinha: sem copiar a tabela
+	var k0: int = job.k
+	var k1 := mini(amps.size(), k0 + TABLE_HARMONICS)
+	for k in range(k0, k1):
+		var amp := float(amps[k])
+		var w := TAU * (k + 1) / TABLE_SIZE
+		for i in TABLE_SIZE:
+			table[i] += sin(w * i) * amp
+	job.k = k1
+	if k1 < amps.size():
+		job.table = table
+		return false
+	var peak := 0.0
+	for i in TABLE_SIZE:
+		peak = maxf(peak, absf(table[i]))
+	for i in TABLE_SIZE:
+		table[i] /= maxf(peak, 0.0001)
+	_tables[key] = table
+	_table_jobs.erase(key)
+	return true
+
+
+## Amplitudes dos harmônicos de cada instrumento.
+static func _harmonics(inst: String, note: int) -> Array:
 	var amps := []
 	match inst:
 		"flauta":
@@ -456,54 +575,62 @@ static func _table(inst: String, note: int) -> PackedFloat32Array:
 		_:  # pad: dente de serra suave
 			for k in range(1, 15):
 				amps.append(exp(-k / 5.0) / k)
-	var table := PackedFloat32Array()
-	table.resize(TABLE_SIZE)
-	var peak := 0.0
-	for i in TABLE_SIZE:
-		var s := 0.0
-		for k in amps.size():
-			s += sin(TAU * (k + 1) * i / TABLE_SIZE) * float(amps[k])
-		table[i] = s
-		peak = maxf(peak, absf(s))
-	for i in TABLE_SIZE:
-		table[i] /= maxf(peak, 0.0001)
-	_tables[key] = table
-	return table
+	return amps
 
 
 # ------------------------------------------------------------------- final
 
 
 ## Mede o pico com todas as camadas juntas e escolhe o ganho para não estourar (0,8).
+## Em fatias (0.12): antes, a varredura inteira acontecia num quadro só (cerca de 70 ms na trilha).
 func _step_volume() -> void:
-	var peak := 0.0
 	var size: int = (_buffers[layers[0]] as PackedFloat32Array).size()
 	var all := []
 	for layer in layers:
 		all.append(_buffers[layer])
 	var stride := 3  # amostra 1 de cada 3: basta para achar o pico
-	for i in range(0, size, stride):
+	var stop := mini(size, _scan + CHUNK * stride)
+	var peak := _peak
+	for i in range(_scan, stop, stride):
 		var s := 0.0
 		for buffer: PackedFloat32Array in all:
 			s += buffer[i]
 		peak = maxf(peak, absf(s))
-	_gain = 0.8 / maxf(peak, 0.05)
-	_stage = "converter"
+	_peak = peak
+	# O passo é múltiplo de 3: a próxima fatia continua nas mesmas amostras de antes.
+	_scan = stop
+	if _scan >= size:
+		_gain = 0.8 / maxf(_peak, 0.05)
+		_scan = 0
+		_stage = "converter"
 
 
-## Converte uma camada por passo: amostras em float -> WAV -> AudioStreamWAV (16 bits).
+## Converte as camadas em fatias: amostras em float × ganho -> 16 bits (pelo motor, um pedaço
+## por vez) -> AudioStreamWAV. Antes (0.11), cada camada era convertida inteira num quadro
+## (até uns 70 ms na trilha); agora cada passo converte no máximo CONVERT_CHUNK amostras.
 func _step_convert() -> void:
-	if _stage_index == 0:
+	if _stage_index == 0 and _scan == 0:
 		stream = AudioStreamSynchronized.new()
 		stream.stream_count = layers.size()
 	var layer: String = layers[_stage_index]
 	var buffer: PackedFloat32Array = _buffers[layer]
 	_buffers[layer] = PackedFloat32Array()
 	var size := length if loop else buffer.size()
-	buffer.resize(size)
-	for i in size:
+	var stop := mini(size, _scan + CONVERT_CHUNK)
+	for i in range(_scan, stop):
 		buffer[i] *= _gain
-	var wav := to_wav(buffer)
+	_pcm.append_array(to_wav(buffer.slice(_scan, stop)).data)
+	_scan = stop
+	if _scan < size:
+		_buffers[layer] = buffer
+		return
+	var wav := AudioStreamWAV.new()
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate = RATE
+	wav.stereo = false
+	wav.data = _pcm
+	_pcm = PackedByteArray()
+	_scan = 0
 	if loop:
 		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		wav.loop_begin = 0
@@ -512,6 +639,9 @@ func _step_convert() -> void:
 	_stage_index += 1
 	if _stage_index >= layers.size():
 		_buffers.clear()
+		# As notas geradas só servem durante a geração (as peças quase não repetem notas
+		# entre si, porque a duração entra na chave). Guardá-las custava 27 MB para sempre.
+		_notes.clear()
 		_stage = "pronto"
 
 
@@ -535,10 +665,19 @@ static func to_wav(samples: PackedFloat32Array) -> AudioStreamWAV:
 	header.encode_u32(36, 0x61746164)  # "data"
 	header.encode_u32(40, data.size())
 	header.append_array(data)
-	return AudioStreamWAV.load_from_buffer(header, {})
+	return AudioStreamWAV.load_from_buffer(header, {"edit/trim": false, "edit/normalize": false})
+
+
+## Bytes guardados no cache de notas (medições e testes).
+static func cache_bytes() -> int:
+	var total := 0
+	for key: String in _notes:
+		total += (_notes[key] as PackedFloat32Array).size() * 4
+	return total
 
 
 ## Esquece as notas geradas (testes).
 static func clear_cache() -> void:
 	_notes.clear()
 	_tables.clear()
+	_table_jobs.clear()

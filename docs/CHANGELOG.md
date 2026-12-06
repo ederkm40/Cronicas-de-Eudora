@@ -9,6 +9,30 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 ---
 
 
+## 0.12-alpha — Robustez técnica e desempenho (em PR, não publicada)
+
+**Data:** 06/12/2026 · **Branch:** `claude/robustez-tecnica-performance-0-12` · **Relatório:** `docs/versoes/0.12-alpha/RELATORIO.md` · **Decisão:** 0024. Situação: `TESTADO`, sem merge e sem publicação.
+
+*Entrada técnica do Claude Code. O ChatGPT pode revisar o texto editorial depois da integração.*
+
+- **Jogabilidade:** nenhuma mudança. Partidas de sorteio fixo deram estado idêntico bit a bit, código antigo contra novo.
+- **Desempenho:**
+  - geração da música 29% mais barata, maior passo de ~76 para ~7 ms e 27 MB a menos de memória, com o mesmo som;
+  - inimigos −15% a −28% de tempo por quadro, desenho dos inimigos −30% a −35%, habilidades ~−53%, dano sofrido pelos lacaios ~−65% e lacaios no total −18% a −20% numa 2ª rodada (A/B intercalado, sem tela).
+
+  Não foi medido em celular.
+- **Testes:**
+  - 7 cenários de estresse reproduzíveis;
+  - suíte `robustez` (13 testes), 335 testes no total;
+  - verificações novas no smoke test.
+- **Infraestrutura:**
+  - a medição registra a CPU e uma calibração; ambiente diferente = INCONCLUSIVO;
+  - o CI registra a CPU do runner;
+  - tempo por sistema (`SystemTimings`).
+- **Código:** `EnemyManager` dividido (`EnemyBehaviors`, `EnemyGrid`); `MinionTargeting` saiu do `MinionArmy`.
+
+---
+
 ## 0.11-alpha — Fundação técnica (publicada)
 
 **Data:** 05/12/2026 · **PR:** [#38](https://github.com/ederkm40/Cronicas-de-Eudora/pull/38) · **Merge:** `cd37882` · **Relatório:** `docs/versoes/0.11-alpha/RELATORIO.md` · **Decisão:** 0023. O workflow pós-merge confirmou o jogo e a Wiki oficiais no ar.

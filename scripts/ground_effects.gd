@@ -157,6 +157,12 @@ func _remove(index: int) -> void:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"efeitos_no_chao", clock)
+
+
+func _tick(delta: float) -> void:
 	var i := count - 1
 	while i >= 0:
 		_time[i] += delta

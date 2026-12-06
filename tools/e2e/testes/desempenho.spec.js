@@ -7,6 +7,7 @@
 // e uma captura do meio da medição. A comparação com a linha de base é feita depois, pelo
 // tools/desempenho/comparar_desempenho.py (no CI, no passo seguinte).
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const { test, expect } = require("@playwright/test");
 const { abrirMenu, comandos } = require("./ajudantes");
@@ -43,6 +44,15 @@ test("medição de desempenho na cena de estresse", async ({ page }, testInfo) =
   const memoria = await page.evaluate(() =>
     performance.memory ? { usada_mb: performance.memory.usedJSHeapSize / 1048576 } : null);
   relatorio.ambiente.webgl = gl;
+  // 0.12: no Web o Godot não informa o modelo da CPU (fica vazio). O navegador roda na mesma
+  // máquina do Playwright, então o modelo vem do Node. Os runners do GitHub trocam de CPU entre
+  // execuções: sem isso, uma diferença de máquina parecia regressão (ou melhora) do jogo.
+  const cpus = os.cpus();
+  if (!relatorio.ambiente.cpu && cpus.length) {
+    relatorio.ambiente.cpu = cpus[0].model.trim();
+    relatorio.ambiente.cpu_origem = "Node os.cpus() (máquina do navegador)";
+  }
+  relatorio.ambiente.nucleos_maquina = cpus.length;
   relatorio.ambiente.perfil = testInfo.project.name;
   relatorio.ambiente.viewport_css = [tela.width, tela.height];
   relatorio.ambiente.dpr = await page.evaluate(() => window.devicePixelRatio);
@@ -52,7 +62,8 @@ test("medição de desempenho na cena de estresse", async ({ page }, testInfo) =
 
   const r = relatorio.resultado;
   console.log(
-    `[${testInfo.project.name}] tela ${relatorio.ambiente.janela.join("x")} | FPS ${r.fps_medio} ` +
+    `[${testInfo.project.name}] CPU ${relatorio.ambiente.cpu} | calibração ${relatorio.ambiente.calibracao_ms} ms | ` +
+    `tela ${relatorio.ambiente.janela.join("x")} | FPS ${r.fps_medio} ` +
     `(1% mais lentos ${r.fps_1pct_baixo}) | quadro ${r.quadro_ms_medio} ms, P95 ${r.quadro_ms_p95} ms | ` +
     `draw calls ${r.draw_calls_mediana} | inimigos ${r.inimigos_mediana} | estável ${r.estavel} (CV ${r.cv_quadro})`,
   );

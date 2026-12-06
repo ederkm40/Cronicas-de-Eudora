@@ -207,6 +207,12 @@ func _v(key: String) -> float:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"armas", clock)
+
+
+func _tick(delta: float) -> void:
 	if player == null or not player.alive or enemies == null:
 		return
 	for w in weapons:

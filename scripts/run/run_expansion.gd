@@ -389,6 +389,12 @@ func _on_chest_opened(rarity: String, source: String) -> void:
 
 
 func _process(_delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(_delta)
+	SystemTimings.end(&"mundo", clock)
+
+
+func _tick(_delta: float) -> void:
 	if region and region.sounds == null and game.sounds and region.is_enabled():
 		region.sounds = game.sounds
 		game.sounds.play_ambience(StringName(biome.get("som_ambiente", "")))

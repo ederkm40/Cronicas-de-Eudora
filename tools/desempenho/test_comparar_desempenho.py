@@ -20,7 +20,8 @@ MEDICAO = {
     "versao": 1,
     "cenario": {"horda_alvo": 240},
     "ambiente": {"placa": "llvmpipe", "renderizador": "gl_compatibility", "build": "release",
-                 "web": True, "janela": [1366, 768], "godot": "4.7.2", "area_logica": [1529, 860]},
+                 "web": True, "janela": [1366, 768], "godot": "4.7.2", "area_logica": [1529, 860],
+                 "cpu": "AMD EPYC 7763 64-Core Processor", "processadores": 4, "calibracao_ms": 40.0},
     "memoria": {},
     "resultado": {
         "fps_medio": 30.0, "fps_1pct_baixo": 22.0, "quadro_ms_medio": 33.3, "quadro_ms_p50": 33.0,
@@ -76,20 +77,56 @@ class ComparacaoDeDesempenho(unittest.TestCase):
 
     def test_fps_menor_e_pior(self):
         self.assertEqual(self.niveis(self.medir(fps_medio=14.0), "fps_medio"), ["FALHA"])
-        self.assertEqual(self.niveis(self.medir(fps_medio=60.0), "fps_medio"), ["OK"])
+        self.assertEqual(self.niveis(self.medir(fps_medio=60.0), "fps_medio"), ["MELHORA"])
 
     def test_instavel_nunca_falha_por_tempo(self):
         c = self.medir(quadro_ms_p95=80.0, estavel=False, cv_quadro=0.3)
         self.assertTrue(c["aprovado"])
-        self.assertEqual(self.niveis(c, "quadro_ms_p95"), ["AVISO"])
-        self.assertEqual(self.niveis(c, "estabilidade"), ["AVISO"])
+        self.assertEqual(self.niveis(c, "quadro_ms_p95"), ["INCONCLUSIVO"])
+        self.assertEqual(self.niveis(c, "estabilidade"), ["INCONCLUSIVO"])
+        self.assertEqual(c["avisos"], 0)
 
     def test_outro_ambiente_nao_comparavel(self):
         c = self.medir(quadro_ms_p95=80.0, placa="Outra placa")
         self.assertTrue(c["aprovado"])
-        self.assertEqual(self.niveis(c, "ambiente"), ["AVISO"])
+        self.assertEqual(self.niveis(c, "ambiente"), ["INCONCLUSIVO"])
         item = [i for i in c["itens"] if i["metrica"] == "quadro_ms_p95"][0]
+        self.assertEqual(item["nivel"], "INCONCLUSIVO")
         self.assertIn("não comparável", item["motivo"])
+
+    def test_outra_cpu_ou_calibracao_distante_inconclusivo(self):
+        # Mesma placa (llvmpipe), mas outra máquina: o CI do GitHub muda de máquina entre rodadas.
+        c = self.medir(quadro_ms_p95=80.0, cpu="Intel Xeon Platinum 8370C")
+        self.assertTrue(c["aprovado"])
+        self.assertEqual(self.niveis(c, "quadro_ms_p95"), ["INCONCLUSIVO"])
+        c = self.medir(quadro_ms_p95=80.0, calibracao_ms=52.0)  # +30%: outra máquina, na prática
+        self.assertEqual(self.niveis(c, "quadro_ms_p95"), ["INCONCLUSIVO"])
+        self.assertTrue(any("calibração" in i["motivo"] for i in c["itens"] if i["metrica"] == "ambiente"))
+        c = self.medir(quadro_ms_p95=61.0, calibracao_ms=44.0)  # +10%: dentro da tolerância
+        self.assertEqual(self.niveis(c, "quadro_ms_p95"), ["FALHA"])
+
+    def test_linha_de_base_sem_cpu_registrada_inconclusivo(self):
+        # Linhas de base da 0.11 não registravam a CPU: os tempos não são comparáveis.
+        for chave in ("cpu", "processadores", "calibracao_ms"):
+            del self.base["perfis"]["computador"]["ambiente"][chave]
+        c = self.medir(quadro_ms_p95=80.0)
+        self.assertTrue(c["aprovado"])
+        self.assertEqual(self.niveis(c, "quadro_ms_p95"), ["INCONCLUSIVO"])
+        self.assertEqual(self.niveis(c, "draw_calls_mediana"), ["OK"])  # contagens continuam valendo
+
+    def test_dentro_do_ruido_e_melhora(self):
+        self.assertEqual(self.niveis(self.medir(quadro_ms_p95=41.5), "quadro_ms_p95"), ["OK"])
+        self.assertEqual(self.niveis(self.medir(quadro_ms_p95=30.0), "quadro_ms_p95"), ["MELHORA"])
+        # Com CV alto (mas estável), a faixa de ruído cresce: 2·√(0,05² + 0,12²) ≈ 26%.
+        c = self.medir(quadro_ms_p95=48.0, cv_quadro=0.12)
+        self.assertEqual(self.niveis(c, "quadro_ms_p95"), ["OK"])
+
+    def test_classificar_tempo_direto(self):
+        base = {"quadro_ms_p50": 10.0, "cv_quadro": 0.02, "estavel": True}
+        atual = {"quadro_ms_p50": 16.0, "cv_quadro": 0.02, "estavel": True}
+        self.assertEqual(cd.classificar_tempo(base, atual, "quadro_ms_p50", True, True)["nivel"], "FALHA")
+        self.assertEqual(cd.classificar_tempo(base, atual, "quadro_ms_p50", True, False)["nivel"], "INCONCLUSIVO")
+        self.assertEqual(cd.classificar_tempo(base, {}, "quadro_ms_p50", True, True)["nivel"], "INCONCLUSIVO")
 
     def test_horda_pequena_invalida_a_medicao(self):
         c = self.medir(inimigos_mediana=150.0)
