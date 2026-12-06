@@ -98,6 +98,12 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"jogador", clock)
+
+
+func _tick(delta: float) -> void:
 	if _dodge_cooldown_left > 0.0:
 		_dodge_cooldown_left -= delta
 	if _iframes > 0.0:

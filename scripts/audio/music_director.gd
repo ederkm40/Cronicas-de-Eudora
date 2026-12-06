@@ -23,6 +23,7 @@ const DATA := "res://data/musica.json"
 const SILENT_DB := -60.0
 const DUCK_DB := -10.0
 const LOCKED_PRIORITY := 100
+const GENERATION_ORDER: Array[String] = ["trilha", "derrota", "vitoria", "evento", "chefe"]
 
 ## Peças já geradas (id -> MusicSynth pronto), guardadas entre partidas.
 static var _ready_pieces := {}
@@ -32,6 +33,9 @@ static var _instance: MusicDirector
 @export var layer_fade := 1.5  ## Segundos para uma camada entrar ou sair.
 @export var stinger_fade := 0.4  ## Saída rápida da música quando entra vitória/derrota.
 @export var render_budget_usec := 8000  ## Tempo por quadro para gerar música.
+## Enquanto um estado pedido espera a peça ficar pronta (o jogador está sem música), a
+## geração usa pelo menos este orçamento por quadro (0.12).
+@export var pending_budget_usec := 6000
 
 var state := &""  ## Estado atual (ou pedido e esperando a peça ficar pronta).
 var piece := &""  ## Peça tocando agora.
@@ -94,8 +98,10 @@ func _setup() -> void:
 		add_child(deck)
 		_decks.append(deck)
 	_ensure_duck()
-	# Ordem de geração: o tema das partidas primeiro.
-	for id in ["trilha", "chefe", "evento", "vitoria", "derrota"]:
+	# Ordem de geração: o tema das partidas primeiro; depois derrota e vitória (curtas e
+	# podem ser pedidas cedo, se o herói cair logo); evento e chefe só aparecem depois de
+	# alguns minutos de partida (0.12).
+	for id in GENERATION_ORDER:
 		if data.get("pecas", {}).has(id) and not _ready_pieces.has(StringName(id)):
 			_queue.append(StringName(id))
 
@@ -111,10 +117,16 @@ func _ensure_duck() -> void:
 
 
 func _process(_delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(_delta)
+	SystemTimings.end(&"audio", clock)
+
+
+func _tick(_delta: float) -> void:
 	if _job == null and not _queue.is_empty():
 		var id: StringName = _queue.pop_front()
 		_job = MusicSynth.new(String(id), data.pecas[String(id)])
-	if _job != null and _job.step(render_budget_usec):
+	if _job != null and _job.step(current_budget_usec()):
 		_ready_pieces[StringName(_job.id)] = _job
 		_job = null
 		if _pending != &"" and is_ready(_piece_of(_pending)):
@@ -178,6 +190,13 @@ func set_ducked(value: bool) -> void:
 	var tween := create_tween()
 	tween.tween_property(_duck, "volume_db", DUCK_DB if value else 0.0, 0.4)
 	_tweens["duck"] = tween
+
+
+## Orçamento de geração deste quadro: o normal, ou mais, se alguém espera a peça.
+func current_budget_usec() -> int:
+	if _pending != &"":
+		return maxi(render_budget_usec, pending_budget_usec)
+	return render_budget_usec
 
 
 func is_ready(id: StringName) -> bool:

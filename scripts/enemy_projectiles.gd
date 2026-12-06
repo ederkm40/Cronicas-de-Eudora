@@ -75,6 +75,12 @@ func clear() -> void:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"projeteis_inimigos", clock)
+
+
+func _tick(delta: float) -> void:
 	if player == null or not player.alive:
 		return
 	var target := player.global_position

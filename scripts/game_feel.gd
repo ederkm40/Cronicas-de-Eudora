@@ -38,6 +38,12 @@ func connect_to(main: Node) -> void:
 
 
 func _process(_delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(_delta)
+	SystemTimings.end(&"camera", clock)
+
+
+func _tick(_delta: float) -> void:
 	_pops_this_frame = 0
 
 

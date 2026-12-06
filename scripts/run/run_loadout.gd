@@ -273,6 +273,12 @@ func on_damaged(_amount: float) -> void:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"classe", clock)
+
+
+func _tick(delta: float) -> void:
 	for key in _cooldowns.keys():
 		_cooldowns[key] = float(_cooldowns[key]) - delta
 	if player == null or not player.alive:

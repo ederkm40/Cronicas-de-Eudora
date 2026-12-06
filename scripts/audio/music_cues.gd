@@ -38,6 +38,12 @@ func _exit_tree() -> void:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"audio", clock)
+
+
+func _tick(delta: float) -> void:
 	_timer -= delta
 	if _timer <= 0.0:
 		_timer = interval

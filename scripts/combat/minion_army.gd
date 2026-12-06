@@ -505,6 +505,12 @@ func _fall(k: int, killed: bool) -> void:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"lacaios", clock)
+
+
+func _tick(delta: float) -> void:
 	if runtime == null or runtime.player == null or not runtime.player.alive:
 		return
 	if not active and minions.is_empty() and corpses.is_empty() and _queue.is_empty():

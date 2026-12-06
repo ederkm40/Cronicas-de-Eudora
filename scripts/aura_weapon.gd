@@ -88,6 +88,12 @@ func effective_interval() -> float:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"armas", clock)
+
+
+func _tick(delta: float) -> void:
 	if level == 0 or player == null or not player.alive:
 		return
 	var p := player.global_position

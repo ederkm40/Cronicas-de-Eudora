@@ -42,6 +42,12 @@ func is_dangerous(point: Vector3) -> bool:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"zonas_de_perigo", clock)
+
+
+func _tick(delta: float) -> void:
 	var i := count - 1
 	while i >= 0:
 		_age[i] += delta

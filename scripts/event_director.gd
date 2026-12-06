@@ -94,6 +94,12 @@ func _make_disc(color: Color, height: float) -> MeshInstance3D:
 
 
 func _process(delta: float) -> void:
+	var clock := SystemTimings.begin()
+	_tick(delta)
+	SystemTimings.end(&"eventos", clock)
+
+
+func _tick(delta: float) -> void:
 	if enemies == null or player == null or not player.alive:
 		return
 	var t := enemies.elapsed

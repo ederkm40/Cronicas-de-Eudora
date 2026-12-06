@@ -6,15 +6,24 @@ A medição vem da cena de estresse (scenes/benchmark.tscn): um JSON por formato
 (tools/e2e/testes/desempenho.spec.js) ou por tools/desempenho/medir_local.sh.
 
 Regras (as mesmas para todos os formatos):
-- Cenário: se a horda medida ficou abaixo de 90% do alvo, a medição não vale (ERRO).
+- Cenário: se a horda medida ficou abaixo de 90% do alvo, a medição não vale (FALHA).
 - Métricas de contagem (draw calls, objetos desenhados): pouco dependem da máquina.
   Draw calls: acima de +10% da linha de base é AVISO; acima de +25% é FALHA. Objetos
   desenhados variam com o enquadramento da câmera: AVISO acima de +25%, FALHA acima de +60%.
-- Métricas de tempo (tempo de quadro médio e P95, FPS médio): dependem da máquina.
-  Piora acima de 25% é AVISO. Piora acima de 50% só é FALHA quando as duas medições são
-  estáveis (variação entre janelas até 15%) e foram feitas no mesmo ambiente (mesma placa,
-  renderizador, tipo de build, navegador ou não, e mesmo tamanho de tela). Fora disso fica
-  como AVISO "não comparável": uma medição instável nunca é tratada como definitiva.
+- Métricas de tempo (tempo de quadro médio, P50 e P95, FPS médio): dependem da máquina.
+  Desde a 0.12, cada comparação de tempo é classificada assim (classificar_tempo):
+  * INCONCLUSIVO: ambiente diferente ou não registrado (placa, renderizador, build, navegador,
+    tela, modelo e núcleos da CPU, calibração da CPU fora de ±15%) ou medição instável
+    (variação entre janelas acima de 15%). Não conta como piora nem como melhora.
+  * OK: diferença dentro do ruído medido. O ruído é o maior entre 5% e 2·√(CVa² + CVb²),
+    em que CV é a variação entre janelas de cada medição.
+  * MELHORA: melhor que o ruído.
+  * AVISO: piora acima do ruído e acima de 25%.
+  * FALHA (regressão real): piora acima de 50%, com as duas medições estáveis e no mesmo
+    ambiente.
+  Piora acima do ruído, mas abaixo de 25%, fica OK, com a observação.
+  O FPS do CI é renderização por software numa máquina compartilhada: não é o FPS de um
+  celular e nunca deve ser lido como promessa de desempenho.
 
 Uso:
   python3 tools/desempenho/comparar_desempenho.py --base <linha_de_base.json> --medicao <pasta>
@@ -38,12 +47,17 @@ CONTAGEM = {  # métrica -> (aviso, falha), aumento relativo
 }
 TEMPO = {  # métrica -> True se "maior é pior"
     "quadro_ms_medio": True,
+    "quadro_ms_p50": True,
     "quadro_ms_p95": True,
     "fps_medio": False,
 }
 TEMPO_AVISO = 0.25
 TEMPO_FALHA = 0.50
+RUIDO_MINIMO = 0.05
+CALIBRACAO_TOLERANCIA = 0.15
 CHAVES_AMBIENTE = ("placa", "renderizador", "build", "web", "janela")
+## Registradas desde a 0.12: se faltam em uma das medições, o ambiente não está verificado.
+CHAVES_MAQUINA = ("cpu", "processadores")
 
 
 def carregar_medicao(pasta: str) -> dict:
@@ -68,7 +82,8 @@ def resumo_perfil(dados: dict) -> dict:
     """O que a linha de base guarda de cada formato."""
     return {
         "resultado": dados["resultado"],
-        "ambiente": {k: dados["ambiente"].get(k) for k in CHAVES_AMBIENTE + ("godot", "area_logica")},
+        "ambiente": {k: dados["ambiente"].get(k)
+                     for k in CHAVES_AMBIENTE + CHAVES_MAQUINA + ("calibracao_ms", "godot", "area_logica")},
         "cenario": dados["cenario"],
         "memoria": dados.get("memoria", {}),
     }
@@ -79,20 +94,46 @@ def criar_linha_de_base(pasta: str, origem: str) -> dict:
     if not medicao:
         raise SystemExit(f"Nenhuma medição em {pasta}")
     return {
-        "versao": 1,
+        "versao": 2,
         "origem": origem,
         "regras": {
             "contagem": CONTAGEM,
             "tempo_aviso": TEMPO_AVISO,
             "tempo_falha": TEMPO_FALHA,
+            "ruido_minimo": RUIDO_MINIMO,
+            "calibracao_tolerancia": CALIBRACAO_TOLERANCIA,
             "cenario_minimo": LIMITE_CENARIO,
         },
         "perfis": {perfil: resumo_perfil(d) for perfil, d in medicao.items()},
     }
 
 
+def diferencas_de_ambiente(a: dict, b: dict) -> list:
+    """O que impede comparar tempos entre duas medições (lista vazia = mesmo ambiente)."""
+    motivos = [k for k in CHAVES_AMBIENTE if a.get(k) != b.get(k)]
+    for k in CHAVES_MAQUINA:
+        if a.get(k) is None or b.get(k) is None:
+            motivos.append(f"{k} não registrado")
+        elif a.get(k) != b.get(k):
+            motivos.append(k)
+    ca, cb = a.get("calibracao_ms"), b.get("calibracao_ms")
+    if ca and cb:
+        if abs(cb - ca) / ca > CALIBRACAO_TOLERANCIA:
+            motivos.append(f"calibração da CPU {ca:.1f} → {cb:.1f} ms")
+    elif not (a.get("cpu") is None or b.get("cpu") is None):
+        motivos.append("calibração não registrada")
+    return motivos
+
+
 def mesmo_ambiente(a: dict, b: dict) -> bool:
-    return all(a.get(k) == b.get(k) for k in CHAVES_AMBIENTE)
+    return not diferencas_de_ambiente(a, b)
+
+
+def ruido(base_res: dict, res: dict) -> float:
+    """Faixa de ruído relativa para tempos: o maior entre 5% e 2·√(CVa² + CVb²)."""
+    cva = float(base_res.get("cv_quadro") or 0.0)
+    cvb = float(res.get("cv_quadro") or 0.0)
+    return max(RUIDO_MINIMO, 2.0 * (cva * cva + cvb * cvb) ** 0.5)
 
 
 def variacao(atual: float, base: float, maior_e_pior: bool = True) -> float:
@@ -104,14 +145,44 @@ def variacao(atual: float, base: float, maior_e_pior: bool = True) -> float:
     return (base - atual) / base
 
 
+def classificar_tempo(base_res: dict, res: dict, metrica: str, maior_e_pior: bool,
+                      comparavel: bool, motivo_ambiente: str = "") -> dict:
+    """Classifica uma métrica de tempo: OK, MELHORA, AVISO, FALHA ou INCONCLUSIVO."""
+    b, a = base_res.get(metrica), res.get(metrica)
+    if b is None or a is None:
+        return {"nivel": "INCONCLUSIVO", "motivo": "métrica ausente", "variacao": 0.0}
+    var = variacao(a, b, maior_e_pior)
+    faixa = ruido(base_res, res)
+    estavel = bool(res.get("estavel")) and bool(base_res.get("estavel"))
+    if not comparavel:
+        motivo = "ambiente diferente: não comparável"
+        if motivo_ambiente:
+            motivo += f" ({motivo_ambiente})"
+        return {"nivel": "INCONCLUSIVO", "motivo": motivo, "variacao": var}
+    if not estavel:
+        return {"nivel": "INCONCLUSIVO", "motivo": "medição instável (variação entre janelas acima de 15%)",
+                "variacao": var}
+    if abs(var) <= faixa:
+        return {"nivel": "OK", "motivo": f"dentro do ruído (±{faixa:.0%})", "variacao": var}
+    if var < 0:
+        return {"nivel": "MELHORA", "motivo": f"melhor que o ruído (±{faixa:.0%})", "variacao": var}
+    if var > TEMPO_FALHA:
+        return {"nivel": "FALHA", "motivo": f"regressão: piora acima de {TEMPO_FALHA:.0%} (estável, mesmo ambiente)",
+                "variacao": var}
+    if var > TEMPO_AVISO:
+        return {"nivel": "AVISO", "motivo": f"piora acima de {TEMPO_AVISO:.0%} (estável, mesmo ambiente)",
+                "variacao": var}
+    return {"nivel": "OK", "motivo": f"piora pequena: acima do ruído (±{faixa:.0%}), abaixo de {TEMPO_AVISO:.0%}",
+            "variacao": var}
+
+
 def comparar(base: dict, medicao: dict) -> dict:
     itens = []  # {perfil, metrica, base, atual, variacao, nivel, motivo}
-    falhas = avisos = 0
+    contagem = {"FALHA": 0, "AVISO": 0, "INCONCLUSIVO": 0, "MELHORA": 0}
 
     def registrar(perfil, metrica, b, a, var, nivel, motivo):
-        nonlocal falhas, avisos
-        falhas += nivel == "FALHA"
-        avisos += nivel == "AVISO"
+        if nivel in contagem:
+            contagem[nivel] += 1
         itens.append({"perfil": perfil, "metrica": metrica, "base": b, "atual": a,
                       "variacao": round(var, 4) if var is not None else None,
                       "nivel": nivel, "motivo": motivo})
@@ -136,31 +207,21 @@ def comparar(base: dict, medicao: dict) -> dict:
             nivel = "FALHA" if var > lim_falha else "AVISO" if var > lim_aviso else "OK"
             registrar(perfil, metrica, b, a, var, nivel,
                       f"limites +{lim_aviso:.0%} (aviso) e +{lim_falha:.0%} (falha)")
-        estavel = bool(res.get("estavel")) and bool(ref["resultado"].get("estavel"))
-        comparavel = mesmo_ambiente(ref["ambiente"], atual["ambiente"])
+        diferencas = diferencas_de_ambiente(ref["ambiente"], atual["ambiente"])
         for metrica, maior_e_pior in TEMPO.items():
-            b, a = ref["resultado"][metrica], res[metrica]
-            var = variacao(a, b, maior_e_pior)
-            if var > TEMPO_FALHA and estavel and comparavel:
-                nivel, motivo = "FALHA", f"piora acima de {TEMPO_FALHA:.0%} (estável, mesmo ambiente)"
-            elif var > TEMPO_AVISO:
-                nivel = "AVISO"
-                if not comparavel:
-                    motivo = "piora, mas ambiente diferente: não comparável"
-                elif not estavel:
-                    motivo = "piora, mas medição instável: não é definitiva"
-                else:
-                    motivo = f"piora acima de {TEMPO_AVISO:.0%}"
-            else:
-                nivel, motivo = "OK", ""
-            registrar(perfil, metrica, b, a, var, nivel, motivo)
+            item = classificar_tempo(ref["resultado"], res, metrica, maior_e_pior, not diferencas,
+                                     ", ".join(diferencas))
+            registrar(perfil, metrica, ref["resultado"].get(metrica), res.get(metrica), item["variacao"],
+                      item["nivel"], item["motivo"])
         if not res.get("estavel"):
-            registrar(perfil, "estabilidade", None, res.get("cv_quadro"), None, "AVISO",
+            registrar(perfil, "estabilidade", None, res.get("cv_quadro"), None, "INCONCLUSIVO",
                       "variação entre janelas acima de 15%: tempos não são definitivos")
-        if not comparavel:
-            registrar(perfil, "ambiente", None, None, None, "AVISO",
-                      "ambiente diferente da linha de base: tempos só como referência")
-    return {"aprovado": falhas == 0, "falhas": falhas, "avisos": avisos, "itens": itens}
+        if diferencas:
+            registrar(perfil, "ambiente", None, None, None, "INCONCLUSIVO",
+                      "ambiente diferente da linha de base (" + ", ".join(diferencas)
+                      + "): tempos só como referência")
+    return {"aprovado": contagem["FALHA"] == 0, "falhas": contagem["FALHA"], "avisos": contagem["AVISO"],
+            "inconclusivos": contagem["INCONCLUSIVO"], "melhoras": contagem["MELHORA"], "itens": itens}
 
 
 def formatar(valor) -> str:
@@ -174,7 +235,11 @@ def formatar(valor) -> str:
 def relatorio_markdown(comparacao: dict, medicao: dict) -> str:
     linhas = ["# Desempenho: comparação com a linha de base", ""]
     situacao = "APROVADO" if comparacao["aprovado"] else "FALHOU"
-    linhas.append(f"**{situacao}**: {comparacao['falhas']} falha(s), {comparacao['avisos']} aviso(s).")
+    linhas.append(f"**{situacao}**: {comparacao['falhas']} falha(s), {comparacao['avisos']} aviso(s), "
+                  f"{comparacao.get('inconclusivos', 0)} inconclusivo(s), {comparacao.get('melhoras', 0)} melhora(s).")
+    linhas += ["", "Níveis: FALHA = regressão real (estável, mesmo ambiente); AVISO = piora acima de 25%; "
+               "INCONCLUSIVO = ambiente diferente ou medição instável (não é piora nem melhora); "
+               "OK = dentro do ruído. FPS de CI (renderização por software) não é FPS de celular."]
     linhas += ["", "## Medição", "",
                "| Formato | Tela | FPS médio | 1% mais lentos (FPS) | Quadro médio (ms) | P95 (ms) | P99 (ms) "
                "| Draw calls | Inimigos | Lacaios | Entidades | Efeitos | Estável (CV) |",
