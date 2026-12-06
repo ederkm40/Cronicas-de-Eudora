@@ -4,7 +4,7 @@
 |---|---|
 | **Data** | 06/12/2026 |
 | **Branch** | `claude/robustez-tecnica-performance-0-12` (a partir do `main` `56b0377a`) |
-| **Pull Request** | PR_A_PREENCHER |
+| **Pull Request** | [ederkm40/Cronicas-de-Eudora#42](https://github.com/ederkm40/Cronicas-de-Eudora/pull/42) |
 | **Decisão** | 0024 |
 | **Save** | sem mudança (perfil e `GameSettings` iguais à 0.11) |
 | **Mecânica e equilíbrio** | sem mudança (provado por equivalência bit a bit, abaixo) |
