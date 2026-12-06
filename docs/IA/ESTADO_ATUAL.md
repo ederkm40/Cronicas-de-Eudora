@@ -27,7 +27,7 @@ Relatório: `docs/versoes/0.12-alpha/RELATORIO.md` (números: `desempenho/README
 | Música mais barata (−29% de CPU, maior passo ~76 → ~7 ms, −27 MB residuais), mesmo som | `audio/music_synth.gd`, `audio/music_director.gd` | TESTADO (`robustez`, `audio`) |
 | 7 cenários de estresse com cargas reais | `benchmark/stress_scenarios.gd`, `benchmark/stress_loads.gd`, `stress_benchmark.gd`, `tools/desempenho/medir_cenarios.sh`, `resumir_cenarios.py` | TESTADO; medidos |
 | Tempo por sistema | `system_timings.gd` (+ 29 scripts com `_tick`) | TESTADO |
-| Comparação que separa máquina de regressão (CPU, calibração, INCONCLUSIVO) | `tools/desempenho/comparar_desempenho.py`, `desempenho.spec.js`, workflow | TESTADO (15 testes); linha de base 0.12 a versionar |
+| Comparação que separa máquina de regressão (CPU, calibração, INCONCLUSIVO) | `tools/desempenho/comparar_desempenho.py`, `desempenho.spec.js`, workflow | TESTADO (15 testes); linha de base 0.12 proposta (`linha_de_base_proposta.json`), à espera do proprietário |
 | `EnemyManager` dividido (927 → 676 linhas) | `enemy_manager.gd`, `combat/enemy_behaviors.gd`, `combat/enemy_grid.gd` | TESTADO |
 | `MinionArmy` dividido (947 → 864 linhas) | `combat/minion_army.gd`, `combat/minion_targeting.gd` | TESTADO |
 | Otimizações exatas (estados com máscara, caches por tipo, grade densa) | `combat/enemy_status.gd`, `enemy_manager.gd`, `combat/minion_army.gd`, `combat/minion_renderer.gd` | TESTADO; A/B intercalado |
@@ -204,6 +204,7 @@ Mecânicas novas: **propostas experimentais** até o proprietário dizer que fic
 ## Estado dos testes
 
 - 0.11-alpha (local): **322 testes, 8.007 verificações, 0 falhas**. Smoke OK (música em "combate_intenso", ≤ 2 decks). Simulação longa OK. Licenças, comparador, Wiki e site OK. `gdlint`/`gdformat` OK. CI do PR #38 (commit `50f4883`): Playwright QA 44 aprovados e 7 pulados, produção 14 e 1 pulado, medição 3 aprovados; prévia verificada no ar. Linha de base de desempenho versionada.
+- 0.12-alpha (CI do PR #42, commit `ff05b35`): `gdlint`/`gdformat` OK; 335 testes, 8.356 verificações, 0 falhas; Playwright QA 44, produção 14 e medição 3 aprovados (WebGL 2 Mesa llvmpipe nos 3 perfis); prévia verificada no ar. Comparação com a base 0.11: tempos INCONCLUSIVO (a base não tem CPU), draw calls e objetos OK.
 - 0.8-alpha (local): **261 testes, 7.340 verificações, 0 falhas, 0 pulados**. Smoke sem classe e com Mago/Brejo, Guerreiro/Picos e Arqueiro/Caldeira OK. Detalhes, equilíbrio, desempenho e CI no relatório da 0.8.
 - 0.7-alpha (local): **230 testes, 6.606 verificações, 0 falhas**. Smoke sem classe, `--classe=mago --bioma=brejo` (com o evento regional) e `--classe=guerreiro` OK. Simulação longa de 300 s OK (sem classe, Mago no Brejo e pior caso). Equilíbrio sem classe idêntico ao `main` `fec7a3e`. Desempenho igual ao da 0.6 dentro da variação. `gdlint`/`gdformat` OK; Wiki, site e catálogos OK. Playwright no CI (commit `8b72feb`): QA 40 aprovados e 5 pulados, produção 14 aprovados e 1 pulado, três perfis, WebGL 2 em Mesa/llvmpipe; prévia verificada no ar.
 

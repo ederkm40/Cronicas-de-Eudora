@@ -13,7 +13,7 @@
   - **Medir desempenho:**
     - os 7 cenários: `GODOT=<godot> bash tools/desempenho/medir_cenarios.sh <pasta> 1366x768`, depois `python3 tools/desempenho/resumir_cenarios.py <pasta> --antes <outra>`;
     - **para antes e depois, intercale** (antes, depois, antes…), sem tela, e olhe o tempo **por sistema** (`sistemas_ms`). A máquina chega a variar 1,68× entre rodadas; comparar em sequência mede a máquina.
-  - **Comparador:** INCONCLUSIVO quando a CPU, os núcleos ou a calibração (±15%) mudam. A linha de base 0.12 sai do log do CI deste PR ("Linha de base proposta"). Versione-a em `docs/versoes/0.12-alpha/desempenho/linha_de_base.json`; o workflow pega a mais recente sozinho.
+  - **Comparador:** INCONCLUSIVO quando a CPU, os núcleos ou a calibração (±15%) mudam. A linha de base 0.12 proposta (CI do PR #42, commit `ff05b35`) está em `docs/versoes/0.12-alpha/desempenho/linha_de_base_proposta.json`; para adotá-la, o proprietário a renomeia para `docs/versoes/0.12-alpha/desempenho/linha_de_base.json`; o workflow pega a mais recente sozinho.
   - **Sistema novo com `_process`:** renomeie para `_tick` e envolva com `SystemTimings.begin()`/`end(&"<grupo>", clock)`.
   - **Inimigos:**
     - comportamento de tipo novo vai em `EnemyBehaviors`;

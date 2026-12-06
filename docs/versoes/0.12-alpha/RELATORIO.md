@@ -243,11 +243,41 @@ Nesta máquina, os scripts do jogo somam 2 a 14 ms de um quadro de 26 a 61 ms. O
 | Catálogos / licenças | 0 desatualizados / OK, 0 avisos |
 | 7 cenários com tela (antes e depois) | todos estáveis |
 | A/B intercalado | ver seção 5 |
-| Playwright (QA e produção, 3 perfis), exportação Web, medição no navegador | no CI deste PR (ver abaixo) |
+| Playwright (QA e produção, 3 perfis), exportação Web, medição no navegador | CI: 44 + 14 + 3 OK (ver abaixo) |
 
 ### CI do PR
 
-CI_A_PREENCHER
+Workflow "Publicar" do commit `ff05b35`: **"Testar e exportar" e "Publicar" com sucesso.**
+
+- **Lint e formatação:**
+  - `gdlint`: sem problemas;
+  - `gdformat --check`: os 43 arquivos alterados desde `56b0377` sem mudança.
+- **Testes do jogo:** `run_tests` 335 testes, 8.356 verificações, 0 falhas. Smoke e cena de estresse (perfil padrão) OK.
+- **Builds Web:** a build de produção não contém a ponte de testes nem a cena de medição.
+- **Playwright** (WebGL 2 em ANGLE/Mesa llvmpipe nos 3 perfis):
+  - QA: 44 testes OK;
+  - produção: 14 OK;
+  - medição: 3 OK.
+- **Prévia verificada no ar:** https://ederkm40.github.io/Cronicas-de-Eudora/previews/pr-42/ (jogo e Wiki respondem com o commit `ff05b35`).
+- **Medição no navegador** (CPU AMD EPYC 9V74, 4 núcleos; renderização por software; **não é FPS de celular**):
+
+  | Perfil | Tela | Calibração | FPS médio | 1% mais lentos | Quadro médio | P95 | CV |
+  |---|---|---|---|---|---|---|---|
+  | computador | 1366×768 | 8,2 ms | 18,3 | 12,2 | 54,6 ms | 61,7 ms | 2,0% |
+  | celular-retrato | 1081×2401 | 8,3 ms | 11,2 | 6,4 | 88,9 ms | 101,0 ms | 2,6% |
+  | celular-paisagem | 2401×1081 | 8,1 ms | 11,2 | 9,3 | 89,5 ms | 102,2 ms | 2,7% |
+
+- **Comparação com a linha de base 0.11:**
+  - **Tempos: INCONCLUSIVO** nos 3 perfis. A base 0.11 não registrou CPU nem núcleos.
+    - As variações ficaram entre +1,0% e +5,1% no quadro médio, dentro da faixa que a própria máquina varia. Não são prova de piora nem de melhora.
+    - O ganho medido da 0.12 está no tempo por sistema (seção 5), não no FPS com renderização por software.
+  - **Draw calls:** OK (+0% a +1%).
+  - **Objetos:** OK (+5,5% a +6,3%, cerca de 25 objetos a mais; o limite de aviso é +25%).
+    - A causa não foi isolada.
+    - Os novos objetos auxiliares por partida (`EnemyBehaviors`, `EnemyGrid`, `MinionTargeting`, `SystemTimings`) explicam só alguns deles.
+- **Linha de base proposta:** gravada em `desempenho/linha_de_base_proposta.json` (do CI do PR, já com CPU e calibração).
+  - Ela **não** é usada pelo CI enquanto não for renomeada para `linha_de_base.json`.
+  - Decisão do proprietário.
 
 ## Problemas encontrados e corrigidos
 

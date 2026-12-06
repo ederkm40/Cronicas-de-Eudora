@@ -64,5 +64,5 @@ O changelog (`wiki-src/desenvolvimento/changelog.md` e `docs/CHANGELOG.md`) regi
 ## Decisões pendentes do proprietário
 
 - Revisar e fazer o merge do PR (o Claude Code não faz merge nem publica).
-- Versionar a linha de base de desempenho 0.12 (do log do CI deste PR).
+- Adotar a linha de base de desempenho 0.12: renomear `docs/versoes/0.12-alpha/desempenho/linha_de_base_proposta.json` para `linha_de_base.json`.
 - Aprovar a música (escuta) e testar em celular físico. As duas pendências vêm da 0.11.

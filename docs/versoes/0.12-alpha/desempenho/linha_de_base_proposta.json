@@ -1,0 +1,266 @@
+{
+ "versao": 2,
+ "origem": "CI ab32aea59dfb17e1f0fd99d3e673537417916088",
+ "regras": {
+  "contagem": {
+   "draw_calls_mediana": [
+    0.1,
+    0.25
+   ],
+   "objetos_mediana": [
+    0.25,
+    0.6
+   ]
+  },
+  "tempo_aviso": 0.25,
+  "tempo_falha": 0.5,
+  "ruido_minimo": 0.05,
+  "calibracao_tolerancia": 0.15,
+  "cenario_minimo": 0.9
+ },
+ "perfis": {
+  "celular-paisagem": {
+   "resultado": {
+    "cv_quadro": 0.0269,
+    "draw_calls_max": 110,
+    "draw_calls_mediana": 100,
+    "efeitos_mediana": 13,
+    "entidades_mediana": 416.5,
+    "estavel": true,
+    "fps_1pct_baixo": 9.29,
+    "fps_medio": 11.18,
+    "inimigos_mediana": 240,
+    "lacaios_mediana": 20,
+    "objetos_mediana": 449,
+    "primitivas_mediana": 83179,
+    "quadro_ms_medio": 89.464,
+    "quadro_ms_p50": 88.75,
+    "quadro_ms_p95": 102.205,
+    "quadro_ms_p99": 106.323
+   },
+   "ambiente": {
+    "placa": "WebKit WebGL",
+    "renderizador": "gl_compatibility",
+    "build": "release",
+    "web": true,
+    "janela": [
+     2401,
+     1081
+    ],
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "processadores": 2,
+    "calibracao_ms": 8.1,
+    "godot": "4.7.2-stable (official)",
+    "area_logica": [
+     1598,
+     720
+    ]
+   },
+   "cenario": {
+    "aquecimento_s": 5,
+    "armas": [
+     "cripta_de_ossos",
+     "aljava_ossea",
+     "grimorio_espectral",
+     "estandarte_dos_mortos",
+     "ruptura_de_restos"
+    ],
+    "bioma": "necropole",
+    "cargas": {
+     "baus_cada_s": 0,
+     "elites_cada_s": 0,
+     "estados_por_s": 0,
+     "explosoes_por_s": 0,
+     "fenda_cada_s": 0,
+     "lacaios_invocados": 0,
+     "musica_cada_s": 0,
+     "projeteis_por_s": 0,
+     "reacoes_por_s": 0,
+     "sons_por_s": 0,
+     "zonas": 0
+    },
+    "chefe": true,
+    "classe": "necromante",
+    "horda_alvo": 240,
+    "id": "padrao",
+    "janelas": 3,
+    "nome": "Padrão (0.11)",
+    "particulas_obs": "o jogo não usa nós de partículas: os efeitos são MultiMesh (efeitos_no_chao e números)",
+    "preparo_s": 0.2,
+    "segundos_por_janela": 10
+   },
+   "memoria": {
+    "estatica_mb": null,
+    "estatica_obs": "indisponível neste build (release não conta)",
+    "nos": 432,
+    "objetos": 2782,
+    "pico_mb": null,
+    "video_mb": 42.97,
+    "navegador_js_mb": 27.6,
+    "navegador_obs": "performance.memory do Chromium: aproximado, inclui a página toda"
+   }
+  },
+  "celular-retrato": {
+   "resultado": {
+    "cv_quadro": 0.0263,
+    "draw_calls_max": 111,
+    "draw_calls_mediana": 105,
+    "efeitos_mediana": 14.5,
+    "entidades_mediana": 416,
+    "estavel": true,
+    "fps_1pct_baixo": 6.38,
+    "fps_medio": 11.25,
+    "inimigos_mediana": 240,
+    "lacaios_mediana": 20,
+    "objetos_mediana": 452,
+    "primitivas_mediana": 83205,
+    "quadro_ms_medio": 88.926,
+    "quadro_ms_p50": 86.65,
+    "quadro_ms_p95": 101.02,
+    "quadro_ms_p99": 105.552
+   },
+   "ambiente": {
+    "placa": "WebKit WebGL",
+    "renderizador": "gl_compatibility",
+    "build": "release",
+    "web": true,
+    "janela": [
+     1081,
+     2401
+    ],
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "processadores": 2,
+    "calibracao_ms": 8.3,
+    "godot": "4.7.2-stable (official)",
+    "area_logica": [
+     638,
+     1417
+    ]
+   },
+   "cenario": {
+    "aquecimento_s": 5,
+    "armas": [
+     "cripta_de_ossos",
+     "aljava_ossea",
+     "grimorio_espectral",
+     "estandarte_dos_mortos",
+     "ruptura_de_restos"
+    ],
+    "bioma": "necropole",
+    "cargas": {
+     "baus_cada_s": 0,
+     "elites_cada_s": 0,
+     "estados_por_s": 0,
+     "explosoes_por_s": 0,
+     "fenda_cada_s": 0,
+     "lacaios_invocados": 0,
+     "musica_cada_s": 0,
+     "projeteis_por_s": 0,
+     "reacoes_por_s": 0,
+     "sons_por_s": 0,
+     "zonas": 0
+    },
+    "chefe": true,
+    "classe": "necromante",
+    "horda_alvo": 240,
+    "id": "padrao",
+    "janelas": 3,
+    "nome": "Padrão (0.11)",
+    "particulas_obs": "o jogo não usa nós de partículas: os efeitos são MultiMesh (efeitos_no_chao e números)",
+    "preparo_s": 0.23,
+    "segundos_por_janela": 10
+   },
+   "memoria": {
+    "estatica_mb": null,
+    "estatica_obs": "indisponível neste build (release não conta)",
+    "nos": 432,
+    "objetos": 2781,
+    "pico_mb": null,
+    "video_mb": 43.72,
+    "navegador_js_mb": 23.5,
+    "navegador_obs": "performance.memory do Chromium: aproximado, inclui a página toda"
+   }
+  },
+  "computador": {
+   "resultado": {
+    "cv_quadro": 0.0198,
+    "draw_calls_max": 109,
+    "draw_calls_mediana": 99,
+    "efeitos_mediana": 13,
+    "entidades_mediana": 419,
+    "estavel": true,
+    "fps_1pct_baixo": 12.22,
+    "fps_medio": 18.32,
+    "inimigos_mediana": 240,
+    "lacaios_mediana": 20,
+    "objetos_mediana": 445,
+    "primitivas_mediana": 84473,
+    "quadro_ms_medio": 54.581,
+    "quadro_ms_p50": 53.3,
+    "quadro_ms_p95": 61.695,
+    "quadro_ms_p99": 69.528
+   },
+   "ambiente": {
+    "placa": "WebKit WebGL",
+    "renderizador": "gl_compatibility",
+    "build": "release",
+    "web": true,
+    "janela": [
+     1366,
+     768
+    ],
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "processadores": 2,
+    "calibracao_ms": 8.2,
+    "godot": "4.7.2-stable (official)",
+    "area_logica": [
+     1529,
+     860
+    ]
+   },
+   "cenario": {
+    "aquecimento_s": 5,
+    "armas": [
+     "cripta_de_ossos",
+     "aljava_ossea",
+     "grimorio_espectral",
+     "estandarte_dos_mortos",
+     "ruptura_de_restos"
+    ],
+    "bioma": "necropole",
+    "cargas": {
+     "baus_cada_s": 0,
+     "elites_cada_s": 0,
+     "estados_por_s": 0,
+     "explosoes_por_s": 0,
+     "fenda_cada_s": 0,
+     "lacaios_invocados": 0,
+     "musica_cada_s": 0,
+     "projeteis_por_s": 0,
+     "reacoes_por_s": 0,
+     "sons_por_s": 0,
+     "zonas": 0
+    },
+    "chefe": true,
+    "classe": "necromante",
+    "horda_alvo": 240,
+    "id": "padrao",
+    "janelas": 3,
+    "nome": "Padrão (0.11)",
+    "particulas_obs": "o jogo não usa nós de partículas: os efeitos são MultiMesh (efeitos_no_chao e números)",
+    "preparo_s": 0.14,
+    "segundos_por_janela": 10
+   },
+   "memoria": {
+    "estatica_mb": null,
+    "estatica_obs": "indisponível neste build (release não conta)",
+    "nos": 432,
+    "objetos": 2780,
+    "pico_mb": null,
+    "video_mb": 22.92,
+    "navegador_js_mb": 27.6,
+    "navegador_obs": "performance.memory do Chromium: aproximado, inclui a página toda"
+   }
+  }
+ }
+}
