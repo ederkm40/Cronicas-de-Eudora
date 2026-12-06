@@ -3,12 +3,5 @@
     "commit": "56b0377a6644cb60313f479dea043404ef78eb52",
     "publicado_em": "2026-12-06T13:44:29Z"
   },
-  "previas": {
-    "42": {
-      "branch": "claude/robustez-tecnica-performance-0-12",
-      "commit": "19a323dd176c035249c7364f6b9b4fd8ea769497",
-      "publicado_em": "2026-12-06T21:13:52Z",
-      "titulo": "0.12-alpha: robustez técnica, otimização de desempenho e escalabilidade"
-    }
-  }
+  "previas": {}
 }
