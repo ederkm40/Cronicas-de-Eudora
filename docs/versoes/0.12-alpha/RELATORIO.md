@@ -183,7 +183,14 @@ De onde vem cada ganho:
 
 ### 5.2 Lacaios (rodada 2)
 
-AB2_A_PREENCHER
+Antes: o código com a rodada 1. Depois: com `MinionTargeting`, o arquétipo e a cor em cache e o raio sem chamada. 4 + 4 rodadas.
+
+| Cenário | Lacaios (total) | Comportamento | Desenho | Controle (inimigos, mundo) |
+|---|---|---|---|---|
+| Extremo | 1,15 → 0,94 ms (−18%) | 0,64 → 0,55 (−13%) | 0,30 → 0,24 (−21%) | −1,2% / +0,4% |
+| Lacaios e inimigos | 1,33 → 1,06 ms (−20%) | 0,74 → 0,63 (−15%) | 0,35 → 0,26 (−24%) | −0,8% / −2,3% |
+
+Somando as duas rodadas, os lacaios no extremo foram de ~1,57 para ~0,94 ms por quadro (cerca de −40%, comparando medianas de rodadas diferentes, cada uma intercalada).
 
 ### O que isso significa no quadro
 
@@ -256,7 +263,11 @@ CI_A_PREENCHER
 - **"Volta ao normal" é um número frágil:** depois da matança, sobram lacaios temporários, e o quadro fica em 1,21–1,25 × o calmo, em cima do limite. Deu 1,7 s numa rodada e 8,6 s na outra. Vale como verificação de sobras, não como tempo.
 - A linha de base do CI ainda é a da 0.11 (sem CPU). Até a 0.12 ser versionada, os tempos do CI saem INCONCLUSIVO.
 - A medição no navegador continua sendo só do cenário "padrao" (os 7 cenários rodam localmente): rodá-los no CI aumentaria o custo de cada execução em vários minutos.
-- Avisos "ObjectDB instances leaked at exit" (2 a 20) aparecem no fim dos testes e da cena de estresse. Já apareciam na 0.11 (`main`) e não afetam os resultados. Não foram investigados nesta etapa.
+- **Avisos "ObjectDB instances leaked at exit"** no fim dos testes e da cena de estresse. Investigados com `--verbose`:
+  - são só objetos de áudio que estavam tocando no instante em que o programa fecha (`AudioStreamWAV`, `AudioStreamSynchronized` e os seus *playbacks*: a trilha e algum efeito sonoro);
+  - acontecem também no `main` (smoke test: `main` vazou em 1 de 3 rodadas, com 10 objetos; esta branch em 2 de 3, com 12 e 17). Com 3 rodadas não dá para dizer se a frequência mudou;
+  - não há vazamento durante a partida: a simulação longa termina com +31,4 MB nos dois códigos;
+  - não foi corrigido nesta etapa (é o encerramento do programa com som tocando, não o jogo).
 
 ## Riscos
 

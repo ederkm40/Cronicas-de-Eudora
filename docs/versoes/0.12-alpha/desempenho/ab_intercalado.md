@@ -63,3 +63,40 @@ O quadro inteiro sem tela tem piso de ~6,9 ms (o ritmo do motor), então `quadro
 | sistema lacaios.dano_sofrido | 0.219 | 0.075 | -65.8% | 0.19–0.27 | 0.07–0.08 |
 | sistema lacaios.desenho | 0.293 | 0.304 | +3.9% | 0.28–0.33 | 0.28–0.33 |
 | sistema mundo | 0.130 | 0.133 | +2.3% | 0.13–0.16 | 0.13–0.14 |
+
+## Rodada 2: lacaios (MinionTargeting, arquétipo e cor em cache, raio sem chamada)
+
+- Antes: o commit `584d5744` (já com a rodada 1).
+- Depois: o commit `2ec5dad5`.
+- 4 + 4 rodadas.
+
+
+### extremo (n = 4 + 4)
+| Medida | Antes (mediana) | Depois (mediana) | Variação | Faixa antes | Faixa depois |
+|---|---|---|---|---|---|
+| quadro_ms_medio | 7.217 | 7.151 | -0.9% | 7.04–7.34 | 6.99–7.47 |
+| calibracao_ms | 6.340 | 6.060 | -4.4% | 6.03–6.89 | 5.96–6.55 |
+| sistema efeitos_no_chao | 0.104 | 0.110 | +6.2% | 0.10–0.11 | 0.10–0.13 |
+| sistema habilidades | 0.151 | 0.149 | -1.2% | 0.15–0.15 | 0.14–0.17 |
+| sistema inimigos | 4.029 | 3.979 | -1.2% | 3.82–4.08 | 3.70–4.47 |
+| sistema inimigos.desenho | 0.404 | 0.403 | -0.2% | 0.39–0.42 | 0.38–0.48 |
+| sistema inimigos.grade | 0.112 | 0.111 | -0.2% | 0.11–0.11 | 0.11–0.13 |
+| sistema lacaios | 1.151 | 0.942 | -18.2% | 1.05–1.17 | 0.89–1.09 |
+| sistema lacaios.comportamento | 0.635 | 0.553 | -12.9% | 0.58–0.65 | 0.53–0.65 |
+| sistema lacaios.desenho | 0.300 | 0.237 | -21.0% | 0.28–0.31 | 0.22–0.26 |
+| sistema mundo | 0.137 | 0.137 | +0.4% | 0.13–0.14 | 0.13–0.15 |
+| sistema orbes | 0.118 | 0.120 | +1.3% | 0.11–0.12 | 0.11–0.15 |
+
+### lacaios_e_inimigos (n = 4 + 4)
+| Medida | Antes (mediana) | Depois (mediana) | Variação | Faixa antes | Faixa depois |
+|---|---|---|---|---|---|
+| quadro_ms_medio | 6.950 | 6.913 | -0.5% | 6.93–6.99 | 6.90–6.94 |
+| calibracao_ms | 6.280 | 6.710 | +6.8% | 6.04–9.11 | 6.24–6.90 |
+| sistema habilidades | 0.177 | 0.174 | -1.7% | 0.17–0.19 | 0.17–0.19 |
+| sistema inimigos | 3.292 | 3.267 | -0.8% | 3.16–3.59 | 3.07–3.50 |
+| sistema inimigos.desenho | 0.481 | 0.484 | +0.8% | 0.46–0.54 | 0.47–0.53 |
+| sistema inimigos.grade | 0.129 | 0.133 | +3.3% | 0.12–0.14 | 0.12–0.14 |
+| sistema lacaios | 1.332 | 1.060 | -20.4% | 1.26–1.38 | 1.05–1.15 |
+| sistema lacaios.comportamento | 0.742 | 0.633 | -14.7% | 0.71–0.77 | 0.63–0.68 |
+| sistema lacaios.desenho | 0.347 | 0.263 | -24.3% | 0.32–0.36 | 0.26–0.29 |
+| sistema mundo | 0.152 | 0.148 | -2.3% | 0.14–0.16 | 0.15–0.15 |
