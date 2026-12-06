@@ -2,11 +2,17 @@
 
 > Estado atualizado em 05/12/2026: a versão oficial é a **0.11-alpha — Fundação técnica**, integrada pelo PR #38 no commit `cd37882` e publicada no GitHub Pages. O jogo e a Wiki oficiais foram confirmados no ar. A música aguarda aprovação de ouvido do proprietário e o teste em celular físico continua pendente; essas pendências não bloqueiam a publicação. Ver `docs/versoes/0.11-alpha/RELATORIO.md`.
 >
-> **Antes de pesquisar, instalar ou propor qualquer addon**, leia `docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md`: o que já foi avaliado, a decisão e o gatilho para reabrir. Não refaça pesquisas nem reabra ferramentas descartadas sem argumento novo. A auditoria que originou a 0.11 está em `docs/ferramentas/AUDITORIA_E_PLANO_INFRAESTRUTURA.md`. Dependência nova = procedimento de 12 itens do registro + entrada em `data/licencas.json` **antes** de usar (o CI reprova o que não estiver lá).
+> **Antes de pesquisar, instalar ou propor qualquer addon**, leia `docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md`: o que já foi avaliado, a decisão e o gatilho para reabrir. Não refaça pesquisas nem reabra ferramentas descartadas sem argumento novo. A auditoria mais recente (06/12/2026, depois da 0.11) está em `docs/ferramentas/AUDITORIA_TECNICA_INFRAESTRUTURA.md`; a que originou a 0.11 é `docs/ferramentas/AUDITORIA_E_PLANO_INFRAESTRUTURA.md` (histórico). Nunca confunda "o autor declara" com "testamos", nem "pesquisado" com "aprovado". Dependência nova = procedimento de 12 itens do registro + entrada em `data/licencas.json` **antes** de usar (o CI reprova o que não estiver lá).
 >
 > **Antes de planejar uma etapa de gameplay**, leia `docs/design/REFERENCIAS_DE_INSPIRACAO.md` e o estudo comparativo mais recente (`docs/versoes/0.9-alpha/ESTUDO_COMPARATIVO_REFERENCIAS.md`). As cinco referências fazem parte da filosofia do projeto.
 
 ## Último estado validado
+
+- **Auditoria técnica pós-0.11 (06/12/2026, PR aberto, só documentação).**
+  - **Tempo de quadro no CI não serve de orçamento rígido:** o mesmo jogo deu de 14,8 a 24,8 FPS no perfil computador em 5 rodadas. Para julgar mudança de desempenho, compare **na mesma rodada** (com e sem a mudança) ou use draw calls e objetos, que são estáveis.
+  - **Música:** gerar custa ~1 s de CPU e 2 a 7 MB por peça (medido). Antes de criar trilhas por bioma, faça a geração sob demanda.
+  - **`minion_army.gd` (947 linhas) e `enemy_manager.gd` (927 linhas, 20 métodos públicos)** estão perto dos limites do `gdlint` (1.000 linhas, 20 métodos). Divida antes de crescer.
+  - **GDExtension na Web** custa +6,1 MB de `.wasm` do motor (templates 4.7.2). Nenhuma ferramenta nativa entra sem uma prova desse custo.
 
 - **0.11-alpha publicada (PR #38, commit `cd37882`).** Decisão 0023.
   - **Licenças:** tudo que vai para o jogo ou para o repositório e não é nosso entra em `data/licencas.json`. `python3 tools/licencas/verificar_dependencias.py` precisa dar OK. A tela Licenças lê o manifesto e o motor; não escreva licenças à mão na interface.

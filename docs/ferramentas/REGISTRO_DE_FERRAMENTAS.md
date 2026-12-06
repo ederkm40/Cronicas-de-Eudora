@@ -2,9 +2,10 @@
 
 *Registro permanente. Toda ferramenta externa (addon, biblioteca ou serviço) avaliada para Crônicas de Eudora entra aqui, com a decisão, a evidência e a condição para reabrir. **Antes de pesquisar uma ferramenta, procure-a aqui.** Não reabra uma ferramenta descartada sem um argumento novo que atenda à coluna "Reabrir se".*
 
-- **Última revisão:** 05/12/2026, na 0.11-alpha. A auditoria completa está em `AUDITORIA_E_PLANO_INFRAESTRUTURA.md`.
-- **Estado das classificações:** o proprietário **aprovou** na 0.11-alpha as decisões de Dialogue Manager, LimboAI, Dialogic 2, Gaea, Beehave, State Charts, QuestSystem, Questify, Resonate, Dialogue & Quest System, Gloot, Terrain3D, Phantom Camera (descartado definitivamente), inkgd, Spatial Gardener, Inventory System, gdUnit4, GUT, godot-debug-menu e a pesquisa permanente na Asset Library. As demais linhas (Dialogue Nodes, DialogueQuest, Panku Console, QuestManager, Debug Draw 3D) continuam `PROPOSTO_NAO_APROVADO`.
-- **Antes de qualquer dependência entrar no projeto**, siga o [procedimento obrigatório de entrada](#procedimento-obrigatório-de-entrada-de-dependências-012-itens) abaixo. A verificação automática (`tools/licencas/verificar_dependencias.py`) reprova no CI o que não estiver registrado.
+- **Última revisão:** 06/12/2026, na auditoria técnica pós-0.11 ([`AUDITORIA_TECNICA_INFRAESTRUTURA.md`](AUDITORIA_TECNICA_INFRAESTRUTURA.md)): commits relidos, FrameGauge acrescentado. A auditoria de 05/12/2026 ([`AUDITORIA_E_PLANO_INFRAESTRUTURA.md`](AUDITORIA_E_PLANO_INFRAESTRUTURA.md)) fica como histórico.
+- **Este registro é a fonte principal** das decisões sobre ferramentas. A Wiki, o `ESTADO_ATUAL.md` e o `CONTINUIDADE.md` só apontam para cá.
+- **Estado das classificações:** o proprietário **aprovou** na 0.11-alpha as decisões de Dialogue Manager, LimboAI, Dialogic 2, Gaea, Beehave, State Charts, QuestSystem, Questify, Resonate, Dialogue & Quest System, Gloot, Terrain3D, Phantom Camera (descartado definitivamente), inkgd, Spatial Gardener, Inventory System, gdUnit4, GUT, godot-debug-menu e a pesquisa permanente na Asset Library. As demais linhas (Dialogue Nodes, DialogueQuest, Panku Console, QuestManager, Debug Draw 3D e **FrameGauge**, acrescentado em 06/12/2026) continuam `PROPOSTO_NAO_APROVADO`. As propostas da auditoria de 06/12/2026 estão na [seção própria](#propostas-pendentes-da-auditoria-técnica-de-06122026) e ainda não mudam nada aqui.
+- **Antes de qualquer dependência entrar no projeto**, siga o [procedimento obrigatório de entrada](#procedimento-obrigatório-de-entrada-de-dependências-12-itens) abaixo. A verificação automática (`tools/licencas/verificar_dependencias.py`) reprova no CI o que não estiver registrado.
 
 ## Classificações
 
@@ -26,15 +27,16 @@
 |---|---|---|---|---|---|---|---|
 | [ProtonScatter](https://github.com/HungryProton/scatter) | Cenário | MIT | `7198cc0` / 4.2.0 | **Sim** (0.10: computador + Chromium em 3 perfis) | **DESCARTAR** | Web só sem thread; até 170 draw calls; 3–9× mais lento que o `BiomeDecor` | Cenário passar a ser montado no editor (fases feitas à mão), não gerado na partida |
 | [Godot Sound Manager](https://github.com/nathanhoad/godot_sound_manager) | Áudio | MIT | `1c04158` / 2.6.2 | **Sim** (0.10) | **DESCARTAR** | A música gerada em código não troca (`resource_path` vazio); players sem teto | O jogo passar a usar música em arquivos **e** o `SoundBank` próprio não atender |
-| [Dialogue Manager](https://github.com/nathanhoad/godot_dialogue_manager) | Diálogo | MIT | `25ec764` / 4.2.0 | Não | **MANTER EM AVALIAÇÃO FUTURA** | Candidata preferida: estável, GDScript, tradução nativa, interface e save nossos. O jogo não tem diálogos | Etapa de cidade e NPCs aprovada: fazer prova isolada (sem os arquivos C#) |
+| [Dialogue Manager](https://github.com/nathanhoad/godot_dialogue_manager) | Diálogo | MIT | `4ff126b` / 4.2.0 (relido em 06/12/2026) | Não | **MANTER EM AVALIAÇÃO FUTURA** | Candidata preferida: estável, GDScript, tradução nativa, interface e save nossos. O jogo não tem diálogos | Etapa de cidade e NPCs aprovada: fazer prova isolada (sem os arquivos C#) |
 | [Dialogic 2](https://github.com/dialogic-godot/dialogic) | Diálogo | MIT | `a16087f` / 2.0-Alpha-21 | Não | **PESQUISAR FUTURAMENTE** | Ainda alfa; ~35 mil linhas; save e interface próprios duplicariam os nossos | Cenas longas com retratos (estilo romance visual) aprovadas |
 | [Dialogue & Quest System](https://github.com/CodingQuests/godot-dialogue-quest-system) (CodingQuests) | Diálogo + missões | MIT (código); sprites CC0 | `440dac3` / 1.0.0 | Não (instalação proibida na auditoria) | **REALIZAR PROVA ISOLADA**, quando houver missões de NPC | Um commit só; testado só no Windows; autoload `DialogueManager` com o mesmo nome do Dialogue Manager | Missões de NPC aprovadas |
-| [LimboAI](https://github.com/limbonaut/limboai) | IA | MIT (arte da demo: CC BY 4.0) | `267f061` / 1.8 | Não | **MANTER EM AVALIAÇÃO FUTURA** | C++/GDExtension: exige `extensions_support` na Web (nunca testado). A horda é por vetores; o chefe já tem máquina de estados testada | Chefes ou NPCs com comportamento que o `BossController` não comporte **e** um protótipo provar GDExtension na Web |
+| [LimboAI](https://github.com/limbonaut/limboai) | IA | MIT (arte da demo: CC BY 4.0) | `267f061` / 1.8 | Não | **MANTER EM AVALIAÇÃO FUTURA** | C++/GDExtension: exige `extensions_support` na Web. O autor publica build Web **sem threads** (DA, 06/12/2026), mas ligar GDExtension custa +6,1 MB de `.wasm` do motor (templates 4.7.2 medidos) e nunca foi testado por nós. A horda é por vetores; o chefe já tem máquina de estados testada | Chefes ou NPCs com comportamento que o `BossController` não comporte **e** um protótipo provar GDExtension na Web |
 | [Gloot](https://github.com/peter-kish/gloot) | Inventário | MIT | `6b09b87` / 3.0.2 | Não | **DESCARTAR** | Duplica `Equipment`, `ContentDB` e o painel; não gera saque nem afixos | Inventário em grade ou com peso aprovado |
-| [Gaea](https://github.com/gaea-godot/gaea) | Geração procedural | MIT | `79461f6` / 2.0 | Não | **PESQUISAR FUTURAMENTE** | 2.0 "em desenvolvimento inicial"; saída 3D em GridMap; o mundo atual é plano e gerado por código | Mapas com salas e corredores (masmorras) aprovados |
+| [Gaea](https://github.com/gaea-godot/gaea) | Geração procedural | MIT | `79461f6` / v2.0.0-beta6 | Não | **PESQUISAR FUTURAMENTE** | 2.0 "em desenvolvimento inicial"; saída 3D em GridMap; o mundo atual é plano e gerado por código | Mapas com salas e corredores (masmorras) aprovados |
 | [Terrain3D](https://github.com/TokisanGames/Terrain3D) | Terreno | MIT | `69699ff` / 1.2-dev | Não | **DESCARTAR** (alvo atual) | GDExtension; Web "muito experimental" segundo o autor; relevo invisível com câmera ortográfica de cima | Versão nativa (computador/Android) com relevo aprovado |
-| Phantom Camera | Câmera | — | — | — | **DESCARTAR definitivamente** (decisão do proprietário, 0.11) | `camera_rig.gd` atende; sem argumento novo | Justificativa técnica nova e concreta, apresentada ao proprietário |
+| [Phantom Camera](https://github.com/ramokz/phantom-camera) | Câmera | MIT | `eca3b05` / 0.12.1.1 (só registro, 06/12/2026) | Não | **DESCARTAR definitivamente** (decisão do proprietário, 0.11) | `camera_rig.gd` atende; sem argumento novo | Justificativa técnica nova e concreta, apresentada ao proprietário |
 | [godot-debug-menu](https://github.com/godot-extended-libraries/godot-debug-menu) | Desempenho | MIT | `ff12461` / 1.2.0 | **Sim** (0.11: computador + Chrome em 2 perfis) | **DESCARTAR** (prova isolada da 0.11) | Na Web sem threads, a `Thread` do addon nunca roda: CPU/GPU ficam em 0 e o hardware em "Loading..."; sem toque (só F3); ilegível no celular; detalhado custa 7–14% de FPS e +70 draw calls. A cena de medição própria já cobre o tempo de quadro. Ver `prototipos/debug_menu/README.md` | Web com threads, ou diagnóstico numa build nativa |
+| [FrameGauge](https://github.com/FN1p/FrameGauge) (PFT Studio; não confundir com `aiwentongxue/FrameGauge`, app de macOS sem licença) | Desempenho | MIT | `16c1de1` / 0.9.11 beta | Não | **MANTER EM OBSERVAÇÃO** (`PROPOSTO_NAO_APROVADO`, 06/12/2026) | Só GDScript; HUD ao vivo e análise de picos. Duplica a medição própria (cenário fixo, CI, 3 perfis); Web e celular "not fully validated" (DA); sem toque; desligado em release salvo `allow_release`; repositório de 10 dias | Versão 1.0 com Web validada, ou necessidade de análise de picos no computador que a cena de estresse não dê |
 | [Beehave](https://github.com/bitbrain/beehave) | IA | MIT | `fe58915` / 2.9.4-dev | Não | **PESQUISAR FUTURAMENTE** | Árvores de comportamento em GDScript puro (sem GDExtension); não serve para a horda | Mesmo gatilho do LimboAI, quando GDExtension não for aceitável |
 | [Godot State Charts](https://github.com/derkork/godot-statecharts) | IA | MIT | `76d226a` / 0.22.5 | Não | **PESQUISAR FUTURAMENTE** | Máquinas de estado hierárquicas em GDScript; o `enum` + dados atual basta | `BossController` ficar grande demais para manter |
 | [QuestSystem](https://github.com/shomykohai/quest-system) | Missões | MIT | `4a065d0` / 2.0.3 | Não | **PESQUISAR FUTURAMENTE** | Ativo, tradução CSV/POT; as missões atuais são dados da partida | Missões de NPC aprovadas (comparar com o CodingQuests e o Questify) |
@@ -50,6 +52,23 @@
 | [Debug Draw 3D](https://github.com/DmitriySalnikov/godot_debug_draw_3d) | Depuração | MIT | `c6d9112` | Não | **DESCARTAR** | C++/GDExtension; desenhar áreas já é feito com malhas próprias | GDExtension aceito na Web |
 | [gdUnit4](https://github.com/MikeSchulze/gdUnit4) | Testes | MIT | `287388a` / 7.0.0 | Não | **DESCARTAR** | Duplica o executor próprio (303 testes); migrar seria reescrever | Executor próprio deixar de atender (ex.: testes de cena com cliques reais) |
 | [GUT](https://github.com/bitwes/Gut) | Testes | MIT | `cf45f66` / 9.6.1 | Não | **DESCARTAR** | Idem | Idem |
+
+## Propostas pendentes da auditoria técnica de 06/12/2026
+
+Todas `PROPOSTO_NAO_APROVADO`. Análise completa e fontes em [`AUDITORIA_TECNICA_INFRAESTRUTURA.md`](AUDITORIA_TECNICA_INFRAESTRUTURA.md). Enquanto não forem aprovadas, a tabela acima continua valendo como está.
+
+1. **FrameGauge:** MANTER EM OBSERVAÇÃO (linha acima).
+2. **Nenhuma mudança** nas classificações aprovadas na 0.11. A releitura dos repositórios não trouxe argumento novo para reabrir nenhuma.
+3. **Escala de classificação:** trocar pelos nomes ADOTAR, TESTAR EM PROVA ISOLADA, MANTER EM OBSERVAÇÃO, PESQUISAR FUTURAMENTE, DESCARTAR e UTILIZAR SOLUÇÃO NATIVA. Este último vale quando a recusa é porque o jogo já resolve (Gloot, por exemplo).
+4. **Colunas novas:** "Aprovação", "Avaliado em" e "Decidido por".
+5. **Critérios objetivos para uma prova recomendar ADOTAR:**
+   - funcionar na nossa Web, nos 3 perfis, sem erros;
+   - custar no máximo 5% de FPS e +10% de draw calls no cenário afetado;
+   - aumentar o download em no máximo 500 KB;
+   - funcionar por toque, se tiver interface;
+   - superar a solução própria num ponto que se possa demonstrar.
+6. **Prova "GDExtension na Web"** (sem ferramenta) antes de qualquer ferramenta nativa.
+7. **Filtro da Asset Library** em 3 etapas (eliminatórios, compatibilidade, valor): seção 3.10 da auditoria.
 
 ## Achado sobre a nossa exportação Web
 

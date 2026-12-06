@@ -5,11 +5,12 @@
 | | |
 |---|---|
 | **Versão oficial** | **0.11-alpha — Fundação técnica**: publicada após o PR [#38](https://github.com/ederkm40/Cronicas-de-Eudora/pull/38), commit `cd37882`; workflow pós-merge confirmou jogo e Wiki oficiais. Inclui licenças, medição de desempenho e áudio próprio. |
-| **Versão anterior** | 0.9-alpha — A Arte dos Mortos (PR #30, commit `2118564`, workflow #47367514712) |
+| **Versão anterior** | 0.10-alpha — Auditoria visual (PR #35, commit `c2151ad`; no ar desde o `main` `e491cf8`, workflow #47449311657) |
 | **Publicado** | jogo e Wiki oficiais (https://ederkm40.github.io/Cronicas-de-Eudora/ e `/wiki/`). Build de produção **sem** a ponte de testes (decisão 0011) e sem a cena de medição (decisão 0023) |
 | **Proteção da `main`** | checks obrigatórios: `Testar e exportar` e `Publicar` |
 | **Pendências de validação** | Música `PENDENTE_DE_APROVACAO` (escuta do proprietário); celular físico ainda não testado. A publicação não depende dessas validações. |
-| **Ferramentas** | `docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md` com as decisões aprovadas pelo proprietário; Wiki "Ferramentas avaliadas". Nenhum addon de terceiros no jogo |
+| **Ferramentas** | `docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md` (fonte principal) com as decisões aprovadas pelo proprietário; Wiki "Ferramentas avaliadas". Nenhum addon de terceiros no jogo |
+| **Em análise** | Auditoria técnica pós-0.11 (`docs/ferramentas/AUDITORIA_TECNICA_INFRAESTRUTURA.md`, branch `claude/auditoria-ferramentas-infraestrutura`): nenhuma ferramenta para adotar; FrameGauge proposto para observação; tempo de quadro do CI varia 1,68× entre rodadas idênticas. Propostas `PROPOSTO_NAO_APROVADO` |
 | **Fase** | 1, protótipo |
 
 ## Referências de inspiração (diretriz permanente desde a 0.9)

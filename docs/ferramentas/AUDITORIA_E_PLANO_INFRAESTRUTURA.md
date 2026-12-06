@@ -1,5 +1,7 @@
 # Auditoria dos experimentos da 0.10-alpha e plano de infraestrutura
 
+> **Histórico.** Este relatório originou a 0.11-alpha. A auditoria mais recente (06/12/2026, depois da 0.11) é [`AUDITORIA_TECNICA_INFRAESTRUTURA.md`](AUDITORIA_TECNICA_INFRAESTRUTURA.md). As decisões valem como estão no [`REGISTRO_DE_FERRAMENTAS.md`](REGISTRO_DE_FERRAMENTAS.md).
+
 *Relatório técnico do Claude Code, 05/12/2026. **Nada foi instalado, nenhuma dependência entrou e nenhum código do jogo mudou** nesta tarefa. Todas as classificações e a proposta de etapa são `PROPOSTO_NAO_APROVADO`: dependem da revisão do proprietário.*
 
 O registro permanente das ferramentas (o que foi avaliado, a decisão e a condição para reabrir) está em [`REGISTRO_DE_FERRAMENTAS.md`](REGISTRO_DE_FERRAMENTAS.md).
