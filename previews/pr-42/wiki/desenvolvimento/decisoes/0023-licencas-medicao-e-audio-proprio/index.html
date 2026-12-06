@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0023: Manifesto de licenças, medição de desempenho própria e sistema de áudio próprio com música gerada · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, builds, classes e progressão roguelite. Versão oficial 0.11-alpha, com licenças verificáveis, medição de desempenho e sistema de áudio próprio com música adaptativa.">
+<link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/wiki.css">
+</head>
+<body data-raiz="../../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #42, branch <code>claude/robustez-tecnica-performance-0-12</code>, commit <code>ff05b35</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../../"><img src="../../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../../personagens/">Personagens</a></li><li><a href="../../../armas/">Armas</a></li><li><a href="../../../melhorias/">Melhorias</a></li><li><a href="../../../inimigos/">Inimigos</a></li><li><a href="../../../chefes/">Chefes</a></li><li><a href="../../../itens/">Itens e equipamentos</a></li><li><a href="../../../mapas/">Mapas e ambientes</a></li><li><a href="../../../combate/">Sistemas de combate</a></li><li><a href="../../../progressao/">Progressão</a></li><li><a href="../../../controles/">Controles</a></li><li><a href="../../../estrategias/">Estratégias</a></li><li><a href="../../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../" aria-current=page>Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../../personagens/">Personagens</a></li><li><a href="../../../armas/">Armas</a></li><li><a href="../../../melhorias/">Melhorias</a></li><li><a href="../../../inimigos/">Inimigos</a></li><li><a href="../../../chefes/">Chefes</a></li><li><a href="../../../itens/">Itens e equipamentos</a></li><li><a href="../../../mapas/">Mapas e ambientes</a></li><li><a href="../../../combate/">Sistemas de combate</a></li><li><a href="../../../progressao/">Progressão</a></li><li><a href="../../../controles/">Controles</a></li><li><a href="../../../estrategias/">Estratégias</a></li><li><a href="../../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../" aria-current=page>Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../../">Wiki</a> › <a href="../../">Painel de desenvolvimento</a> › <a href="../">Decisões técnicas</a></nav>
+<article>
+<h1>0023: Manifesto de licenças, medição de desempenho própria e sistema de áudio próprio com música gerada</h1>
+
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#contexto">Contexto</a></li><li><a href="#decisao">Decisão</a></li><li><a href="#consequencias">Consequências</a></li></ol></details>
+<div class="tabela"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Situação</strong></td><td>Aceita (técnica). A música composta é <code>PENDENTE_DE_APROVACAO</code> (escuta do proprietário)</td></tr><tr><td><strong>Data</strong></td><td>05/12/2026</td></tr></tbody></table></div>
+<h2 id="contexto">Contexto</h2>
+<p>A 0.11-alpha pediu três fundações antes de mais conteúdo: licenças em ordem, um orçamento de desempenho reproduzível e um sistema de áudio próprio com música adaptativa. As regras: nada de ferramenta externa sem autorização, nada de arquivo de terceiros sem licença verificada, compatível com navegador e celular. Também havia uma prova isolada autorizada, a do godot-debug-menu.</p>
+<p>Fatos que pesaram:</p>
+<ul><li>a exportação Web é <strong>sem threads e sem GDExtension</strong>;</li><li>o motor informa as próprias licenças em tempo de execução (<code>Engine.get_license_text</code>, <code>get_copyright_info</code>, <code>get_license_info</code>);</li><li><code>AudioStreamWAV.load_from_buffer</code> converte um WAV em float para 16 bits em C++ (rápido);</li><li><code>AudioStreamSynchronized</code> toca várias faixas em sincronia e muda o volume de cada uma em tempo real;</li><li>o driver de áudio "Dummy" do modo headless também mistura, então dá para medir a música nos testes com <code>AudioEffectCapture</code>.</li></ul>
+<h2 id="decisao">Decisão</h2>
+<ol><li><strong>Licenças: <code>data/licencas.json</code> é a fonte única.</strong><ul><li>A tela Licenças lê dali e do próprio motor; assim, a lista corresponde ao executável que roda.</li><li><code>tools/licencas/verificar_dependencias.py</code> roda localmente e no CI.</li><li>Mídia sem origem vai para <strong>revisão manual</strong>, nunca é aprovada por suposição.</li><li>Toda dependência nova passa pelo procedimento de 12 itens do registro de ferramentas.</li></ul></li><li><strong>Desempenho: cena de estresse própria</strong> (<code>scenes/benchmark.tscn</code>), fora da build publicada.<ul><li>Ela abre a partida de verdade num cenário pesado e fixo, com sorteio de semente fixa.</li><li>Mede o tempo de quadro de parede (média, P50, P95, P99, 1% mais lento), as draw calls e as entidades em 3 janelas.</li><li>Critério de estabilidade: CV ≤ 15%.</li><li>Roda no CI (Playwright, modo <code>desempenho</code>, 3 formatos de tela).</li><li>A comparação com a linha de base (<code>tools/desempenho/comparar_desempenho.py</code>) separa avisos de falhas e nunca reprova por tempo quando a medição é instável ou o ambiente é outro.</li></ul></li><li><strong>godot-debug-menu: descartado</strong> depois da prova isolada.<ul><li>Na Web sem threads a configuração dele nunca roda (CPU e GPU ficam em zero).</li><li>Não abre por toque.</li><li>O painel detalhado custa de 7 a 14% de FPS.</li></ul></li></ol>
+<p>Ver <code>prototipos/debug_menu/README.md</code>.</p>
+<ol><li><strong>Áudio próprio:</strong><ul><li><strong><code>AudioBuses</code></strong>: barramentos Musica, Efeitos (com Ambiente dentro) e Interface, criados por código. A curva de volume é perceptiva (amplitude = fração²), e "Som" desligado cala o Master.</li><li><strong><code>GameSettings</code> v3</strong>: volumes de música, efeitos e interface (0–100%, passos de 10), com migração das versões 1 e 2.</li><li><strong><code>SoundBank</code> v2</strong>:<ul><li>categorias;</li><li>filas de players separadas e fixas (10 para efeitos, 3 para interface, 1 para ambiente);</li><li><code>register()</code>, <code>stop()</code> e <code>stop_all()</code>;</li><li>mesma API de antes.</li></ul></li><li><strong><code>MusicSynth</code></strong>: gera a música da partitura <code>data/musica.json</code> em fatias de tempo, com cache de notas e laço sem corte. A saída é um <code>AudioStreamSynchronized</code> com uma faixa por camada.</li><li><strong><code>MusicDirector</code></strong>:<ul><li>nó persistente na raiz, com 2 decks e transição cruzada;</li><li>camadas por estado, posição guardada por peça e prioridade com trava para vitória e derrota;</li><li>ducking na pausa e geração aos poucos.</li></ul></li><li><strong><code>MusicCues</code></strong>: lê a partida (inimigos com histerese, chefe e fase, Fenda, eventos e desafios, fim) e pede o estado.</li></ul></li><li><strong>Música composta para o jogo, tocada por síntese.</strong> Não há arquivo de áudio de terceiros, e a música não depende de uma ferramenta externa.</li></ol>
+<h2 id="consequencias">Consequências</h2>
+<ul><li><strong>Download:</strong> o jogo continua sem arquivos de áudio. A música custa cerca de 3 s de CPU para gerar (no computador da sessão), espalhados pelo menu (8 ms por quadro) e, se preciso, pela partida (2,5 ms por quadro).</li><li><strong>Memória:</strong> as peças prontas ocupam cerca de 10 MB em 16 bits.</li><li><strong>Timbre:</strong> a qualidade depende da síntese. Instrumentos gravados exigiriam arquivos com licença verificada e uma nova decisão.</li><li><strong>Aprovação:</strong> a aprovação da música é auditiva e do proprietário. Até ela, a composição fica <code>PENDENTE_DE_APROVACAO</code>; ajustes de composição só mexem em <code>data/musica.json</code>.</li><li><strong>Linha de base:</strong> a linha de base de desempenho vale para o ambiente do CI (Mesa llvmpipe). Mudanças de ambiente geram avisos, não falhas.</li></ul>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.11-alpha “Fundação técnica” · Wiki Prévia · commit ff05b35</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/claude/robustez-tecnica-performance-0-12/docs/decisoes/0023-licencas-medicao-e-audio-proprio.md" rel="noopener">Ver o documento de origem</a></p>
+</footer>
+<script src="../../../assets/busca.js" defer></script>
+</body>
+</html>
