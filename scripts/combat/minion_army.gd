@@ -522,13 +522,18 @@ func _tick(delta: float) -> void:
 	_tick_corpses(delta)
 	_tick_queue(delta)
 	var buffs := _banner_points()
+	var clock := SystemTimings.begin()
 	var k := minions.size() - 1
 	while k >= 0:
 		if k < minions.size():
 			_tick_minion(k, delta, buffs)
 		k -= 1
+	SystemTimings.end(&"lacaios.comportamento", clock)
+	clock = SystemTimings.begin()
 	_tick_bolts(delta)
 	_tick_blasts(delta)
+	SystemTimings.end(&"lacaios.virotes", clock)
+	clock = SystemTimings.begin()
 	_damage_timer -= delta
 	if _damage_timer <= 0.0:
 		_damage_timer = DAMAGE_TICK
@@ -537,7 +542,10 @@ func _tick(delta: float) -> void:
 	if _hunt_timer <= 0.0:
 		_hunt_timer = 0.25
 		_share_points()
+	SystemTimings.end(&"lacaios.dano_sofrido", clock)
+	clock = SystemTimings.begin()
 	_renderer.draw(self)
+	SystemTimings.end(&"lacaios.desenho", clock)
 
 
 func _tick_corpses(delta: float) -> void:

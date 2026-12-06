@@ -1,0 +1,10 @@
+0.11: CPU total 4539 ms | trilha 1671, chefe 1311, evento 830, vitoria 258, derrota 468 | pico 39.2 MB | residual 38.5 MB | maior fatia 97.0 ms
+0.12: CPU total 3077 ms | trilha 1314, chefe 552, evento 558, vitoria 306, derrota 346 | pico 24.7 MB | residual 11.5 MB | maior fatia 5.3 ms
+0.11: CPU total 4401 ms | trilha 1719, chefe 1452, evento 555, vitoria 250, derrota 423 | pico 39.2 MB | residual 38.5 MB | maior fatia 70.3 ms
+0.12: CPU total 3491 ms | trilha 1388, chefe 676, evento 599, vitoria 314, derrota 512 | pico 24.7 MB | residual 11.5 MB | maior fatia 11.7 ms
+0.11: CPU total 5657 ms | trilha 2135, chefe 1638, evento 1003, vitoria 406, derrota 473 | pico 39.2 MB | residual 38.5 MB | maior fatia 116.0 ms
+0.12: CPU total 3103 ms | trilha 1493, chefe 578, evento 496, vitoria 214, derrota 321 | pico 24.7 MB | residual 11.5 MB | maior fatia 7.1 ms
+0.11: CPU total 3837 ms | trilha 1463, chefe 1038, evento 571, vitoria 332, derrota 431 | pico 39.2 MB | residual 38.5 MB | maior fatia 71.1 ms
+0.12: CPU total 3105 ms | trilha 1386, chefe 641, evento 540, vitoria 220, derrota 315 | pico 24.7 MB | residual 11.5 MB | maior fatia 19.2 ms
+0.11: CPU total 4340 ms | trilha 1553, chefe 1027, evento 820, vitoria 313, derrota 625 | pico 39.2 MB | residual 38.5 MB | maior fatia 76.5 ms
+0.12: CPU total 3894 ms | trilha 1983, chefe 899, evento 486, vitoria 216, derrota 310 | pico 24.7 MB | residual 11.5 MB | maior fatia 6.1 ms
