@@ -5,7 +5,7 @@ ordem: 65
 ---
 O jogo é feito só com o **Godot Engine 4.7.2** (licença MIT). Nenhum addon ou biblioteca de terceiros vai no jogo publicado. As licenças aparecem na tela **Licenças** do menu, lidas do próprio motor e do manifesto `data/licencas.json`.
 
-O registro técnico completo, com os commits lidos e os critérios, fica em `docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md`. Esta página resume as decisões do proprietário, aprovadas na 0.11-alpha.
+O registro técnico completo, com os commits lidos e os critérios, fica em `docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md`, que é a fonte principal. Esta página resume as decisões do proprietário, aprovadas na 0.11-alpha. A auditoria técnica de 06/12/2026 (`docs/ferramentas/AUDITORIA_TECNICA_INFRAESTRUTURA.md`) releu os repositórios e não encontrou motivo para mudar nenhuma delas.
 
 ## Decisões
 
@@ -20,6 +20,7 @@ O registro técnico completo, com os commits lidos e os critérios, fica em `doc
 | Dialogic 2, Gaea, Beehave, State Charts, QuestSystem, Questify, Resonate | Vários | Pesquisa futura | Sem necessidade no jogo hoje |
 | Gloot, Terrain3D, Phantom Camera, inkgd, Spatial Gardener, Inventory System, gdUnit4, GUT | Vários | Descartados | Duplicam sistemas próprios, não servem ao navegador e celular ou estão parados. A Phantom Camera foi descartada definitivamente |
 | Godot Asset Library | Pesquisa | Pesquisa permanente | Consultada no começo de cada etapa de infraestrutura |
+| FrameGauge | Desempenho | **Proposta:** manter em observação (aguarda aprovação) | Repete a medição de desempenho própria; Web e celular não validados pelo autor; não abre por toque |
 
 ## Regra para dependências novas
 
