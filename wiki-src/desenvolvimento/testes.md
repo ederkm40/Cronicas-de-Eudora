@@ -5,6 +5,23 @@ ordem: 40
 ---
 O projeto utiliza testes automáticos no GitHub Actions antes de exportar o jogo e atualizar o site. Os resultados abaixo são os registrados em cada entrega, não uma nova execução desta atualização editorial.
 
+## 0.12-alpha — robustez técnica (publicada)
+
+Resultados registrados no PR #42 e no workflow pós-merge #47719043483, concluído com sucesso.
+
+| Verificação | Resultado registrado |
+|---|---|
+| Testes do Godot | 335 testes, 8.356 verificações, 0 falhas |
+| Suíte de robustez | 13 testes, 349 verificações, 0 falhas |
+| Comparador de desempenho | 15 testes aprovados; comparação de tempos com a linha de base 0.11 permanece inconclusiva por falta de dados equivalentes de CPU |
+| Equivalência | 3 cenários, 1.500 quadros, estado idêntico bit a bit; simulação longa de 300 s sem alteração nos números de jogo |
+| Smoke | Padrão, Mago + Brejo e Necromante + Necrópole: OK |
+| Navegador | Playwright QA 44 aprovados; produção 14 aprovados; medição nos 3 perfis aprovada |
+| Publicação | Testar/exportar e publicar concluídos com sucesso no workflow pós-merge #47719043483 |
+
+**Limites:** cenários e medições executados em máquinas virtuais com renderização por software. Não representam FPS de celular. O teste em aparelho físico continua pendente. A música também aguarda aprovação auditiva do proprietário.
+
+
 ## 0.9-alpha — A Arte dos Mortos (publicada)
 
 Resultados registrados no PR #30 e no workflow pós-merge #47367514712. A publicação do jogo e da Wiki foi confirmada. Os números abaixo são os registrados na validação da entrega.
