@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0022: Decoração do cenário com recursos próprios; addons avaliados em protótipos isolados · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, builds, classes e progressão roguelite. Versão oficial 0.12-alpha, com otimizações de desempenho, cenários de estresse e medição consciente da variação do ambiente.">
+<link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/wiki.css">
+</head>
+<body data-raiz="../../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #43, branch <code>docs/sync-0-12-official-release</code>, commit <code>9d9e634</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../../"><img src="../../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../../personagens/">Personagens</a></li><li><a href="../../../armas/">Armas</a></li><li><a href="../../../melhorias/">Melhorias</a></li><li><a href="../../../inimigos/">Inimigos</a></li><li><a href="../../../chefes/">Chefes</a></li><li><a href="../../../itens/">Itens e equipamentos</a></li><li><a href="../../../mapas/">Mapas e ambientes</a></li><li><a href="../../../combate/">Sistemas de combate</a></li><li><a href="../../../progressao/">Progressão</a></li><li><a href="../../../controles/">Controles</a></li><li><a href="../../../estrategias/">Estratégias</a></li><li><a href="../../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../" aria-current=page>Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../../personagens/">Personagens</a></li><li><a href="../../../armas/">Armas</a></li><li><a href="../../../melhorias/">Melhorias</a></li><li><a href="../../../inimigos/">Inimigos</a></li><li><a href="../../../chefes/">Chefes</a></li><li><a href="../../../itens/">Itens e equipamentos</a></li><li><a href="../../../mapas/">Mapas e ambientes</a></li><li><a href="../../../combate/">Sistemas de combate</a></li><li><a href="../../../progressao/">Progressão</a></li><li><a href="../../../controles/">Controles</a></li><li><a href="../../../estrategias/">Estratégias</a></li><li><a href="../../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../" aria-current=page>Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../../">Wiki</a> › <a href="../../">Painel de desenvolvimento</a> › <a href="../">Decisões técnicas</a></nav>
+<article>
+<h1>0022: Decoração do cenário com recursos próprios; addons avaliados em protótipos isolados</h1>
+
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#contexto">Contexto</a></li><li><a href="#decisao">Decisão</a></li><li><a href="#consequencias">Consequências</a></li></ol></details>
+<div class="tabela"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Situação</strong></td><td>Aceita (técnica). A identidade visual proposta e a adoção futura de música, arte externa ou addons são <code>PROPOSTO_NAO_APROVADO</code></td></tr><tr><td><strong>Data</strong></td><td>04/12/2026</td></tr></tbody></table></div>
+<h2 id="contexto">Contexto</h2>
+<p>A 0.10-alpha pediu provas de conceito de duas ferramentas MIT: o <strong>ProtonScatter</strong> (espalhar cenário) e o <strong>Godot Sound Manager</strong> (áudio). O pedido dizia para não torná-las dependências do jogo sem provar que servem e para não reescrever o jogo em volta delas.</p>
+<p>Dois problemas práticos:</p>
+<ul><li>o CI passa <code>gdlint</code> e <code>gdformat --check</code> em <strong>todo</strong> <code>.gd</code> alterado, e um addon de terceiros não segue o nosso estilo;</li><li>o jogo exporta para a Web <strong>sem threads e sem GDExtension</strong>.</li></ul>
+<h2 id="decisao">Decisão</h2>
+<ol><li><strong>Protótipos ficam em <code>prototipos/&lt;nome&gt;/</code>, como projetos Godot separados.</strong><ul><li><code>prototipos/</code> tem <code>.gdignore</code>: nada entra no <code>.pck</code> do jogo, nos testes ou nos catálogos.</li><li>O addon <strong>não é versionado</strong>: um <code>preparar.sh</code> baixa um commit fixo (registrado no script) e o <code>.gitignore</code> exclui <code>addons/</code>.</li><li>O código próprio do protótipo segue o nosso estilo (passa no <code>gdlint</code> e no <code>gdformat</code>).</li><li>Cada protótipo tem uma bateria automática (<code>--auto</code> no computador, <code>?auto=1</code> na Web) que publica medições em JSON. O Playwright lê essas medições no navegador.</li></ul></li><li><strong>ProtonScatter: não adotado no jogo.</strong><ul><li>Na Web, só funciona com a opção de depuração <code>dbg_disable_thread</code>; com a thread, a geração nunca termina.</li><li>Com a configuração padrão, multiplica as draw calls (151–170 contra 25).</li><li>Gera de 3 a 9 vezes mais devagar.</li><li>Foi feito para o editor, e o nosso cenário é gerado na partida.</li></ul></li></ol>
+<p>Ver <code>docs/versoes/0.10-alpha/PROTONSCATTER.md</code>.</p>
+<ol><li><strong>Adotada a alternativa própria: <code>BiomeDecor</code></strong> (<code>scripts/run/biome_decor.gd</code>).<ul><li>Peças pequenas sem colisão, feitas em código.</li><li><strong>Um MultiMesh por tipo de peça</strong>, refeito só quando o jogador muda de bloco de 16 m.</li><li>Semente própria por bloco (<code>hash([semente, x, z, camada])</code>): o mesmo lugar sempre tem as mesmas peças e o gerador aleatório global não é tocado. Assim, hordas e ofertas não mudam.</li><li>Dados em <code>data/biomas.json</code> ("decoracao": peça, por_bloco, cor, brilho), com teto de 40 por peça e por bloco. O <code>ContentValidator</code> recusa peça desconhecida ou excesso.</li><li>Sem classe, na Planície (a arena original), não há decoração, como já não havia obstáculos.</li></ul></li><li><strong>Sound Manager: não adotado agora.</strong><ul><li>A troca de música falha com sons gerados em código: o addon compara <code>resource_path</code>, que é vazio nesses sons.</li><li>Os players crescem sem teto numa rajada.</li><li>Não há intervalo mínimo por som.</li></ul></li></ol>
+<p>As ideias boas (barramentos, volumes por categoria, música com transição e <code>stop</code>) ficam como proposta para o próprio <code>SoundBank</code>. A <code>MusicaNativa</code> do protótipo mostra a transição em 60 linhas. Ver <code>docs/versoes/0.10-alpha/AUDIO.md</code>.</p>
+<ol><li><strong>Halo do chefe</strong> em <code>BossController</code>: anel no chão sob o chefe, uma draw call. Não pulsa com "Efeitos reduzidos".</li></ol>
+<h2 id="consequencias">Consequências</h2>
+<ul><li><strong>Custo da decoração:</strong> 2 a 4 draw calls a mais (uma por tipo de peça do bioma) e cerca de 250 a 290 peças em volta do jogador.</li><li><strong>Equilíbrio:</strong> a partida sem classe continua idêntica, porque a decoração não usa o sorteio global e não existe na arena original. As simulações de equilíbrio estão no relatório.</li><li><strong>Peça nova:</strong> entra em <code>BiomeDecor.PIECES</code> e <code>piece_mesh()</code>, com um teste na suíte <code>ambiente_visual</code>.</li><li><strong>Avaliar outro addon:</strong> repetir o padrão <code>prototipos/&lt;nome&gt;/</code> com <code>preparar.sh</code> num commit fixo, bateria automática e relatório com o veredito.</li><li><strong>Dialogic 2 e LimboAI:</strong> não instalados. Há observações de compatibilidade em <code>PROTONSCATTER.md</code>: a exportação Web não aceita GDExtension.</li></ul>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.12-alpha “Robustez técnica e desempenho” · Wiki Prévia · commit 9d9e634</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/sync-0-12-official-release/docs/decisoes/0022-decoracao-propria-e-addons-em-prototipos.md" rel="noopener">Ver o documento de origem</a></p>
+</footer>
+<script src="../../../assets/busca.js" defer></script>
+</body>
+</html>

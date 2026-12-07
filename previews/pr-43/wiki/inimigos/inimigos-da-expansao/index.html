@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inimigos da expansão · Crônicas de Eudora Wiki</title>
+<meta name="description" content="36 inimigos novos com resistências e vulnerabilidades.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #43, branch <code>docs/sync-0-12-official-release</code>, commit <code>9d9e634</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../" aria-current=page>Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../" aria-current=page>Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../desenvolvimento/">Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Inimigos</a></nav>
+<article>
+<h1>Inimigos da expansão</h1>
+<p class="selos"><span class="selo selo-publicado">Publicado</span><span class="versao-art">Desde a 0.5-alpha</span></p>
+
+<p>&lt;!-- Gerado por tools/catalogo/gerar_catalogos.py a partir de data/*.json. Não edite à mão: mude os dados e rode o script. --&gt;</p>
+<p>Estado <strong><span class="selo selo-publicado">Publicado</span></strong>: está no jogo oficial desde a 0.5-alpha e é coberto por testes automáticos (<code>tests/suites/</code>). Valores de equilíbrio são provisórios.</p>
+<p>Aparecem nos biomas da expansão, somados aos 8 tipos originais. Vida e velocidade são multiplicadores sobre a base. Resistências reduzem e vulnerabilidades aumentam o dano daquele elemento; imunidades impedem estados. Testes: <code>test_inimigos_de_dados_no_enemy_types</code>, <code>test_inimigos_tem_resistencia_e_vulnerabilidade</code>, <code>test_investida_e_invocador</code>.</p>
+<div class="tabela"><table><thead><tr><th>Inimigo</th><th>Comportamento</th><th>Papel</th><th>Vida</th><th>Veloc.</th><th>Contato</th><th>Resistências</th><th>Vulnerabilidades</th><th>Biomas</th></tr></thead><tbody><tr><td>Lodoso</td><td>perseguir</td><td>massa</td><td>1,4×</td><td>1,8</td><td>9</td><td>Veneno +50%</td><td>Fogo +30%</td><td>brejo</td></tr><tr><td>Sanguessuga</td><td>rapido</td><td>enxame</td><td>0,5×</td><td>4</td><td>8</td><td>Sangue +50%</td><td>Luz +30%</td><td>brejo</td></tr><tr><td>Bruxa do pântano</td><td>distancia</td><td>atirador</td><td>1,3×</td><td>2,2</td><td>6</td><td>Veneno +60%</td><td>Fogo +40%</td><td>brejo</td></tr><tr><td>Sapo inchado</td><td>explosivo</td><td>explosivo</td><td>1×</td><td>2,6</td><td>6</td><td>—</td><td>Gelo +30%</td><td>brejo</td></tr><tr><td>Raiz errante</td><td>tanque</td><td>tanque</td><td>4×</td><td>1,3</td><td>14</td><td>Terra +50%, Água +50%</td><td>Fogo +50%</td><td>brejo</td></tr><tr><td>Xamã lodoso</td><td>invocador</td><td>suporte</td><td>2×</td><td>1,8</td><td>5</td><td>—</td><td>Luz +30%</td><td>brejo</td></tr><tr><td>Lobo de gelo</td><td>rapido</td><td>enxame</td><td>0,6×</td><td>4,4</td><td>8</td><td>Gelo +70%</td><td>Fogo +50%</td><td>picos</td></tr><tr><td>Golem de neve</td><td>tanque</td><td>tanque</td><td>5,5×</td><td>1,2</td><td>16</td><td>Gelo +80%, Físico +20%</td><td>Fogo +60%</td><td>picos</td></tr><tr><td>Arqueiro glacial</td><td>distancia</td><td>atirador</td><td>1,2×</td><td>2,4</td><td>6</td><td>Gelo +50%</td><td>Fogo +30%</td><td>picos</td></tr><tr><td>Aparição da nevasca</td><td>perseguir</td><td>massa</td><td>1×</td><td>2,8</td><td>9</td><td>Gelo +50%, Físico +30%</td><td>Luz +40%</td><td>picos</td></tr><tr><td>Carneiro das rochas</td><td>investida</td><td>investida</td><td>2,4×</td><td>2,2</td><td>14</td><td>Terra +30%</td><td>Raio +30%</td><td>picos</td></tr><tr><td>Cristal vivo</td><td>tecelao</td><td>suporte</td><td>2,2×</td><td>1,8</td><td>5</td><td>Arcano +40%</td><td>Terra +40%</td><td>picos</td></tr><tr><td>Diabrete de cinza</td><td>rapido</td><td>enxame</td><td>0,5×</td><td>4,2</td><td>8</td><td>Fogo +80%</td><td>Água +50%, Gelo +30%</td><td>caldeira</td></tr><tr><td>Magmático</td><td>tanque</td><td>tanque</td><td>5×</td><td>1,3</td><td>16</td><td>Fogo +90%, Terra +30%</td><td>Água +60%</td><td>caldeira</td></tr><tr><td>Salamandra</td><td>investida</td><td>investida</td><td>1,6×</td><td>2,6</td><td>11</td><td>Fogo +60%</td><td>Gelo +50%</td><td>caldeira</td></tr><tr><td>Piromante caído</td><td>distancia</td><td>atirador</td><td>1,4×</td><td>2,2</td><td>6</td><td>Fogo +50%</td><td>Água +40%</td><td>caldeira</td></tr><tr><td>Brasa viva</td><td>explosivo</td><td>explosivo</td><td>0,8×</td><td>3,2</td><td>6</td><td>Fogo +70%</td><td>Água +50%</td><td>caldeira</td></tr><tr><td>Forjador</td><td>semeador</td><td>suporte</td><td>2×</td><td>2</td><td>7</td><td>Fogo +40%</td><td>Água +30%</td><td>caldeira</td></tr><tr><td>Eco corrompido</td><td>perseguir</td><td>massa</td><td>1,2×</td><td>2,4</td><td>10</td><td>Sombra +50%</td><td>Luz +50%</td><td>santuario</td></tr><tr><td>Sentinela quebrada</td><td>tanque</td><td>tanque</td><td>5×</td><td>1,4</td><td>15</td><td>Físico +30%, Arcano +30%</td><td>Raio +50%</td><td>santuario</td></tr><tr><td>Vigia sem rosto</td><td>distancia</td><td>atirador</td><td>1,4×</td><td>2,3</td><td>6</td><td>Arcano +50%</td><td>Sombra +30%</td><td>santuario</td></tr><tr><td>Sombra veloz</td><td>rapido</td><td>enxame</td><td>0,5×</td><td>4,6</td><td>8</td><td>Sombra +70%</td><td>Luz +60%</td><td>santuario</td></tr><tr><td>Arauto do vazio</td><td>invocador</td><td>suporte</td><td>2,4×</td><td>1,8</td><td>5</td><td>Sombra +50%</td><td>Luz +50%</td><td>santuario</td></tr><tr><td>Cavaleiro oco</td><td>investida</td><td>investida</td><td>3×</td><td>2,3</td><td>15</td><td>Físico +30%</td><td>Luz +40%</td><td>santuario</td></tr><tr><td>Tecelão rúnico</td><td>tecelao</td><td>suporte</td><td>2,4×</td><td>1,9</td><td>5</td><td>Arcano +60%</td><td>Físico +20%</td><td>santuario</td></tr><tr><td>Besouro couraçado</td><td>tanque</td><td>tanque</td><td>3,5×</td><td>1,6</td><td>12</td><td>Físico +40%</td><td>Raio +50%, Veneno +30%</td><td>planicie, brejo</td></tr><tr><td>Javali do Eco</td><td>investida</td><td>investida</td><td>2×</td><td>2,4</td><td>13</td><td>—</td><td>Fogo +20%</td><td>planicie</td></tr><tr><td>Invocador errante</td><td>invocador</td><td>suporte</td><td>2×</td><td>1,9</td><td>5</td><td>Arcano +30%</td><td>Físico +20%</td><td>planicie</td></tr><tr><td>Vespa gigante</td><td>rapido</td><td>enxame</td><td>0,6×</td><td>4,5</td><td>7</td><td>Veneno +50%</td><td>Vento +50%</td><td>brejo, planicie</td></tr><tr><td>Espírito tempestuoso</td><td>distancia</td><td>atirador</td><td>1,3×</td><td>2,6</td><td>6</td><td>Raio +70%</td><td>Terra +50%</td><td>picos, caldeira</td></tr><tr><td>Caçador de ossos (<span class="selo selo-publicado">Publicado</span>, 0.9-alpha)</td><td>cacador</td><td>caça lacaios</td><td>1,6×</td><td>3,6</td><td>9</td><td>Físico +20%</td><td>Fogo +30%, Luz +20%</td><td>necropole</td></tr><tr><td>Drenador de almas (<span class="selo selo-publicado">Publicado</span>, 0.9-alpha)</td><td>drenador</td><td>drena recursos</td><td>1,8×</td><td>2,4</td><td>4</td><td>Sombra +60%, Físico +30%</td><td>Luz +50%</td><td>necropole</td></tr><tr><td>Falange de lápides (<span class="selo selo-publicado">Publicado</span>, 0.9-alpha)</td><td>falange</td><td>grupo</td><td>2,4×</td><td>1,9</td><td>10</td><td>Físico +35%</td><td>Terra +30%, Raio +20%</td><td>necropole</td></tr><tr><td>Carniceiro tumular (<span class="selo selo-publicado">Publicado</span>, 0.9-alpha)</td><td>tanque</td><td>tanque</td><td>3,2×</td><td>1,7</td><td>13</td><td>Veneno +50%</td><td>Fogo +30%</td><td>necropole</td></tr><tr><td>Vela errante (<span class="selo selo-publicado">Publicado</span>, 0.9-alpha)</td><td>explosivo</td><td>explosivo</td><td>0,7×</td><td>3,4</td><td>6</td><td>Fogo +50%</td><td>Água +50%</td><td>necropole</td></tr><tr><td>Coveiro profano (<span class="selo selo-publicado">Publicado</span>, 0.9-alpha)</td><td>invocador</td><td>invocador</td><td>2,2×</td><td>1,8</td><td>5</td><td>Sombra +40%</td><td>Luz +40%</td><td>necropole</td></tr></tbody></table></div>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.12-alpha “Robustez técnica e desempenho” · Wiki Prévia · commit 9d9e634</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/sync-0-12-official-release/wiki-src/inimigos/inimigos-da-expansao.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>

@@ -3,5 +3,12 @@
     "commit": "f4ac721bf872c11083f32683bbe8f32061883928",
     "publicado_em": "2026-12-07T00:11:01Z"
   },
-  "previas": {}
+  "previas": {
+    "43": {
+      "branch": "docs/sync-0-12-official-release",
+      "commit": "9d9e634627970101c3dbf66e017b68c3cba66e64",
+      "publicado_em": "2026-12-07T11:34:15Z",
+      "titulo": "Documentação: sincronização oficial da 0.12-alpha"
+    }
+  }
 }

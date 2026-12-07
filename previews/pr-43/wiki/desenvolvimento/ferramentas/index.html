@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferramentas avaliadas · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Addons e bibliotecas avaliados para o jogo, com a decisão, a evidência e quando reabrir.">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body data-raiz="../../">
+<div class="aviso-previa" role="note"><strong>Prévia em teste</strong> — Pull Request #43, branch <code>docs/sync-0-12-official-release</code>, commit <code>9d9e634</code>. Esta não é a versão oficial. <a href="https://ederkm40.github.io/Cronicas-de-Eudora/wiki/">Ir para a Wiki oficial</a></div>
+<header class="topo">
+  <a class="marca" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../" aria-current=page>Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../personagens/">Personagens</a></li><li><a href="../../armas/">Armas</a></li><li><a href="../../melhorias/">Melhorias</a></li><li><a href="../../inimigos/">Inimigos</a></li><li><a href="../../chefes/">Chefes</a></li><li><a href="../../itens/">Itens e equipamentos</a></li><li><a href="../../mapas/">Mapas e ambientes</a></li><li><a href="../../combate/">Sistemas de combate</a></li><li><a href="../../progressao/">Progressão</a></li><li><a href="../../controles/">Controles</a></li><li><a href="../../estrategias/">Estratégias</a></li><li><a href="../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../" aria-current=page>Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../">Wiki</a> › <a href="../">Painel de desenvolvimento</a></nav>
+<article>
+<h1>Ferramentas avaliadas</h1>
+
+
+<p>O jogo é feito só com o <strong>Godot Engine 4.7.2</strong> (licença MIT). Nenhum addon ou biblioteca de terceiros vai no jogo publicado. As licenças aparecem na tela <strong>Licenças</strong> do menu, lidas do próprio motor e do manifesto <code>data/licencas.json</code>.</p>
+<p>O registro técnico completo, com os commits lidos e os critérios, fica em <code>docs/ferramentas/REGISTRO_DE_FERRAMENTAS.md</code>, que é a fonte principal. Esta página resume as decisões do proprietário, aprovadas na 0.11-alpha. A auditoria técnica de 06/12/2026 (<code>docs/ferramentas/AUDITORIA_TECNICA_INFRAESTRUTURA.md</code>) releu os repositórios e não encontrou motivo para mudar nenhuma delas.</p>
+<h2 id="decisoes">Decisões</h2>
+<div class="tabela"><table><thead><tr><th>Ferramenta</th><th>Área</th><th>Decisão</th><th>Por quê</th></tr></thead><tbody><tr><td>ProtonScatter</td><td>Cenário</td><td>Descartado (prova na 0.10)</td><td>Na Web só funciona sem thread, faz até 170 draw calls e é 3 a 9 vezes mais lento que a decoração própria. <strong>Nunca foi usado na Necrópole do jogo</strong>: ficou só no protótipo</td></tr><tr><td>Godot Sound Manager</td><td>Áudio</td><td>Descartado (prova na 0.10)</td><td>Não troca música gerada em código e cria players sem limite. Substituído pelo sistema de áudio próprio da 0.11</td></tr><tr><td>godot-debug-menu</td><td>Desempenho</td><td>Descartado (prova na 0.11)</td><td>Na exportação Web, que é sem threads, a medição de CPU e GPU nunca liga; o painel não abre por toque e é ilegível no celular. A cena de medição própria já cobre o tempo de quadro</td></tr><tr><td>Dialogue Manager</td><td>Diálogo</td><td>Avaliação futura</td><td>Candidata preferida quando houver cidade e NPCs</td></tr><tr><td>LimboAI</td><td>IA</td><td>Avaliação futura</td><td>Precisa de código nativo, que a exportação Web atual não aceita</td></tr><tr><td>Dialogue &amp; Quest System</td><td>Diálogo e missões</td><td>Prova isolada quando houver missões de NPC</td><td>Um único commit, testado só no Windows</td></tr><tr><td>Dialogic 2, Gaea, Beehave, State Charts, QuestSystem, Questify, Resonate</td><td>Vários</td><td>Pesquisa futura</td><td>Sem necessidade no jogo hoje</td></tr><tr><td>Gloot, Terrain3D, Phantom Camera, inkgd, Spatial Gardener, Inventory System, gdUnit4, GUT</td><td>Vários</td><td>Descartados</td><td>Duplicam sistemas próprios, não servem ao navegador e celular ou estão parados. A Phantom Camera foi descartada definitivamente</td></tr><tr><td>Godot Asset Library</td><td>Pesquisa</td><td>Pesquisa permanente</td><td>Consultada no começo de cada etapa de infraestrutura</td></tr><tr><td>FrameGauge</td><td>Desempenho</td><td><strong>Proposta:</strong> manter em observação (aguarda aprovação)</td><td>Repete a medição de desempenho própria; Web e celular não validados pelo autor; não abre por toque</td></tr></tbody></table></div>
+<h2 id="regra-para-dependencias-novas">Regra para dependências novas</h2>
+<p>Nenhuma dependência entra sem responder 12 itens:</p>
+<ol><li>nome e versão;</li><li>autor e repositório;</li><li>licença;</li><li>uso comercial;</li><li>atribuição;</li><li>dependências adicionais;</li><li>código nativo;</li><li>versão do Godot;</li><li>Web, Android e iOS;</li><li>atividade do projeto;</li><li>tamanho na exportação;</li><li>benefício contra uma implementação própria.</li></ol>
+<p>Uma verificação automática roda no CI: reprova addons sem registro, licenças sem atribuição, código nativo, mudanças de versão não registradas e manda para revisão manual qualquer imagem, fonte ou som sem origem conhecida.</p>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.12-alpha “Robustez técnica e desempenho” · Wiki Prévia · commit 9d9e634</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/docs/sync-0-12-official-release/wiki-src/desenvolvimento/ferramentas.md" rel="noopener">Editar esta página no GitHub</a></p>
+</footer>
+<script src="../../assets/busca.js" defer></script>
+</body>
+</html>
