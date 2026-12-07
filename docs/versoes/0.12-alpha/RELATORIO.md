@@ -8,7 +8,7 @@
 | **Decisão** | 0024 |
 | **Save** | sem mudança (perfil e `GameSettings` iguais à 0.11) |
 | **Mecânica e equilíbrio** | sem mudança (provado por equivalência bit a bit, abaixo) |
-| **Situação** | `TESTADO`. Não publicado, sem merge. A música continua `PENDENTE_DE_APROVACAO` (escuta do proprietário) |
+| **Situação** | `PUBLICADO` após integração do PR #42 no commit `f4ac721` e workflow pós-merge #47719043483 concluído com sucesso. A música continua `PENDENTE_DE_APROVACAO` (escuta do proprietário) |
 
 Outros documentos desta etapa:
 
@@ -123,7 +123,7 @@ Numa rodada "antes" e outra "depois" feitas em sequência, sistemas que não mud
   - **INCONCLUSIVO** quando a CPU, os núcleos ou a calibração (±15%) mudam, quando faltam esses dados ou quando a medição é instável;
   - **FALHA** só acima de 50%, com as duas medições estáveis e o mesmo ambiente;
   - **MELHORA** separada de OK.
-- **No workflow:** usa a linha de base mais recente e sempre imprime uma linha de base proposta. A da 0.11 não tem CPU: os tempos comparados com ela saem INCONCLUSIVO (draw calls e objetos continuam sendo comparados). A linha de base 0.12 sai deste PR e será versionada num commit seguinte.
+- **No workflow:** usa a linha de base mais recente e sempre imprime uma linha de base proposta. A da 0.11 não tem CPU: os tempos comparados com ela saem INCONCLUSIVO (draw calls e objetos continuam sendo comparados). A linha de base 0.12 foi gerada como proposta neste PR, mas ainda não foi adotada; depende de decisão explícita do proprietário.
 - **No método local:** A/B intercalado sem tela (`desempenho/ab_intercalado.md`).
 
 **O FPS do CI e o desta sessão não são FPS de celular.** As duas máquinas renderizam por software.
@@ -288,7 +288,7 @@ Workflow "Publicar" do commit `ff05b35`: **"Testar e exportar" e "Publicar" com 
 
 ## Limitações conhecidas
 
-- **Celular físico não testado.** Todos os números são de máquinas sem placa de vídeo.
+- **Celular físico não testado.** Todos os números são de máquinas sem placa de vídeo. O workflow pós-merge #47719043483 publicou a 0.12-alpha, mas não substitui validação em aparelho real.
 - Cenários com lacaios não se repetem bit a bit (relógio real em `_slot`); não foi mudado para não mexer na mecânica.
 - **"Volta ao normal" é um número frágil:** depois da matança, sobram lacaios temporários, e o quadro fica em 1,21–1,25 × o calmo, em cima do limite. Deu 1,7 s numa rodada e 8,6 s na outra. Vale como verificação de sobras, não como tempo.
 - A linha de base do CI ainda é a da 0.11 (sem CPU). Até a 0.12 ser versionada, os tempos do CI saem INCONCLUSIVO.
