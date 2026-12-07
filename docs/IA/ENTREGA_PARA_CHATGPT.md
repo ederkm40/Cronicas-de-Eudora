@@ -1,6 +1,6 @@
 # Entrega para o ChatGPT
 
-*Pacote de fatos técnicos da última entrega do Claude Code. Serve para revisar a Wiki (`wiki-src/`) e o `docs/CHANGELOG.md` **depois da integração**. Não é um artigo: são dados. Os pacotes anteriores estão no histórico do git (o da auditoria pós-0.11 é o deste arquivo no `main` `56b0377a`).*
+*Pacote de fatos técnicos da entrega 0.12-alpha. A sincronização editorial foi realizada após a integração e publicação do PR #42. Mantido como registro de origem dos fatos; não é um artigo.*
 
 ## Identificação
 
@@ -8,16 +8,14 @@
 |---|---|
 | **Etapa** | 0.12-alpha — Robustez técnica, otimização de desempenho e escalabilidade |
 | **Tipo** | código e testes. **Sem mudança de mecânica, equilíbrio, conteúdo ou save** |
-| **Situação** | `TESTADO`, PR aberto, **sem merge e sem publicação**. A versão oficial continua 0.11-alpha (`wiki-src/site.json` não muda) |
+| **Situação** | `PUBLICADO` após PR #42, merge `f4ac721` e workflow pós-merge #47719043483 com sucesso. Versão oficial 0.12-alpha. |
 | **Branch** | `claude/robustez-tecnica-performance-0-12` |
 | **Relatório** | `docs/versoes/0.12-alpha/RELATORIO.md` (números em `desempenho/README.md`) |
 | **Decisão** | 0024 |
 
-## Páginas da Wiki já atualizadas pelo Claude Code
+## Sincronização editorial
 
-- `desenvolvimento/desempenho.md`: nova seção "0.12-alpha", marcada como em desenvolvimento.
-
-O changelog (`wiki-src/desenvolvimento/changelog.md` e `docs/CHANGELOG.md`) registra só versões publicadas. A entrada da 0.12 deve ser escrita depois do merge, com estes fatos.
+Após a integração, a Wiki e o changelog foram atualizados para registrar a 0.12-alpha como publicada. Foram sincronizados os metadados da Wiki, painel de desenvolvimento, changelog, desempenho, testes, arquitetura, README e relatório da versão.
 
 ## Fatos para a Wiki e o changelog (depois do merge)
 
@@ -63,6 +61,6 @@ O changelog (`wiki-src/desenvolvimento/changelog.md` e `docs/CHANGELOG.md`) regi
 
 ## Decisões pendentes do proprietário
 
-- Revisar e fazer o merge do PR (o Claude Code não faz merge nem publica).
-- Adotar a linha de base de desempenho 0.12: renomear `docs/versoes/0.12-alpha/desempenho/linha_de_base_proposta.json` para `linha_de_base.json`.
-- Aprovar a música (escuta) e testar em celular físico. As duas pendências vêm da 0.11.
+- Adotar a linha de base de desempenho 0.12: renomear `docs/versoes/0.12-alpha/desempenho/linha_de_base_proposta.json` para `linha_de_base.json` (decisão do proprietário; não alterada nesta sincronização).
+- Aprovar a música por escuta humana (continua `PENDENTE_DE_APROVACAO`).
+- Testar em celular físico (ainda não realizado).
