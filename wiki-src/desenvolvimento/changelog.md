@@ -4,6 +4,22 @@ resumo: Histórico editorial das atualizações publicadas do jogo.
 ordem: 95
 ---
 
+---
+
+## 0.12-alpha — Robustez técnica e desempenho (publicada)
+
+**Publicada em 06/12/2026 · PR [#42](https://github.com/ederkm40/Cronicas-de-Eudora/pull/42) · Merge `f4ac721`.** O workflow pós-merge [#47719043483](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47719043483) concluiu com sucesso os testes, a exportação e a publicação.
+
+- **Sem mudança para o jogador:** regras, equilíbrio, conteúdo e save permanecem iguais à 0.11-alpha. A equivalência foi verificada por testes bit a bit e simulação longa.
+- **Música:** geração 29% mais barata em CPU; maior passo caiu de cerca de 76 ms para 7 ms; memória residual caiu de 38,5 MB para 11,5 MB. O áudio permaneceu equivalente à 0.11 dentro de 1 LSB. **A aprovação auditiva do proprietário continua pendente.**
+- **Desempenho:** A/B intercalado registrou reduções de 15% a 28% no processamento de inimigos, 30% a 35% no desenho dos inimigos, cerca de 53% em habilidades e cerca de 65% no dano sofrido pelos lacaios; a segunda rodada de otimização dos lacaios reduziu seu custo total em 18% a 20%.
+- **Estresse e medição:** sete cenários combinados reproduzíveis; métricas de FPS, tempos por sistema, memória, entidades, efeitos e recuperação. O comparador identifica mudanças de máquina e pode retornar INCONCLUSIVO em vez de atribuir ruído à versão.
+- **Arquitetura:** responsabilidades extraídas para `EnemyBehaviors`, `EnemyGrid` e `MinionTargeting`, além de instrumentação `SystemTimings`.
+- **Testes registrados:** 335 testes, 8.356 verificações e zero falhas; 13 testes novos de robustez; smoke tests, simulação longa, equivalência e Playwright passaram. Workflow pós-merge concluído com sucesso.
+- **Limitações:** medições usam máquinas virtuais com renderização por software e não representam FPS de celular. **Teste em aparelho físico ainda não realizado.**
+- **Linha de base:** a referência 0.12 foi gerada como `linha_de_base_proposta.json`, mas ainda não foi adotada. O CI continua usando a referência 0.11 até decisão explícita do proprietário.
+
+---
 ## 0.11-alpha — Fundação técnica (publicada)
 
 **Publicada em 05/12/2026 · PR [#38](https://github.com/ederkm40/Cronicas-de-Eudora/pull/38) · Merge `cd37882`.** O workflow pós-merge confirmou que o jogo e a Wiki oficiais estão disponíveis.
