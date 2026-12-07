@@ -5,9 +5,9 @@ ordem: 70
 ---
 O jogo foi projetado para suportar hordas de até **300 inimigos** de todos os tipos, além de orbes, projéteis e efeitos. O chefe é contado separadamente em algumas medições.
 
-## 0.12-alpha: robustez técnica (em desenvolvimento, PR aberto)
+## 0.12-alpha: robustez técnica (publicada)
 
-Situação: **TESTADO**, ainda não publicado. Os números são da máquina de desenvolvimento, sem placa de vídeo e com renderização por software. **Não são FPS de celular.**
+Situação: **PUBLICADO** pelo PR #42, commit `f4ac721`; workflow pós-merge #47719043483 concluído com sucesso. Os números são da máquina de desenvolvimento, sem placa de vídeo e com renderização por software. **Não são FPS de celular.**
 
 - **Sete cenários de estresse** reproduzíveis, com sorteio fixo:
   - normal;
@@ -30,6 +30,8 @@ Situação: **TESTADO**, ainda não publicado. Os números são da máquina de d
   | Lacaios no total (2ª rodada) | −18% a −20% |
 - **Música:** a geração custa 29% menos CPU, e o maior passo caiu de ~76 ms para ~7 ms, o que acaba com o engasgo. Sobram 27 MB a menos na memória. O som é o mesmo.
 - **Medição mais honesta:** a mesma máquina chegou a ficar 1,68 vez mais lenta de uma rodada para outra. A comparação agora registra a CPU e uma calibração, e marca **inconclusivo** quando o ambiente muda.
+
+**Linha de base do CI:** a referência 0.12 foi gerada em `linha_de_base_proposta.json`, mas não foi adotada. O CI continua usando a linha de base 0.11 até decisão explícita do proprietário.
 
 Detalhes: `docs/versoes/0.12-alpha/desempenho/README.md`.
 
