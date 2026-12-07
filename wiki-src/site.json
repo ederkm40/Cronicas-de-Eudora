@@ -1,8 +1,8 @@
 {
   "nome": "Crônicas de Eudora",
-  "descricao": "Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, builds, classes e progressão roguelite. Versão oficial 0.11-alpha, com licenças verificáveis, medição de desempenho e sistema de áudio próprio com música adaptativa.",
-  "versao_oficial": "0.11-alpha",
-  "nome_versao": "Fundação técnica",
+  "descricao": "Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, builds, classes e progressão roguelite. Versão oficial 0.12-alpha, com otimizações de desempenho, cenários de estresse e medição consciente da variação do ambiente.",
+  "versao_oficial": "0.12-alpha",
+  "nome_versao": "Robustez técnica e desempenho",
   "categorias": [
     {
       "id": "personagens",
