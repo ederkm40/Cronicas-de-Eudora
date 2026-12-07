@@ -36,3 +36,17 @@ O jogo é feito no **Godot 4.7.2** com **GDScript**, Compatibility Renderer e ex
 - **Save versionado:** a progressão permanente fica em `user://progresso.json`.
 
 Os detalhes técnicos e decisões estão no [documento técnico](https://github.com/ederkm40/Cronicas-de-Eudora/blob/main/docs/TECNICO.md) e em [[desenvolvimento/decisoes|decisões técnicas]].
+
+
+## Refatoração técnica da 0.12-alpha
+
+A 0.12-alpha separou responsabilidades sem alterar o comportamento do jogo:
+
+| Componente | Responsabilidade |
+|---|---|
+| `EnemyBehaviors` | Comportamentos dos tipos de inimigo extraídos do gerenciador |
+| `EnemyGrid` | Consultas e estrutura da grade espacial |
+| `MinionTargeting` | Seleção de alvos, iscas e presas do exército de lacaios |
+| `SystemTimings` | Instrumentação de tempo por sistema para benchmark |
+
+O `EnemyManager` passou de 927 para 676 linhas; o `MinionArmy`, de 947 para 864. Os testes de equivalência confirmaram o mesmo estado final nos cenários reproduzíveis. A extração é uma reorganização interna, não uma mudança de mecânica.
