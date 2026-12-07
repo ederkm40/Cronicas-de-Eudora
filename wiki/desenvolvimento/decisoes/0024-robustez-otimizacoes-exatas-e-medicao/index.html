@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0024: Otimizações exatas, EnemyManager dividido e medição que separa máquina de regressão · Crônicas de Eudora Wiki</title>
+<meta name="description" content="Wiki oficial de Crônicas de Eudora, RPG de ação isométrico com combate de hordas, builds, classes e progressão roguelite. Versão oficial 0.11-alpha, com licenças verificáveis, medição de desempenho e sistema de áudio próprio com música adaptativa.">
+<link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/wiki.css">
+</head>
+<body data-raiz="../../../">
+
+<header class="topo">
+  <a class="marca" href="../../../"><img src="../../../assets/logo.svg" alt="" width="32" height="32"><span>Crônicas de Eudora<small>Wiki</small></span></a>
+  <form class="busca" action="../../../busca/" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar na Wiki" aria-label="Buscar na Wiki">
+  </form>
+  <a class="botao-topo" href="../../../../">Jogar</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Categorias">
+  <details class="menu-movel"><summary>Categorias</summary>
+  <ul><li><a href="../../../personagens/">Personagens</a></li><li><a href="../../../armas/">Armas</a></li><li><a href="../../../melhorias/">Melhorias</a></li><li><a href="../../../inimigos/">Inimigos</a></li><li><a href="../../../chefes/">Chefes</a></li><li><a href="../../../itens/">Itens e equipamentos</a></li><li><a href="../../../mapas/">Mapas e ambientes</a></li><li><a href="../../../combate/">Sistemas de combate</a></li><li><a href="../../../progressao/">Progressão</a></li><li><a href="../../../controles/">Controles</a></li><li><a href="../../../estrategias/">Estratégias</a></li><li><a href="../../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../" aria-current=page>Painel de desenvolvimento</a></li></ul>
+  </details>
+  <div class="menu-fixo">
+  <p class="menu-titulo">Enciclopédia</p>
+  <ul><li><a href="../../../personagens/">Personagens</a></li><li><a href="../../../armas/">Armas</a></li><li><a href="../../../melhorias/">Melhorias</a></li><li><a href="../../../inimigos/">Inimigos</a></li><li><a href="../../../chefes/">Chefes</a></li><li><a href="../../../itens/">Itens e equipamentos</a></li><li><a href="../../../mapas/">Mapas e ambientes</a></li><li><a href="../../../combate/">Sistemas de combate</a></li><li><a href="../../../progressao/">Progressão</a></li><li><a href="../../../controles/">Controles</a></li><li><a href="../../../estrategias/">Estratégias</a></li><li><a href="../../../glossario/">Glossário</a></li></ul>
+  <p class="menu-titulo">Projeto</p>
+  <ul><li><a href="../../" aria-current=page>Painel de desenvolvimento</a></li></ul>
+  </div>
+</nav>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="../../../">Wiki</a> › <a href="../../">Painel de desenvolvimento</a> › <a href="../">Decisões técnicas</a></nav>
+<article>
+<h1>0024: Otimizações exatas, EnemyManager dividido e medição que separa máquina de regressão</h1>
+
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#contexto">Contexto</a></li><li><a href="#decisao">Decisão</a></li><li><a href="#consequencias">Consequências</a></li></ol></details>
+<div class="tabela"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Situação</strong></td><td>Aceita (técnica). Não muda mecânica, equilíbrio nem save</td></tr><tr><td><strong>Data</strong></td><td>06/12/2026</td></tr><tr><td><strong>Etapa</strong></td><td>0.12-alpha (robustez técnica e desempenho)</td></tr></tbody></table></div>
+<h2 id="contexto">Contexto</h2>
+<p>A auditoria pós-0.11 (<code>docs/ferramentas/AUDITORIA_TECNICA_INFRAESTRUTURA.md</code>) encontrou três problemas:</p>
+<ul><li>a geração da música custava cerca de 3,6 s de CPU, e um passo podia levar 70–116 ms (engasgo visível com orçamento de 2,5 ms);</li><li><code>enemy_manager.gd</code> (937 linhas) e <code>minion_army.gd</code> (953 linhas) estavam no limite do que dá para manter;</li><li>o FPS do CI variou de 14,8 a 24,8 entre rodadas idênticas, sem como saber se a diferença era do jogo ou da máquina.</li></ul>
+<p>Regras da etapa:</p>
+<ul><li>nada de plugin, dependência ou serviço pago;</li><li>não reduzir inimigos nem efeitos;</li><li>não mudar mecânica nem equilíbrio sem necessidade comprovada.</li></ul>
+<h2 id="decisao">Decisão</h2>
+<ol><li><strong>Só otimizações exatas.</strong> Toda otimização desta etapa precisa dar o mesmo resultado de antes. A prova é feita por dois testes:<ul><li>teste de equivalência (<code>tests/suites/robustez.gd</code>);</li><li>estado final idêntico numa partida de sorteio fixo, medido com o código antigo e o novo.</li></ul></li></ol>
+<p>O que entrou:</p>
+<ul><li><strong>Música (MusicSynth):</strong> a mistura é feita sem desvio por amostra, e o sino usa recorrência. As tabelas de onda, o volume e a conversão para 16 bits são feitos em pedaços. As notas são soltas quando a peça fica pronta. O áudio ficou igual ao da 0.11 dentro de 1 LSB, e o RMS de cada camada é o mesmo.</li><li><strong>Estados elementais (EnemyStatus):</strong> cada inimigo tem uma máscara de bits dos estados ativos, e os números das regras ficam em arrays de 64 bits. Assim, quem não tem estado não percorre a lista.</li><li><strong>Inimigos:</strong> os atributos de cada tipo ficam em cache (raio, dano de contato, cor, comportamento). A grade de vizinhança passou de um dicionário para um array denso, com volta ao dicionário quando os inimigos estão espalhados demais. Os vizinhos visitados e a ordem da soma são os mesmos.</li></ul><ol><li><strong>EnemyManager dividido em três</strong>, sem fragmentar demais:<ul><li><code>EnemyManager</code>: dados, laço do quadro, nascimento, consultas e dano;</li><li><code>EnemyBehaviors</code>: o comportamento de cada tipo, com o mesmo código, só em outro arquivo;</li><li><code>EnemyGrid</code>: a grade espacial.</li></ul></li></ol>
+<p>Os arrays continuam no EnemyManager, porque os testes e os outros sistemas os usam.</p>
+<ol><li><strong><code>SystemTimings</code>:</strong> tempo por sistema, desligado no jogo. Desligado, custa a leitura de uma variável por sistema e por quadro. A cena de estresse liga a medição.</li><li><strong>Cenários de estresse:</strong> 7 cenários (<code>scripts/benchmark/stress_scenarios.gd</code>), com cargas reais e sorteio fixo (<code>stress_loads.gd</code>).<ul><li>O cenário "padrao" continua idêntico ao da 0.11, porque ele é a linha de base do CI.</li></ul></li><li><strong>Comparação de desempenho com ambiente:</strong><ul><li>a medição grava o modelo da CPU, o número de núcleos e uma calibração da CPU (uma carga fixa em GDScript);</li><li>no Web, o modelo da CPU vem do Node, que roda na mesma máquina do navegador;</li><li>quando a CPU ou a calibração mudam (±15%), os tempos saem <strong>INCONCLUSIVO</strong>, e nunca FALHA nem MELHORA;</li><li>o ruído aceito é o maior valor entre 5% e 2·√(CVa² + CVb²).</li></ul></li><li><strong>Não adotados:</strong><ul><li>QOA ou ADPCM para a música: o QOA reduz a camada de 1,76 para 0,36 MB, mas a codificação é uma chamada única de cerca de 66 ms por camada, e a decodificação ficaria na thread principal no Web sem threads;</li><li>cache da música em disco (<code>user://</code>): no Web, o IDBFS espelha os arquivos na memória;</li><li>grade nas consultas <code>nearest</code> e <code>indices_in_radius</code>: a grade fica velha dentro do quadro (mortes trocam índices), e manter o resultado exato custaria mais que o ganho.</li></ul></li></ol>
+<h2 id="consequencias">Consequências</h2>
+<ul><li>O jogo continua o mesmo, com os mesmos números e o mesmo save.</li><li>Qualquer otimização futura precisa manter os testes de equivalência.</li><li>Comparar tempos entre máquinas diferentes deixa de produzir falsas regressões, mas também não prova melhora: para isso, a medição antes e depois precisa ser feita na mesma máquina.</li><li>Os cenários com lacaios não se repetem bit a bit, porque a formação dos lacaios usa o relógio real (<code>Time.get_ticks_msec</code> em <code>MinionArmy._slot</code>). Isso já era assim na 0.11 e foi registrado, sem mudar a mecânica.</li></ul>
+</article>
+</main>
+</div>
+<footer class="rodape">
+  <p>Crônicas de Eudora · versão oficial 0.11-alpha “Fundação técnica” · Wiki Oficial · commit f4ac721</p>
+  <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/main/docs/decisoes/0024-robustez-otimizacoes-exatas-e-medicao.md" rel="noopener">Ver o documento de origem</a></p>
+</footer>
+<script src="../../../assets/busca.js" defer></script>
+</body>
+</html>

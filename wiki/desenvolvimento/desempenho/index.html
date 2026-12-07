@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desempenho · Crônicas de Eudora Wiki</title>
-<meta name="description" content="Medições das versões 0.3-alpha e 0.4-alpha e limites do que elas demonstram.">
+<meta name="description" content="Medições de desempenho (0.4-alpha e 0.12-alpha) e limites do que elas demonstram.">
 <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/wiki.css">
 </head>
@@ -36,8 +36,16 @@
 <article>
 <h1>Desempenho</h1>
 
-<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#medicoes-registradas-na-0-4-alpha">Medições registradas na 0.4-alpha</a></li><li><a href="#como-o-projeto-reduz-custo">Como o projeto reduz custo</a></li><li><a href="#no-celular">No celular</a></li></ol></details>
+<details class="sumario" open><summary>Nesta página</summary><ol><li><a href="#0-12-alpha-robustez-tecnica-em-desenvolvimento-pr-aberto">0.12-alpha: robustez técnica (em desenvolvimento, PR aberto)</a></li><li><a href="#medicoes-registradas-na-0-4-alpha">Medições registradas na 0.4-alpha</a></li><li><a href="#como-o-projeto-reduz-custo">Como o projeto reduz custo</a></li><li><a href="#no-celular">No celular</a></li></ol></details>
 <p>O jogo foi projetado para suportar hordas de até <strong>300 inimigos</strong> de todos os tipos, além de orbes, projéteis e efeitos. O chefe é contado separadamente em algumas medições.</p>
+<h2 id="0-12-alpha-robustez-tecnica-em-desenvolvimento-pr-aberto">0.12-alpha: robustez técnica (em desenvolvimento, PR aberto)</h2>
+<p>Situação: <strong>TESTADO</strong>, ainda não publicado. Os números são da máquina de desenvolvimento, sem placa de vídeo e com renderização por software. <strong>Não são FPS de celular.</strong></p>
+<ul><li><strong>Sete cenários de estresse</strong> reproduzíveis, com sorteio fixo:<ul><li>normal;</li><li>carga elevada;</li><li>extremo (300 inimigos, chefe e 36 lacaios);</li><li>combate prolongado;</li><li>recuperação;</li><li>lacaios contra inimigos;</li><li>efeitos, projéteis e reações.</li></ul></li></ul>
+<p>Cada um mede o FPS médio e mínimo, o P95, o P99, a memória, as entidades, os projéteis, os efeitos, os nós criados e removidos e o tempo de cada sistema.</p>
+<ul><li><strong>Otimizações que não mudam nenhum resultado</strong> (provado por testes de equivalência e por partidas de sorteio fixo idênticas bit a bit), medidas antes e depois de forma intercalada:</li></ul>
+<div class="tabela"><table><thead><tr><th>Sistema</th><th>Variação</th></tr></thead><tbody><tr><td>Inimigos</td><td>−15% a −28% de tempo</td></tr><tr><td>Desenho dos inimigos</td><td>−30% a −35%</td></tr><tr><td>Habilidades</td><td>−53%</td></tr><tr><td>Dano sofrido pelos lacaios</td><td>−65%</td></tr><tr><td>Lacaios no total (2ª rodada)</td><td>−18% a −20%</td></tr></tbody></table></div>
+<ul><li><strong>Música:</strong> a geração custa 29% menos CPU, e o maior passo caiu de ~76 ms para ~7 ms, o que acaba com o engasgo. Sobram 27 MB a menos na memória. O som é o mesmo.</li><li><strong>Medição mais honesta:</strong> a mesma máquina chegou a ficar 1,68 vez mais lenta de uma rodada para outra. A comparação agora registra a CPU e uma calibração, e marca <strong>inconclusivo</strong> quando o ambiente muda.</li></ul>
+<p>Detalhes: <code>docs/versoes/0.12-alpha/desempenho/README.md</code>.</p>
 <h2 id="medicoes-registradas-na-0-4-alpha">Medições registradas na 0.4-alpha</h2>
 <p>Os números abaixo são tempo de CPU por quadro em simulações sem renderização. Não representam FPS de celular.</p>
 <div class="tabela"><table><thead><tr><th>Cenário</th><th style="text-align:right">Média</th><th style="text-align:right">p95</th><th style="text-align:right">p99</th><th style="text-align:right">Pior quadro</th></tr></thead><tbody><tr><td>0.3, 600 s, piloto padrão</td><td style="text-align:right">1,48 ms</td><td style="text-align:right">3,33 ms</td><td style="text-align:right">3,81 ms</td><td style="text-align:right">13,1 ms</td></tr><tr><td>0.4, 600 s, piloto padrão</td><td style="text-align:right">1,64–1,83 ms</td><td style="text-align:right">3,71–4,12 ms</td><td style="text-align:right">5,05–5,17 ms</td><td style="text-align:right">54 ms*</td></tr><tr><td>0.4, 720 s, invulnerável, armas máximas e chefe</td><td style="text-align:right">3,29 ms</td><td style="text-align:right">5,42 ms</td><td style="text-align:right">6,03 ms</td><td style="text-align:right">59 ms*</td></tr></tbody></table></div>
@@ -53,7 +61,7 @@
 </main>
 </div>
 <footer class="rodape">
-  <p>Crônicas de Eudora · versão oficial 0.11-alpha “Fundação técnica” · Wiki Oficial · commit 56b0377</p>
+  <p>Crônicas de Eudora · versão oficial 0.11-alpha “Fundação técnica” · Wiki Oficial · commit f4ac721</p>
   <p>Gráficos e textos do jogo são provisórios. <a href="https://github.com/ederkm40/Cronicas-de-Eudora/blob/main/wiki-src/desenvolvimento/desempenho.md" rel="noopener">Editar esta página no GitHub</a></p>
 </footer>
 <script src="../../assets/busca.js" defer></script>
