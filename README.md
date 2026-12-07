@@ -4,7 +4,7 @@ RPG de ação isométrico para navegador e celular, com partidas de hordas, comb
 
 | | |
 |---|---|
-| **Jogar (versão oficial; 0.11-alpha)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
+| **Jogar (versão oficial; 0.12-alpha)** | https://ederkm40.github.io/Cronicas-de-Eudora/ |
 | **Wiki oficial** | https://ederkm40.github.io/Cronicas-de-Eudora/wiki/ |
 | **Prévias em teste** | https://ederkm40.github.io/Cronicas-de-Eudora/previews/ |
 
@@ -12,9 +12,9 @@ A versão oficial acompanha o branch `main` e é publicada pelo GitHub Actions a
 
 ## Estado atual
 
-A versão oficial publicada é **0.11-alpha — Fundação técnica**, integrada pelo PR [#38](https://github.com/ederkm40/Cronicas-de-Eudora/pull/38) no commit `cd37882`. O workflow pós-merge confirmou a publicação do jogo e da Wiki. A etapa inclui manifesto e tela de licenças, verificação automática de dependências, medição de desempenho com linha de base e sistema de áudio próprio com música adaptativa.
+A versão oficial publicada é **0.12-alpha — Robustez técnica e desempenho**, integrada pelo PR #42 no commit `f4ac721` e publicada após o workflow pós-merge #47719043483. A etapa reduz o custo de geração da música sem alterar o áudio, otimiza inimigos e lacaios, amplia os cenários de estresse e torna a comparação de desempenho consciente da variação da máquina. Não muda regras, equilíbrio, conteúdo nem save.
 
-**Em desenvolvimento: 0.12-alpha — Robustez técnica e desempenho** (`TESTADO`, Pull Request aberto, não publicada). Inclui música mais barata de gerar (mesmo som), inimigos e lacaios mais leves por quadro, 7 cenários de estresse e uma medição de desempenho que separa a variação da máquina de uma regressão real. Não muda regras, números nem save. Relatório: `docs/versoes/0.12-alpha/RELATORIO.md`.
+A linha de base 0.12 foi gerada em `linha_de_base_proposta.json`, mas **ainda não foi adotada pelo CI**: a referência ativa continua sendo a da 0.11 até decisão explícita do proprietário. A música permanece `PENDENTE_DE_APROVACAO` (escuta humana), e o teste em celular físico continua pendente. Essas pendências não bloquearam a publicação. Relatório: `docs/versoes/0.12-alpha/RELATORIO.md`.
 
 A 0.9-alpha — A Arte dos Mortos, a última versão com gameplay novo, foi integrada pelo PR [#30](https://github.com/ederkm40/Cronicas-de-Eudora/pull/30), no commit `2118564`; a sincronização documental foi integrada pelo PR [#31](https://github.com/ederkm40/Cronicas-de-Eudora/pull/31), no commit `5f6655f`, e a publicação do jogo e da Wiki foi confirmada pelo workflow [#47373699180](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47373699180).
 

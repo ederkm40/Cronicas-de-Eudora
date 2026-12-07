@@ -8,15 +8,15 @@ Esta área acompanha o desenvolvimento. A enciclopédia descreve o que existe no
 
 | | |
 |---|---|
-| **Versão oficial publicada** | 0.11-alpha — Fundação técnica (PR #38, commit `cd37882`) {PUBLICADO} |
-| **Última integração de gameplay** | PR #30 — 0.9-alpha, integrada e publicada (a 0.10, PR #35, não trouxe gameplay novo) |
+| **Versão oficial publicada** | 0.12-alpha — Robustez técnica e desempenho (PR #42, commit `f4ac721`) {PUBLICADO} |
+| **Última integração de gameplay** | PR #42 — 0.12-alpha, robustez técnica sem mudança de gameplay, integrada e publicada |
 | **Branch principal** | main |
 
-| **Última integração documental** | PR documental de sincronização da 0.9-alpha |
+| **Última integração documental** | PR documental de sincronização pós-0.12-alpha |
 | **Fase** | 1, protótipo |
-| **Em desenvolvimento** | Próxima etapa ainda não iniciada; aguarda revisão das entregas e definição de escopo. |
+| **Em desenvolvimento** | Próxima etapa ainda não iniciada; escopo a definir após revisão da 0.12-alpha. |
 | **Referências de inspiração** | [[desenvolvimento/referencias|Os cinco jogos que orientam o design]] (consulta obrigatória antes de cada etapa de gameplay) |
-| **Próxima prioridade** | Avaliação do design da 0.9-alpha (`PROPOSTO_NAO_APROVADO`) e equilíbrio do Necromante; validação externa segue adiada |
+| **Próxima prioridade** | Revisão de design e validações humanas adiadas; música aguarda aprovação auditiva e teste em celular físico continua pendente. A adoção da linha de base 0.12 no CI depende de decisão do proprietário. |
 
 ## Etapas integradas
 
@@ -39,6 +39,9 @@ Esta é a linha do tempo oficial das entregas que chegaram à branch main. Manut
 | 0.8-alpha — Seleção corrigida, menu no celular e regiões | Seleção corrigida, menus responsivos, eventos nos Picos e na Caldeira, fases de chefes e Baú do desafio | PR #28 · commit `a427fdd` · 04/12/2026 | {PUBLICADO} |
 | 0.9-alpha — A Arte dos Mortos | Necromancia (13 lacaios, fragmentos, restos, sacrifício, regras), 16 armas, Necrópole Silente, 6 inimigos, Rei sem túmulo e pesquisa das cinco referências | PR #30 · commit `2118564` · 04/12/2026 | {PUBLICADO} |
 | Documentação e metadados | README, versão oficial e metadados da Wiki | PRs #24 e #25 · 04/12/2026 | {PUBLICADO} |
+| 0.10-alpha — Auditoria visual | Decoração dos biomas e halo dos chefes, sem gameplay novo | PR #35 · 06/12/2026 | {PUBLICADO} |
+| 0.11-alpha — Fundação técnica | Licenças, medição de desempenho e áudio adaptativo | PR #38 · commit `cd37882` · 05/12/2026 | {PUBLICADO} |
+| 0.12-alpha — Robustez técnica e desempenho | Otimização de áudio, inimigos e lacaios; 7 cenários de estresse; medição calibrada; refatoração sem mudança de comportamento | PR #42 · commit `f4ac721` · 06/12/2026 | {PUBLICADO} |
 
 ## Manutenção pós-0.4-alpha (PR #12)
 

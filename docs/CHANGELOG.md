@@ -9,30 +9,19 @@ Categorias: **Jogabilidade**, **Interface**, **Desempenho**, **Correção**, **T
 ---
 
 
-## 0.12-alpha — Robustez técnica e desempenho (em PR, não publicada)
+## 0.12-alpha — Robustez técnica e desempenho (publicada)
 
-**Data:** 06/12/2026 · **Branch:** `claude/robustez-tecnica-performance-0-12` · **Relatório:** `docs/versoes/0.12-alpha/RELATORIO.md` · **Decisão:** 0024. Situação: `TESTADO`, sem merge e sem publicação.
+**Data:** 06/12/2026 · **PR:** [#42](https://github.com/ederkm40/Cronicas-de-Eudora/pull/42) · **Merge:** `f4ac721` · **Deploy:** workflow pós-merge [#47719043483](https://github.com/ederkm40/Cronicas-de-Eudora/actions/runs/47719043483), concluído com sucesso · **Relatório:** `docs/versoes/0.12-alpha/RELATORIO.md` · **Decisão:** 0024.
 
-*Entrada técnica do Claude Code. O ChatGPT pode revisar o texto editorial depois da integração.*
-
-- **Jogabilidade:** nenhuma mudança. Partidas de sorteio fixo deram estado idêntico bit a bit, código antigo contra novo.
-- **Desempenho:**
-  - geração da música 29% mais barata, maior passo de ~76 para ~7 ms e 27 MB a menos de memória, com o mesmo som;
-  - inimigos −15% a −28% de tempo por quadro, desenho dos inimigos −30% a −35%, habilidades ~−53%, dano sofrido pelos lacaios ~−65% e lacaios no total −18% a −20% numa 2ª rodada (A/B intercalado, sem tela).
-
-  Não foi medido em celular.
-- **Testes:**
-  - 7 cenários de estresse reproduzíveis;
-  - suíte `robustez` (13 testes), 335 testes no total;
-  - verificações novas no smoke test.
-- **Infraestrutura:**
-  - a medição registra a CPU e uma calibração; ambiente diferente = INCONCLUSIVO;
-  - o CI registra a CPU do runner;
-  - tempo por sistema (`SystemTimings`).
-- **Código:** `EnemyManager` dividido (`EnemyBehaviors`, `EnemyGrid`); `MinionTargeting` saiu do `MinionArmy`.
+- **Jogabilidade:** nenhuma mudança em regras, equilíbrio, conteúdo ou save. A equivalência foi verificada bit a bit em três cenários reproduzíveis e em simulação longa.
+- **Desempenho:** geração da música 29% mais barata em CPU; maior passo de ~76 para ~7 ms; memória residual de 38,5 para 11,5 MB; áudio equivalente à 0.11 dentro de 1 LSB. Inimigos: −15% a −28%; desenho dos inimigos: −30% a −35%; habilidades: ~−53%; dano sofrido pelos lacaios: ~−65%; lacaios no total na segunda rodada: −18% a −20% (A/B intercalado).
+- **Testes e estresse:** sete cenários combinados; 335 testes, 8.356 verificações, zero falhas; 13 testes de robustez; 15 testes do comparador; smoke, simulação longa, equivalência e Playwright aprovados.
+- **Infraestrutura:** medição registra CPU, núcleos e calibração; comparação retorna INCONCLUSIVO quando o ambiente varia; `SystemTimings` mede tempo por sistema.
+- **Código:** extração de `EnemyBehaviors`, `EnemyGrid` e `MinionTargeting`, reduzindo `EnemyManager` de 927 para 676 linhas e `MinionArmy` de 947 para 864.
+- **Validação pendente:** música `PENDENTE_DE_APROVACAO` (escuta do proprietário) e teste em celular físico ainda não realizado. Nenhuma dessas pendências bloqueou a publicação.
+- **Linha de base do CI:** a proposta 0.12 está em `docs/versoes/0.12-alpha/desempenho/linha_de_base_proposta.json`; ainda não foi adotada. O CI continua usando a referência 0.11 até decisão explícita do proprietário.
 
 ---
-
 ## 0.11-alpha — Fundação técnica (publicada)
 
 **Data:** 05/12/2026 · **PR:** [#38](https://github.com/ederkm40/Cronicas-de-Eudora/pull/38) · **Merge:** `cd37882` · **Relatório:** `docs/versoes/0.11-alpha/RELATORIO.md` · **Decisão:** 0023. O workflow pós-merge confirmou o jogo e a Wiki oficiais no ar.
